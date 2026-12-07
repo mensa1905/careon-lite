@@ -8,6 +8,7 @@ import type { ScreenKey } from '../lib/types'
  *        npm run build -- --mode lite      (careon-lite 저장소의 .env.lite)
  *  · 메뉴를 켜고 끄는 곳은 오직 이 파일이다. 앞으로 "이거 빼줘 / 이거 넣어줘" 지시가 오면
  *    LITE_ENABLED_GROUPS(대분류) · LITE_ENABLED_MENUS(화면) · LITE_ENABLED_FEATURES(기능)만 고친다.
+ *    대분류 id는 src/data/catalog.ts 의 NAV id 그대로 — '1' '2' '3' 'kitchen'(4.조리실) '5' '6' '7' '8'.
  *    코드베이스·데이터 구조(localStorage 저장본)는 본진과 100% 같으므로 나중에 본진과 그대로 합칠 수 있다.
  *
  *  · LITE_ENABLED_MENUS 에는 좌측 메뉴에 안 보이는 화면(예: 편철 하위 단계, basic)도 넣는다.
