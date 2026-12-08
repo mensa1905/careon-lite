@@ -233,8 +233,8 @@
  *   인쇄 서식의 진한 선(border-neutral-500)·이미 진한 잉크선은 건드리지 않는다.
  * ──────────────────────────────────────────────────────────── */
 :root {
-  --tbl-head: #e6ecf4;
-  --tbl-side: #eff3f9;
+  --tbl-head: #dfe7f1;
+  --tbl-side: #eaf0f7;
   --tbl-line: #aab6c5;
 }
 
