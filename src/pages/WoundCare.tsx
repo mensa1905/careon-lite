@@ -428,8 +428,8 @@ export function WoundCarePage() {
                       type="button"
                       onClick={() => setForm({ ...form, values: { ...form.values, care: (on ? list.filter((x) => x !== c) : [...list, c]).join(',') } })}
                       className={cn(
-                        'rounded-md border px-1.5 py-[3px] text-[11.5px] leading-snug',
-                        on ? 'border-brand-400 bg-brand-50 font-bold text-brand-700' : 'border-ink-200 bg-white text-ink-800',
+                        'rounded-md border-2 px-1.5 py-[3px] text-[11.5px] leading-snug',
+                        on ? 'border-brand-700 bg-brand-100 font-bold text-brand-900' : 'border-slate-500 bg-white text-ink-800',
                       )}
                     >
                       {on ? '☑' : '☐'} {c}

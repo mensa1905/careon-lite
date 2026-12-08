@@ -11,6 +11,8 @@ import { cn } from '../lib/cn'
 
 export type MiniOpt = { value: string; label: string; tone?: 'off' | 'clear' }
 
+/* 2026-12-08 시인성 강화 — 24시간 표의 네모·동그라미 칸도 진한 윤곽으로 */
+
 /** 여러 값 중 하나를 찍는 아주 작은 버튼 — 24시간 표의 소변·대변·교환 칸 */
 export function MiniPick({
   options,
@@ -42,14 +44,17 @@ export function MiniPick({
             aria-label={ariaLabel ? `${ariaLabel} ${o.label}` : o.label}
             onClick={() => onPick(on && !clear ? '' : o.value)}
             className={cn(
-              'grid h-[22px] min-w-[20px] select-none place-items-center rounded-[4px] border px-[2px] text-[11.5px] font-bold leading-none transition active:scale-[.95]',
+              'grid h-[22px] min-w-[20px] select-none place-items-center rounded-[4px] border-2 px-[2px] text-[11.5px] font-bold leading-none transition active:scale-[.95]',
               on
                 ? bad
-                  ? 'border-danger-500 bg-danger-50 text-danger-700'
+                  ? 'border-danger-600 bg-danger-100 text-danger-800'
                   : clear
-                    ? 'border-ink-300 bg-white text-ink-800'
-                    : 'border-brand-500 bg-brand-50 text-brand-800'
-                : cn('border-ink-200 bg-white text-ink-600 hover:border-brand-300 hover:bg-brand-50/50 hover:text-brand-700', bad && 'hover:border-danger-300'),
+                    ? 'border-slate-700 bg-slate-100 text-ink-900'
+                    : 'border-brand-700 bg-brand-100 text-brand-900'
+                : cn(
+                    'border-slate-500 bg-white text-ink-800 hover:border-brand-600 hover:bg-brand-50 hover:text-brand-800',
+                    bad && 'hover:border-danger-500 hover:text-danger-800',
+                  ),
             )}
           >
             {o.label}
@@ -87,10 +92,10 @@ export function TickCell({
       data-pickv={on ? '' : mark}
       onClick={onToggle}
       className={cn(
-        'grid h-[26px] w-full min-w-[28px] select-none place-items-center rounded-[5px] border text-[13px] font-bold leading-none transition active:scale-[.96]',
+        'grid h-[26px] w-full min-w-[28px] select-none place-items-center rounded-[5px] border-2 text-[14px] font-extrabold leading-none transition active:scale-[.96]',
         on
-          ? 'border-brand-500 bg-brand-50 text-brand-700'
-          : 'border-ink-200 bg-white text-ink-500 hover:border-brand-300 hover:bg-brand-50/50 hover:text-brand-600',
+          ? 'border-brand-700 bg-brand-100 text-brand-900'
+          : 'border-slate-500 bg-white text-ink-700 hover:border-brand-600 hover:bg-brand-50 hover:text-brand-800',
         className,
       )}
     >
@@ -195,7 +200,7 @@ export function MinuteBox({
         }}
         className={cn(
           'num h-[24px] w-[30px] rounded-[4px] border bg-white text-center text-[12px] font-bold leading-none text-ink-800 focus:border-brand-400 focus:outline-none',
-          value ? 'border-brand-300' : 'border-ink-300',
+          value ? 'border-brand-500' : 'border-slate-400',
           disabled && 'border-transparent bg-transparent text-ink-700',
         )}
       />

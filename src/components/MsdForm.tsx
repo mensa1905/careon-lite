@@ -140,7 +140,7 @@ export function MsdEditor({ value, onChange, header = true }: { value: MsdData; 
                       aria-pressed={value.sex === v}
                       data-msd-field="sex"
                       data-msd-opt={v}
-                      className={cn('h-7 min-w-[52px] rounded-lg border text-[12.5px] font-bold', value.sex === v ? 'border-brand-500 bg-brand-50 text-brand-800' : 'border-ink-200 text-ink-800')}
+                      className={cn('h-7 min-w-[52px] rounded-lg border-2 text-[12.5px] font-bold', value.sex === v ? 'border-brand-700 bg-brand-100 text-brand-900' : 'border-slate-500 text-ink-800')}
                     >
                       {value.sex === v ? '☑' : '☐'} {v}
                     </button>
@@ -172,7 +172,7 @@ export function MsdEditor({ value, onChange, header = true }: { value: MsdData; 
                       aria-pressed={value.married === v}
                       data-msd-field="married"
                       data-msd-opt={v}
-                      className={cn('h-7 min-w-[60px] rounded-lg border text-[12.5px] font-bold', value.married === v ? 'border-brand-500 bg-brand-50 text-brand-800' : 'border-ink-200 text-ink-800')}
+                      className={cn('h-7 min-w-[60px] rounded-lg border-2 text-[12.5px] font-bold', value.married === v ? 'border-brand-700 bg-brand-100 text-brand-900' : 'border-slate-500 text-ink-800')}
                     >
                       {value.married === v ? '☑' : '☐'} {v}
                     </button>

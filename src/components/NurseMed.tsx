@@ -104,12 +104,14 @@ export function NurseMedGrid({ resident, days, editing, authorName, onTouch }: {
                                   onClick={() => (editing ? toggle(m, d, t) : onTouch())}
                                   title={`${m.drug} ${m.dose} · ${t} · 눌러서 ${on ? '체크 해제' : '제공 체크'}`}
                                   className={cn(
-                                    'flex items-center gap-0.5 rounded border px-1 py-[1px] text-[10.5px] font-semibold leading-[14px] transition',
-                                    on ? 'border-brand-300 bg-brand-50 text-brand-800' : 'border-ink-200 bg-white text-ink-700',
-                                    editing ? 'hover:opacity-80' : 'cursor-pointer',
+                                    'flex items-center gap-0.5 rounded border-2 px-1 py-[1px] text-[11px] font-semibold leading-[15px] transition',
+                                    on
+                                      ? 'border-brand-700 bg-brand-100 text-brand-900'
+                                      : 'border-slate-500 bg-white text-ink-800',
+                                    editing ? 'hover:border-brand-600 hover:bg-brand-50' : 'cursor-pointer',
                                   )}
                                 >
-                                  <span className="text-[10px]">{on ? '☑' : '☐'}</span>
+                                  <span className={cn('text-[12.5px] leading-none', on ? 'text-brand-700' : 'text-ink-700')}>{on ? '☑' : '☐'}</span>
                                   <span className="max-w-[80px] truncate">{m.drug}</span>
                                   <span className="text-[8.5px] text-ink-600">{t}</span>
                                 </button>

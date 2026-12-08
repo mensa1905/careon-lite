@@ -337,10 +337,10 @@ export function CarePositionPage() {
               aria-pressed={pick === p.code}
               title={p.label}
               className={cn(
-                'inline-flex min-h-[30px] items-center gap-1 rounded-lg border px-2 text-[12px] font-bold transition',
+                'inline-flex min-h-[30px] items-center gap-1 rounded-lg border-2 px-2 text-[12px] font-bold transition',
                 pick === p.code
-                  ? 'border-brand-500 bg-white text-brand-800 shadow-[inset_0_0_0_1px_rgba(3,199,90,.35)]'
-                  : 'border-ink-200 bg-white text-ink-700 hover:border-brand-300 hover:text-brand-700',
+                  ? 'border-brand-700 bg-brand-100 text-brand-900 shadow-[inset_0_0_0_1px_rgba(2,115,52,.35)]'
+                  : 'border-slate-500 bg-white text-ink-800 hover:border-brand-600 hover:text-brand-800',
               )}
             >
               <span className="text-[13px]">{p.short}</span>
@@ -397,8 +397,8 @@ export function CarePositionPage() {
                               title={`${Number(d.slice(8))}일 ${hh}시 — ${code ? posLabel(code) : '미기록'}`}
                               aria-label={`${Number(d.slice(8))}일 ${hh}시 체위`}
                               className={cn(
-                                'grid h-[26px] w-full place-items-center text-[12px] font-bold transition',
-                                code ? 'text-ink-900' : 'text-ink-500 hover:bg-brand-50',
+                                'grid h-[26px] w-full place-items-center text-[13px] font-bold transition',
+                                code ? 'text-ink-900' : 'text-slate-500 hover:bg-brand-50',
                               )}
                             >
                               {posShort(code) || '·'}

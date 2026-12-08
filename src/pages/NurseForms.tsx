@@ -235,8 +235,8 @@ export function ContagionPage() {
                         type="button"
                         onClick={() => sheet.toggle('vaccines', v)}
                         className={cn(
-                          'rounded-lg border px-2 py-1 text-[12.5px] font-semibold transition',
-                          on ? 'border-brand-400 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-800',
+                          'rounded-lg border-2 px-2 py-1 text-[12.5px] font-semibold transition',
+                          on ? 'border-brand-700 bg-brand-100 text-brand-900' : 'border-slate-500 bg-white text-ink-800',
                         )}
                       >
                         {on ? '☑' : '☐'} {v}
@@ -620,8 +620,8 @@ function FallSheet() {
                 {HUHN_ACTIONS.map((a) => {
                   const on = actions.includes(a)
                   return (
-                    <button key={a} type="button" onClick={() => s.toggle('actions', a)} className={cn('flex items-start gap-1.5 rounded-lg border px-2 py-1.5 text-left text-[12px] leading-snug transition', on ? 'border-brand-300 bg-brand-50 text-brand-800' : 'border-ink-200 bg-white text-ink-800')}>
-                      <span>{on ? '☑' : '☐'}</span>
+                    <button key={a} type="button" onClick={() => s.toggle('actions', a)} className={cn('flex items-start gap-1.5 rounded-lg border-2 px-2 py-1.5 text-left text-[12px] leading-snug transition', on ? 'border-brand-700 bg-brand-100 text-brand-900' : 'border-slate-500 bg-white text-ink-800')}>
+                      <span className={cn('leading-none', on ? 'text-brand-700' : 'text-ink-700')}>{on ? '☑' : '☐'}</span>
                       <span>{a}</span>
                     </button>
                   )
@@ -929,7 +929,7 @@ function NeedSheet() {
                     {g.items.map((it) => {
                       const on = hx.includes(it)
                       return (
-                        <button key={it} type="button" onClick={() => s.toggle('hx', it)} className={cn('rounded-md border px-1.5 py-[3px] text-[11.5px] transition', on ? 'border-brand-400 bg-brand-50 font-bold text-brand-700' : 'border-ink-200 bg-white text-ink-800')}>
+                        <button key={it} type="button" onClick={() => s.toggle('hx', it)} className={cn('rounded-md border-2 px-1.5 py-[3px] text-[11.5px] transition', on ? 'border-brand-700 bg-brand-100 font-bold text-brand-900' : 'border-slate-500 bg-white text-ink-800')}>
                           {on ? '☑' : '☐'} {it}
                         </button>
                       )
@@ -961,7 +961,7 @@ function NeedSheet() {
                     {row.options.map((o) => {
                       const on = cur === o
                       return (
-                        <button key={o} type="button" onClick={() => set(`t_${row.id}`, on ? '' : o)} className={cn('rounded px-1.5 py-[3px] text-left text-[11.5px] leading-snug transition', on ? 'bg-brand-50 font-bold text-brand-800' : 'text-ink-800 hover:bg-ink-50')}>
+                        <button key={o} type="button" onClick={() => set(`t_${row.id}`, on ? '' : o)} className={cn('rounded px-1.5 py-[3px] text-left text-[11.5px] leading-snug transition', on ? 'bg-brand-100 font-bold text-brand-900' : 'text-ink-800 hover:bg-ink-50')}>
                           {on ? '◉' : '○'} {o}
                         </button>
                       )
@@ -1096,7 +1096,7 @@ export function VisitPage() {
                 <span className="text-[12px] font-bold text-ink-700">진료구분</span>
                 <div className="flex flex-wrap gap-1">
                   {VISIT_KINDS.map((k) => (
-                    <button key={k} type="button" onClick={() => setForm({ ...form, values: { ...form.values, kind: k } })} className={cn('rounded-lg border px-2 py-1 text-[12.5px] font-semibold', form.values.kind === k ? 'border-brand-400 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-800')}>
+                    <button key={k} type="button" onClick={() => setForm({ ...form, values: { ...form.values, kind: k } })} className={cn('rounded-lg border-2 px-2 py-1 text-[12.5px] font-semibold', form.values.kind === k ? 'border-brand-700 bg-brand-100 text-brand-900' : 'border-slate-500 bg-white text-ink-800')}>
                       {form.values.kind === k ? '◉' : '○'} {k}
                     </button>
                   ))}
@@ -1210,7 +1210,7 @@ export function PressureWatchPage() {
                               <button
                                 type="button"
                                 onClick={() => set(k, v === '' ? '○' : v === '○' ? '-' : '')}
-                                className={cn('h-full min-h-[24px] w-full text-[13px] font-bold', v === '○' ? 'bg-danger-50 text-danger-700' : v === '-' ? 'text-ink-700' : 'text-ink-500')}
+                                className={cn('h-full min-h-[24px] w-full text-[14px] font-bold', v === '○' ? 'bg-danger-100 text-danger-800' : v === '-' ? 'text-ink-900' : 'text-slate-500')}
                               >
                                 {v || '·'}
                               </button>

@@ -323,13 +323,13 @@ export function CareExcretionPage() {
                   data-pickv={on ? '' : m}
                   onClick={() => setMethod(m)}
                   className={cn(
-                    'inline-flex h-[27px] select-none items-center gap-1 rounded-[6px] border px-2 text-[12px] font-semibold transition active:scale-[.97]',
+                    'inline-flex h-[27px] select-none items-center gap-1 rounded-[6px] border-2 px-2 text-[12px] font-semibold transition active:scale-[.97]',
                     on
-                      ? 'border-brand-500 bg-brand-50 text-brand-800'
-                      : 'border-ink-200 bg-white text-ink-700 hover:border-brand-300 hover:bg-brand-50/50 hover:text-brand-700',
+                      ? 'border-brand-700 bg-brand-100 text-brand-900'
+                      : 'border-slate-500 bg-white text-ink-800 hover:border-brand-600 hover:bg-brand-50 hover:text-brand-800',
                   )}
                 >
-                  <span className={cn('text-[10.5px]', on ? 'text-brand-600' : 'text-ink-500')}>{on ? '☑' : '□'}</span>
+                  <span className={cn('text-[12.5px] leading-none', on ? 'text-brand-700' : 'text-ink-700')}>{on ? '☑' : '□'}</span>
                   {m}
                 </button>
               )
@@ -344,13 +344,13 @@ export function CareExcretionPage() {
                 data-pickv={weekRec.method === '기타' ? '' : '기타'}
                 onClick={() => setMethod('기타')}
                 className={cn(
-                  'inline-flex h-[27px] items-center gap-1 rounded-[6px] border px-2 text-[12px] font-semibold transition',
+                  'inline-flex h-[27px] items-center gap-1 rounded-[6px] border-2 px-2 text-[12px] font-semibold transition',
                   weekRec.method === '기타'
-                    ? 'border-brand-500 bg-brand-50 text-brand-800'
-                    : 'border-ink-200 bg-white text-ink-700 hover:border-brand-300 hover:bg-brand-50/50',
+                    ? 'border-brand-700 bg-brand-100 text-brand-900'
+                    : 'border-slate-500 bg-white text-ink-800 hover:border-brand-600 hover:bg-brand-50',
                 )}
               >
-                <span className={cn('text-[10.5px]', weekRec.method === '기타' ? 'text-brand-600' : 'text-ink-500')}>
+                <span className={cn('text-[12.5px] leading-none', weekRec.method === '기타' ? 'text-brand-700' : 'text-ink-700')}>
                   {weekRec.method === '기타' ? '☑' : '□'}
                 </span>
                 기타
@@ -461,10 +461,10 @@ export function CareExcretionPage() {
                             data-pickv={a[3] ? '' : '✓'}
                             onClick={() => setCell(d, h, 3, a[3] ? '' : '✓')}
                             className={cn(
-                              'grid h-[22px] w-[22px] place-items-center rounded-[4px] border text-[12px] font-bold leading-none transition active:scale-[.95]',
+                              'grid h-[22px] w-[22px] place-items-center rounded-[4px] border-2 text-[13px] font-bold leading-none transition active:scale-[.95]',
                               a[3]
-                                ? 'border-brand-500 bg-brand-50 text-brand-700'
-                                : 'border-ink-200 bg-white text-ink-500 hover:border-brand-300 hover:bg-brand-50/50 hover:text-brand-600',
+                                ? 'border-brand-700 bg-brand-100 text-brand-800'
+                                : 'border-slate-500 bg-white text-ink-700 hover:border-brand-600 hover:bg-brand-50 hover:text-brand-800',
                             )}
                           >
                             {a[3] ? '✓' : '·'}

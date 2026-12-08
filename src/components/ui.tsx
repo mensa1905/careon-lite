@@ -532,6 +532,7 @@ export function MultiChips({
  * 드롭다운·여러 번 누르는 순환 선택 대신, 선택지를 옆으로 나열해 한 번에 본다.
  * · 폰(390px)에서도 엄지로 정확히 눌리도록 높이 40px·좌우 여백을 넉넉히 준다.
  * · 선택된 값은 연녹색(#E8F8EE) 바탕 + 선명한 그린 테두리로 한눈에 구분된다.
+ * · 2026-12-08 시인성 강화 — 미선택도 흐린 연회색 대신 진한 슬레이트 1.5px 윤곽
  * · flex-wrap 이라 좁은 화면에서도 넘치지 않고 줄바꿈된다.
  * ──────────────────────────────────────────────────────────── */
 export type PickOpt = { value: string; label: ReactNode; tone?: 'ok' | 'off' | 'clear'; hint?: string }
@@ -573,7 +574,7 @@ export function Pick({
             title={o.hint}
             onClick={() => onPick(on && allowClear && !clear ? '' : o.value)}
             className={cn(
-              'inline-flex min-w-[46px] items-center justify-center rounded-xl border font-bold leading-none transition active:scale-[.97]',
+              'inline-flex min-w-[46px] items-center justify-center rounded-xl border-2 font-bold leading-none transition active:scale-[.97]',
               size === 'md'
                 ? 'min-h-[40px] px-3.5 text-[13px] sm:min-h-[38px]'
                 : size === 'sm'
@@ -581,13 +582,13 @@ export function Pick({
                   : 'min-h-[30px] min-w-[34px] rounded-lg px-2 text-[12.5px]',
               on
                 ? bad
-                  ? 'border-danger-500 bg-danger-50 text-danger-700 shadow-[inset_0_0_0_1px_rgba(225,29,49,.35)]'
+                  ? 'border-danger-600 bg-danger-100 text-danger-800 shadow-[inset_0_0_0_1px_rgba(225,29,49,.45)]'
                   : clear
-                    ? 'border-ink-300 bg-ink-50 text-ink-700'
-                    : 'border-brand-600 bg-brand-50 text-brand-800 shadow-[inset_0_0_0_1px_rgba(3,199,90,.45)]'
+                    ? 'border-slate-700 bg-slate-100 text-ink-900'
+                    : 'border-brand-700 bg-brand-100 text-brand-900 shadow-[inset_0_0_0_1px_rgba(2,115,52,.45)]'
                 : cn(
-                    'border-ink-200 bg-white text-ink-800 hover:border-brand-300 hover:bg-brand-50/40',
-                    clear && 'text-ink-600',
+                    'border-slate-500 bg-white text-ink-800 hover:border-brand-600 hover:bg-brand-50/60',
+                    clear && 'text-ink-700',
                   ),
             )}
           >

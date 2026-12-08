@@ -292,13 +292,13 @@ export function CareOralPage() {
                             data-pickv={on ? '' : '✓'}
                             onClick={() => toggle(d, m.key)}
                             className={cn(
-                              'inline-flex h-[27px] select-none items-center justify-center gap-[2px] rounded-[6px] border px-1 text-[11px] font-bold leading-none transition active:scale-[.96]',
+                              'inline-flex h-[27px] select-none items-center justify-center gap-[2px] rounded-[6px] border-2 px-1 text-[11px] font-bold leading-none transition active:scale-[.96]',
                               on
-                                ? 'border-brand-500 bg-brand-50 text-brand-800'
-                                : 'border-ink-200 bg-white text-ink-700 hover:border-brand-300 hover:bg-brand-50/50 hover:text-brand-700',
+                                ? 'border-brand-700 bg-brand-100 text-brand-900'
+                                : 'border-slate-500 bg-white text-ink-800 hover:border-brand-600 hover:bg-brand-50 hover:text-brand-800',
                             )}
                           >
-                            <span className={cn('text-[10px]', on ? 'text-brand-600' : 'text-ink-500')}>{on ? '☑' : '□'}</span>
+                            <span className={cn('text-[12.5px] leading-none', on ? 'text-brand-700' : 'text-ink-700')}>{on ? '☑' : '□'}</span>
                             <span className="truncate">{m.label}</span>
                           </button>
                         )
@@ -319,7 +319,7 @@ export function CareOralPage() {
                         type="button"
                         aria-label={`${d} 제공회수 줄이기`}
                         onClick={() => step(d, -1)}
-                        className="grid h-[27px] w-[22px] shrink-0 place-items-center rounded-[5px] border border-ink-200 bg-white text-[13px] font-bold leading-none text-ink-800 transition hover:border-brand-300 hover:bg-brand-50/60"
+                        className="grid h-[27px] w-[22px] shrink-0 place-items-center rounded-[5px] border-2 border-slate-500 bg-white text-[13px] font-bold leading-none text-ink-900 transition hover:border-brand-600 hover:bg-brand-50/60"
                       >
                         −
                       </button>
@@ -336,7 +336,7 @@ export function CareOralPage() {
                         type="button"
                         aria-label={`${d} 제공회수 늘리기`}
                         onClick={() => step(d, 1)}
-                        className="grid h-[27px] w-[22px] shrink-0 place-items-center rounded-[5px] border border-ink-200 bg-white text-[13px] font-bold leading-none text-ink-800 transition hover:border-brand-300 hover:bg-brand-50/60"
+                        className="grid h-[27px] w-[22px] shrink-0 place-items-center rounded-[5px] border-2 border-slate-500 bg-white text-[13px] font-bold leading-none text-ink-900 transition hover:border-brand-600 hover:bg-brand-50/60"
                       >
                         +
                       </button>

@@ -349,10 +349,10 @@ export function CareDietPage() {
                           data-pickv={cell(d, k.key) ? '' : '✓'}
                           onClick={() => toggleKind(d, k.key)}
                           className={cn(
-                            'grid h-[27px] w-full min-w-[28px] select-none place-items-center rounded-[5px] border text-[13px] font-bold leading-none transition active:scale-[.96]',
+                            'grid h-[27px] w-full min-w-[28px] select-none place-items-center rounded-[5px] border-2 text-[14px] font-extrabold leading-none transition active:scale-[.96]',
                             cell(d, k.key)
-                              ? 'border-brand-500 bg-brand-50 text-brand-700'
-                              : 'border-ink-200 bg-white text-ink-500 hover:border-brand-300 hover:bg-brand-50/50 hover:text-brand-600',
+                              ? 'border-brand-700 bg-brand-100 text-brand-900'
+                              : 'border-slate-500 bg-white text-ink-700 hover:border-brand-600 hover:bg-brand-50 hover:text-brand-800',
                           )}
                         >
                           {cell(d, k.key) ? '✓' : '□'}
@@ -430,10 +430,10 @@ export function CareDietPage() {
                               data-pickv={on ? '' : i.value}
                               onClick={() => set(d, `${m.key}.i`, on ? '' : i.value)}
                               className={cn(
-                                'grid h-[27px] min-w-[34px] select-none place-items-center rounded-[6px] border px-1 text-[11.5px] font-bold leading-none transition active:scale-[.96]',
+                                'grid h-[27px] min-w-[34px] select-none place-items-center rounded-[6px] border-2 px-1 text-[11.5px] font-bold leading-none transition active:scale-[.96]',
                                 on
-                                  ? 'border-brand-500 bg-brand-50 text-brand-800'
-                                  : 'border-ink-200 bg-white text-ink-700 hover:border-brand-300 hover:bg-brand-50/50 hover:text-brand-700',
+                                  ? 'border-brand-700 bg-brand-100 text-brand-900'
+                                  : 'border-slate-500 bg-white text-ink-800 hover:border-brand-600 hover:bg-brand-50 hover:text-brand-800',
                               )}
                             >
                               {i.label}

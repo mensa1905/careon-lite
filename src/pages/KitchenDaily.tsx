@@ -334,8 +334,8 @@ export function KitchenDailyPage() {
                               onClick={() => cycle(it.key, dow)}
                               aria-label={`${DOW[dow]}요일 ${it.label} 점검`}
                               className={cn(
-                                'grid h-[26px] w-full place-items-center text-[13px] font-bold transition',
-                                v === '○' ? 'text-brand-700' : v === '△' ? 'text-warn-600' : v === '×' ? 'text-danger-600' : 'text-ink-500 hover:bg-brand-50',
+                                'grid h-[26px] w-full place-items-center text-[14px] font-bold transition',
+                                v === '○' ? 'text-brand-700' : v === '△' ? 'text-warn-600' : v === '×' ? 'text-danger-600' : 'text-slate-500 hover:bg-brand-50',
                               )}
                             >
                               {v || '·'}
@@ -422,14 +422,14 @@ export function KitchenDailyPage() {
                       <span className="min-w-0 flex-1 text-[12.5px] leading-snug text-ink-700">{it.label}</span>
                       <span
                         className={cn(
-                          'grid h-10 w-12 shrink-0 place-items-center rounded-lg border text-[16px] font-bold',
+                          'grid h-10 w-12 shrink-0 place-items-center rounded-lg border-2 text-[17px] font-bold',
                           v === '○'
-                            ? 'border-brand-300 bg-brand-50 text-brand-700'
+                            ? 'border-brand-600 bg-brand-100 text-brand-800'
                             : v === '△'
-                              ? 'border-warn-300 bg-warn-50 text-warn-700'
+                              ? 'border-warn-500 bg-warn-50 text-warn-700'
                               : v === '×'
-                                ? 'border-danger-300 bg-danger-50 text-danger-600'
-                                : 'border-ink-200 bg-white text-ink-500',
+                                ? 'border-danger-600 bg-danger-50 text-danger-700'
+                                : 'border-slate-500 bg-white text-slate-600',
                         )}
                       >
                         {v || '·'}

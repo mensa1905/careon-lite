@@ -515,7 +515,7 @@ export function CareNightPage() {
                   key={`prep-${p.key}`}
                   className={cn(
                     'flex min-h-[40px] cursor-pointer items-start gap-2 rounded-lg border px-2 py-1.5 text-[12.5px] transition',
-                    log.prep?.[p.key] ? 'border-brand-300 bg-brand-50/60 text-brand-900' : 'border-ink-200 bg-white text-ink-700',
+                    log.prep?.[p.key] ? 'border-brand-600 bg-brand-100 text-brand-900' : 'border-slate-500 bg-white text-ink-800',
                   )}
                 >
                   <input
@@ -641,8 +641,8 @@ export function CareNightPage() {
                             <span className="min-w-0 flex-1 text-[12.5px] leading-snug text-ink-700">{it.label}</span>
                             <span
                               className={cn(
-                                'grid h-8 w-10 shrink-0 place-items-center rounded-lg border text-[14px] font-bold',
-                                on ? 'border-brand-400 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-500',
+                                'grid h-8 w-10 shrink-0 place-items-center rounded-lg border-2 text-[15px] font-bold',
+                                on ? 'border-brand-700 bg-brand-100 text-brand-900' : 'border-slate-500 bg-white text-ink-700',
                               )}
                             >
                               {on ? '√' : '·'}
@@ -732,7 +732,7 @@ export function CareNightPage() {
                   key={`chief-${c.key}`}
                   className={cn(
                     'flex cursor-pointer items-start gap-2 rounded-lg border px-2 py-1.5 text-[12px] transition',
-                    log.chief?.[c.key] ? 'border-brand-300 bg-brand-50/60 text-brand-900' : 'border-ink-200 bg-white text-ink-700',
+                    log.chief?.[c.key] ? 'border-brand-600 bg-brand-100 text-brand-900' : 'border-slate-500 bg-white text-ink-800',
                   )}
                 >
                   <input

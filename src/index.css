@@ -261,6 +261,53 @@ main table tbody th[class*='bg-white'],
   border-color: var(--tbl-line) !important;
 }
 
+/* ───────── 선택 칸(네모칸·동그라미) 시인성 — 2026-12-08 사용자 지시 ────────
+ * "제공·미제공·미기록 네모칸, 식이 형태, 간호 기록지의 박스·동그라미·아이콘을 진하게."
+ * 50대 후반~70대 직원과 어르신이 흐린 윤곽을 놓치지 않도록
+ *  · 미선택: 연회색(#e6eaee) 1px → 슬레이트(#64748b) 2px, 글자도 #334155로 진하게
+ *  · 선택  : 바탕·테두리 색은 화면이 정한 상태색(제공=초록·미제공=빨강·미기록=회색)을 그대로 두고
+ *            굵기를 한 단계 더 올려 어느 기록지에서나 같은 느낌이 나게 한다.
+ *            (1.5px은 화면 배율 1배에서 브라우저가 1px로 그려 버려서 2px로 잡았다 — 12-08 실측)
+ * 공용 컴포넌트(InlinePick·MiniPick·TickCell·Pick)는 각 파일에서 따로 진하게 잡았고,
+ * 이 규칙은 각 기록지에 직접 박아 둔 칸(식이·구강·배설 등)을 한 번에 받쳐 준다.
+ *  · :where() 대신 그대로 쓴 이유 — Tailwind 의 border-ink-200(특이도 0,1,0)보다 위에 서야 한다.
+ *  · 누르기 전 마우스를 올렸을 때의 초록 피드백은 아래 :hover 규칙이 이어받는다.
+ * ──────────────────────────────────────────────────────────── */
+[data-pickgrp] > button,
+button[data-pickgrp] {
+  border-width: 2px;
+}
+[data-pickgrp] > button[aria-checked='false'],
+button[data-pickgrp][aria-checked='false'] {
+  border-color: #64748b;
+  color: #334155;
+}
+[data-pickgrp] > button[aria-checked='false']:hover,
+button[data-pickgrp][aria-checked='false']:hover {
+  border-color: #02a94b;
+  color: #015e2b;
+}
+[data-pickgrp] > button[aria-checked='true'],
+button[data-pickgrp][aria-checked='true'] {
+  border-width: 2px;
+  box-shadow: inset 0 0 0 1px rgba(16, 20, 28, 0.16);
+}
+
+/* 네이티브 체크박스·라디오 — 브라우저 기본(옅은 회색) 대신 브랜드 초록으로 또렷하게 */
+input[type='checkbox'],
+input[type='radio'] {
+  accent-color: #028c3e;
+  width: 1.1em;
+  height: 1.1em;
+  flex: none;
+}
+/* 조회 모드(서식지 위의 글자처럼 보이는 화면)에서는 크기를 건드리지 않는다 */
+[data-ro] input[type='checkbox'],
+[data-ro] input[type='radio'] {
+  width: 1em;
+  height: 1em;
+}
+
 @layer utilities {
   .scroll-x {
     overflow-x: auto;

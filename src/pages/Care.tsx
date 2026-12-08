@@ -694,13 +694,13 @@ export function CarePage() {
                   key={c}
                   onClick={() => toggleCondition(c)}
                   className={cn(
-                    'inline-flex items-center gap-1 rounded-lg border px-2 py-[5px] text-[12.5px] font-semibold transition',
+                    'inline-flex items-center gap-1 rounded-lg border-2 px-2 py-[5px] text-[12.5px] font-semibold transition',
                     status.conditions.includes(c)
-                      ? 'border-brand-300 bg-brand-50 text-brand-700'
-                      : 'border-ink-200 bg-white text-ink-700 hover:border-ink-300 hover:text-ink-700',
+                      ? 'border-brand-700 bg-brand-100 text-brand-900'
+                      : 'border-slate-500 bg-white text-ink-800 hover:border-brand-600 hover:text-brand-800',
                   )}
                 >
-                  <span className={cn('text-[11px]', status.conditions.includes(c) ? 'text-brand-600' : 'text-ink-500')}>
+                  <span className={cn('text-[12.5px] leading-none', status.conditions.includes(c) ? 'text-brand-700' : 'text-ink-700')}>
                     {status.conditions.includes(c) ? '☑' : '□'}
                   </span>
                   {c}
