@@ -9,6 +9,7 @@ import { chromium } from '/workspace/tools/qa/node_modules/playwright-core/index
  */
 const BASE = process.env.BASE ?? 'http://127.0.0.1:8097/careon/'
 const SHOT = process.env.SHOT ?? '/workspace/downloads'
+const PREFIX = process.env.PREFIX ?? 'careon'
 const CHROME = process.env.CHROME ?? '/workspace/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome'
 
 const browser = await chromium.launch({ executablePath: CHROME, args: ['--no-sandbox'] })
@@ -111,10 +112,10 @@ say('상단 열린 탭에 1-1 하나', topBinder <= 1 && !/1-1-1/.test(topTabs))
 
 await page.setViewportSize({ width: 1440, height: 900 })
 await page.waitForTimeout(300)
-await page.screenshot({ path: `${SHOT}/careon-binder-tabs-desktop.png`, fullPage: false })
+await page.screenshot({ path: `${SHOT}/${PREFIX}-binder-tabs-desktop.png`, fullPage: false })
 await tabs.filter({ hasText: /입소 계약서/ }).first().click()
 await page.waitForTimeout(400)
-await page.screenshot({ path: `${SHOT}/careon-binder-tabs-step.png`, fullPage: false })
+await page.screenshot({ path: `${SHOT}/${PREFIX}-binder-tabs-step.png`, fullPage: false })
 
 const ovD = await overflow(page)
 say('데스크톱 넘침', { doc: ovD.docOverflow, main: ovD.mainOverflow, wide: ovD.wide.length })
@@ -136,7 +137,7 @@ const bar = await page.evaluate(() => {
 say('모바일 탭 줄 가로 스크롤', bar)
 const ovM = await overflow(page)
 say('모바일 넘침', { doc: ovM.docOverflow, main: ovM.mainOverflow, wide: ovM.wide.length })
-await page.screenshot({ path: `${SHOT}/careon-binder-tabs-mobile.png`, fullPage: false })
+await page.screenshot({ path: `${SHOT}/${PREFIX}-binder-tabs-mobile.png`, fullPage: false })
 
 say('콘솔 오류', browserErrors.length === 0 ? 0 : browserErrors.slice(0, 5))
 
