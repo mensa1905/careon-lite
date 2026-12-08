@@ -545,8 +545,12 @@ function FactList({ facts }: { facts: [string, string][] }) {
   )
 }
 
-/** 가로 탭 — Basic.tsx의 .tab / .tab-active와 같은 모양.
- *  좁은 화면에서도 줄을 접지 않고 옆으로 밀어서 본다(탭 순서가 눈에 그대로 남게). */
+/** 가로 탭 — 개인 편철 7단계(기본정보 + 1-1-1~1-1-6).
+ *  · 칸을 크게(높이 52px 이상, 글씨 13.5px 굵게) 두 줄로 짠다 — 위 줄에 단계 번호와 상태 점,
+ *    아래 줄에 서류 이름. 한 줄에 7개가 넣히면서도 글씨가 작아지지 않는다.
+ *  · 색: 고른 탭은 케어온 진한 녹색 바탕에 흰 글씨, 나머지는 흰 칸에 연한 민트 테두리.
+ *    탭 줄 전체는 민트 바탕 패널로 감싸 위의 수급자 선택 줄과 눈으로 갈라 둔다.
+ *  · 좁은 화면에서도 줄을 접지 않고 옆으로 밀어서 본다(탭 순서가 눈에 그대로 남게). */
 function BinderTabs({
   active,
   onPick,
@@ -564,7 +568,13 @@ function BinderTabs({
     bar.current?.querySelector<HTMLElement>('[data-on="1"]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
   }, [active])
   return (
-    <div ref={bar} className="mb-3 flex items-center gap-0.5 overflow-x-auto rounded-xl border border-ink-200 bg-white p-1.5" data-binder-tabs="1">
+    <div
+      ref={bar}
+      role="tablist"
+      aria-label="수급자 개인 편철 7단계"
+      className="mb-3 flex items-stretch gap-1.5 overflow-x-auto rounded-2xl border border-brand-200 bg-brand-100/70 p-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.7)]"
+      data-binder-tabs="1"
+    >
       {BINDER_TABS.map((t) => {
         const on = t.key === active
         const st = t.key === 'basic' ? null : states[t.key]
@@ -573,24 +583,55 @@ function BinderTabs({
             key={t.key}
             onClick={() => onPick(t.key)}
             title={t.key === 'basic' ? '1-1 기본정보 — 어르신 기본정보 · 전체 편철 요약' : `${t.no} ${BINDER_STEPS.find((s) => s.key === t.key)?.title ?? t.label}`}
+            role="tab"
+            aria-selected={on}
             aria-current={on ? 'page' : undefined}
             data-on={on ? '1' : undefined}
-            className={cn('tab flex shrink-0 items-center gap-1 px-1.5 text-[11.5px]', on && 'tab-active')}
+            className={cn(
+              'tab flex min-h-[52px] grow shrink-0 basis-auto flex-col items-center justify-center gap-[3px] rounded-xl border px-3 py-1.5 text-center transition',
+              on
+                ? 'tab-active border-brand-800 bg-brand-700 bg-gradient-to-b from-brand-600 to-brand-800 text-white shadow-[0_6px_16px_-6px_rgba(1,94,43,0.7)] ring-2 ring-brand-300'
+                : 'border-brand-200 bg-gradient-to-b from-white to-brand-50 text-ink-800 hover:-translate-y-px hover:border-brand-400 hover:from-white hover:to-brand-100 hover:text-brand-900 hover:shadow-[0_3px_10px_-6px_rgba(1,94,43,0.5)]',
+            )}
           >
-            <span className={cn('num text-[9.5px] font-bold', on ? 'text-brand-600' : 'text-ink-400')}>{t.no}</span>
-            <span className="whitespace-nowrap">{t.label}</span>
-            {st ? (
-              <span className={cn('h-1.5 w-1.5 shrink-0 rounded-full', STATE_STYLE[st].dot)} aria-label={st} />
-            ) : (
+            <span className="flex items-center gap-1">
               <span
                 className={cn(
-                  'num rounded px-1 text-[9px] font-extrabold',
-                  pct === 100 ? 'bg-brand-100 text-brand-700' : 'bg-warn-50 text-warn-700',
+                  'num rounded px-1 text-[10.5px] font-extrabold leading-4 tracking-tight',
+                  on ? 'bg-white/25 text-white' : 'bg-brand-100 text-brand-800',
                 )}
               >
-                {pct}%
+                {t.no}
               </span>
-            )}
+              {st ? (
+                <span
+                  className={cn(
+                    'h-2 w-2 shrink-0 rounded-full',
+                    /* 고른 탭(진한 녹색 바탕) 위에서는 완료 점을 흰 점으로 — 초록 점은 바탕에 묻힌다 */
+                    on && st === '완료' ? 'bg-white shadow-[0_0_0_2px_rgba(255,255,255,0.35)]' : STATE_STYLE[st].dot,
+                    on && st !== '완료' && 'ring-2 ring-white/90',
+                  )}
+                  aria-label={st}
+                  title={STATE_STYLE[st].label}
+                />
+              ) : (
+                <span
+                  className={cn(
+                    'num rounded px-1 text-[10px] font-extrabold leading-4',
+                    on
+                      ? 'bg-white text-brand-800'
+                      : pct === 100
+                        ? 'bg-brand-100 text-brand-800'
+                        : 'bg-warn-100 text-warn-800',
+                  )}
+                >
+                  {pct}%
+                </span>
+              )}
+            </span>
+            <span className={cn('whitespace-nowrap text-[13.5px] font-bold leading-5 tracking-tight', on ? 'text-white' : 'text-ink-800')}>
+              {t.label}
+            </span>
           </button>
         )
       })}
