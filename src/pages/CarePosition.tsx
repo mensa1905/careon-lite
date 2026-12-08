@@ -416,6 +416,7 @@ export function CarePositionPage() {
                               narrow
                               multiple
                               label="서명"
+                              shrink={120}
                               className="py-[1px]"
                             />
                           </td>
@@ -482,6 +483,7 @@ export function CarePositionPage() {
                         micro
                         multiple
                         label="서명"
+                        shrink={200}
                       />
                     </div>
                   </div>

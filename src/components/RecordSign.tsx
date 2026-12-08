@@ -33,6 +33,40 @@ const seqOf = (key: string) => {
   return m ? Number(m[1]) : 1
 }
 
+/** 좁은 표 칸에 저장할 서명을 줄인다 — 같은 서명을 수백 칸에 반복해도
+ *  브라우저 저장 공간(약 5MB)이 버티도록 가로 maxW px WebP(품질 0.8)로 다시 그린다.
+ *  화면·인쇄에서는 어차피 10~30px로만 찍히므로 보이는 차이는 거의 없다.
+ *  (WebP를 못 쓰는 브라우저는 PNG로 떨어진다) */
+function shrinkDataUrl(url: string, maxW: number): Promise<string> {
+  return new Promise((resolve) => {
+    if (!url.startsWith('data:image')) return resolve(url)
+    try {
+      const img = new Image()
+      img.onload = () => {
+        try {
+          if (!img.width || img.width <= maxW) return resolve(url)
+          const c = document.createElement('canvas')
+          c.width = maxW
+          c.height = Math.max(1, Math.round((img.height * maxW) / img.width))
+          const ctx = c.getContext('2d')
+          if (!ctx) return resolve(url)
+          ctx.fillStyle = '#fff'
+          ctx.fillRect(0, 0, c.width, c.height)
+          ctx.drawImage(img, 0, 0, c.width, c.height)
+          const webp = c.toDataURL('image/webp', 0.8)
+          resolve(webp.startsWith('data:image/webp') ? webp : c.toDataURL('image/png'))
+        } catch {
+          resolve(url)
+        }
+      }
+      img.onerror = () => resolve(url)
+      img.src = url
+    } catch {
+      resolve(url)
+    }
+  })
+}
+
 /** 한 기록 서명란의 모든 서명 — 첫 서명(기존 키·예전 저장본) + 덧붙인 공동 서명 */
 export function recordSigners(state: AppState, docKey: string, scope: string, cell: 'staff' | 'head' = 'staff'): DocSign[] {
   const base = recordSignBase(docKey, scope, cell)
@@ -108,6 +142,7 @@ export function RecordSign({
   date,
   rolesOnly,
   rolesOnlyLabel,
+  shrink,
   onSigned,
 }: {
   /** 권한 판단에 쓰는 화면 키 (예: care, nurse) */
@@ -137,6 +172,9 @@ export function RecordSign({
   rolesOnly?: string[]
   /** 서명 버튼 자리에 대신 적는 조용한 라벨(예: '간호조무사 서명') */
   rolesOnlyLabel?: string
+  /** 이 칸에 저장할 서명 이미지의 최대 가로(px) — 시간·회차 칸처럼 같은 서명을
+   *  수백 번 찍는 표에서 저장 공간(약 5MB)을 아끼려 쓴다(기본은 원본 그대로). */
+  shrink?: number
   /** 서명이 저장된 뒤 — 3-2처럼 그날 제공자 칸을 함께 채울 때 */
   onSigned?: (sign: DocSign, all: DocSign[]) => void
 }) {
@@ -203,16 +241,17 @@ export function RecordSign({
 
   const stamp = () => {
     if (!me || !mine?.dataUrl) return
-    put({
+    const p = {
       staffId: me.id,
       name: me.name,
       role: rolesTextOf(me),
       phone: me.phone ?? '',
-      dataUrl: mine.dataUrl,
       signedAt: new Date().toISOString(),
       device: `등록 서명 자동 날인 · ${deviceSummary()}`,
-      source: 'registered',
-    })
+      source: 'registered' as const,
+    }
+    if (shrink) void shrinkDataUrl(mine.dataUrl, shrink).then((u) => put({ ...p, dataUrl: u }))
+    else put({ ...p, dataUrl: mine.dataUrl })
     setFlash(`${docNo} ${docTitle} — ${me.name} 님의 등록 서명을 바로 날인했습니다.`)
   }
 
@@ -226,17 +265,18 @@ export function RecordSign({
     const who = state.staff.find((s) => s.id === id)
     const sg = state.signatures?.[`staff:${id}`]
     if (!who || !sg?.dataUrl) return
-    put({
+    const p = {
       staffId: who.id,
       name: who.name,
       role: rolesTextOf(who),
       phone: who.phone ?? '',
-      dataUrl: sg.dataUrl,
       signedAt: new Date().toISOString(),
       device: `등록 서명 자동 날인 · ${deviceSummary()}`,
-      source: 'registered',
+      source: 'registered' as const,
       addedBy: me?.name,
-    })
+    }
+    if (shrink) void shrinkDataUrl(sg.dataUrl, shrink).then((u) => put({ ...p, dataUrl: u }))
+    else put({ ...p, dataUrl: sg.dataUrl })
     setAddOpen(false)
     setFlash(`${docNo} ${docTitle} — ${who.name} 님의 등록 서명을 함께 날인했습니다. (${me?.name ?? ''} 님이 대신 눌렀습니다)`)
   }
@@ -270,16 +310,18 @@ export function RecordSign({
 
   const complete = (dataUrl: string, meta: { signedAt: string; device: string }) => {
     const first = !mine && !!me
-    put({
+    const p = {
       staffId: me?.id ?? '',
       name: me?.name ?? '',
       role: rolesTextOf(me),
       phone: me?.phone ?? '',
-      dataUrl,
       signedAt: meta.signedAt,
       device: meta.device,
-      source: 'touch',
-    })
+      source: 'touch' as const,
+    }
+    /* 5-1 등록 서명은 원본 그대로, 좁은 표 칸에 찍히는 기록은 줄인 사본을 남긴다 */
+    if (shrink) void shrinkDataUrl(dataUrl, shrink).then((u) => put({ ...p, dataUrl: u }))
+    else put({ ...p, dataUrl })
     if (first && me) {
       update((d) => {
         d.signatures[`staff:${me.id}`] = {

@@ -767,6 +767,7 @@ export function NurseMedPage() {
                               micro
                               multiple
                               label="서명"
+                              shrink={120}
                               className="py-[2px]"
                             />
                             {!groupSigners(d.date, g.key).length && staffName(d.bys[g.key]) ? (
@@ -893,6 +894,7 @@ export function NurseMedPage() {
                           micro
                           multiple
                           label="서명"
+                          shrink={120}
                         />
                       </div>
                     </div>
