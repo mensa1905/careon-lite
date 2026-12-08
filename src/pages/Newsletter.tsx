@@ -14,6 +14,7 @@ import { polish } from '../lib/ai'
 import { nowStamp } from '../lib/date'
 import type { LetterReceipt, Newsletter, Resident } from '../lib/types'
 import { cn } from '../lib/cn'
+import { askConfirm } from '../lib/askConfirm'
 
 /* ────────────────────────────────────────────────────────────
  * 1-6 가정통신문 — 작성 · 템플릿 · 발송 이력 · 보호자 전달/수신 확인
@@ -236,8 +237,8 @@ export function NewsletterPage() {
               return (
                 <button
                   key={l.id}
-                  onClick={() => {
-                    if (editing && !confirm('수정 중인 내용을 버리고 다른 통신문을 열까요?')) return
+                  onClick={async () => {
+                    if (editing && !await askConfirm('수정 중인 내용을 버리고 다른 통신문을 열까요?')) return
                     setEditing(false)
                     setDraft(null)
                     setSelId(l.id)

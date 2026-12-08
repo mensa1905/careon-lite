@@ -24,6 +24,7 @@ import {
 } from '../lib/signTask'
 import type { ScreenKey, SignTask, SignTaskTarget } from '../lib/types'
 import { stampKo } from './SignProof'
+import { askConfirm } from '../lib/askConfirm'
 
 /* ────────────────────────────────────────────────────────────
  * 열람 및 서명 요청 — 관리자(원장·시설장)가 문서 화면에서 바로 보낸다.
@@ -371,12 +372,12 @@ export function SignTaskBoard({ compact = false }: { compact?: boolean }) {
 
   /** 서명·제출 취소 — 본인 제출은 본인이, 남의 제출은 대표·시설장이 되돌린다 */
   const canCancelTarget = (x: SignTaskTarget) => !!me && (isSignManager(me) || x.key === `staff:${me.id}`)
-  const cancelTarget = (t: SignTask, x: SignTaskTarget) => {
+  const cancelTarget = async (t: SignTask, x: SignTaskTarget) => {
     if (!canCancelTarget(x)) {
       setFlash('다른 직원의 서명·제출 취소는 대표(원장)·시설장만 할 수 있습니다.')
       return
     }
-    if (!confirm(`${x.name} 님의 서명·제출을 취소할까요?\n대상자는 '열람함 · 서명 전'으로 돌아가고 다시 서명·제출할 수 있습니다.`)) return
+    if (!await askConfirm(`${x.name} 님의 서명·제출을 취소할까요?\n대상자는 '열람함 · 서명 전'으로 돌아가고 다시 서명·제출할 수 있습니다.`)) return
     update((d) => revertTarget(d, t.id, x.key, me?.name ?? '관리자', deviceSummary()))
     setFlash(`${x.name} 님의 서명·제출을 취소했습니다.`)
   }

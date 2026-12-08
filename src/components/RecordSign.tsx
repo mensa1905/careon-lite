@@ -9,6 +9,7 @@ import { Badge, Btn, Icon } from './ui'
 import { SignCancelButton } from './SignCancel'
 import { canCancelDocSign } from '../lib/signCancel'
 import type { AppState, DocSign, Staff } from '../lib/types'
+import { askConfirm } from '../lib/askConfirm'
 
 /* ────────────────────────────────────────────────────────────
  * 기록 안의 서명 칸 — 결재란(DocApproval)과 별개로, 날짜·주 단위 기록마다
@@ -343,13 +344,13 @@ export function RecordSign({
     )
   }
 
-  const remove = (s: DocSign) => {
+  const remove = async (s: DocSign) => {
     /* 자기 서명은 본인이, 다른 직원의 서명은 대표·시설장만 지운다 */
     if (!canRemoveSigner(s)) {
       setFlash(`${s.name} 님의 서명은 본인 또는 대표(원장)·시설장만 취소할 수 있습니다.`)
       return
     }
-    if (!confirm(`${s.name} 님의 서명을 이 기록에서 취소할까요?\n취소하면 서명란·인쇄물·10-12 서명 증빙에서 함께 빠집니다.`)) return
+    if (!await askConfirm(`${s.name} 님의 서명을 이 기록에서 취소할까요?\n취소하면 서명란·인쇄물·10-12 서명 증빙에서 함께 빠집니다.`)) return
     update((d) => {
       delete d.docSigns[s.key]
     })

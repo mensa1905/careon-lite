@@ -16,6 +16,7 @@ import type { CommitteeMember } from '../lib/types'
 import { todayISO } from '../lib/date'
 import { cn } from '../lib/cn'
 import { penSignature } from '../lib/penSign'
+import { askConfirm } from '../lib/askConfirm'
 
 /* 회의록 쓰기·출력 창의 참석 위원 고르기 — 고른 위원 서명만 서명란에 찍힌다 */
 export function CommitteeAttendPicker({ period, onPick }: { period: string; onPick?: (names: string) => void }) {
@@ -289,8 +290,8 @@ export function CommitteeSigDialog({
     onClose()
   }
 
-  const clearSig = () => {
-    if (!confirm(`${member.name} 위원의 등록 서명을 취소할까요?\n회의록(공단서식 8) 참석 위원 서명란에서 빠지고, 다시 서명을 받아 등록할 수 있습니다.`)) return
+  const clearSig = async () => {
+    if (!await askConfirm(`${member.name} 위원의 등록 서명을 취소할까요?\n회의록(공단서식 8) 참석 위원 서명란에서 빠지고, 다시 서명을 받아 등록할 수 있습니다.`)) return
     writeCommittee(state, update, (rows) =>
       rows.map((x) => (x.id === member.id ? { ...x, sig: undefined } : x)),
     )

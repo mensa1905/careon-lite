@@ -10,6 +10,7 @@ import { access } from '../lib/permissions'
 import { requestEvalOpen } from '../lib/evalKicks'
 import type { CommitteeMember } from '../lib/types'
 import { cn } from '../lib/cn'
+import { askConfirm } from '../lib/askConfirm'
 
 /* ────────────────────────────────────────────────────────────
  * 5-6 운영위원 (직원관리)
@@ -59,8 +60,8 @@ ${latestMinute.decision || '—'}
 위 회의에 참석하여 내용을 확인하였음을 서명으로 확인합니다.`,
   }
 
-  const del = (m: CommitteeMember) => {
-    if (!confirm(`${m.name} 위원을 운영위원 명부에서 뺄까요? 이미 쓴 회의록의 서명란은 그대로 남습니다.`)) return
+  const del = async (m: CommitteeMember) => {
+    if (!await askConfirm(`${m.name} 위원을 운영위원 명부에서 뺄까요? 이미 쓴 회의록의 서명란은 그대로 남습니다.`)) return
     writeCommittee(state, update, (xs) => xs.filter((x) => x.id !== m.id))
     setFlash(`${m.name} 위원을 명부에서 뺐습니다.`)
   }

@@ -17,6 +17,7 @@ import { DEFAULT_PASSWORD, cleanLoginId, hashPw, loginIdProblem, loginIdTaken, n
 import { putAttach } from '../lib/fileStore'
 import { fmtKo, todayISO } from '../lib/date'
 import type { EvalFile } from '../lib/types'
+import { askConfirm } from '../lib/askConfirm'
 
 /** 근무형태 — 기관에서 쓰는 이름을 그대로 고를 수 있게 둔다(퐁당당은 3일 순환 근무) */
 export const WORK_TYPES = ['주간', '퐁당당', '오후', '야간', '교대', '격일', '시간제']
@@ -245,7 +246,7 @@ export function StaffPage() {
   }
 
   /** 등록 전자서명 취소 — 본인 또는 대표·시설장. 이미 찍힌 결재란 서명은 그대로 둔다. */
-  const cancelSignature = () => {
+  const cancelSignature = async () => {
     const me = state.staff.find((x) => x.id === state.session?.userId)
     if (!canCancelStaffSign(me, sid)) {
       setFlash('등록 서명은 본인 또는 대표(원장)·시설장만 취소할 수 있습니다.')
@@ -253,7 +254,7 @@ export function StaffPage() {
     }
     const who = state.staff.find((x) => x.id === sid)
     if (
-      !confirm(
+      !await askConfirm(
         `${who?.name ?? ''} 님의 등록 전자서명을 취소할까요?\n이 서명으로 이미 찍힌 결재란·기록지 서명은 그대로 남고, 이후 [서명하기]는 휴대폰 서명을 다시 받습니다.`,
       )
     )

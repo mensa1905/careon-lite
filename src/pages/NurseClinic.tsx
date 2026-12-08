@@ -8,6 +8,7 @@ import { RecordSign } from '../components/RecordSign'
 import { TierDocsForScreen } from '../components/TierDocs'
 import { fmtKo, todayISO } from '../lib/date'
 import type { MenuRecord } from '../lib/types'
+import { askConfirm } from '../lib/askConfirm'
 
 /* ────────────────────────────────────────────────────────────
  * 3-3 의료서비스제공기록 — 2026 간호기록지 「▣ [평가지표-34] 간호 및 의료서비스 - 진료기록」
@@ -54,12 +55,12 @@ export function NurseClinicPage() {
     setForm(null)
     setFlash('의료서비스 제공기록을 저장했습니다.')
   }
-  const remove = (id: string) => {
+  const remove = async (id: string) => {
     if (!acc.canDelete) {
       setFlash('삭제 권한이 없습니다. 5-4 권한 설정에서 대표가 조정합니다.')
       return
     }
-    if (!confirm('이 진료 기록을 지울까요?')) return
+    if (!await askConfirm('이 진료 기록을 지울까요?')) return
     update((d) => {
       d.records = d.records ?? {}
       d.records[NEW_KEY] = (d.records[NEW_KEY] ?? []).filter((x) => x.id !== id)

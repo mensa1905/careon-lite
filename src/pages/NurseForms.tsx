@@ -14,6 +14,7 @@ import { admitDefaultDate, assessDateOf, useAdmitDateDefault } from '../lib/admi
 import { DateWarn, PrintDateWarn } from '../components/DateWarn'
 import type { MenuRecord } from '../lib/types'
 import { MultiAttach, attachListOf, openAttach } from '../components/MultiAttach'
+import { askConfirm } from '../lib/askConfirm'
 import {
   BRADEN_ROWS,
   CHECKUP_RESULTS,
@@ -369,8 +370,8 @@ export function MedDocsPage() {
                     <Btn
                       size="sm"
                       variant="soft"
-                      onClick={() => {
-                        if (!confirm('이 의료서류를 삭제할까요?')) return
+                      onClick={async () => {
+                        if (!await askConfirm('이 의료서류를 삭제할까요?')) return
                         update((x) => {
                           x.records['nurse-meddocs'] = (x.records['nurse-meddocs'] ?? []).filter((y) => y.id !== rec.id)
                         })
@@ -1062,8 +1063,8 @@ export function VisitPage() {
                       <Btn
                         size="sm"
                         variant="soft"
-                        onClick={() => {
-                          if (!confirm('이 진료기록을 삭제할까요?')) return
+                        onClick={async () => {
+                          if (!await askConfirm('이 진료기록을 삭제할까요?')) return
                           update((d) => {
                             d.records['nurse-visit'] = (d.records['nurse-visit'] ?? []).filter((y) => y.id !== x.id)
                           })

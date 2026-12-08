@@ -20,6 +20,7 @@ import {
   submitTarget,
 } from '../lib/signTask'
 import type { SignTask, SignTaskTarget } from '../lib/types'
+import { askConfirm } from '../lib/askConfirm'
 
 /* ────────────────────────────────────────────────────────────
  * 5-7 열람 및 서명 요청
@@ -128,8 +129,8 @@ function MyInbox({ mobile }: { mobile: boolean }) {
   }, [expand])
 
   /** 내가 제출한 서명 취소 — 다시 열람·서명할 수 있게 되돌린다 */
-  const cancelMine = (t: SignTask, target: SignTaskTarget) => {
-    if (!confirm(`[${t.title}] 제출한 서명을 취소할까요?\n취소하면 '서명 전'으로 돌아가고, 다시 열어 서명·제출할 수 있습니다.`)) return
+  const cancelMine = async (t: SignTask, target: SignTaskTarget) => {
+    if (!await askConfirm(`[${t.title}] 제출한 서명을 취소할까요?\n취소하면 '서명 전'으로 돌아가고, 다시 열어 서명·제출할 수 있습니다.`)) return
     update((d) => revertTarget(d, t.id, target.key, me?.name ?? '본인', deviceSummary()))
     setFlash(`[${t.title}] 서명·제출을 취소했습니다. 다시 서명해 제출할 수 있습니다.`)
   }

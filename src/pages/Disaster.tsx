@@ -12,6 +12,7 @@ import { todayISO } from '../lib/date'
 import type { DisasterDrill, EmergencyContact } from '../lib/types'
 import { cn } from '../lib/cn'
 import { TierDocsCard } from '../components/TierDocs'
+import { askConfirm } from '../lib/askConfirm'
 
 /* ────────────────────────────────────────────────────────────
  * 7-4 재해재난 · 비상연락망
@@ -102,8 +103,8 @@ export function DisasterPage() {
     setFlash('비상연락망을 저장했습니다.')
   }
 
-  const removeContact = (c: EmergencyContact) => {
-    if (!confirm(`${c.role} 연락처를 삭제할까요?`)) return
+  const removeContact = async (c: EmergencyContact) => {
+    if (!await askConfirm(`${c.role} 연락처를 삭제할까요?`)) return
     update((d) => {
       d.emergencyContacts = (d.emergencyContacts ?? []).filter((x) => x.id !== c.id)
     })

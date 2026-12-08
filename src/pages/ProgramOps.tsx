@@ -9,6 +9,7 @@ import { addDays, dowIdx, fmtKo, monthDates, startOfWeek, weekDates, DOW, todayI
 import { cn } from '../lib/cn'
 import type { MenuRecord, Program } from '../lib/types'
 import { ProgTabs } from '../components/ProgTabs'
+import { askConfirm } from '../lib/askConfirm'
 
 /* ────────────────────────────────────────────────────────────
  * 5 프로그램 급여제공 — 운영·참여·강사·계획을 한 화면에서
@@ -188,13 +189,13 @@ export function ProgramOpsPage({ screen = 'm-5-7' }: { screen?: string }) {
     setProgForm(null)
   }
 
-  const removeProgram = (p: Program) => {
+  const removeProgram = async (p: Program) => {
     const used = state.programScheds.some((s) => s.programId === p.id)
     if (used) {
       setFlash(`${p.name}은(는) 5-1 일정에 들어 있어 지울 수 없습니다. 일정을 먼저 정리해 주세요.`)
       return
     }
-    if (!confirm(`${p.name} 프로그램을 지울까요?`)) return
+    if (!await askConfirm(`${p.name} 프로그램을 지울까요?`)) return
     update((d) => {
       d.programs = d.programs.filter((x) => x.id !== p.id)
     })
@@ -223,8 +224,8 @@ export function ProgramOpsPage({ screen = 'm-5-7' }: { screen?: string }) {
     setGroupForm(null)
   }
 
-  const removeGroupRow = (r: MenuRecord) => {
-    if (!confirm(`${r.values.name} 님의 ${r.values.group} 배정을 지울까요?`)) return
+  const removeGroupRow = async (r: MenuRecord) => {
+    if (!await askConfirm(`${r.values.name} 님의 ${r.values.group} 배정을 지울까요?`)) return
     update((d) => {
       d.records['m-5-3'] = (d.records['m-5-3'] ?? []).filter((x) => x.id !== r.id)
     })
@@ -243,8 +244,8 @@ export function ProgramOpsPage({ screen = 'm-5-7' }: { screen?: string }) {
     setFlash(msg)
   }
 
-  const removeRecord = (key: string, id: string) => {
-    if (!confirm('이 기록을 삭제할까요?')) return
+  const removeRecord = async (key: string, id: string) => {
+    if (!await askConfirm('이 기록을 삭제할까요?')) return
     update((d) => {
       d.records[key] = (d.records[key] ?? []).filter((r) => r.id !== id)
     })

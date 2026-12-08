@@ -22,6 +22,7 @@ import { VitalPage } from './Vital'
 import { PositionLinkLine } from '../components/PositionLink'
 import { positionStatus } from '../lib/positionCheck'
 import { nowTime } from '../lib/date'
+import { askConfirm } from '../lib/askConfirm'
 
 const EMPTY_WEEK: NurseWeek = { cells: {}, special: '', author: '직3' }
 
@@ -657,8 +658,8 @@ export function NursePage() {
                         <Btn
                           size="xs"
                           variant="danger"
-                          onClick={() => {
-                            if (!confirm('이 기록을 삭제할까요?')) return
+                          onClick={async () => {
+                            if (!await askConfirm('이 기록을 삭제할까요?')) return
                             update((d) => {
                               d.tubes = d.tubes.filter((x) => x.id !== t.id)
                             })

@@ -11,6 +11,7 @@ import { cn } from '../lib/cn'
 import { fmtKo, todayISO } from '../lib/date'
 import { WOUND_CARE, WOUND_DEPTH, WOUND_EXUDATE, WOUND_ODOR } from '../data/nurseForms'
 import type { MenuRecord } from '../lib/types'
+import { askConfirm } from '../lib/askConfirm'
 
 /* ────────────────────────────────────────────────────────────
  * 3-6 욕창발생 관리 및 처치 기록 — T181 원본 양식
@@ -98,12 +99,12 @@ export function WoundCarePage() {
     })
   }
 
-  const remove = (row: WoundRow) => {
+  const remove = async (row: WoundRow) => {
     if (!acc.canDelete) {
       setFlash('삭제 권한이 없습니다. 5-4 권한 설정에서 대표가 조정합니다.')
       return
     }
-    if (!confirm(`${fmtKo(row.values.date)} ${row.values.site || ''} 기록을 지울까요?`)) return
+    if (!await askConfirm(`${fmtKo(row.values.date)} ${row.values.site || ''} 기록을 지울까요?`)) return
     update((d) => {
       d.records = d.records ?? {}
       d.records[KEY] = (d.records[KEY] ?? []).filter((x) => x.id !== row.id)

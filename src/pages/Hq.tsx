@@ -28,6 +28,7 @@ import { addDays, fmtKo, nowStamp, todayISO } from '../lib/date'
 import { cn } from '../lib/cn'
 import { CareOnTile } from '../components/CareOnLogo'
 import type { CsTicket, FacilityType, HqAudit, HqBilling as HqBillingType, HqRelease, MemberOrg } from '../lib/types'
+import { askConfirm } from '../lib/askConfirm'
 
 /* ────────────────────────────────────────────────────────────
  * HQ 본사 슈퍼어드민 — 플랫폼 운영사가 회원사(요양원) 전체를 관리한다
@@ -428,12 +429,12 @@ export function HqShell() {
     setFlash(`「${rel.title}」을(를) ${targets.length}개 회원사 첫 화면 알림센터에 배포했습니다.`)
   }
 
-  const deleteRelease = (rel: HqRelease) => {
+  const deleteRelease = async (rel: HqRelease) => {
     if (rel.status === '배포됨') {
       setFlash('이미 배포한 자료는 지울 수 없습니다. 새 개정판으로 덮어써 주세요.')
       return
     }
-    if (!confirm(`「${rel.title}」 초안을 지울까요?`)) return
+    if (!await askConfirm(`「${rel.title}」 초안을 지울까요?`)) return
     update((d) => {
       d.hq.releases = d.hq.releases.filter((r) => r.id !== rel.id)
     })

@@ -20,6 +20,7 @@ import {
 } from '../lib/office'
 import { ROLES, rolesText, rolesTextOf } from '../lib/permissions'
 import type { ApprovalDoc, ApprovalState } from '../lib/types'
+import { askConfirm } from '../lib/askConfirm'
 
 /* ────────────────────────────────────────────────────────────
  * 7-9 전자결재 — 기안(작성) → 검토 → 승인 / 반려
@@ -103,9 +104,9 @@ export function ApprovalPage() {
   }
 
   /** 기안 회수 — 아직 검토가 끝나지 않은 내 기안을 내린다(결재 취소) */
-  const doRecall = (doc: ApprovalDoc) => {
+  const doRecall = async (doc: ApprovalDoc) => {
     if (doc.author !== me) return
-    if (!confirm(`${doc.no} ${doc.title} — 결재 요청을 회수할까요?\n검토·승인 대기에서 내려가고, 고쳐서 다시 올릴 수 있습니다.`)) return
+    if (!await askConfirm(`${doc.no} ${doc.title} — 결재 요청을 회수할까요?\n검토·승인 대기에서 내려가고, 고쳐서 다시 올릴 수 있습니다.`)) return
     push(doc, { state: '작성' }, '기안 회수', '작성자가 결재 요청을 회수')
     setFlash('결재 요청을 회수했습니다. 고쳐서 다시 올릴 수 있습니다.')
   }

@@ -23,6 +23,7 @@ import {
 } from '../lib/payroll'
 import type { AppState, PayAdjust, PayContract } from '../lib/types'
 import { cn } from '../lib/cn'
+import { askConfirm } from '../lib/askConfirm'
 
 /* ────────────────────────────────────────────────────────────
  * 9 직원 급여관리 — 급여기초 설정(8-1) · 급여대장(8-2) · 퇴직적립금(8-3) · 인건비(8-4) · 명세서(8-5)
@@ -130,12 +131,12 @@ function LedgerPage() {
     const name = state.staff.find((x) => x.id === staffId)?.name ?? staffId
     setFlash(paid ? `${name} 급여를 지급 완료로 남겼습니다. (${todayISO()})` : `${name} 지급 표시를 해제했습니다.`)
   }
-  const payAll = () => {
+  const payAll = async () => {
     if (!canWrite) {
       setFlash('급여 지급 처리는 대표(원장)만 할 수 있습니다.')
       return
     }
-    if (!confirm(`${monthLabel(ym)} 급여 ${unpaid}명을 모두 지급 완료로 남길까요?`)) return
+    if (!await askConfirm(`${monthLabel(ym)} 급여 ${unpaid}명을 모두 지급 완료로 남길까요?`)) return
     update((d) => {
       d.payroll = d.payroll ?? { contracts: {}, rates: { ...DEFAULT_RATES }, adjusts: {}, retire: {} }
       rows.forEach((r) => {

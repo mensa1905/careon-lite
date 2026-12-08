@@ -4,6 +4,7 @@ import { Badge, Banner, Btn, Card, CardHead, Field, Icon, Inp, Modal, Pick } fro
 import { cn } from '../lib/cn'
 import { todayISO } from '../lib/date'
 import type { MenuRecord } from '../lib/types'
+import { askConfirm } from '../lib/askConfirm'
 
 /* ────────────────────────────────────────────────────────────
  * 알림 발송 관리자 — 보호자·직원에게 보내는 알림의 발송 이력과 수동 발송
@@ -146,12 +147,12 @@ export function NotifyAdmin({ open, onClose }: { open: boolean; onClose: () => v
     setFlash(`${form.target} ${countOf(form.target)}명에게 ${form.channel} 발송을 기록했습니다. (실제 발송 없음)` )
   }
 
-  const remove = (r: MenuRecord) => {
+  const remove = async (r: MenuRecord) => {
     if (r.id.startsWith('demo-')) {
       setFlash('기본 예시 이력은 지울 수 없습니다. 새로 보낸 기록만 지울 수 있습니다.')
       return
     }
-    if (!confirm(`「${r.values.title}」 발송 기록을 지울까요?`)) return
+    if (!await askConfirm(`「${r.values.title}」 발송 기록을 지울까요?`)) return
     update((d) => {
       d.records[STORE] = (d.records[STORE] ?? []).filter((x) => x.id !== r.id)
     })

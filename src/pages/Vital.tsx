@@ -12,6 +12,7 @@ import type { MedOrder, MenuRecord, NurseDay, Vitals } from '../lib/types'
 import { cn } from '../lib/cn'
 import { prevPlaceholder, vitalPrev, vitalWarning } from '../lib/vitals'
 import { logEdit, staffName } from '../lib/office'
+import { askConfirm } from '../lib/askConfirm'
 
 /* ────────────────────────────────────────────────────────────
  * 2-1-2 간호급여 제공기록(바이탈·투약)
@@ -857,8 +858,8 @@ function VisitPanel({ rid }: { rid: string }) {
               </div>
               <span className="text-[12px] text-ink-600">{r.values.author}</span>
               <button
-                onClick={() => {
-                  if (!confirm('이 기록을 삭제할까요?')) return
+                onClick={async () => {
+                  if (!await askConfirm('이 기록을 삭제할까요?')) return
                   const screen = kind === 'visit' ? 'm-3-8' : 'm-3-1-4'
                   update((d) => {
                     d.records[screen] = (d.records[screen] ?? []).filter((x) => x.id !== r.id)

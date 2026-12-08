@@ -7,6 +7,7 @@ import { fmtKo, todayISO } from '../lib/date'
 import { cn } from '../lib/cn'
 import { REQUIRED_POSTINGS, type RequiredPosting } from '../data/board'
 import type { MenuRecord } from '../lib/types'
+import { askConfirm } from '../lib/askConfirm'
 
 /* ────────────────────────────────────────────────────────────
  * 7-8 기관 공지사항 · 자료실
@@ -95,8 +96,8 @@ export function BoardPage() {
     setFlash(`${req.label} 게시물을 올렸습니다. 10-11 17번(정보제공) 게시 4종에 반영됩니다.`)
   }
 
-  const remove = (r: MenuRecord) => {
-    if (!confirm(`「${r.values.title}」을(를) 삭제할까요?`)) return
+  const remove = async (r: MenuRecord) => {
+    if (!await askConfirm(`「${r.values.title}」을(를) 삭제할까요?`)) return
     update((d) => {
       d.records['m-10-4'] = (d.records['m-10-4'] ?? []).filter((x) => x.id !== r.id)
     })

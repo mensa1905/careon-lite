@@ -6,6 +6,7 @@ import { Badge, Banner, Btn, Field, Icon, Modal, Inp, Pick } from './ui'
 import { cn } from '../lib/cn'
 import { SignCancelButton } from './SignCancel'
 import { canCancelGuardianSign, removeGuardianSign } from '../lib/signCancel'
+import { askConfirm } from '../lib/askConfirm'
 
 /* ────────────────────────────────────────────────────────────
  * 전자서명 — 서명 패드 · 서명 이미지 · 보호자 서명 요청/회수
@@ -464,8 +465,8 @@ export function GuardianSignButton({
     setFlash(`보호자 서명 요청을 만들었습니다. 코드 ${code}`)
   }
 
-  const cancel = (r: SignRequest) => {
-    if (!confirm('이 서명 요청을 취소할까요?')) return
+  const cancel = async (r: SignRequest) => {
+    if (!await askConfirm('이 서명 요청을 취소할까요?')) return
     update((d) => {
       const it = d.signRequests.find((x) => x.id === r.id)
       if (it && it.status === 'sent') {
@@ -477,14 +478,14 @@ export function GuardianSignButton({
   }
 
   /** 보호자 전자서명 취소 — 관리자 또는 이 서류를 다루는(서명 권한 있는) 직원 */
-  const cancelSigned = () => {
+  const cancelSigned = async () => {
     const me = state.staff.find((s) => s.id === state.session?.userId)
     if (!canCancelGuardianSign(state, me, screen)) {
       setFlash('보호자 서명 취소는 대표(원장)·시설장 또는 이 서류의 서명 권한이 있는 직원만 할 수 있습니다.')
       return
     }
     if (
-      !confirm(
+      !await askConfirm(
         `보호자 ${signed?.signerName ?? ''} 님의 전자서명을 취소할까요?\n서류의 서명란·인쇄물·10-12 증빙에서 함께 빠지고, 같은 링크로 다시 서명을 받을 수 있습니다.`,
       )
     )

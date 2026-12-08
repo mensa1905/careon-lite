@@ -9,6 +9,7 @@ import { stampKo } from './SignProof'
 import { SignCancelButton } from './SignCancel'
 import { canCancelDocSign, isSignManager } from '../lib/signCancel'
 import { clearSignSlot, clearSignTarget, getSignTarget, setSignSlot } from '../lib/signSlot'
+import { askConfirm } from '../lib/askConfirm'
 
 /* ────────────────────────────────────────────────────────────
  * 서류 오른쪽 위 결재란 — [담당자 | 원장/시설장] 2칸
@@ -201,7 +202,7 @@ export function DocApproval({
   const signed = (staffSign ? 1 : 0) + (headSign ? 1 : 0)
 
   /** 결재란 서명 취소 — 본인 서명은 본인이, 남의 서명은 대표·시설장만 */
-  const cancelSign = (cell: SignCell) => {
+  const cancelSign = async (cell: SignCell) => {
     const s = cell === 'staff' ? staffSign : headSign
     if (!s) return
     if (!canCancelDocSign(me, s)) {
@@ -209,7 +210,7 @@ export function DocApproval({
       return
     }
     if (
-      !confirm(
+      !await askConfirm(
         `${s.name} 님의 ${CELL_LABEL[cell]} 서명을 취소할까요?\n취소하면 ${docNo} ${docTitle}의 결재란·인쇄물·10-12 서명 기록에서 함께 빠집니다.`,
       )
     )

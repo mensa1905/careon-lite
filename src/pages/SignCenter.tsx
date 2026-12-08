@@ -12,6 +12,7 @@ import { CELL_LABEL } from '../components/DocSign'
 import type { AppState, DocSign, SignDocType, SignRequest, Staff } from '../lib/types'
 import { DOC_LABEL, docSnapshot } from '../lib/signDoc'
 import { rolesTextOf } from '../lib/permissions'
+import { askConfirm } from '../lib/askConfirm'
 
 /* 서류별 [서명하기] 기록 한 줄 — 서명 옆에 [서명 취소](본인 서명, 관리자는 전체)를 둔다 */
 function DocSignRow({ ds, me, onCancel }: { ds: DocSign; me?: Staff; onCancel: () => void }) {
@@ -211,27 +212,27 @@ export function SignCenterPage() {
   }
 
   /* ── 서명 취소 — 본인 서명은 본인이, 남의 서명은 관리자 ── */
-  const cancelDoc = (ds: AppState['docSigns'][string]) => {
+  const cancelDoc = async (ds: AppState['docSigns'][string]) => {
     if (!canCancelDocSign(me, ds)) {
       setFlash(`${ds.name} 님의 서명은 본인 또는 대표(원장)·시설장만 취소할 수 있습니다.`)
       return
     }
-    if (!confirm(`${ds.name} 님의 ${ds.docNo} ${ds.docTitle} 서명을 취소할까요?\n결재란·인쇄물·서명 증빙에서 함께 빠집니다.`)) return
+    if (!await askConfirm(`${ds.name} 님의 ${ds.docNo} ${ds.docTitle} 서명을 취소할까요?\n결재란·인쇄물·서명 증빙에서 함께 빠집니다.`)) return
     update((d) => removeDocSign(d, ds))
     setFlash(`${ds.docNo} ${ds.docTitle} — ${ds.name} 님의 서명을 취소했습니다.`)
   }
 
-  const cancelStaffSig = (staffId: string, name: string) => {
+  const cancelStaffSig = async (staffId: string, name: string) => {
     if (!canCancelStaffSign(me, staffId)) {
       setFlash(`${name} 님의 등록 서명은 본인 또는 대표(원장)·시설장만 취소할 수 있습니다.`)
       return
     }
-    if (!confirm(`${name} 님의 등록 전자서명을 취소할까요?\n이 서명으로 찍힌 결재란 서명은 그대로 두고, 앞으로의 [서명하기]는 휴대폰 서명을 다시 받습니다.`)) return
+    if (!await askConfirm(`${name} 님의 등록 전자서명을 취소할까요?\n이 서명으로 찍힌 결재란 서명은 그대로 두고, 앞으로의 [서명하기]는 휴대폰 서명을 다시 받습니다.`)) return
     update((d) => removeStaffSign(d, staffId))
     setFlash(`${name} 님의 등록 전자서명을 취소했습니다.`)
   }
 
-  const cancelGuardianEv = (key: string, name: string) => {
+  const cancelGuardianEv = async (key: string, name: string) => {
     if (!isSignManager(me)) {
       setFlash('보호자 서명 취소는 대표(원장)·시설장 또는 그 서류 화면에서 할 수 있습니다.')
       return
@@ -240,7 +241,7 @@ export function SignCenterPage() {
     const cut = rest.indexOf(':')
     const rid = cut >= 0 ? rest.slice(0, cut) : rest
     const slot = cut >= 0 ? rest.slice(cut + 1) : ''
-    if (!confirm(`보호자 ${name} 님의 전자서명을 취소할까요?\n서류 서명란·인쇄물에서 빠지고, 서명 요청은 '서명 대기'로 되돌아갑니다.`)) return
+    if (!await askConfirm(`보호자 ${name} 님의 전자서명을 취소할까요?\n서류 서명란·인쇄물에서 빠지고, 서명 요청은 '서명 대기'로 되돌아갑니다.`)) return
     update((d) => removeGuardianSign(d, rid, slot, me?.name ?? '관리자', deviceSummary()))
     setFlash(`보호자 ${name} 님의 전자서명을 취소했습니다.`)
   }

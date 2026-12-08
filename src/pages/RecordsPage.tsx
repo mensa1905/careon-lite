@@ -13,6 +13,7 @@ import { PrintPage, PrintTable } from '../components/PrintDocs'
 import { fmtKo } from '../lib/date'
 import { cn } from '../lib/cn'
 import type { MenuRecord } from '../lib/types'
+import { askConfirm } from '../lib/askConfirm'
 
 /** 케어포 메뉴 골격을 그대로 옮긴 공통 기록 화면 — 조회·신규작성·수정·삭제·출력 */
 export function RecordsPage({ screen }: { screen: string }) {
@@ -110,8 +111,8 @@ export function RecordsPage({ screen }: { screen: string }) {
     setFlash(editing ? '수정했습니다.' : '등록했습니다.')
   }
 
-  const remove = (id: string) => {
-    if (!confirm('이 기록을 삭제할까요?')) return
+  const remove = async (id: string) => {
+    if (!await askConfirm('이 기록을 삭제할까요?')) return
     update((s) => {
       s.records = s.records ?? {}
       s.records[screen] = (s.records[screen] ?? []).filter((r) => r.id !== id)

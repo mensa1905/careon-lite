@@ -4,6 +4,7 @@ import { Badge, Btn, Field, Icon, Inp, Sel } from './ui'
 import { PrintPage, PrintSection, PrintTable } from './PrintDocs'
 import { cn } from '../lib/cn'
 import type { MenuRecord } from '../lib/types'
+import { askConfirm } from '../lib/askConfirm'
 
 /* ────────────────────────────────────────────────────────────
  * 수급자 제재 기록 (1-1-3 각종 서약서 및 동의서 안)
@@ -162,8 +163,8 @@ export function RestraintRecord({ rid }: { rid: string }) {
     setFlash(editing ? '수급자 제재 기록을 수정했습니다.' : '수급자 제재 기록을 등록했습니다.')
   }
 
-  const remove = (id: string) => {
-    if (!confirm('이 제재 기록을 삭제할까요?')) return
+  const remove = async (id: string) => {
+    if (!await askConfirm('이 제재 기록을 삭제할까요?')) return
     update((s) => {
       s.records = s.records ?? {}
       s.records[REC_KEY] = (s.records[REC_KEY] ?? []).filter((x) => x.id !== id)

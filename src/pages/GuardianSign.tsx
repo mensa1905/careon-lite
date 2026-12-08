@@ -5,6 +5,7 @@ import { MOBILE_DEVICE, QrSvg, SignaturePad, SigImage, deviceSummary, useMobileS
 import { SignCancelButton } from '../components/SignCancel'
 import { removeGuardianSign } from '../lib/signCancel'
 import { PrintPage } from '../components/PrintDocs'
+import { askConfirm } from '../lib/askConfirm'
 
 /* ────────────────────────────────────────────────────────────
  * 보호자 서명 화면 — 링크(#sign/코드)로 열리는 모바일 우선 화면
@@ -98,9 +99,9 @@ export function GuardianSignPage({ code }: { code: string }) {
   }
 
   /** 서명을 잘못 올렸을 때 — 보호자 본인이 서명을 취소하고 다시 서명할 수 있다 */
-  const cancelSigned = () => {
+  const cancelSigned = async () => {
     if (
-      !confirm(
+      !await askConfirm(
         '제출하신 서명을 취소할까요?\n취소하면 이 화면으로 다시 돌아오며, 내용을 확인한 뒤 다시 서명할 수 있습니다.',
       )
     )

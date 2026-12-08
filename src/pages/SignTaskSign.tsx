@@ -8,6 +8,7 @@ import { cn } from '../lib/cn'
 import { fmtKo, todayISO } from '../lib/date'
 import { parseMsd, withStaffPrefill, type MsdData } from '../lib/msd'
 import { SIGN_TASK_KIND_LABEL, SIGN_TASK_STATE_LABEL, markOpened, revertTarget, signTaskOf, submitTarget } from '../lib/signTask'
+import { askConfirm } from '../lib/askConfirm'
 
 /* ────────────────────────────────────────────────────────────
  * 외부인(운영위원·보호자 등) 모바일 서명 화면 — #sign/{요청 id}
@@ -59,9 +60,9 @@ export function SignTaskSignPage({ id }: { id: string }) {
   }
 
   /** 제출한 내 서명 취소 — 다시 작성·서명할 수 있게 되돌린다 */
-  const cancelMine = () => {
+  const cancelMine = async () => {
     if (!task || !target) return
-    if (!confirm('제출하신 서명을 취소할까요?\n취소하면 본인 서명을 지우고, 다시 확인해 서명·제출할 수 있습니다.')) return
+    if (!await askConfirm('제출하신 서명을 취소할까요?\n취소하면 본인 서명을 지우고, 다시 확인해 서명·제출할 수 있습니다.')) return
     update((d) => revertTarget(d, task.id, target.key, target.name, deviceSummary()))
     setDoneKey('')
     setSig('')

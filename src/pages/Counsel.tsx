@@ -11,6 +11,7 @@ import { polish } from '../lib/ai'
 import { fmtKo } from '../lib/date'
 import type { Counsel } from '../lib/types'
 import { staffName } from '../lib/office'
+import { askConfirm } from '../lib/askConfirm'
 
 const KINDS = ['생활(요양)', '간호', '물리(작업)', '프로그램', '영양(식사)', '행정', '기타']
 const METHODS = ['대면', '전화', '문자', '기타']
@@ -77,8 +78,8 @@ export function CounselPage() {
     gate.begin()
   }
 
-  const remove = () => {
-    if (!confirm('이 상담일지를 삭제할까요?')) return
+  const remove = async () => {
+    if (!await askConfirm('이 상담일지를 삭제할까요?')) return
     update((d) => {
       d.counsel = d.counsel.filter((c) => c.id !== draft.id)
     })

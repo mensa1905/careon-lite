@@ -13,6 +13,7 @@ import { cn } from '../lib/cn'
 import { nowStamp } from '../lib/date'
 import { SupportPanel } from '../components/Accounts'
 import { activeOrgOf, orgCodeText, orgTypeShort } from '../lib/orgs'
+import { askConfirm } from '../lib/askConfirm'
 
 const KINDS: SealKind[] = ['org', 'rep', 'director']
 
@@ -92,8 +93,8 @@ export function OrgPage() {
     setFlash(`${SEAL_LABEL[kind]} 샘플을 넣었습니다. [저장]을 누르면 등록됩니다.`)
   }
 
-  const removeSeal = (kind: SealKind) => {
-    if (!confirm(`${SEAL_LABEL[kind]}을(를) 삭제할까요? 저장하면 인쇄 날인에서도 빠집니다.`)) return
+  const removeSeal = async (kind: SealKind) => {
+    if (!await askConfirm(`${SEAL_LABEL[kind]}을(를) 삭제할까요? 저장하면 인쇄 날인에서도 빠집니다.`)) return
     seals.setDraft((d) => ({ ...d, [kind]: undefined }))
     setFlash('삭제했습니다. [저장]을 눌러 반영하세요.')
   }
