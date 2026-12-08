@@ -112,11 +112,34 @@ const Ctx = createContext<StoreValue | null>(null)
  *    화면만 편철 안의 단계(또는 기본정보 영역)로 열린다. */
 export const SCREEN_ALIAS: Record<string, ScreenKey> = {
   'm-1-11': 'm-1-7',
-  assess: 'binder-4',
-  plan: 'binder-5',
-  result: 'binder-6',
+  assess: 'binder',
+  plan: 'binder',
+  result: 'binder',
   basic: 'binder',
+  /* 2026-12-08 — 1-1-1~1-1-6은 좌측 메뉴에서 내리고 1-1 개인 편철의 가로 탭으로 연다.
+   *  화면 키는 그대로 두되 화면은 언제나 1-1(binder) 하나만 연다(탭만 바뀐다). */
+  'binder-1': 'binder',
+  'binder-2': 'binder',
+  'binder-3': 'binder',
+  'binder-4': 'binder',
+  'binder-5': 'binder',
+  'binder-6': 'binder',
   'nurse-visit': 'nurse-clinic',
+}
+
+/** 통합 화면으로 들어오면서 열어 줄 가로 탭 — go()가 tabHint로 넘긴다.
+ *  · 1-1 개인 편철: 기본정보(basic) + 1-1-1~1-1-6 단계 */
+export const SCREEN_TAB_HINT: Record<string, string> = {
+  basic: 'basic',
+  assess: 'assess',
+  plan: 'plan',
+  result: 'result',
+  'binder-1': 'contract',
+  'binder-2': 'cert',
+  'binder-3': 'pledges',
+  'binder-4': 'assess',
+  'binder-5': 'plan',
+  'binder-6': 'result',
 }
 
 /** 화면 간 이동 요청 — 1-2 현황에서 1-1-4의 특정 어르신·영역으로 넘어갈 때 쓴다 */
@@ -1548,6 +1571,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const go = useCallback((key: ScreenKey) => {
+    /* 통합 화면으로 들어오면 그 화면의 가로 탭을 연다 — go('binder-3') → 1-1 편철의 1-1-3 탭 */
+    const hint = SCREEN_TAB_HINT[key]
+    if (hint) setTabHint(hint)
     /* 메뉴에서 없앤 화면은 개인 편철의 해당 단계로 — 탭이 두 개로 갈라지지 않게 여기서 바꾼다 */
     key = SCREEN_ALIAS[key] ?? key
     if (key !== screenRef.current) {

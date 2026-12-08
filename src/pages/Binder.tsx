@@ -1,4 +1,4 @@
-import { Fragment, useMemo, useState } from 'react'
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { useStore } from '../lib/store'
 import { PageHead } from '../components/PageHead'
 import { Badge, Btn, Card, CardHead, Field, Icon, Inp, Modal, Pick } from '../components/ui'
@@ -111,6 +111,28 @@ export const BINDER_STEPS: StepMeta[] = [
     link: '1-1-6',
   },
 ]
+
+/* ── 가로 탭 7개 — 기본정보 + 표준 6단계 ──
+ *  2026-12-08 사용자 지시: 좌측 메뉴의 1-1-1~1-1-6을 1-1 하나로 합치고,
+ *  화면 안에서는 Basic.tsx(1-1 입소 계약서)처럼 옆으로 쭉 배열한 가로 탭으로 오간다. */
+export type BinderTab = 'basic' | StepKey
+
+export const BINDER_TABS: { key: BinderTab; no: string; label: string }[] = [
+  { key: 'basic', no: '1-1', label: '기본정보' },
+  { key: 'contract', no: '1-1-1', label: '입소 계약서' },
+  { key: 'cert', no: '1-1-2', label: '표준이용계획·인정서' },
+  { key: 'pledges', no: '1-1-3', label: '각종 서약서·동의서' },
+  { key: 'assess', no: '1-1-4', label: '욕구사정' },
+  { key: 'plan', no: '1-1-5', label: '급여계획·변경' },
+  { key: 'result', no: '1-1-6', label: '급여제공평가' },
+]
+
+/** 다른 화면에서 넘어온 tabHint → 탭 키 (편철 탭이 아니면 null) */
+export function tabOfHint(hint: string | null | undefined): BinderTab | null {
+  if (!hint) return null
+  if (hint === 'basic') return 'basic'
+  return BINDER_STEPS.some((s) => s.key === hint) ? (hint as StepKey) : null
+}
 
 interface BStep extends StepMeta {
   state: ItemState
@@ -523,26 +545,55 @@ function FactList({ facts }: { facts: [string, string][] }) {
   )
 }
 
-/** 6단계 진행 막대 — 지금 어느 단계인지 눈으로 */
-function StepRail({ active, onPick }: { active?: StepKey; onPick: (k: StepKey) => void }) {
+/** 가로 탭 — Basic.tsx의 .tab / .tab-active와 같은 모양.
+ *  좁은 화면에서도 줄을 접지 않고 옆으로 밀어서 본다(탭 순서가 눈에 그대로 남게). */
+function BinderTabs({
+  active,
+  onPick,
+  states,
+  pct,
+}: {
+  active: BinderTab
+  onPick: (k: BinderTab) => void
+  states: Record<StepKey, ItemState>
+  pct: number
+}) {
+  const bar = useRef<HTMLDivElement | null>(null)
+  /* 좁은 화면에서 탭 줄이 옆으로 밀려 있을 때 — 지금 탭이 밖에 있으면 보이게 따라간다 */
+  useEffect(() => {
+    bar.current?.querySelector<HTMLElement>('[data-on="1"]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+  }, [active])
   return (
-    <div className="mb-3 grid grid-cols-2 gap-1.5 sm:grid-cols-3 lg:grid-cols-6">
-      {BINDER_STEPS.map((s) => (
-        <button
-          key={s.key}
-          onClick={() => onPick(s.key)}
-          title={`${s.no} ${s.title}`}
-          className={cn(
-            'flex flex-col items-start gap-0.5 rounded-lg border px-2 py-1.5 text-left transition',
-            s.key === active
-              ? 'border-brand-400 bg-brand-50 text-brand-800'
-              : 'border-ink-200 bg-white text-ink-600 hover:border-brand-200 hover:bg-ink-50',
-          )}
-        >
-          <span className={cn('num text-[10px] font-bold', s.key === active ? 'text-brand-600' : 'text-ink-400')}>{s.no}</span>
-          <span className="min-w-0 break-words text-[11.5px] font-semibold leading-snug">{s.title}</span>
-        </button>
-      ))}
+    <div ref={bar} className="mb-3 flex items-center gap-0.5 overflow-x-auto rounded-xl border border-ink-200 bg-white p-1.5" data-binder-tabs="1">
+      {BINDER_TABS.map((t) => {
+        const on = t.key === active
+        const st = t.key === 'basic' ? null : states[t.key]
+        return (
+          <button
+            key={t.key}
+            onClick={() => onPick(t.key)}
+            title={t.key === 'basic' ? '1-1 기본정보 — 어르신 기본정보 · 전체 편철 요약' : `${t.no} ${BINDER_STEPS.find((s) => s.key === t.key)?.title ?? t.label}`}
+            aria-current={on ? 'page' : undefined}
+            data-on={on ? '1' : undefined}
+            className={cn('tab flex shrink-0 items-center gap-1 px-1.5 text-[11.5px]', on && 'tab-active')}
+          >
+            <span className={cn('num text-[9.5px] font-bold', on ? 'text-brand-600' : 'text-ink-400')}>{t.no}</span>
+            <span className="whitespace-nowrap">{t.label}</span>
+            {st ? (
+              <span className={cn('h-1.5 w-1.5 shrink-0 rounded-full', STATE_STYLE[st].dot)} aria-label={st} />
+            ) : (
+              <span
+                className={cn(
+                  'num rounded px-1 text-[9px] font-extrabold',
+                  pct === 100 ? 'bg-brand-100 text-brand-700' : 'bg-warn-50 text-warn-700',
+                )}
+              >
+                {pct}%
+              </span>
+            )}
+          </button>
+        )
+      })}
     </div>
   )
 }
@@ -550,11 +601,20 @@ function StepRail({ active, onPick }: { active?: StepKey; onPick: (k: StepKey) =
 /* ───────── 화면 ───────── */
 
 export function BinderPage({ part }: { part?: StepKey }) {
-  const { state, rid, setRid, go } = useStore()
+  const { state, rid, setRid, go, screen, tabHint, setTabHint } = useStore()
   const today = todayISO()
   const [preview, setPreview] = useState(false)
   const [bodyPreview, setBodyPreview] = useState(false)
   const [newOpen, setNewOpen] = useState(false)
+  /* 가로 탭 — 기본정보 + 1-1-1~1-1-6. 탭을 눌러도 화면(1-1)을 벗어나지 않고 이 화면 안에서만 바뀐다. */
+  const [tab, setTab] = useState<BinderTab>(() => tabOfHint(tabHint) ?? part ?? 'basic')
+  /* 다른 화면(기초평가·급여계획·결과평가·옛 1-1-1~6 메뉴)에서 들어오면 그 탭을 열어 준다 */
+  useEffect(() => {
+    const t = tabOfHint(tabHint)
+    if (!t) return
+    setTab(t)
+    setTabHint(null)
+  }, [tabHint, setTabHint])
   /* 단계별 '이 자리에서 작성·수정' 펼침 — 단계 화면(1-1-1~6)에서는 그 단계가 기본으로 열린다 */
   const [editOpen, setEditOpen] = useState<Record<string, boolean>>({})
   const [basicOpen, setBasicOpen] = useState(false)
@@ -575,19 +635,31 @@ export function BinderPage({ part }: { part?: StepKey }) {
   const planChanges = state.plans?.[r.id]?.changes ?? []
   const docs = useMemo(() => printDocs(state, binder, today), [state, binder, today])
   const pledgeDocs = useMemo(() => printPledgeDocs(state, binder.r), [state, binder.r])
-  const step = part ? binder.steps.find((s) => s.key === part) : undefined
-  const meta = part ? BINDER_STEPS.find((s) => s.key === part) : undefined
-  const idx = meta ? BINDER_STEPS.findIndex((s) => s.key === part) : -1
+  const step = tab === 'basic' ? undefined : binder.steps.find((s) => s.key === tab)
+  const idx = tab === 'basic' ? -1 : BINDER_STEPS.findIndex((s) => s.key === tab)
+  /* 탭마다 붙는 상태 점 — 완료(초록) · 미비(주황) · 해당없음(회색) */
+  const stepStates = useMemo(() => {
+    const m = {} as Record<StepKey, ItemState>
+    binder.steps.forEach((s) => {
+      m[s.key] = s.state
+    })
+    return m
+  }, [binder])
 
-  const editorOn = (k: StepKey) => editOpen[k] ?? part === k
-  const toggleEditor = (k: StepKey) => setEditOpen((prev) => ({ ...prev, [k]: !(prev[k] ?? part === k) }))
-  const openStep = (k: StepKey) => go(`binder-${BINDER_STEPS.findIndex((s) => s.key === k) + 1}`)
+  const editorOn = (k: StepKey) => editOpen[k] ?? tab === k
+  const toggleEditor = (k: StepKey) => setEditOpen((prev) => ({ ...prev, [k]: !(prev[k] ?? tab === k) }))
+  /* 탭 이동 — 화면(1-1)은 그대로 두고 이 화면 안에서만 바뀐다 */
+  const openTab = (k: BinderTab) => {
+    setTab(k)
+    if (screen !== 'binder') go('binder')
+  }
+  const openStep = (k: StepKey) => openTab(k)
   const scrollTo = (id: string) => {
     document.getElementById(`binder-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
   const printBtn = (
-    <Btn variant={part ? 'ghost' : 'primary'} onClick={() => setPreview(true)}>
+    <Btn variant={step ? 'ghost' : 'primary'} onClick={() => setPreview(true)}>
       <Icon.print className="h-4 w-4" /> 개인 편철 일괄 출력
     </Btn>
   )
@@ -628,36 +700,34 @@ export function BinderPage({ part }: { part?: StepKey }) {
     </div>
   )
 
-  /* ── 단계 화면 (1-1-1 ~ 1-1-6) ── */
-  if (part && step && meta) {
-    return (
-      <>
-        <PageHead
-          no={step.no}
-          title={step.title}
-          desc={step.desc}
-          sign={false}
-          actions={
-            <>
-              <Btn onClick={() => go('binder')}>
-                <Icon.grid className="h-4 w-4" /> 전체 편철 보기
+  /* ── 화면 하나(1-1) — 위에는 가로 탭, 아래는 고른 탭의 내용 ── */
+  return (
+    <>
+      <PageHead
+        no="1-1"
+        title="수급자 개인 편철(정보관리)"
+        desc={
+          step
+            ? `${step.no} ${step.title} — ${step.desc}`
+            : '어르신 한 분의 기본정보·계약과 서류를 표준 6단계 순서로 한 권에 모았습니다. 위의 가로 탭에서 기본정보와 1-1-1~1-1-6을 바로 오갑니다.'
+        }
+        sign={false}
+        actions={
+          <>
+            {tab === 'pledges' ? (
+              <Btn variant="ghost" onClick={() => setBodyPreview(true)} title="서약·동의서 본문을 서류별 한 장으로 인쇄합니다">
+                <Icon.print className="h-4 w-4" /> 서류 본문 출력
               </Btn>
-              <Btn onClick={() => openStep('contract')} title="1-1-1 입소 계약서에서 기본정보·계약을 고칩니다">
-                <Icon.pen className="h-4 w-4" /> 기본정보·계약
-              </Btn>
-              {part === 'pledges' ? (
-                <Btn variant="ghost" onClick={() => setBodyPreview(true)} title="서약·동의서 본문을 서류별 한 장으로 인쇄합니다">
-                  <Icon.print className="h-4 w-4" /> 서류 본문 출력
-                </Btn>
-              ) : null}
-              {printBtn}
-            </>
-          }
-        />
+            ) : null}
+            {printBtn}
+          </>
+        }
+      />
 
-        {residentRow}
-        <StepRail active={part} onPick={openStep} />
+      {residentRow}
+      <BinderTabs active={tab} onPick={openTab} states={stepStates} pct={binder.pct} />
 
+      {step ? (
         <Card className="mb-4">
           <CardHead
             title={
@@ -681,7 +751,7 @@ export function BinderPage({ part }: { part?: StepKey }) {
             <div className="text-[12px] leading-relaxed text-ink-500">{step.note}</div>
             <FactList facts={step.facts} />
 
-            {step.consent || step.key === 'cert' ? <StepDocCards step={step.key} state={state} r={r} open={part === step.key} /> : null}
+            {step.consent || step.key === 'cert' ? <StepDocCards step={step.key} state={state} r={r} open={tab === step.key} /> : null}
 
             {step.key === 'cert' ? (
               <div className="mt-3 rounded-xl border border-ink-200 bg-white">
@@ -806,39 +876,8 @@ export function BinderPage({ part }: { part?: StepKey }) {
             </span>
           </div>
         </Card>
-
-        <DocPreviewModal
-          open={preview}
-          onClose={() => setPreview(false)}
-          docs={docs}
-          title={`${r.name} 개인 편철 일괄 출력`}
-          sub={`표지 + 6단계 서류 ${docs.length}장 · 확인 후 인쇄하거나 PDF로 저장합니다.`}
-        />
-
-        <DocPreviewModal
-          open={bodyPreview}
-          onClose={() => setBodyPreview(false)}
-          docs={pledgeDocs}
-          title={`${r.name} 서약·동의서 본문`}
-          sub={`1-1-3 서류 ${pledgeDocs.length}종 · 서류마다 한 장으로 인쇄해 손으로 서명받습니다.`}
-        />
-      </>
-    )
-  }
-
-  /* ── 전체 편철 ── */
-  return (
-    <>
-      <PageHead
-        no="1-1"
-        title="수급자 개인 편철(정보관리)"
-        desc="어르신 한 분의 기본정보·계약과 서류를 표준 6단계 순서로 한 권에 모았습니다. 왼쪽 메뉴의 1-1-1~1-1-6을 누르면 그 단계만 따로 열립니다."
-        sign={false}
-        actions={printBtn}
-      />
-
-      {residentRow}
-
+      ) : (
+        <>
       {/* 기본정보 — 1-1 수급자 정보관리를 편철 첫 영역으로 흡수(조회·수정·신규 등록) */}
       <Card className="mb-4">
         <div className="flex flex-wrap items-center gap-2 border-b border-ink-100 px-4 py-2.5">
@@ -1165,6 +1204,8 @@ export function BinderPage({ part }: { part?: StepKey }) {
           </div>
         </Card>
       </div>
+        </>
+      )}
 
       <DocPreviewModal
         open={preview}
@@ -1172,6 +1213,14 @@ export function BinderPage({ part }: { part?: StepKey }) {
         docs={docs}
         title={`${r.name} 개인 편철 일괄 출력`}
         sub={`표지 + 6단계 서류 ${docs.length}장 · 확인 후 인쇄하거나 PDF로 저장합니다.`}
+      />
+
+      <DocPreviewModal
+        open={bodyPreview}
+        onClose={() => setBodyPreview(false)}
+        docs={pledgeDocs}
+        title={`${r.name} 서약·동의서 본문`}
+        sub={`1-1-3 서류 ${pledgeDocs.length}종 · 서류마다 한 장으로 인쇄해 손으로 서명받습니다.`}
       />
 
       <NewResidentModal open={newOpen} onClose={() => setNewOpen(false)} />

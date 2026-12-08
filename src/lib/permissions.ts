@@ -386,6 +386,13 @@ export function meOf(state: AppState): Staff | undefined {
 /* 화면 키 → 권한 문서 키 (없으면 자기 자신) */
 const SCREEN_ALIAS: Record<string, string> = {
   home: '',
+  /* 개인 편철 1-1-1~1-1-6은 1-1 편철 화면의 가로 탭 — 권한은 1-1(binder) 문서 하나로 본다 */
+  'binder-1': 'binder',
+  'binder-2': 'binder',
+  'binder-3': 'binder',
+  'binder-4': 'binder',
+  'binder-5': 'binder',
+  'binder-6': 'binder',
   'm-1-3': 'assess',
   'm-1-4': 'counsel',
   'm-1-6': 'm-1-6',
