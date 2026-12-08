@@ -219,7 +219,7 @@ export function CardHead({
         <div className="min-w-0">
           <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-[14.5px] font-bold text-ink-900">
             <span className="whitespace-nowrap">{title}</span>
-            {sub ? <span className="text-[12px] font-medium leading-relaxed text-ink-400">{sub}</span> : null}
+            {sub ? <span className="text-[13px] font-medium leading-relaxed text-ink-600">{sub}</span> : null}
           </div>
         </div>
       </div>
@@ -251,7 +251,7 @@ export function Field({
     <div className={className}>
       {label ? (
         <div className="mb-1.5 flex items-center justify-between gap-2">
-          <span className={cn('text-[12.5px] font-semibold text-ink-500', labelClassName)}>
+          <span className={cn('text-[13.5px] font-semibold text-ink-700', labelClassName)}>
             {label}
             {required ? <span className="ml-0.5 text-danger-500">*</span> : null}
           </span>
@@ -259,7 +259,7 @@ export function Field({
         </div>
       ) : null}
       {children}
-      {hint ? <div className="mt-1 text-[11.5px] leading-relaxed text-ink-400">{hint}</div> : null}
+      {hint ? <div className="mt-1 text-[12.5px] leading-relaxed text-ink-600">{hint}</div> : null}
     </div>
   )
 }
@@ -306,7 +306,7 @@ export function Inp({
       onKeyDown={(e) => {
         if (e.key === 'Enter' && onEnter) onEnter()
       }}
-      className={cn('field', disabled && 'bg-ink-50 text-ink-500', className)}
+      className={cn('field', disabled && 'bg-ink-50 text-ink-700', className)}
     />
   )
 }
@@ -353,7 +353,7 @@ export function PwInp({
         onClick={() => setShow((v) => !v)}
         aria-pressed={show}
         aria-label={show ? '비밀번호 가리기' : '비밀번호 보기'}
-        className="absolute right-1 top-1/2 -translate-y-1/2 rounded-md px-2 py-1 text-[12px] font-bold text-ink-500 hover:bg-ink-100 hover:text-ink-800"
+        className="absolute right-1 top-1/2 -translate-y-1/2 rounded-md px-2 py-1 text-[13px] font-bold text-ink-700 hover:bg-ink-100 hover:text-ink-800"
       >
         {show ? '가리기' : '보기'}
       </button>
@@ -432,7 +432,7 @@ export function Sel({
 export type Tone = 'gray' | 'brand' | 'blue' | 'violet' | 'warn' | 'danger'
 export function Badge({ children, tone = 'gray', className }: { children: ReactNode; tone?: Tone; className?: string }) {
   const map: Record<Tone, string> = {
-    gray: 'border-ink-200 bg-ink-100 text-ink-600',
+    gray: 'border-ink-200 bg-ink-100 text-ink-800',
     brand: 'border-brand-200 bg-brand-50 text-brand-700',
     blue: 'border-ink-200 bg-white text-ink-700',
     violet: 'border-brand-200 bg-brand-50 text-brand-700',
@@ -477,10 +477,10 @@ export function Choice({
             onClick={() => onChange(o.value)}
             className={cn(
               'rounded-lg border font-semibold transition',
-              size === 'sm' ? 'px-2.5 py-1 text-[12px]' : 'px-3 py-1.5 text-[12.5px]',
+              size === 'sm' ? 'px-2.5 py-1 text-[13px]' : 'px-3 py-1.5 text-[13.5px]',
               on
                 ? 'border-brand-500 bg-brand-50 text-brand-700 shadow-[inset_0_0_0_1px_rgba(5,148,112,0.25)]'
-                : 'border-ink-200 bg-white text-ink-500 hover:border-ink-300 hover:text-ink-700',
+                : 'border-ink-200 bg-white text-ink-700 hover:border-ink-300 hover:text-ink-700',
             )}
           >
             {o.label}
@@ -513,10 +513,10 @@ export function MultiChips({
             onClick={() => onToggle(o)}
             className={cn(
               'inline-flex items-center gap-1 rounded-lg border font-semibold transition',
-              size === 'sm' ? 'px-2 py-[3px] text-[11.5px]' : 'px-2.5 py-1 text-[12.5px]',
+              size === 'sm' ? 'px-2 py-[3px] text-[12.5px]' : 'px-2.5 py-1 text-[13.5px]',
               on
                 ? 'border-brand-400 bg-brand-50 text-brand-700'
-                : 'border-ink-200 bg-white text-ink-500 hover:border-ink-300 hover:text-ink-700',
+                : 'border-ink-200 bg-white text-ink-700 hover:border-ink-300 hover:text-ink-700',
             )}
           >
             {on ? <Icon.check className="h-3 w-3" /> : null}
@@ -577,17 +577,17 @@ export function Pick({
               size === 'md'
                 ? 'min-h-[40px] px-3.5 text-[13px] sm:min-h-[38px]'
                 : size === 'sm'
-                  ? 'min-h-[34px] px-3 text-[12.5px]'
-                  : 'min-h-[30px] min-w-[34px] rounded-lg px-2 text-[11.5px]',
+                  ? 'min-h-[34px] px-3 text-[13.5px]'
+                  : 'min-h-[30px] min-w-[34px] rounded-lg px-2 text-[12.5px]',
               on
                 ? bad
                   ? 'border-danger-500 bg-danger-50 text-danger-700 shadow-[inset_0_0_0_1px_rgba(225,29,49,.35)]'
                   : clear
-                    ? 'border-ink-300 bg-ink-50 text-ink-500'
+                    ? 'border-ink-300 bg-ink-50 text-ink-700'
                     : 'border-brand-600 bg-brand-50 text-brand-800 shadow-[inset_0_0_0_1px_rgba(3,199,90,.45)]'
                 : cn(
-                    'border-ink-200 bg-white text-ink-600 hover:border-brand-300 hover:bg-brand-50/40',
-                    clear && 'text-ink-400',
+                    'border-ink-200 bg-white text-ink-800 hover:border-brand-300 hover:bg-brand-50/40',
+                    clear && 'text-ink-600',
                   ),
             )}
           >
@@ -624,10 +624,10 @@ export function AIBtn({
         kind === 'report'
           ? 'border-ink-300 bg-white text-ink-700 hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700'
           : 'border-brand-200 bg-brand-50 text-brand-700 hover:border-brand-300 hover:bg-brand-100',
-        size === 'xs' ? 'px-2 py-[3px] text-[11.5px]' : 'px-2.5 py-1 text-[12px]',
+        size === 'xs' ? 'px-2 py-[3px] text-[12.5px]' : 'px-2.5 py-1 text-[13px]',
       )}
     >
-      <span className="text-[11.5px] leading-none">{prefix}</span>
+      <span className="text-[12.5px] leading-none">{prefix}</span>
       {label}
     </button>
   )
@@ -672,9 +672,9 @@ export function Modal({
         <div className="flex items-start justify-between gap-4 border-b border-ink-100 px-5 py-4">
           <div>
             <h3 className="text-[16px] font-bold text-ink-900">{title}</h3>
-            {sub ? <p className="mt-0.5 text-[12.5px] text-ink-500">{sub}</p> : null}
+            {sub ? <p className="mt-0.5 text-[13.5px] text-ink-700">{sub}</p> : null}
           </div>
-          <button onClick={onClose} className="rounded-lg p-1.5 text-ink-400 transition hover:bg-ink-50 hover:text-ink-700">
+          <button onClick={onClose} className="rounded-lg p-1.5 text-ink-600 transition hover:bg-ink-50 hover:text-ink-700">
             <Icon.close />
           </button>
         </div>
@@ -706,17 +706,17 @@ export function Stat({ label, value, unit, tone = 'gray' }: { label: string; val
   }
   return (
     <div className="rounded-xl border border-ink-200/70 bg-white px-3.5 py-2.5">
-      <div className="text-[11.5px] font-semibold text-ink-400">{label}</div>
+      <div className="text-[12.5px] font-semibold text-ink-600">{label}</div>
       <div className={cn('mt-0.5 num text-[17px] font-bold leading-tight', map[tone])}>
         {value}
-        {unit ? <span className="ml-0.5 text-[11.5px] font-semibold text-ink-400">{unit}</span> : null}
+        {unit ? <span className="ml-0.5 text-[12.5px] font-semibold text-ink-600">{unit}</span> : null}
       </div>
     </div>
   )
 }
 
 export function Empty({ text }: { text: string }) {
-  return <div className="rounded-xl border border-dashed border-ink-200 bg-ink-50/50 px-4 py-8 text-center text-[13px] text-ink-400">{text}</div>
+  return <div className="rounded-xl border border-dashed border-ink-200 bg-ink-50/50 px-4 py-8 text-center text-[13px] text-ink-600">{text}</div>
 }
 
 export function Banner({
@@ -729,7 +729,7 @@ export function Banner({
   icon?: ReactNode
 }) {
   const map: Record<Tone, string> = {
-    gray: 'border-ink-200 bg-ink-50 text-ink-600',
+    gray: 'border-ink-200 bg-ink-50 text-ink-800',
     brand: 'border-brand-200 bg-brand-50/70 text-brand-800',
     blue: 'border-accent-200 bg-accent-50/70 text-accent-800',
     violet: 'border-violet-200 bg-violet-50/70 text-violet-800',
@@ -737,7 +737,7 @@ export function Banner({
     danger: 'border-danger-200 bg-danger-50/80 text-danger-800',
   }
   return (
-    <div className={cn('flex items-start gap-2 rounded-xl border px-3.5 py-2.5 text-[12.5px] leading-relaxed', map[tone])}>
+    <div className={cn('flex items-start gap-2 rounded-xl border px-3.5 py-2.5 text-[13.5px] leading-relaxed', map[tone])}>
       {icon ?? <Icon.alert className="mt-0.5 h-4 w-4 shrink-0 opacity-70" />}
       <div className="min-w-0">{children}</div>
     </div>

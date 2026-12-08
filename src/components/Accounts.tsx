@@ -211,8 +211,8 @@ export function InvitePanel({ pending, decided }: { pending: JoinRequest[]; deci
                       aria-pressed={on}
                       onClick={() => setRoles((prev) => (prev.includes(r) ? prev.filter((x) => x !== r) : [...prev, r]))}
                       className={cn(
-                        'rounded-lg border px-2.5 py-[6px] text-[12px] font-bold transition',
-                        on ? 'border-brand-500 bg-brand-50 text-brand-800 ring-1 ring-brand-200' : 'border-ink-200 bg-white text-ink-500 hover:border-brand-300',
+                        'rounded-lg border px-2.5 py-[6px] text-[13px] font-bold transition',
+                        on ? 'border-brand-500 bg-brand-50 text-brand-800 ring-1 ring-brand-200' : 'border-ink-200 bg-white text-ink-700 hover:border-brand-300',
                       )}
                     >
                       {roleLabel(r)}
@@ -251,10 +251,10 @@ export function InvitePanel({ pending, decided }: { pending: JoinRequest[]; deci
             <CardHead title="초대 코드가 발급되었습니다" sub={`${rolesTextOf({ roles: made.roles } as Staff)} · ${made.workType} · ${made.expiresAt}까지`} icon={<Icon.check />} />
             <div className="p-4">
               <div className="rounded-xl border border-dashed border-brand-300 bg-brand-50/60 px-3 py-3 text-center">
-                <div className="text-[11px] font-bold text-brand-700">초대 코드</div>
+                <div className="text-[12px] font-bold text-brand-700">초대 코드</div>
                 <div className="num mt-0.5 text-[26px] font-extrabold tracking-[.18em] text-brand-800">{made.code}</div>
               </div>
-              <div className="mt-2 break-all rounded-lg bg-ink-50 px-2.5 py-2 text-[11px] leading-relaxed text-ink-500">{inviteLink(made.code)}</div>
+              <div className="mt-2 break-all rounded-lg bg-ink-50 px-2.5 py-2 text-[12px] leading-relaxed text-ink-700">{inviteLink(made.code)}</div>
               <div className="mt-2 grid grid-cols-2 gap-1.5">
                 <Btn
                   size="sm"
@@ -267,7 +267,7 @@ export function InvitePanel({ pending, decided }: { pending: JoinRequest[]; deci
                   코드만 복사
                 </Btn>
               </div>
-              <p className="mt-2 text-[11px] leading-relaxed text-ink-400">
+              <p className="mt-2 text-[12px] leading-relaxed text-ink-600">
                 직원이 링크를 열고 이름·휴대폰·아이디·비밀번호를 적어 신청하면, 아래 대기 목록에 뜹니다. 대표가 [승인]을 누르면 그때 계정이 만들어집니다.
               </p>
             </div>
@@ -287,19 +287,19 @@ export function InvitePanel({ pending, decided }: { pending: JoinRequest[]; deci
             <div className="divide-y divide-ink-100">
               {pending.map((r) => (
                 <div key={r.id} className="flex flex-wrap items-center gap-2 px-3.5 py-2.5">
-                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-accent-50 text-[12px] font-bold text-accent-700">{r.name.slice(0, 1)}</span>
+                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-accent-50 text-[13px] font-bold text-accent-700">{r.name.slice(0, 1)}</span>
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-1.5">
                       <b className="text-[13px] text-ink-900">{r.name}</b>
                       <Badge tone="blue">{rolesTextOf({ roles: r.roles } as Staff)}</Badge>
                       <Badge tone="gray">{r.workType}</Badge>
                     </div>
-                    <div className="num text-[11px] text-ink-500">
+                    <div className="num text-[12px] text-ink-700">
                       아이디 {r.loginId}
                       {nameKey(r.loginId) === nameKey(r.name) ? <span className="ml-1 font-bold text-brand-700">= 성함</span> : null} · {r.phone} · 신청 {r.at.slice(5, 16)}
-                      <span className="ml-1.5 text-ink-400">코드 {r.code}</span>
+                      <span className="ml-1.5 text-ink-600">코드 {r.code}</span>
                     </div>
-                    {r.memo ? <div className="truncate text-[11px] text-ink-400">{r.memo}</div> : null}
+                    {r.memo ? <div className="truncate text-[12px] text-ink-600">{r.memo}</div> : null}
                   </div>
                   <div className="flex shrink-0 gap-1.5">
                     <Btn size="sm" variant="primary" onClick={() => approve(r)}>
@@ -313,7 +313,7 @@ export function InvitePanel({ pending, decided }: { pending: JoinRequest[]; deci
               ))}
             </div>
           ) : (
-            <div className="px-3 py-8 text-center text-[12px] text-ink-400">
+            <div className="px-3 py-8 text-center text-[13px] text-ink-600">
               대기 중인 신청이 없습니다. 초대 링크로 직원이 신청하면 이 자리에 뜹니다.
             </div>
           )}
@@ -351,7 +351,7 @@ export function InvitePanel({ pending, decided }: { pending: JoinRequest[]; deci
                         </span>
                       ) : null}
                     </div>
-                    <div className="mt-0.5 text-[11px] text-ink-500">
+                    <div className="mt-0.5 text-[12px] text-ink-700">
                       {rolesTextOf({ roles: inv.roles } as Staff)} · {inv.workType} · {inv.expiresAt.slice(5)}까지
                       {inv.usedName || inv.name ? ` · ${inv.usedName || inv.name}` : ''}
                     </div>
@@ -376,12 +376,12 @@ export function InvitePanel({ pending, decided }: { pending: JoinRequest[]; deci
                     const st = inviteState(inv, today)
                     return (
                       <tr key={inv.id}>
-                        <td className="num text-[12px] font-extrabold tracking-wider text-ink-800">{inv.code}</td>
-                        <td className="text-[11.5px] text-ink-600">
+                        <td className="num text-[13px] font-extrabold tracking-wider text-ink-800">{inv.code}</td>
+                        <td className="text-[12.5px] text-ink-800">
                           {rolesTextOf({ roles: inv.roles } as Staff)} · {inv.workType}
                         </td>
-                        <td className="text-[11.5px] text-ink-500">{inv.usedName || inv.name || '—'}</td>
-                        <td className="num text-[11.5px] text-ink-500">{inv.expiresAt.slice(5)}</td>
+                        <td className="text-[12.5px] text-ink-700">{inv.usedName || inv.name || '—'}</td>
+                        <td className="num text-[12.5px] text-ink-700">{inv.expiresAt.slice(5)}</td>
                         <td>
                           <Badge tone={st === '사용 가능' ? 'brand' : st === '사용됨' ? 'blue' : 'gray'}>{st}</Badge>
                         </td>
@@ -400,7 +400,7 @@ export function InvitePanel({ pending, decided }: { pending: JoinRequest[]; deci
                                 </Btn>
                               </>
                             ) : (
-                              <span className="text-[11px] text-ink-400">—</span>
+                              <span className="text-[12px] text-ink-600">—</span>
                             )}
                           </div>
                         </td>
@@ -412,7 +412,7 @@ export function InvitePanel({ pending, decided }: { pending: JoinRequest[]; deci
             </div>
             </>
           ) : (
-            <div className="px-3 py-6 text-center text-[12px] text-ink-400">아직 발급한 초대가 없습니다.</div>
+            <div className="px-3 py-6 text-center text-[13px] text-ink-600">아직 발급한 초대가 없습니다.</div>
           )}
         </Card>
 
@@ -421,15 +421,15 @@ export function InvitePanel({ pending, decided }: { pending: JoinRequest[]; deci
             <CardHead title="최근 처리한 가입 신청" sub="승인·반려 이력이 남습니다(백데이터)." icon={<Icon.history />} />
             <div className="divide-y divide-ink-100">
               {decided.map((r) => (
-                <div key={r.id} className="flex flex-wrap items-center gap-2 px-3.5 py-2 text-[11.5px]">
+                <div key={r.id} className="flex flex-wrap items-center gap-2 px-3.5 py-2 text-[12.5px]">
                   <Badge tone={r.status === '승인' ? 'brand' : 'danger'}>{r.status}</Badge>
                   <b className="text-ink-800">{r.name}</b>
-                  <span className="text-ink-500">
+                  <span className="text-ink-700">
                     {rolesTextOf({ roles: r.roles } as Staff)} · {r.loginId}
                   </span>
-                  {r.staffId ? <span className="text-ink-400">→ 5-1 {staffName(state, r.staffId)}</span> : null}
-                  <span className="ml-auto num text-ink-400">{r.decidedAt ? r.decidedAt.slice(5, 16) : ''}</span>
-                  {r.reason ? <span className="w-full text-ink-400">반려 사유: {r.reason}</span> : null}
+                  {r.staffId ? <span className="text-ink-600">→ 5-1 {staffName(state, r.staffId)}</span> : null}
+                  <span className="ml-auto num text-ink-600">{r.decidedAt ? r.decidedAt.slice(5, 16) : ''}</span>
+                  {r.reason ? <span className="w-full text-ink-600">반려 사유: {r.reason}</span> : null}
                 </div>
               ))}
             </div>
@@ -539,16 +539,16 @@ export function StaffAccountPanel() {
             return (
               <div key={s.id} className={cn('px-3 py-2.5', s.locked && 'bg-ink-50/50')}>
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="num text-[11px] font-bold text-ink-400">{i + 1}</span>
-                  <b className={cn('text-[13px]', s.locked ? 'text-ink-500 line-through' : 'text-ink-900')}>{s.name}</b>
+                  <span className="num text-[12px] font-bold text-ink-600">{i + 1}</span>
+                  <b className={cn('text-[13px]', s.locked ? 'text-ink-700 line-through' : 'text-ink-900')}>{s.name}</b>
                   {hasRole(s, '대표') ? <Badge tone="brand">대표</Badge> : null}
                   {mine ? <Badge tone="blue">지금 로그인</Badge> : null}
                   <Badge tone={s.locked ? 'danger' : 'brand'}>{accountState(s)}</Badge>
                 </div>
-                <div className="mt-0.5 text-[11px] text-ink-500">
+                <div className="mt-0.5 text-[12px] text-ink-700">
                   {rolesTextOf(s)} · {s.workType} · <span className="num">{s.loginId}</span>
                   {nameKey(s.loginId) === nameKey(s.name) ? <span className="ml-1 font-bold text-brand-700">(실명 아이디)</span> : null}
-                  <span className="num ml-1 text-ink-400">{s.phone}</span>
+                  <span className="num ml-1 text-ink-600">{s.phone}</span>
                 </div>
                 <div className="mt-1.5 flex gap-1.5">
                   <Btn size="sm" variant={s.locked ? 'primary' : 'danger'} onClick={() => toggleLock(s)} disabled={s.id === me?.id && !s.locked}>
@@ -581,23 +581,23 @@ export function StaffAccountPanel() {
                 const mine = s.id === me?.id
                 return (
                   <tr key={s.id} className={cn(s.locked && 'opacity-75')}>
-                    <td className="num text-[11px] font-bold text-ink-400">{i + 1}</td>
+                    <td className="num text-[12px] font-bold text-ink-600">{i + 1}</td>
                     <td>
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <b className={cn('text-[12.5px]', s.locked ? 'text-ink-500 line-through' : 'text-ink-900')}>{s.name}</b>
+                        <b className={cn('text-[13.5px]', s.locked ? 'text-ink-700 line-through' : 'text-ink-900')}>{s.name}</b>
                         {hasRole(s, '대표') ? <Badge tone="brand">대표</Badge> : null}
                         {mine ? <Badge tone="blue">지금 로그인</Badge> : null}
                       </div>
-                      <div className="text-[11px] text-ink-500">{rolesTextOf(s)}</div>
+                      <div className="text-[12px] text-ink-700">{rolesTextOf(s)}</div>
                     </td>
-                    <td className="text-[11.5px] text-ink-600">{s.workType}</td>
-                    <td className="text-[11.5px] text-ink-600">
+                    <td className="text-[12.5px] text-ink-800">{s.workType}</td>
+                    <td className="text-[12.5px] text-ink-800">
                       {s.loginId}
                       {nameKey(s.loginId) === nameKey(s.name) ? (
-                        <span className="ml-1 rounded bg-brand-50 px-1 py-[1px] text-[9.5px] font-bold text-brand-700">실명</span>
+                        <span className="ml-1 rounded bg-brand-50 px-1 py-[1px] text-[10.5px] font-bold text-brand-700">실명</span>
                       ) : null}
                     </td>
-                    <td className="num text-[11.5px] text-ink-500">{s.phone}</td>
+                    <td className="num text-[12.5px] text-ink-700">{s.phone}</td>
                     <td>
                       <Badge tone={s.signDone ? 'brand' : 'warn'}>{s.signDone ? '등록' : '미등록'}</Badge>
                     </td>
@@ -628,7 +628,7 @@ export function StaffAccountPanel() {
             </tbody>
           </table>
         </div>
-        <div className="border-t border-ink-100 bg-ink-50/60 px-4 py-2 text-[11px] leading-relaxed text-ink-500">
+        <div className="border-t border-ink-100 bg-ink-50/60 px-4 py-2 text-[12px] leading-relaxed text-ink-700">
           · 신규 승인 직원은 성함을 아이디로 쓰고 비밀번호를 본인이 정합니다 — 대표가 승인하는 순간 5-1 명부에 들어갑니다. 로그인은 성함·아이디·휴대폰 번호 모두 됩니다.<br />
           · 퇴사 처리 후 재입사하면 [잠금 해제] 또는 [비밀번호 초기화]로 다시 열 수 있습니다(기록은 그대로).
         </div>
@@ -649,7 +649,7 @@ export function StaffAccountPanel() {
           </>
         }
       >
-        <p className="text-[12.5px] leading-relaxed text-ink-600">
+        <p className="text-[13.5px] leading-relaxed text-ink-800">
           본인에게 기본 비밀번호 <b className="num">{DEFAULT_PASSWORD}</b>를 알려 주고, 로그인 뒤 5-1에서 바꾸도록 안내하세요.
         </p>
       </Modal>
@@ -755,10 +755,10 @@ export function SupportPanel() {
 
   return (
     <div className="space-y-3">
-      <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-brand-200 bg-brand-50/50 px-3 py-2 text-[11.5px] text-ink-600">
-        <span className="rounded bg-brand-500 px-1.5 py-[1px] text-[10px] font-extrabold text-white">케어온 제1호 회원사</span>
+      <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-brand-200 bg-brand-50/50 px-3 py-2 text-[12.5px] text-ink-800">
+        <span className="rounded bg-brand-500 px-1.5 py-[1px] text-[11px] font-extrabold text-white">케어온 제1호 회원사</span>
         <b className="text-ink-800">{member.name}</b>
-        <span className="text-ink-400">· {member.facilityTypes.includes('노인요양공동생활가정') ? '노인요양공동생활가정' : member.facilityTypes.join('·')} · 가입 {member.appliedAt}</span>
+        <span className="text-ink-600">· {member.facilityTypes.includes('노인요양공동생활가정') ? '노인요양공동생활가정' : member.facilityTypes.join('·')} · 가입 {member.appliedAt}</span>
       </div>
       <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <Card>
@@ -778,7 +778,7 @@ export function SupportPanel() {
                 { value: '중지', label: '중지' },
               ]}
             />
-            <p className="text-[11.5px] leading-relaxed text-ink-500">
+            <p className="text-[12.5px] leading-relaxed text-ink-700">
               · <b>허용</b> — 본사 운영자가 바로 접속할 수 있습니다. 접속·수정·종료가 모두 감사로그에 남습니다.
               <br />· <b>요청 시만</b> — 본사가 요청하면 아래에서 승인해야 열립니다.
               <br />· <b>중지</b> — 본사에서 접속할 수 없습니다.
@@ -787,7 +787,7 @@ export function SupportPanel() {
               <Btn size="sm" onClick={askRemote}>
                 <Icon.bell className="h-3.5 w-3.5" /> 본사에 원격 지원 요청
               </Btn>
-              <span className="text-[10.5px] text-ink-400 self-center">막힌 화면을 그대로 보여 주고 도움받고 싶을 때</span>
+              <span className="text-[11.5px] text-ink-600 self-center">막힌 화면을 그대로 보여 주고 도움받고 싶을 때</span>
             </div>
           </div>
         </Card>
@@ -804,9 +804,9 @@ export function SupportPanel() {
               <div key={r.id} className="px-3.5 py-2.5">
                 <div className="flex flex-wrap items-center gap-1.5">
                   <Badge tone="blue">{r.by}</Badge>
-                  <span className="num text-[10.5px] text-ink-400">{r.at}</span>
+                  <span className="num text-[11.5px] text-ink-600">{r.at}</span>
                 </div>
-                <p className="mt-1 text-[12px] leading-relaxed text-ink-700">{r.reason}</p>
+                <p className="mt-1 text-[13px] leading-relaxed text-ink-700">{r.reason}</p>
                 <div className="mt-1.5 flex gap-1.5">
                   <Btn size="sm" variant="primary" onClick={() => decide(r.id, true)}>
                     <Icon.check className="h-3.5 w-3.5" /> 허용
@@ -817,7 +817,7 @@ export function SupportPanel() {
                 </div>
               </div>
             ))}
-            {!requests.length ? <div className="px-3 py-8 text-center text-[11.5px] text-ink-400">대기 중인 원격 요청이 없습니다.</div> : null}
+            {!requests.length ? <div className="px-3 py-8 text-center text-[12.5px] text-ink-600">대기 중인 원격 요청이 없습니다.</div> : null}
           </div>
         </Card>
       </div>
@@ -838,16 +838,16 @@ export function SupportPanel() {
             <div key={x.id} className="px-3.5 py-2.5">
               <div className="flex flex-wrap items-center gap-1.5">
                 <Badge tone={x.urgency === '급함' ? 'danger' : 'gray'}>{x.urgency}</Badge>
-                <b className="min-w-0 flex-1 text-[12.5px] text-ink-900">{x.title}</b>
+                <b className="min-w-0 flex-1 text-[13.5px] text-ink-900">{x.title}</b>
                 <Badge tone={x.status === '답변 완료' ? 'brand' : x.status === '처리 중' ? 'blue' : 'warn'}>{x.status}</Badge>
-                <span className="num text-[10px] text-ink-400">{x.createdAt}</span>
+                <span className="num text-[11px] text-ink-600">{x.createdAt}</span>
               </div>
-              <p className="mt-0.5 text-[11.5px] leading-relaxed text-ink-600">{x.body}</p>
+              <p className="mt-0.5 text-[12.5px] leading-relaxed text-ink-800">{x.body}</p>
               {x.replies.length ? (
                 <div className="mt-1.5 space-y-1 rounded-lg border border-hq-100 bg-hq-50/60 p-2">
                   {x.replies.map((r, i) => (
-                    <div key={i} className="text-[11.5px] leading-relaxed text-ink-700">
-                      <b className="text-hq-800">{r.by}</b> <span className="num text-[10px] text-ink-400">{r.at}</span>
+                    <div key={i} className="text-[12.5px] leading-relaxed text-ink-700">
+                      <b className="text-hq-800">{r.by}</b> <span className="num text-[11px] text-ink-600">{r.at}</span>
                       <div className="whitespace-pre-line">{r.text}</div>
                     </div>
                   ))}
@@ -855,7 +855,7 @@ export function SupportPanel() {
               ) : null}
             </div>
           ))}
-          {!tickets.length ? <div className="px-3 py-8 text-center text-[11.5px] text-ink-400">본사에 남긴 문의가 없습니다.</div> : null}
+          {!tickets.length ? <div className="px-3 py-8 text-center text-[12.5px] text-ink-600">본사에 남긴 문의가 없습니다.</div> : null}
         </div>
       </Card>
 

@@ -133,7 +133,7 @@ export function AttendancePage() {
   const print = () =>
     printDoc(
       <PrintPage title={`${ym.y}년 ${ym.m}월 출퇴근 및 근무시간 집계표`} sub={`${state.orgInfo.name} · 5-2 근무일정표 기준`} wide seal={['org']}>
-        <table className="w-full border-collapse text-[9px]">
+        <table className="w-full border-collapse text-[10px]">
           <thead>
             <tr>
               {['직원', '직책', '계획일수', '계획시간', '근무일수', '실근무시간', '야간시간', '초과시간', '지각', '조퇴', '결근', '미기록'].map((h) => (
@@ -179,7 +179,7 @@ export function AttendancePage() {
           <br />· 야간시간은 22:00~06:00에 해당하는 시간, 초과시간은 주 40시간을 넘는 시간의 합입니다.
           <br />· 이 표는 시제품 화면에서 출력한 예시이며 실제 근로계약·급여 정산은 근로기준법과 취업규칙에 따릅니다.
         </div>
-        <div className="mt-5 flex items-end justify-end gap-8 text-[9.5px]">
+        <div className="mt-5 flex items-end justify-end gap-8 text-[10.5px]">
           <span>작성자 {state.staff.find((s) => s.id === state.session?.userId)?.name ?? '—'}</span>
           <span>확인자 {state.orgInfo.director}</span>
         </div>
@@ -212,13 +212,13 @@ export function AttendancePage() {
       </div>
 
       <Card className="mb-3">
-        <div className="flex flex-wrap items-center gap-2 px-4 py-2.5 text-[11.5px]">
-          <span className="text-[12.5px] font-bold text-ink-800">인력배치 판정</span>
+        <div className="flex flex-wrap items-center gap-2 px-4 py-2.5 text-[12.5px]">
+          <span className="text-[13.5px] font-bold text-ink-800">인력배치 판정</span>
           <Badge tone={staffing.tone}>{staffing.summary}</Badge>
-          <span className="text-ink-400">현원 {staffing.headcount}명 · 요양보호사 {staffing.rows[0].assigned}/{staffing.rows[0].required}명</span>
+          <span className="text-ink-600">현원 {staffing.headcount}명 · 요양보호사 {staffing.rows[0].assigned}/{staffing.rows[0].required}명</span>
           {staffing.emptyDays.length ? <span className="font-semibold text-danger-600">미배치 {staffing.emptyDays.length}일</span> : null}
           {staffing.shortDays.length ? <span className="font-semibold text-warn-700">하루 8시간 미만 {staffing.shortDays.length}일</span> : null}
-          <span className="ml-auto text-[11px] text-ink-400">5-2 근무일정표 기준 · 공동생활가정 9인 기준</span>
+          <span className="ml-auto text-[12px] text-ink-600">5-2 근무일정표 기준 · 공동생활가정 9인 기준</span>
         </div>
       </Card>
 
@@ -264,7 +264,7 @@ export function AttendancePage() {
           <div className="flex items-center gap-1">
             <button
               onClick={() => setYm((p) => (p.m === 1 ? { y: p.y - 1, m: 12 } : { y: p.y, m: p.m - 1 }))}
-              className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-500 hover:bg-ink-50"
+              className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-700 hover:bg-ink-50"
             >
               <Icon.chevron className="h-3.5 w-3.5 rotate-180" />
             </button>
@@ -273,16 +273,16 @@ export function AttendancePage() {
             </span>
             <button
               onClick={() => setYm((p) => (p.m === 12 ? { y: p.y + 1, m: 1 } : { y: p.y, m: p.m + 1 }))}
-              className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-500 hover:bg-ink-50"
+              className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-700 hover:bg-ink-50"
             >
               <Icon.chevron className="h-3.5 w-3.5" />
             </button>
           </div>
-          <span className="ml-2 hidden text-[11px] text-ink-400 sm:inline">
+          <span className="ml-2 hidden text-[12px] text-ink-600 sm:inline">
             ○ 주간 09:00–18:00(휴게 1h) · 조리원 07:00–16:00(휴게 1h) · ◉ 24시간 근무 09:00–익일 09:00(휴게 7h · 인정 17h)
           </span>
-          <span className="ml-auto text-[11.5px] text-ink-400">
-            오늘 <b className="text-ink-600">{fmtKoFull(today)}</b>
+          <span className="ml-auto text-[12.5px] text-ink-600">
+            오늘 <b className="text-ink-800">{fmtKoFull(today)}</b>
           </span>
         </div>
       </Card>
@@ -297,9 +297,9 @@ export function AttendancePage() {
             right={<Badge tone={total.missing ? 'warn' : 'brand'}>{total.missing ? `미기록 ${total.missing}` : '기록 완료'}</Badge>}
           />
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[780px] border-collapse text-[12.5px]">
+            <table className="w-full min-w-[780px] border-collapse text-[13.5px]">
               <thead>
-                <tr className="border-b border-ink-200 bg-ink-50/70 text-left text-[11.5px] text-ink-500">
+                <tr className="border-b border-ink-200 bg-ink-50/70 text-left text-[12.5px] text-ink-700">
                   <th className="w-[92px] px-2 py-2 font-semibold">직원</th>
                   <th className="w-[80px] px-2 py-2 font-semibold">계획</th>
                   <th className="w-[86px] px-2 py-2 font-semibold">근무일</th>
@@ -319,23 +319,23 @@ export function AttendancePage() {
                   >
                     <td className="px-2 py-2">
                       <div className="flex items-center gap-1.5">
-                        <span className="text-[12.5px] font-bold text-ink-800">{staff.name}</span>
-                        {staffId === staff.id ? <span className="rounded bg-brand-600 px-1 py-[1px] text-[9px] font-bold text-white">보고 있음</span> : null}
+                        <span className="text-[13.5px] font-bold text-ink-800">{staff.name}</span>
+                        {staffId === staff.id ? <span className="rounded bg-brand-600 px-1 py-[1px] text-[10px] font-bold text-white">보고 있음</span> : null}
                       </div>
-                      <div className="text-[10.5px] text-ink-400">{rolesTextOf(staff)}</div>
+                      <div className="text-[11.5px] text-ink-600">{rolesTextOf(staff)}</div>
                     </td>
-                    <td className="num px-2 py-2 text-ink-600">
+                    <td className="num px-2 py-2 text-ink-800">
                       {stat.planDays}일 · {stat.planHours}h
                     </td>
                     <td className="num px-2 py-2 font-semibold text-ink-800">{stat.workedDays}일</td>
                     <td className="num px-2 py-2 font-bold text-brand-700">{stat.workedHours}h</td>
-                    <td className="num px-2 py-2 text-ink-600">{stat.nightHours}h</td>
-                    <td className={cn('num px-2 py-2', stat.overtime > 0 ? 'font-bold text-warn-700' : 'text-ink-400')}>{stat.overtime}h</td>
-                    <td className="px-2 py-2 text-[11.5px] text-ink-600">
+                    <td className="num px-2 py-2 text-ink-800">{stat.nightHours}h</td>
+                    <td className={cn('num px-2 py-2', stat.overtime > 0 ? 'font-bold text-warn-700' : 'text-ink-600')}>{stat.overtime}h</td>
+                    <td className="px-2 py-2 text-[12.5px] text-ink-800">
                       {stat.late} · {stat.early} · {stat.absent}
                     </td>
                     <td className="px-2 py-2 text-center">
-                      {stat.missing ? <Badge tone="warn">{stat.missing}</Badge> : <span className="text-[11px] text-ink-300">0</span>}
+                      {stat.missing ? <Badge tone="warn">{stat.missing}</Badge> : <span className="text-[12px] text-ink-500">0</span>}
                     </td>
                   </tr>
                 ))}
@@ -353,9 +353,9 @@ export function AttendancePage() {
             right={selStat ? <Badge tone="blue">{selStat.workedHours}h</Badge> : null}
           />
           <div className="max-h-[620px] overflow-auto">
-            <table className="w-full min-w-[460px] border-collapse text-[11.5px]">
+            <table className="w-full min-w-[460px] border-collapse text-[12.5px]">
               <thead className="sticky top-0 bg-ink-50/95 backdrop-blur">
-                <tr className="border-b border-ink-200 text-left text-[10.5px] text-ink-500">
+                <tr className="border-b border-ink-200 text-left text-[11.5px] text-ink-700">
                   <th className="w-[52px] px-1.5 py-1.5 font-semibold">일자</th>
                   <th className="w-[34px] px-1 py-1.5 font-semibold">계획</th>
                   <th className="w-[46px] px-1 py-1.5 font-semibold">출근</th>
@@ -377,15 +377,15 @@ export function AttendancePage() {
                   const planTitle = plan ? `${plan.time} · 휴게 ${plan.breakText} · 인정 ${plan.hours}h` : '휴무'
                   return (
                     <tr key={d} className={cn('border-b border-ink-100', d === today && 'bg-brand-50/40')}>
-                      <td className="num px-1.5 py-1 text-[11px] text-ink-600">
-                        {Number(d.slice(8))}일 <span className="text-[9.5px] text-ink-400">{DOW[dowIdx(d)]}</span>
+                      <td className="num px-1.5 py-1 text-[12px] text-ink-800">
+                        {Number(d.slice(8))}일 <span className="text-[10.5px] text-ink-600">{DOW[dowIdx(d)]}</span>
                         {holidayOf(d) ? (
                           <div className="max-w-[52px] truncate text-[8.5px] font-bold text-danger-600" title={holidayOf(d)}>
                             {holidayOf(d)}
                           </div>
                         ) : null}
                       </td>
-                      <td className="px-1 py-1 text-center text-[12px] text-ink-500" title={planTitle}>
+                      <td className="px-1 py-1 text-center text-[13px] text-ink-700" title={planTitle}>
                         {sym}
                       </td>
                       {editing ? (
@@ -395,7 +395,7 @@ export function AttendancePage() {
                               type="time"
                               value={rec?.in ?? ''}
                               onChange={(v) => patchRow(staffId, d, { in: v })}
-                              className="px-1 py-0.5 text-[11px]"
+                              className="px-1 py-0.5 text-[12px]"
                             />
                           </td>
                           <td className="px-1 py-0.5">
@@ -403,12 +403,12 @@ export function AttendancePage() {
                               type="time"
                               value={rec?.out ?? ''}
                               onChange={(v) => patchRow(staffId, d, { out: v, night: nightHours(rec?.in ?? '', v, plan?.overnight) > 0 })}
-                              className="px-1 py-0.5 text-[11px]"
+                              className="px-1 py-0.5 text-[12px]"
                             />
                           </td>
-                          <td className="num px-1 py-1 text-right text-[11px] text-ink-600">{h ? `${h}h` : '—'}</td>
-                          <td className="num px-1 py-1 text-right text-[11px] text-ink-400">{rec && brk ? `${brk}h` : '—'}</td>
-                          <td className="num px-1 py-1 text-right text-[11px] font-semibold text-ink-800">{rec ? `${net}h` : '—'}</td>
+                          <td className="num px-1 py-1 text-right text-[12px] text-ink-800">{h ? `${h}h` : '—'}</td>
+                          <td className="num px-1 py-1 text-right text-[12px] text-ink-600">{rec && brk ? `${brk}h` : '—'}</td>
+                          <td className="num px-1 py-1 text-right text-[12px] font-semibold text-ink-800">{rec ? `${net}h` : '—'}</td>
                           <td className="px-1 py-0.5">
                             <InlinePick
                               ariaLabel="근태"
@@ -421,11 +421,11 @@ export function AttendancePage() {
                         </>
                       ) : (
                         <>
-                          <td className="num px-1 py-1 text-[11px] text-ink-700">{rec?.in || <span className="text-ink-300">—</span>}</td>
-                          <td className="num px-1 py-1 text-[11px] text-ink-700">{rec?.out || <span className="text-ink-300">—</span>}</td>
-                          <td className="num px-1 py-1 text-right text-[11px] text-ink-600">{h ? `${h}h` : <span className="text-ink-300">—</span>}</td>
-                          <td className="num px-1 py-1 text-right text-[11px] text-ink-400">{rec && brk ? `${brk}h` : <span className="text-ink-300">—</span>}</td>
-                          <td className="num px-1 py-1 text-right text-[11px] font-semibold text-ink-800">{rec ? `${net}h` : <span className="font-normal text-ink-300">—</span>}</td>
+                          <td className="num px-1 py-1 text-[12px] text-ink-700">{rec?.in || <span className="text-ink-500">—</span>}</td>
+                          <td className="num px-1 py-1 text-[12px] text-ink-700">{rec?.out || <span className="text-ink-500">—</span>}</td>
+                          <td className="num px-1 py-1 text-right text-[12px] text-ink-800">{h ? `${h}h` : <span className="text-ink-500">—</span>}</td>
+                          <td className="num px-1 py-1 text-right text-[12px] text-ink-600">{rec && brk ? `${brk}h` : <span className="text-ink-500">—</span>}</td>
+                          <td className="num px-1 py-1 text-right text-[12px] font-semibold text-ink-800">{rec ? `${net}h` : <span className="font-normal text-ink-500">—</span>}</td>
                           <td className="px-1 py-1">
                             {rec ? (
                               <Badge tone={rec.state === '정상' ? 'brand' : rec.state === '휴무' ? 'gray' : rec.state === '결근' ? 'danger' : 'warn'}>
@@ -436,7 +436,7 @@ export function AttendancePage() {
                             ) : restDayName(d) ? (
                               <Badge tone="gray">{restDayName(d) === '일요일' ? '휴일' : '공휴일'}</Badge>
                             ) : (
-                              <span className="text-[10.5px] text-ink-300">휴무</span>
+                              <span className="text-[11.5px] text-ink-500">휴무</span>
                             )}
                           </td>
                         </>
@@ -447,7 +447,7 @@ export function AttendancePage() {
               </tbody>
             </table>
           </div>
-          <div className="border-t border-ink-100 px-3 py-2 text-[11px] leading-relaxed text-ink-400">
+          <div className="border-t border-ink-100 px-3 py-2 text-[12px] leading-relaxed text-ink-600">
             계획 기호는 5-2 근무일정표에서 가져옵니다. 수정 모드에서 [계획대로 채우기]를 누르면 빈 날이 계획 시각으로 채워집니다.
             <br />
             인정 = 체류 − 휴게. {sel?.name ?? ''} 기준 {rolesTextOf(sel)?.includes('조리원') ? '○ 07:00~16:00(휴게 1h)' : '○ 09:00~18:00(휴게 1h)'}

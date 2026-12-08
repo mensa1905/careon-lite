@@ -104,14 +104,14 @@ export function Pager({
   }
   return (
     <div className="flex flex-wrap items-center gap-1.5 border-t border-ink-100 px-3 py-2">
-      <span className="num text-[11px] text-ink-500">
+      <span className="num text-[12px] text-ink-700">
         전체 <b className="text-ink-800">{total.toLocaleString('ko-KR')}</b>건 중 {from.toLocaleString('ko-KR')}–{to.toLocaleString('ko-KR')}
       </span>
       <div className="ml-auto flex items-center gap-0.5">
         <button
           onClick={() => onPage(1)}
           disabled={page <= 1}
-          className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 bg-white text-ink-500 disabled:opacity-30"
+          className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 bg-white text-ink-700 disabled:opacity-30"
           title="처음"
         >
           <Icon.chevron className="h-3.5 w-3.5 rotate-180" />
@@ -120,14 +120,14 @@ export function Pager({
         <button
           onClick={() => onPage(page - 1)}
           disabled={page <= 1}
-          className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 bg-white text-ink-500 disabled:opacity-30"
+          className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 bg-white text-ink-700 disabled:opacity-30"
           title="이전"
         >
           <Icon.chevron className="h-3.5 w-3.5 rotate-180" />
         </button>
         {nums.map((n, i) =>
           n === '…' ? (
-            <span key={`e${i}`} className="px-1 text-[11px] text-ink-400">
+            <span key={`e${i}`} className="px-1 text-[12px] text-ink-600">
               …
             </span>
           ) : (
@@ -135,8 +135,8 @@ export function Pager({
               key={n}
               onClick={() => onPage(n)}
               className={cn(
-                'num h-7 min-w-7 rounded-lg border px-1.5 text-[11px] font-bold',
-                n === page ? 'border-hq-500 bg-hq-600 text-white' : 'border-ink-200 bg-white text-ink-600 hover:bg-ink-50',
+                'num h-7 min-w-7 rounded-lg border px-1.5 text-[12px] font-bold',
+                n === page ? 'border-hq-500 bg-hq-600 text-white' : 'border-ink-200 bg-white text-ink-800 hover:bg-ink-50',
               )}
             >
               {n}
@@ -146,7 +146,7 @@ export function Pager({
         <button
           onClick={() => onPage(page + 1)}
           disabled={page >= pageCount}
-          className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 bg-white text-ink-500 disabled:opacity-30"
+          className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 bg-white text-ink-700 disabled:opacity-30"
           title="다음"
         >
           <Icon.chevron className="h-3.5 w-3.5" />
@@ -154,7 +154,7 @@ export function Pager({
         <button
           onClick={() => onPage(pageCount)}
           disabled={page >= pageCount}
-          className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 bg-white text-ink-500 disabled:opacity-30"
+          className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 bg-white text-ink-700 disabled:opacity-30"
           title="끝"
         >
           <Icon.chevron className="h-3.5 w-3.5" />
@@ -241,15 +241,15 @@ export function HqMembers(props: Props) {
     >
       <span className="inline-flex items-center gap-0.5">
         {label}
-        <span className={cn('text-[9px]', sort.key === key ? 'text-hq-600' : 'text-ink-300')}>{sort.key === key ? (sort.dir === 1 ? '▲' : '▼') : '↕'}</span>
+        <span className={cn('text-[10px]', sort.key === key ? 'text-hq-600' : 'text-ink-500')}>{sort.key === key ? (sort.dir === 1 ? '▲' : '▼') : '↕'}</span>
       </span>
     </th>
   )
 
   const chip = (on: boolean, extra?: string) =>
     cn(
-      'rounded-lg border px-2 py-1 text-[11px] font-semibold',
-      on ? 'border-hq-500 bg-hq-50 text-hq-800' : 'border-ink-200 bg-white text-ink-500',
+      'rounded-lg border px-2 py-1 text-[12px] font-semibold',
+      on ? 'border-hq-500 bg-hq-50 text-hq-800' : 'border-ink-200 bg-white text-ink-700',
       extra,
     )
 
@@ -263,15 +263,15 @@ export function HqMembers(props: Props) {
         )}
       >
         <div className="flex w-full min-w-0 items-start gap-2 sm:w-auto sm:flex-1">
-          <span className={cn('mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-lg', benchmarkOn ? 'bg-accent-500 text-white' : 'bg-ink-100 text-ink-500')}>
+          <span className={cn('mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-lg', benchmarkOn ? 'bg-accent-500 text-white' : 'bg-ink-100 text-ink-700')}>
             <Icon.grid className="h-4 w-4" />
           </span>
           <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-1.5 text-[12.5px] font-extrabold text-ink-900">
+            <div className="flex flex-wrap items-center gap-1.5 text-[13.5px] font-extrabold text-ink-900">
               1,000개 회원사 규모 시뮬레이션
               {benchmarkOn ? <Badge tone="blue">켜짐 · 가상 1,000곳</Badge> : <Badge tone="gray">꺼짐</Badge>}
             </div>
-            <div className="text-[10.5px] leading-relaxed text-ink-500">
+            <div className="text-[11.5px] leading-relaxed text-ink-700">
               켜면 가상 회원사 1,000곳이 목록·정산·대시보드에 합쳐집니다. 실제 회원사 자료와는 섞이지 않고, 저장본도 커지지 않습니다.
             </div>
           </div>
@@ -301,27 +301,27 @@ export function HqMembers(props: Props) {
 
       <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
         <div className="rounded-xl border border-ink-200/70 bg-white px-3.5 py-2.5">
-          <div className="text-[11.5px] font-semibold text-ink-400">전체 회원사</div>
+          <div className="text-[12.5px] font-semibold text-ink-600">전체 회원사</div>
           <div className="num mt-0.5 text-[17px] font-bold leading-tight text-ink-900">
-            {members.length.toLocaleString('ko-KR')}<span className="ml-0.5 text-[11px] font-semibold text-ink-400">곳</span>
+            {members.length.toLocaleString('ko-KR')}<span className="ml-0.5 text-[12px] font-semibold text-ink-600">곳</span>
           </div>
         </div>
         <div className="rounded-xl border border-ink-200/70 bg-white px-3.5 py-2.5">
-          <div className="text-[11.5px] font-semibold text-ink-400">활성</div>
+          <div className="text-[12.5px] font-semibold text-ink-600">활성</div>
           <div className="num mt-0.5 text-[17px] font-bold leading-tight text-brand-700">
-            {members.filter((m) => m.status === '활성').length.toLocaleString('ko-KR')}<span className="ml-0.5 text-[11px] font-semibold text-ink-400">곳</span>
+            {members.filter((m) => m.status === '활성').length.toLocaleString('ko-KR')}<span className="ml-0.5 text-[12px] font-semibold text-ink-600">곳</span>
           </div>
         </div>
         <div className="rounded-xl border border-ink-200/70 bg-white px-3.5 py-2.5">
-          <div className="text-[11.5px] font-semibold text-ink-400">승인 대기</div>
+          <div className="text-[12.5px] font-semibold text-ink-600">승인 대기</div>
           <div className="num mt-0.5 text-[17px] font-bold leading-tight text-warn-700">
-            {members.filter((m) => m.status === '승인대기').length.toLocaleString('ko-KR')}<span className="ml-0.5 text-[11px] font-semibold text-ink-400">곳</span>
+            {members.filter((m) => m.status === '승인대기').length.toLocaleString('ko-KR')}<span className="ml-0.5 text-[12px] font-semibold text-ink-600">곳</span>
           </div>
         </div>
         <div className="rounded-xl border border-ink-200/70 bg-white px-3.5 py-2.5">
-          <div className="text-[11.5px] font-semibold text-ink-400">이용 정지</div>
+          <div className="text-[12.5px] font-semibold text-ink-600">이용 정지</div>
           <div className="num mt-0.5 text-[17px] font-bold leading-tight text-danger-600">
-            {members.filter((m) => m.status === '이용정지').length.toLocaleString('ko-KR')}<span className="ml-0.5 text-[11px] font-semibold text-ink-400">곳</span>
+            {members.filter((m) => m.status === '이용정지').length.toLocaleString('ko-KR')}<span className="ml-0.5 text-[12px] font-semibold text-ink-600">곳</span>
           </div>
         </div>
       </div>
@@ -331,21 +331,21 @@ export function HqMembers(props: Props) {
         <div className="space-y-1.5 border-b border-ink-100 px-3 py-2.5">
           <div className="flex flex-wrap items-center gap-1.5">
             <div className="relative min-w-[180px] flex-1 sm:max-w-[340px]">
-              <Icon.search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink-400" />
+              <Icon.search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink-600" />
               <input
                 value={q}
                 onChange={(e) => { setQ(e.target.value); setPage(1) }}
                 placeholder="기관명 · 기관기호 · 대표자 · 연락처"
                 aria-label="회원사 검색"
-                className="w-full rounded-lg border border-ink-200 bg-white py-1.5 pl-8 pr-7 text-[12px] focus:border-hq-400 focus:outline-none"
+                className="w-full rounded-lg border border-ink-200 bg-white py-1.5 pl-8 pr-7 text-[13px] focus:border-hq-400 focus:outline-none"
               />
               {q ? (
-                <button onClick={() => setQ('')} className="absolute right-1.5 top-1/2 grid h-5 w-5 -translate-y-1/2 place-items-center rounded text-ink-400 hover:bg-ink-100" aria-label="검색 지우기">
+                <button onClick={() => setQ('')} className="absolute right-1.5 top-1/2 grid h-5 w-5 -translate-y-1/2 place-items-center rounded text-ink-600 hover:bg-ink-100" aria-label="검색 지우기">
                   <Icon.close className="h-3 w-3" />
                 </button>
               ) : null}
             </div>
-            <span className="num text-[11px] text-ink-500">
+            <span className="num text-[12px] text-ink-700">
               <b className="text-ink-800">{filtered.length.toLocaleString('ko-KR')}</b> / {members.length.toLocaleString('ko-KR')}곳
             </span>
             {q || status !== '전체' || type !== '전체' || plan !== '전체' || alert !== '전체' ? (
@@ -358,7 +358,7 @@ export function HqMembers(props: Props) {
                   setAlert('전체')
                   setPage(1)
                 }}
-                className="ml-auto flex items-center gap-0.5 rounded-lg border border-ink-200 px-2 py-1 text-[10.5px] font-semibold text-ink-500 hover:bg-ink-50"
+                className="ml-auto flex items-center gap-0.5 rounded-lg border border-ink-200 px-2 py-1 text-[11.5px] font-semibold text-ink-700 hover:bg-ink-50"
               >
                 <Icon.reset className="h-3 w-3" /> 필터 초기화
               </button>
@@ -368,38 +368,38 @@ export function HqMembers(props: Props) {
             {(['전체', ...STATUSES] as const).map((s) => (
               <button key={s} onClick={() => { setStatus(s); setPage(1) }} className={chip(status === s)}>
                 {s}
-                <span className="num ml-1 text-[10px] text-ink-400">
+                <span className="num ml-1 text-[11px] text-ink-600">
                   {s === '전체' ? members.length.toLocaleString('ko-KR') : members.filter((m) => m.status === s).length.toLocaleString('ko-KR')}
                 </span>
               </button>
             ))}
             <span className="mx-1 hidden h-4 w-px bg-ink-200 sm:block" />
             {[{ value: '전체' as const, label: '유형 전체' }, ...FACILITY_TYPES.map((t) => ({ value: t.value, label: t.short }))].map((t) => (
-              <button key={t.value} onClick={() => { setType(t.value); setPage(1) }} className={chip(type === t.value, 'text-[10.5px]')}>
+              <button key={t.value} onClick={() => { setType(t.value); setPage(1) }} className={chip(type === t.value, 'text-[11.5px]')}>
                 {t.label}
               </button>
             ))}
           </div>
           <div className="flex flex-wrap items-center gap-1">
             {(['전체', ...PLANS] as const).map((p) => (
-              <button key={p} onClick={() => { setPlan(p); setPage(1) }} className={chip(plan === p, 'text-[10.5px]')}>
+              <button key={p} onClick={() => { setPlan(p); setPage(1) }} className={chip(plan === p, 'text-[11.5px]')}>
                 {p === '전체' ? '요금제 전체' : p}
-                <span className="num ml-1 text-[10px] text-ink-400">
+                <span className="num ml-1 text-[11px] text-ink-600">
                   {p === '전체' ? '' : members.filter((m) => m.plan === p).length.toLocaleString('ko-KR')}
                 </span>
               </button>
             ))}
             <span className="mx-1 hidden h-4 w-px bg-ink-200 sm:block" />
             {ALERTS.map((a) => (
-              <button key={a.key} onClick={() => { setAlert(a.key); setPage(1) }} className={chip(alert === a.key, cn('text-[10.5px]', a.key !== '전체' && alert === a.key && 'border-danger-300 bg-danger-50 text-danger-700'))}>
+              <button key={a.key} onClick={() => { setAlert(a.key); setPage(1) }} className={chip(alert === a.key, cn('text-[11.5px]', a.key !== '전체' && alert === a.key && 'border-danger-300 bg-danger-50 text-danger-700'))}>
                 {a.key !== '전체' ? '⚠ ' : ''}
                 {a.label}
               </button>
             ))}
             <div className="ml-auto flex items-center gap-1">
-              <span className="text-[10.5px] text-ink-400">페이지당</span>
+              <span className="text-[11.5px] text-ink-600">페이지당</span>
               {[20, 50, 100].map((n) => (
-                <button key={n} onClick={() => { setPageSize(n); setPage(1) }} className={chip(pageSize === n, 'num text-[10.5px]')}>
+                <button key={n} onClick={() => { setPageSize(n); setPage(1) }} className={chip(pageSize === n, 'num text-[11.5px]')}>
                   {n}
                 </button>
               ))}
@@ -420,15 +420,15 @@ export function HqMembers(props: Props) {
                   className="h-3.5 w-3.5 accent-hq-600"
                 />
                 <b className="text-[13px] text-ink-900">{m.name}</b>
-                <span className="num rounded bg-ink-100 px-1 py-[1px] text-[9.5px] font-bold text-ink-500">{memberNoText(m.memberNo)}</span>
+                <span className="num rounded bg-ink-100 px-1 py-[1px] text-[10.5px] font-bold text-ink-700">{memberNoText(m.memberNo)}</span>
                 {m.primary ? <Badge tone="brand">{memberOrdinal(m.memberNo)}</Badge> : null}
                 <Badge tone={MEMBER_STATUS_TONE[m.status]}>{m.status}</Badge>
                 <Badge tone={PLAN_TONE[m.plan]}>{m.plan}</Badge>
               </div>
-              <div className="mt-0.5 text-[10.5px] text-ink-500">
+              <div className="mt-0.5 text-[11.5px] text-ink-700">
                 {facilityText(m.facilityTypes)} · 입소 {m.residents} / 직원 {m.staffCount} · 평가 {m.evalPct}% · 저장 {storagePct(m)}%
               </div>
-              <div className="text-[10px] text-ink-400">최근 접속 {m.lastAccess} · {m.phone}</div>
+              <div className="text-[11px] text-ink-600">최근 접속 {m.lastAccess} · {m.phone}</div>
               <div className="mt-1 flex flex-wrap gap-1">
                 <Btn size="xs" onClick={() => props.onDetail(m)}>상세</Btn>
                 <Btn
@@ -446,7 +446,7 @@ export function HqMembers(props: Props) {
               </div>
             </div>
           ))}
-          {!slice.length ? <div className="px-3 py-10 text-center text-[12px] text-ink-400">조건에 맞는 회원사가 없습니다.</div> : null}
+          {!slice.length ? <div className="px-3 py-10 text-center text-[13px] text-ink-600">조건에 맞는 회원사가 없습니다.</div> : null}
         </div>
 
         {/* 데스크톱 표 */}
@@ -478,47 +478,47 @@ export function HqMembers(props: Props) {
                     </td>
                     <td>
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="num rounded bg-ink-100 px-1 py-[1px] text-[9.5px] font-bold text-ink-500">{memberNoText(m.memberNo)}</span>
-                        <button onClick={() => props.onDetail(m)} className="text-[12.5px] font-bold text-ink-900 hover:text-hq-700">
+                        <span className="num rounded bg-ink-100 px-1 py-[1px] text-[10.5px] font-bold text-ink-700">{memberNoText(m.memberNo)}</span>
+                        <button onClick={() => props.onDetail(m)} className="text-[13.5px] font-bold text-ink-900 hover:text-hq-700">
                           {m.name}
                         </button>
                         {m.primary ? <Badge tone="brand">{memberOrdinal(m.memberNo)}</Badge> : null}
-                        {m.id.startsWith('bench-') ? <span className="rounded bg-accent-50 px-1 py-[1px] text-[9px] font-bold text-accent-700">가상</span> : null}
+                        {m.id.startsWith('bench-') ? <span className="rounded bg-accent-50 px-1 py-[1px] text-[10px] font-bold text-accent-700">가상</span> : null}
                       </div>
-                      <div className="text-[10.5px] text-ink-400">{m.ceo} · {m.contact} · {m.phone}</div>
-                      <div className="num text-[9.5px] text-ink-400">{(m.orgs ?? []).map((o) => orgCodeText(o.code)).join(' · ') || '기관기호 미등록'}</div>
+                      <div className="text-[11.5px] text-ink-600">{m.ceo} · {m.contact} · {m.phone}</div>
+                      <div className="num text-[10.5px] text-ink-600">{(m.orgs ?? []).map((o) => orgCodeText(o.code)).join(' · ') || '기관기호 미등록'}</div>
                     </td>
-                    <td className="text-[11px] leading-snug text-ink-600">
+                    <td className="text-[12px] leading-snug text-ink-800">
                       {facilityText(m.facilityTypes)}
-                      <div className="text-[9.5px] text-ink-400">사업체 {m.orgs?.length ?? 1}개</div>
+                      <div className="text-[10.5px] text-ink-600">사업체 {m.orgs?.length ?? 1}개</div>
                     </td>
                     <td>
                       <div className="flex flex-wrap gap-1">
                         <Badge tone={PLAN_TONE[m.plan]}>{m.plan}</Badge>
                         <Badge tone={MEMBER_STATUS_TONE[m.status]}>{m.status}</Badge>
                       </div>
-                      {m.trialEndsAt ? <div className="mt-0.5 text-[9.5px] text-ink-400">체험 ~{m.trialEndsAt.slice(5)}</div> : null}
+                      {m.trialEndsAt ? <div className="mt-0.5 text-[10.5px] text-ink-600">체험 ~{m.trialEndsAt.slice(5)}</div> : null}
                     </td>
-                    <td className="num text-right text-[11.5px] text-ink-600">{m.residents} / {m.staffCount}</td>
+                    <td className="num text-right text-[12.5px] text-ink-800">{m.residents} / {m.staffCount}</td>
                     <td>
                       <div className="flex items-center gap-1.5">
                         <div className="h-1.5 w-9 overflow-hidden rounded-full bg-ink-100">
                           <div className={cn('h-full rounded-full', m.evalPct >= 80 ? 'bg-brand-500' : m.evalPct >= 50 ? 'bg-warn-400' : 'bg-danger-400')} style={{ width: `${Math.min(100, m.evalPct)}%` }} />
                         </div>
-                        <span className="num text-[10.5px] font-bold text-ink-600">{m.evalPct}%</span>
+                        <span className="num text-[11.5px] font-bold text-ink-800">{m.evalPct}%</span>
                       </div>
                     </td>
                     <td>
                       <div className="flex items-center gap-1">
-                        <span className={cn('num text-[10.5px] font-bold', pct >= 90 ? 'text-danger-600' : pct >= 70 ? 'text-warn-700' : 'text-ink-600')}>{pct}%</span>
+                        <span className={cn('num text-[11.5px] font-bold', pct >= 90 ? 'text-danger-600' : pct >= 70 ? 'text-warn-700' : 'text-ink-800')}>{pct}%</span>
                       </div>
                       <div className="mt-0.5 h-1 w-11 overflow-hidden rounded-full bg-ink-100">
                         <div className={cn('h-full rounded-full', pct >= 90 ? 'bg-danger-400' : pct >= 70 ? 'bg-warn-400' : 'bg-brand-500')} style={{ width: `${Math.min(100, pct)}%` }} />
                       </div>
                     </td>
-                    <td className="num text-[10.5px] text-ink-500">{m.lastAccess}</td>
+                    <td className="num text-[11.5px] text-ink-700">{m.lastAccess}</td>
                     <td className="text-center">
-                      {ticketsOf(m.id) ? <Badge tone="warn">{ticketsOf(m.id)}</Badge> : <span className="text-[11px] text-ink-300">—</span>}
+                      {ticketsOf(m.id) ? <Badge tone="warn">{ticketsOf(m.id)}</Badge> : <span className="text-[12px] text-ink-500">—</span>}
                     </td>
                     <td>
                       <div className="flex flex-wrap gap-1">
@@ -542,7 +542,7 @@ export function HqMembers(props: Props) {
               })}
               {!slice.length ? (
                 <tr>
-                  <td colSpan={10} className="px-3 py-10 text-center text-[12px] text-ink-400">조건에 맞는 회원사가 없습니다.</td>
+                  <td colSpan={10} className="px-3 py-10 text-center text-[13px] text-ink-600">조건에 맞는 회원사가 없습니다.</td>
                 </tr>
               ) : null}
             </tbody>
@@ -562,12 +562,12 @@ export function HqMembers(props: Props) {
       {/* 일괄 조치 바 */}
       {sel.size ? (
         <div className="sticky bottom-2 z-20 flex flex-wrap items-center gap-1.5 rounded-xl border border-hq-300 bg-hq-800 px-3 py-2 text-white shadow-lift">
-          <b className="num text-[12.5px]">선택 {sel.size.toLocaleString('ko-KR')}곳</b>
-          <button onClick={() => setSel(new Set(filtered.map((m) => m.id)))} className="rounded-lg border border-white/25 px-2 py-1 text-[10.5px] font-semibold text-hq-100 hover:bg-white/10">
+          <b className="num text-[13.5px]">선택 {sel.size.toLocaleString('ko-KR')}곳</b>
+          <button onClick={() => setSel(new Set(filtered.map((m) => m.id)))} className="rounded-lg border border-white/25 px-2 py-1 text-[11.5px] font-semibold text-hq-100 hover:bg-white/10">
             조건에 맞는 {filtered.length.toLocaleString('ko-KR')}곳 모두 선택
           </button>
           <span className="mx-1 h-4 w-px bg-white/20" />
-          <span className="text-[10.5px] text-hq-200">일괄 상태</span>
+          <span className="text-[11.5px] text-hq-200">일괄 상태</span>
           <div className="rounded-lg bg-white p-0.5">
             <Pick
               value={bulkStatus}
@@ -585,7 +585,7 @@ export function HqMembers(props: Props) {
           <Btn size="xs" variant="soft" onClick={() => props.onBulkBilling(selList)}>
             <Icon.doc className="h-3 w-3" /> 정산 대상 지정
           </Btn>
-          <button onClick={() => setSel(new Set())} className="ml-auto flex items-center gap-0.5 rounded-lg px-2 py-1 text-[10.5px] font-semibold text-hq-200 hover:bg-white/10">
+          <button onClick={() => setSel(new Set())} className="ml-auto flex items-center gap-0.5 rounded-lg px-2 py-1 text-[11.5px] font-semibold text-hq-200 hover:bg-white/10">
             <Icon.close className="h-3 w-3" /> 선택 해제
           </button>
         </div>

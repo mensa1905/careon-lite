@@ -367,11 +367,11 @@ export function ProgramOpsPage({ screen = 'm-5-7' }: { screen?: string }) {
 
       {/* 탭은 위의 [프로그램 일정 | 계획 | 그룹 | 강사·교류 | 리포트] 하나로 통일 — 여기서는 지금 탭 이름만 알린다 */}
       <div className="mb-3 flex flex-wrap items-center gap-2 rounded-xl border border-ink-100 bg-white px-3 py-2">
-        <span className="rounded-md bg-ink-100 px-1.5 py-[2px] text-[11px] font-extrabold text-ink-700">
+        <span className="rounded-md bg-ink-100 px-1.5 py-[2px] text-[12px] font-extrabold text-ink-700">
           {TABS.find((t) => t.key === tab)?.label}
         </span>
-        <span className="text-[11px] text-ink-400">{TABS.find((t) => t.key === tab)?.hint}</span>
-        <span className="ml-auto hidden items-center gap-1.5 text-[11px] text-ink-400 md:flex">
+        <span className="text-[12px] text-ink-600">{TABS.find((t) => t.key === tab)?.hint}</span>
+        <span className="ml-auto hidden items-center gap-1.5 text-[12px] text-ink-600 md:flex">
           <Icon.check className="h-3.5 w-3.5 text-brand-500" /> 이번 달 제공 <b className="num text-ink-700">{doneSessions.length}</b>회 · 참여 연인원 {participantsTotal}명
           {missed.length ? <span className="num rounded bg-warn-100 px-1.5 py-[1px] font-extrabold text-warn-800">미기록 {missed.length}</span> : null}
         </span>
@@ -388,11 +388,11 @@ export function ProgramOpsPage({ screen = 'm-5-7' }: { screen?: string }) {
 
           <Card>
             <div className="flex flex-wrap items-center gap-2 border-b border-ink-100 px-4 py-2.5">
-              <button onClick={() => setMonth(shiftMonth(month, -1))} className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-500 hover:bg-ink-50">
+              <button onClick={() => setMonth(shiftMonth(month, -1))} className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-700 hover:bg-ink-50">
                 <Icon.chevron className="h-3.5 w-3.5 rotate-180" />
               </button>
               <span className="num px-1 text-[13px] font-bold text-ink-900">{monthText(month)}</span>
-              <button onClick={() => setMonth(shiftMonth(month, 1))} className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-500 hover:bg-ink-50">
+              <button onClick={() => setMonth(shiftMonth(month, 1))} className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-700 hover:bg-ink-50">
                 <Icon.chevron className="h-3.5 w-3.5" />
               </button>
               <Badge tone={missed.length ? 'warn' : 'brand'}>{missed.length ? `미기록 ${missed.length}회` : '모두 기록됨'}</Badge>
@@ -408,19 +408,19 @@ export function ProgramOpsPage({ screen = 'm-5-7' }: { screen?: string }) {
             <div className="grid gap-3 p-3 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
               <div className="min-w-0">
                 <div className="mb-1.5 flex items-center gap-1.5">
-                  <b className="text-[12.5px] text-ink-800">수급자별 참여 (5-7)</b>
-                  <span className="text-[10.5px] text-ink-400">5-1 일지의 참여자 기준</span>
+                  <b className="text-[13.5px] text-ink-800">수급자별 참여 (5-7)</b>
+                  <span className="text-[11.5px] text-ink-600">5-1 일지의 참여자 기준</span>
                 </div>
                 <div className="divide-y divide-ink-100 rounded-lg border border-ink-100 sm:hidden">
                   {participation.map((p) => (
                     <div key={p.rid} className="flex items-center gap-2 px-2.5 py-2">
-                      <b className="w-[46px] shrink-0 text-[12px] text-ink-900">{p.name}</b>
-                      <span className="shrink-0 rounded bg-ink-50 px-1.5 py-[1px] text-[10px] font-semibold text-ink-500">{p.group}</span>
+                      <b className="w-[46px] shrink-0 text-[13px] text-ink-900">{p.name}</b>
+                      <span className="shrink-0 rounded bg-ink-50 px-1.5 py-[1px] text-[11px] font-semibold text-ink-700">{p.group}</span>
                       <div className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-ink-100">
                         <div className={cn('h-full rounded-full', p.rate >= 80 ? 'bg-brand-500' : p.rate >= 50 ? 'bg-warn-400' : 'bg-danger-400')} style={{ width: `${p.rate}%` }} />
                       </div>
-                      <span className="num w-[62px] shrink-0 text-right text-[10.5px] text-ink-500">{p.joined}/{p.total}</span>
-                      <span className="num w-[38px] shrink-0 text-right text-[11px] font-bold text-ink-700">{p.rate}%</span>
+                      <span className="num w-[62px] shrink-0 text-right text-[11.5px] text-ink-700">{p.joined}/{p.total}</span>
+                      <span className="num w-[38px] shrink-0 text-right text-[12px] font-bold text-ink-700">{p.rate}%</span>
                     </div>
                   ))}
                 </div>
@@ -439,12 +439,12 @@ export function ProgramOpsPage({ screen = 'm-5-7' }: { screen?: string }) {
                       {participation.map((p) => (
                         <tr key={p.rid}>
                           <td>
-                            <button onClick={() => { setRid(p.rid); setTab('report') }} className="text-[12px] font-semibold text-ink-800 hover:text-brand-700">
+                            <button onClick={() => { setRid(p.rid); setTab('report') }} className="text-[13px] font-semibold text-ink-800 hover:text-brand-700">
                               {p.name}
                             </button>
                           </td>
-                          <td className="text-[11px] text-ink-500">{p.group}</td>
-                          <td className="num text-right text-[11.5px] text-ink-600">
+                          <td className="text-[12px] text-ink-700">{p.group}</td>
+                          <td className="num text-right text-[12.5px] text-ink-800">
                             {p.joined}/{p.total}
                           </td>
                           <td>
@@ -452,10 +452,10 @@ export function ProgramOpsPage({ screen = 'm-5-7' }: { screen?: string }) {
                               <div className="h-1.5 w-full overflow-hidden rounded-full bg-ink-100">
                                 <div className={cn('h-full rounded-full', p.rate >= 80 ? 'bg-brand-500' : p.rate >= 50 ? 'bg-warn-400' : 'bg-danger-400')} style={{ width: `${p.rate}%` }} />
                               </div>
-                              <span className="num w-7 text-right text-[10.5px] font-bold text-ink-600">{p.rate}%</span>
+                              <span className="num w-7 text-right text-[11.5px] font-bold text-ink-800">{p.rate}%</span>
                             </div>
                           </td>
-                          <td className="num text-[10.5px] text-ink-500">{p.last?.slice(5) ?? '—'}</td>
+                          <td className="num text-[11.5px] text-ink-700">{p.last?.slice(5) ?? '—'}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -465,14 +465,14 @@ export function ProgramOpsPage({ screen = 'm-5-7' }: { screen?: string }) {
 
               <div className="min-w-0">
                 <div className="mb-1.5 flex items-center gap-1.5">
-                  <b className="text-[12.5px] text-ink-800">{nameOf(rid)} 주간 일정 (5-10)</b>
+                  <b className="text-[13.5px] text-ink-800">{nameOf(rid)} 주간 일정 (5-10)</b>
                   <Badge tone="gray">{myGroup}</Badge>
                   <div className="ml-auto flex items-center gap-1">
-                    <button onClick={() => setWeekStart(addDays(weekStart, -7))} className="grid h-6 w-6 place-items-center rounded border border-ink-200 text-ink-500">
+                    <button onClick={() => setWeekStart(addDays(weekStart, -7))} className="grid h-6 w-6 place-items-center rounded border border-ink-200 text-ink-700">
                       <Icon.chevron className="h-3 w-3 rotate-180" />
                     </button>
-                    <span className="num text-[10.5px] text-ink-500">{week[0].slice(5)}~{week[6].slice(5)}</span>
-                    <button onClick={() => setWeekStart(addDays(weekStart, 7))} className="grid h-6 w-6 place-items-center rounded border border-ink-200 text-ink-500">
+                    <span className="num text-[11.5px] text-ink-700">{week[0].slice(5)}~{week[6].slice(5)}</span>
+                    <button onClick={() => setWeekStart(addDays(weekStart, 7))} className="grid h-6 w-6 place-items-center rounded border border-ink-200 text-ink-700">
                       <Icon.chevron className="h-3 w-3" />
                     </button>
                   </div>
@@ -483,8 +483,8 @@ export function ProgramOpsPage({ screen = 'm-5-7' }: { screen?: string }) {
                       key={r.id}
                       onClick={() => setRid(r.id)}
                       className={cn(
-                        'rounded-lg border px-2 py-1 text-[11px] font-semibold',
-                        r.id === rid ? 'border-brand-400 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-500 hover:text-ink-800',
+                        'rounded-lg border px-2 py-1 text-[12px] font-semibold',
+                        r.id === rid ? 'border-brand-400 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-700 hover:text-ink-800',
                       )}
                     >
                       {r.name}
@@ -494,13 +494,13 @@ export function ProgramOpsPage({ screen = 'm-5-7' }: { screen?: string }) {
                 <div className="divide-y divide-ink-100 rounded-lg border border-ink-100 sm:hidden">
                   {myWeek.map((s) => (
                     <div key={s.id + s.date} className="flex items-center gap-2 px-2.5 py-2">
-                      <span className="w-[32px] shrink-0 text-[11px] font-bold text-ink-600">{DOW[dowIdx(s.date)]}</span>
-                      <span className="num w-[42px] shrink-0 text-[11px] text-ink-500">{s.time}</span>
-                      <span className="min-w-0 flex-1 truncate text-[11.5px] font-semibold text-ink-800">{programOf(s.programId)?.name}</span>
-                      <span className="shrink-0 text-[10.5px] text-ink-400">{s.place}</span>
+                      <span className="w-[32px] shrink-0 text-[12px] font-bold text-ink-800">{DOW[dowIdx(s.date)]}</span>
+                      <span className="num w-[42px] shrink-0 text-[12px] text-ink-700">{s.time}</span>
+                      <span className="min-w-0 flex-1 truncate text-[12.5px] font-semibold text-ink-800">{programOf(s.programId)?.name}</span>
+                      <span className="shrink-0 text-[11.5px] text-ink-600">{s.place}</span>
                     </div>
                   ))}
-                  {!myWeek.length ? <div className="px-3 py-6 text-center text-[11.5px] text-ink-400">이 주에는 이 그룹의 일정이 없습니다.</div> : null}
+                  {!myWeek.length ? <div className="px-3 py-6 text-center text-[12.5px] text-ink-600">이 주에는 이 그룹의 일정이 없습니다.</div> : null}
                 </div>
                 <div className="hidden max-h-[240px] overflow-auto rounded-lg border border-ink-100 sm:block">
                   <table className="grid-table min-w-[440px]">
@@ -516,16 +516,16 @@ export function ProgramOpsPage({ screen = 'm-5-7' }: { screen?: string }) {
                     <tbody>
                       {myWeek.map((s) => (
                         <tr key={s.id + s.date}>
-                          <td className="text-[11px] font-bold text-ink-600">{DOW[dowIdx(s.date)]}</td>
-                          <td className="num text-[11px] text-ink-500">{s.time}</td>
-                          <td className="text-[11.5px] font-semibold text-ink-800">{programOf(s.programId)?.name ?? '—'}</td>
-                          <td className="text-[11px] text-ink-500">{s.place}</td>
-                          <td className="text-[11px] text-ink-500">{s.lead}</td>
+                          <td className="text-[12px] font-bold text-ink-800">{DOW[dowIdx(s.date)]}</td>
+                          <td className="num text-[12px] text-ink-700">{s.time}</td>
+                          <td className="text-[12.5px] font-semibold text-ink-800">{programOf(s.programId)?.name ?? '—'}</td>
+                          <td className="text-[12px] text-ink-700">{s.place}</td>
+                          <td className="text-[12px] text-ink-700">{s.lead}</td>
                         </tr>
                       ))}
                       {!myWeek.length ? (
                         <tr>
-                          <td colSpan={5} className="px-3 py-6 text-center text-[11.5px] text-ink-400">
+                          <td colSpan={5} className="px-3 py-6 text-center text-[12.5px] text-ink-600">
                             이 주에는 이 그룹의 일정이 없습니다.
                           </td>
                         </tr>
@@ -557,11 +557,11 @@ export function ProgramOpsPage({ screen = 'm-5-7' }: { screen?: string }) {
                 return (
                   <button key={s.schedId + s.date} onClick={() => go('progRec')} className="block w-full px-3 py-2 text-left">
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="num text-[11px] font-bold text-ink-600">{s.date.slice(5)} {s.time}</span>
-                      <span className="text-[12px] font-semibold text-ink-900">{programOf(s.programId)?.name}</span>
+                      <span className="num text-[12px] font-bold text-ink-800">{s.date.slice(5)} {s.time}</span>
+                      <span className="text-[13px] font-semibold text-ink-900">{programOf(s.programId)?.name}</span>
                       <Badge tone={log?.done ? 'brand' : 'warn'}>{log?.done ? `${log.participants?.length ?? 0}명` : '미기록'}</Badge>
                     </div>
-                    <div className="mt-0.5 truncate text-[10.5px] text-ink-500">{s.group} · {s.place} · {s.lead}{log?.content ? ` · ${log.content.slice(0, 28)}` : ''}</div>
+                    <div className="mt-0.5 truncate text-[11.5px] text-ink-700">{s.group} · {s.place} · {s.lead}{log?.content ? ` · ${log.content.slice(0, 28)}` : ''}</div>
                   </button>
                 )
               })}
@@ -586,18 +586,18 @@ export function ProgramOpsPage({ screen = 'm-5-7' }: { screen?: string }) {
                     const log = logOf(s.schedId, s.date)
                     return (
                       <tr key={s.schedId + s.date} className={cn(!log?.done && 'bg-warn-50/40')}>
-                        <td className="num text-[11px] text-ink-600">{s.date.slice(5)}</td>
-                        <td className="num text-[11px] text-ink-500">{s.time}</td>
-                        <td className="text-[12px] font-semibold text-ink-800">{programOf(s.programId)?.name ?? '—'}</td>
-                        <td className="text-[11px] text-ink-500">{s.group}</td>
-                        <td className="text-[11px] text-ink-500">{s.place}</td>
-                        <td className="text-[11px] text-ink-500">{s.lead}</td>
-                        <td className="num text-[11px] text-ink-600">{log?.done ? `${log.participants?.length ?? 0}명` : '—'}</td>
-                        <td className="max-w-[280px] text-[11px] text-ink-500">
+                        <td className="num text-[12px] text-ink-800">{s.date.slice(5)}</td>
+                        <td className="num text-[12px] text-ink-700">{s.time}</td>
+                        <td className="text-[13px] font-semibold text-ink-800">{programOf(s.programId)?.name ?? '—'}</td>
+                        <td className="text-[12px] text-ink-700">{s.group}</td>
+                        <td className="text-[12px] text-ink-700">{s.place}</td>
+                        <td className="text-[12px] text-ink-700">{s.lead}</td>
+                        <td className="num text-[12px] text-ink-800">{log?.done ? `${log.participants?.length ?? 0}명` : '—'}</td>
+                        <td className="max-w-[280px] text-[12px] text-ink-700">
                           <div className="line-clamp-2 break-keep" title={log?.content ?? ''}>{log?.content ?? '—'}</div>
                         </td>
                         <td>
-                          <button onClick={() => go('progRec')} className={cn('rounded px-1.5 py-0.5 text-[10.5px] font-bold', log?.done ? 'text-brand-700 hover:bg-brand-50' : 'bg-warn-100 text-warn-800 hover:bg-warn-200')}>
+                          <button onClick={() => go('progRec')} className={cn('rounded px-1.5 py-0.5 text-[11.5px] font-bold', log?.done ? 'text-brand-700 hover:bg-brand-50' : 'bg-warn-100 text-warn-800 hover:bg-warn-200')}>
                             {log?.done ? '보기' : '작성'}
                           </button>
                         </td>
@@ -640,17 +640,17 @@ export function ProgramOpsPage({ screen = 'm-5-7' }: { screen?: string }) {
                     <div className="flex flex-wrap items-center gap-1.5">
                       <Badge tone={TYPE_TONE[p.type] ?? 'gray'}>{p.type}</Badge>
                       <b className="min-w-0 flex-1 truncate text-[13px] text-ink-900">{p.name}</b>
-                      <button onClick={() => setProgForm({ ...p })} className="rounded p-1 text-ink-400 hover:bg-ink-50 hover:text-ink-700" title="수정">
+                      <button onClick={() => setProgForm({ ...p })} className="rounded p-1 text-ink-600 hover:bg-ink-50 hover:text-ink-700" title="수정">
                         <Icon.pen className="h-3.5 w-3.5" />
                       </button>
-                      <button onClick={() => removeProgram(p)} className="rounded p-1 text-ink-300 hover:bg-danger-50 hover:text-danger-600" title="삭제">
+                      <button onClick={() => removeProgram(p)} className="rounded p-1 text-ink-500 hover:bg-danger-50 hover:text-danger-600" title="삭제">
                         <Icon.close className="h-3.5 w-3.5" />
                       </button>
                     </div>
-                    <div className="mt-1 text-[11px] text-ink-500">
+                    <div className="mt-1 text-[12px] text-ink-700">
                       {p.minutes}분 · {p.place} · 진행 {p.lead}
                     </div>
-                    <div className="mt-0.5 truncate text-[10.5px] text-ink-400">준비물 {p.prep || '—'} · 주간 {used}회 편성</div>
+                    <div className="mt-0.5 truncate text-[11.5px] text-ink-600">준비물 {p.prep || '—'} · 주간 {used}회 편성</div>
                   </div>
                 )
               })}
@@ -677,23 +677,23 @@ export function ProgramOpsPage({ screen = 'm-5-7' }: { screen?: string }) {
               {Object.keys(groupMap).map((g) => (
                 <div key={g} className="rounded-xl border border-ink-200 p-3">
                   <div className="flex items-center gap-1.5">
-                    <b className="text-[12.5px] text-ink-900">{g}</b>
+                    <b className="text-[13.5px] text-ink-900">{g}</b>
                     <Badge tone="blue">{membersOf(g).length}명</Badge>
                   </div>
                   <div className="mt-1.5 flex flex-wrap gap-1">
                     {membersOf(g).map((id) => (
-                      <span key={id} className="rounded-md bg-ink-50 px-1.5 py-[2px] text-[10.5px] font-semibold text-ink-600">
+                      <span key={id} className="rounded-md bg-ink-50 px-1.5 py-[2px] text-[11.5px] font-semibold text-ink-800">
                         {nameOf(id)}
                       </span>
                     ))}
-                    {!membersOf(g).length ? <span className="text-[10.5px] text-ink-400">없음</span> : null}
+                    {!membersOf(g).length ? <span className="text-[11.5px] text-ink-600">없음</span> : null}
                   </div>
                 </div>
               ))}
             </div>
             {groupRows.length ? (
               <div className="border-t border-ink-100">
-                <div className="px-3 pt-2 text-[11px] font-bold text-ink-500">배정 이력 (5-9)</div>
+                <div className="px-3 pt-2 text-[12px] font-bold text-ink-700">배정 이력 (5-9)</div>
                 <div className="overflow-x-auto">
                   <table className="grid-table min-w-[560px]">
                     <thead>
@@ -708,12 +708,12 @@ export function ProgramOpsPage({ screen = 'm-5-7' }: { screen?: string }) {
                     <tbody>
                       {groupRows.slice(0, 12).map((r) => (
                         <tr key={r.id}>
-                          <td className="num text-[11px] text-ink-500">{r.values.date}</td>
-                          <td className="text-[11.5px] font-semibold text-ink-700">{r.values.group}</td>
-                          <td className="text-[11.5px] text-ink-700">{r.values.name}</td>
-                          <td className="text-[11px] text-ink-500">{r.values.memo || '—'}</td>
+                          <td className="num text-[12px] text-ink-700">{r.values.date}</td>
+                          <td className="text-[12.5px] font-semibold text-ink-700">{r.values.group}</td>
+                          <td className="text-[12.5px] text-ink-700">{r.values.name}</td>
+                          <td className="text-[12px] text-ink-700">{r.values.memo || '—'}</td>
                           <td className="text-right">
-                            <button onClick={() => removeGroupRow(r)} className="rounded px-1 py-0.5 text-[10.5px] font-semibold text-danger-600 hover:bg-danger-50">
+                            <button onClick={() => removeGroupRow(r)} className="rounded px-1 py-0.5 text-[11.5px] font-semibold text-danger-600 hover:bg-danger-50">
                               삭제
                             </button>
                           </td>
@@ -746,19 +746,19 @@ export function ProgramOpsPage({ screen = 'm-5-7' }: { screen?: string }) {
                 {rowsOf('m-5-1-1').map((r) => (
                   <div key={r.id} className="flex flex-wrap items-center gap-2 px-3.5 py-2">
                     <Badge tone={r.values.kind === '외부강사' ? 'blue' : 'violet'}>{r.values.kind}</Badge>
-                    <b className="text-[12.5px] text-ink-900">{r.values.name}</b>
-                    <span className="min-w-0 flex-1 truncate text-[11px] text-ink-500">{r.values.field}</span>
-                    <span className="num text-[10.5px] text-ink-400">{r.values.contact}</span>
+                    <b className="text-[13.5px] text-ink-900">{r.values.name}</b>
+                    <span className="min-w-0 flex-1 truncate text-[12px] text-ink-700">{r.values.field}</span>
+                    <span className="num text-[11.5px] text-ink-600">{r.values.contact}</span>
                     <Badge tone={r.values.active === '활동' ? 'brand' : 'gray'}>{r.values.active}</Badge>
-                    <button onClick={() => setPersonForm({ ...r })} className="rounded p-1 text-ink-400 hover:bg-ink-50 hover:text-ink-700">
+                    <button onClick={() => setPersonForm({ ...r })} className="rounded p-1 text-ink-600 hover:bg-ink-50 hover:text-ink-700">
                       <Icon.pen className="h-3.5 w-3.5" />
                     </button>
-                    <button onClick={() => removeRecord('m-5-1-1', r.id)} className="rounded p-1 text-ink-300 hover:bg-danger-50 hover:text-danger-600">
+                    <button onClick={() => removeRecord('m-5-1-1', r.id)} className="rounded p-1 text-ink-500 hover:bg-danger-50 hover:text-danger-600">
                       <Icon.close className="h-3.5 w-3.5" />
                     </button>
                   </div>
                 ))}
-                {!rowsOf('m-5-1-1').length ? <div className="px-3 py-8 text-center text-[12px] text-ink-400">등록된 강사·봉사자가 없습니다.</div> : null}
+                {!rowsOf('m-5-1-1').length ? <div className="px-3 py-8 text-center text-[13px] text-ink-600">등록된 강사·봉사자가 없습니다.</div> : null}
               </div>
             </Card>
 
@@ -784,20 +784,20 @@ export function ProgramOpsPage({ screen = 'm-5-7' }: { screen?: string }) {
                   .sort((a, b) => (b.values.date ?? '').localeCompare(a.values.date ?? ''))
                   .map((r) => (
                     <div key={r.id} className="flex items-start gap-2 px-3.5 py-2">
-                      <span className="num mt-0.5 w-[70px] shrink-0 text-[10.5px] text-ink-500">{r.values.date}</span>
+                      <span className="num mt-0.5 w-[70px] shrink-0 text-[11.5px] text-ink-700">{r.values.date}</span>
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-1.5">
                           <Badge tone={r.values.kind === '가족 교류' ? 'brand' : 'blue'}>{r.values.kind}</Badge>
-                          <span className="text-[10.5px] text-ink-400">{r.values.participant}</span>
+                          <span className="text-[11.5px] text-ink-600">{r.values.participant}</span>
                         </div>
-                        <div className="mt-0.5 line-clamp-2 text-[11.5px] leading-snug text-ink-700">{r.values.content}</div>
+                        <div className="mt-0.5 line-clamp-2 text-[12.5px] leading-snug text-ink-700">{r.values.content}</div>
                       </div>
-                      <button onClick={() => setExchangeForm({ ...r })} className="rounded p-1 text-ink-400 hover:bg-ink-50 hover:text-ink-700">
+                      <button onClick={() => setExchangeForm({ ...r })} className="rounded p-1 text-ink-600 hover:bg-ink-50 hover:text-ink-700">
                         <Icon.pen className="h-3.5 w-3.5" />
                       </button>
                     </div>
                   ))}
-                {!rowsOf('m-5-1-2').length ? <div className="px-3 py-8 text-center text-[12px] text-ink-400">교류 기록이 없습니다.</div> : null}
+                {!rowsOf('m-5-1-2').length ? <div className="px-3 py-8 text-center text-[13px] text-ink-600">교류 기록이 없습니다.</div> : null}
               </div>
             </Card>
           </div>
@@ -812,11 +812,11 @@ export function ProgramOpsPage({ screen = 'm-5-7' }: { screen?: string }) {
         <div className="space-y-3">
           <Card>
             <div className="flex flex-wrap items-center gap-2 border-b border-ink-100 px-4 py-2.5">
-              <button onClick={() => setMonth(shiftMonth(month, -1))} className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-500 hover:bg-ink-50">
+              <button onClick={() => setMonth(shiftMonth(month, -1))} className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-700 hover:bg-ink-50">
                 <Icon.chevron className="h-3.5 w-3.5 rotate-180" />
               </button>
               <span className="num px-1 text-[13px] font-bold text-ink-900">{monthText(month)}</span>
-              <button onClick={() => setMonth(shiftMonth(month, 1))} className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-500 hover:bg-ink-50">
+              <button onClick={() => setMonth(shiftMonth(month, 1))} className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-700 hover:bg-ink-50">
                 <Icon.chevron className="h-3.5 w-3.5" />
               </button>
               <Badge tone="gray">주간 일정 {state.programScheds.length}건</Badge>
@@ -831,37 +831,37 @@ export function ProgramOpsPage({ screen = 'm-5-7' }: { screen?: string }) {
             </div>
             <div className="grid gap-3 p-3 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
               <div className="min-w-0">
-                <div className="mb-1.5 text-[12px] font-bold text-ink-700">이달의 중점 계획 (5-6)</div>
+                <div className="mb-1.5 text-[13px] font-bold text-ink-700">이달의 중점 계획 (5-6)</div>
                 <div className="space-y-2">
                   {rowsOf('m-5-6')
                     .filter((r) => (r.values.period ?? '').includes(monthText(month)) || (r.values.period ?? '').includes(`${Number(month.slice(5, 7))}월`))
                     .map((r) => (
                       <div key={r.id} className="rounded-xl border border-ink-200 p-3">
                         <div className="flex items-start gap-2">
-                          <b className="min-w-0 flex-1 text-[12.5px] text-ink-900">{r.values.subject}</b>
-                          <button onClick={() => setPlanForm({ ...r })} className="rounded p-1 text-ink-400 hover:bg-ink-50 hover:text-ink-700">
+                          <b className="min-w-0 flex-1 text-[13.5px] text-ink-900">{r.values.subject}</b>
+                          <button onClick={() => setPlanForm({ ...r })} className="rounded p-1 text-ink-600 hover:bg-ink-50 hover:text-ink-700">
                             <Icon.pen className="h-3.5 w-3.5" />
                           </button>
-                          <button onClick={() => removeRecord('m-5-6', r.id)} className="rounded p-1 text-ink-300 hover:bg-danger-50 hover:text-danger-600">
+                          <button onClick={() => removeRecord('m-5-6', r.id)} className="rounded p-1 text-ink-500 hover:bg-danger-50 hover:text-danger-600">
                             <Icon.close className="h-3.5 w-3.5" />
                           </button>
                         </div>
-                        <p className="mt-1 whitespace-pre-line text-[11.5px] leading-relaxed text-ink-600">{r.values.content}</p>
-                        <div className="mt-1 text-[10px] text-ink-400">{r.values.period} · 작성 {r.values.author}</div>
+                        <p className="mt-1 whitespace-pre-line text-[12.5px] leading-relaxed text-ink-800">{r.values.content}</p>
+                        <div className="mt-1 text-[11px] text-ink-600">{r.values.period} · 작성 {r.values.author}</div>
                       </div>
                     ))}
                   {!rowsOf('m-5-6').filter((r) => (r.values.period ?? '').includes(monthText(month)) || (r.values.period ?? '').includes(`${Number(month.slice(5, 7))}월`)).length ? (
-                    <div className="rounded-xl border border-dashed border-ink-200 bg-ink-50/50 px-3 py-6 text-center text-[11.5px] text-ink-400">
+                    <div className="rounded-xl border border-dashed border-ink-200 bg-ink-50/50 px-3 py-6 text-center text-[12.5px] text-ink-600">
                       이 달 계획이 없습니다. [계획 추가]로 주제와 내용을 남겨 주세요.
                     </div>
                   ) : null}
                 </div>
               </div>
               <div className="min-w-0">
-                <div className="mb-1.5 text-[12px] font-bold text-ink-700">달력에 잡힌 프로그램</div>
+                <div className="mb-1.5 text-[13px] font-bold text-ink-700">달력에 잡힌 프로그램</div>
                 <div className="grid grid-cols-7 gap-[3px]">
                   {['월', '화', '수', '목', '금', '토', '일'].map((d) => (
-                    <div key={d} className="pb-1 text-center text-[10px] font-bold text-ink-400">
+                    <div key={d} className="pb-1 text-center text-[11px] font-bold text-ink-600">
                       {d}
                     </div>
                   ))}
@@ -879,23 +879,23 @@ export function ProgramOpsPage({ screen = 'm-5-7' }: { screen?: string }) {
                           d === today ? 'border-brand-400 bg-brand-50/60' : 'border-ink-100 bg-white',
                         )}
                       >
-                        <div className="num flex items-center justify-between text-[9.5px] font-bold text-ink-500">
+                        <div className="num flex items-center justify-between text-[10.5px] font-bold text-ink-700">
                           {Number(d.slice(8))}
                           {items.length ? <span className={cn('rounded px-1', logCount === items.length ? 'bg-brand-100 text-brand-700' : 'bg-warn-100 text-warn-700')}>{logCount}/{items.length}</span> : null}
                         </div>
                         <div className="mt-0.5 space-y-[1px]">
                           {items.slice(0, 2).map((s) => (
-                            <div key={s.id} className="truncate text-[8.5px] leading-tight text-ink-500">
+                            <div key={s.id} className="truncate text-[8.5px] leading-tight text-ink-700">
                               {s.time} {programOf(s.programId)?.name}
                             </div>
                           ))}
-                          {items.length > 2 ? <div className="text-[8px] text-ink-400">+{items.length - 2}</div> : null}
+                          {items.length > 2 ? <div className="text-[8px] text-ink-600">+{items.length - 2}</div> : null}
                         </div>
                       </div>
                     )
                   })}
                 </div>
-                <div className="mt-1.5 flex items-center gap-2 text-[9.5px] text-ink-400">
+                <div className="mt-1.5 flex items-center gap-2 text-[10.5px] text-ink-600">
                   <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-sm bg-brand-100" /> 기록 완료</span>
                   <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-sm bg-warn-100" /> 미기록 있음</span>
                 </div>
@@ -1135,7 +1135,7 @@ export function ProgramOpsPage({ screen = 'm-5-7' }: { screen?: string }) {
         ) : null}
       </Modal>
 
-      <p className="mt-3 text-[11px] text-ink-400">
+      <p className="mt-3 text-[12px] text-ink-600">
         {monthText(month)} · 5-1·5-2의 일정·일지를 그대로 모아 계산합니다. 참여자·진행자는 모두 가상 데이터입니다.
       </p>
     </>

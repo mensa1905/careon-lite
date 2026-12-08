@@ -84,7 +84,7 @@ export function TherapyEvalPage() {
   const print = () =>
     printDoc(
       <PrintPage title="물리(작업)치료 평가서 및 실시계획" sub={`${state.orgInfo.name} · ${resident.name} (${resident.grade})`} seal={['org']}>
-        <table className="w-full border-collapse text-[9.5px] leading-snug">
+        <table className="w-full border-collapse text-[10.5px] leading-snug">
           <tbody>
             {[
               ['평가일', draft.date],
@@ -106,8 +106,8 @@ export function TherapyEvalPage() {
             ))}
           </tbody>
         </table>
-        <div className="mb-1 mt-2 border-l-[3px] border-black pl-1.5 text-[10.5px] font-bold">주간 치료 일정</div>
-        <table className="w-full border-collapse text-[9px]">
+        <div className="mb-1 mt-2 border-l-[3px] border-black pl-1.5 text-[11.5px] font-bold">주간 치료 일정</div>
+        <table className="w-full border-collapse text-[10px]">
           <thead>
             <tr>
               {['요일', '시간', '치료방법', '담당'].map((h) => (
@@ -205,7 +205,7 @@ export function TherapyEvalPage() {
               {editing ? (
                 <div className="flex items-center gap-1.5">
                   <Inp type="date" value={draft.periodFrom} onChange={(v) => setDraft({ ...draft, periodFrom: v })} />
-                  <span className="text-ink-400">~</span>
+                  <span className="text-ink-600">~</span>
                   <Inp type="date" value={draft.periodTo} onChange={(v) => setDraft({ ...draft, periodTo: v })} />
                 </div>
               ) : (
@@ -301,34 +301,34 @@ export function TherapyEvalPage() {
               {scheds.length ? (
                 scheds.map((s) => (
                   <div key={s.id} className="flex items-center gap-2 rounded-xl border border-ink-100 px-2.5 py-2">
-                    <span className="grid h-7 w-7 place-items-center rounded-lg bg-brand-50 text-[11.5px] font-bold text-brand-700">
+                    <span className="grid h-7 w-7 place-items-center rounded-lg bg-brand-50 text-[12.5px] font-bold text-brand-700">
                       {DOW[s.dowIdx]}
                     </span>
                     <div className="min-w-0 flex-1">
-                      <div className="text-[12.5px] font-bold text-ink-800">
-                        {s.method} <span className="num font-medium text-ink-400">{s.time}</span>
+                      <div className="text-[13.5px] font-bold text-ink-800">
+                        {s.method} <span className="num font-medium text-ink-600">{s.time}</span>
                       </div>
-                      <div className="text-[11px] text-ink-400">담당 {staffLabel(state.staff.find((x) => x.id === s.staffId))}</div>
+                      <div className="text-[12px] text-ink-600">담당 {staffLabel(state.staff.find((x) => x.id === s.staffId))}</div>
                     </div>
                     {!savedEval ? <Badge tone="warn">평가 미작성</Badge> : null}
-                    <button disabled={!editing} onClick={() => setNewSched(s)} className="rounded p-1 text-ink-400 hover:bg-ink-50 hover:text-ink-700 disabled:opacity-0">
+                    <button disabled={!editing} onClick={() => setNewSched(s)} className="rounded p-1 text-ink-600 hover:bg-ink-50 hover:text-ink-700 disabled:opacity-0">
                       <Icon.chevron className="h-3.5 w-3.5" />
                     </button>
                   </div>
                 ))
               ) : (
-                <div className="px-2 py-6 text-center text-[12px] text-ink-400">등록된 일정이 없습니다.</div>
+                <div className="px-2 py-6 text-center text-[13px] text-ink-600">등록된 일정이 없습니다.</div>
               )}
             </div>
           </Card>
 
           <Card>
             <CardHead title="선행 사슬" icon={<Icon.alert />} />
-            <div className="space-y-1.5 p-4 text-[11.5px] leading-relaxed text-ink-500">
+            <div className="space-y-1.5 p-4 text-[12.5px] leading-relaxed text-ink-700">
               {['치료방법 등록', '평가 신규작성', '일정 신규작성', '5-2 제공기록'].map((t, i) => (
                 <div key={t} className="flex items-center gap-2">
-                  <span className="grid h-5 w-5 place-items-center rounded-full bg-ink-100 text-[10px] font-bold text-ink-500">{i + 1}</span>
-                  <span className={i === 3 ? 'text-ink-400' : 'font-semibold text-ink-700'}>{t}</span>
+                  <span className="grid h-5 w-5 place-items-center rounded-full bg-ink-100 text-[11px] font-bold text-ink-700">{i + 1}</span>
+                  <span className={i === 3 ? 'text-ink-600' : 'font-semibold text-ink-700'}>{t}</span>
                 </div>
               ))}
               <p className="pt-1">케어포에서 일정 저장이 거부되던 지점을 배지 안내로 바꿨습니다.</p>
@@ -342,7 +342,7 @@ export function TherapyEvalPage() {
           <div className="animate-pop my-auto w-full max-w-lg rounded-2xl bg-white shadow-lift">
             <div className="flex items-center justify-between border-b border-ink-100 px-5 py-4">
               <h3 className="text-[16px] font-bold text-ink-900">치료 일정</h3>
-              <button onClick={() => setNewSched(null)} className="rounded-lg p-1.5 text-ink-400 hover:bg-ink-50">
+              <button onClick={() => setNewSched(null)} className="rounded-lg p-1.5 text-ink-600 hover:bg-ink-50">
                 <Icon.close />
               </button>
             </div>
@@ -390,7 +390,7 @@ export function TherapyEvalPage() {
                   삭제
                 </Btn>
               ) : (
-                <span className="text-[11.5px] text-ink-400">{fmtKo(todayISO())} 이후 매주 반복됩니다.</span>
+                <span className="text-[12.5px] text-ink-600">{fmtKo(todayISO())} 이후 매주 반복됩니다.</span>
               )}
               <div className="flex gap-1.5">
                 <Btn onClick={() => setNewSched(null)}>취소</Btn>

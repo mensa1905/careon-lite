@@ -68,13 +68,13 @@ function Box({
     >
       <span
         className={cn(
-          'mt-[1px] grid h-[15px] w-[15px] shrink-0 place-items-center rounded-[3px] border text-[11px] font-black leading-none',
+          'mt-[1px] grid h-[15px] w-[15px] shrink-0 place-items-center rounded-[3px] border text-[12px] font-black leading-none',
           on ? 'border-brand-600 bg-brand-600 text-white' : 'border-ink-300 bg-white text-transparent',
         )}
       >
         ✓
       </span>
-      <span className={cn('break-keep text-[11.5px] leading-[1.35]', on ? 'font-bold text-ink-900' : 'text-ink-700')}>{label}</span>
+      <span className={cn('break-keep text-[12.5px] leading-[1.35]', on ? 'font-bold text-ink-900' : 'text-ink-700')}>{label}</span>
     </button>
   )
 }
@@ -85,7 +85,7 @@ function Line({ v, w = 64, label }: { v?: string; w?: number; label?: string }) 
       <span className="inline-block border-b border-ink-400 text-center font-bold text-ink-900" style={{ minWidth: w, minHeight: 15 }}>
         {v || '\u00a0'}
       </span>
-      {label ? <span className="text-[11px] text-ink-600">{label}</span> : null}
+      {label ? <span className="text-[12px] text-ink-800">{label}</span> : null}
     </span>
   )
 }
@@ -101,23 +101,23 @@ export function MsdEditor({ value, onChange, header = true }: { value: MsdData; 
     <div className="space-y-3" data-msd>
       {/* ── 1쪽 머리: 작성일 ── */}
       <div className="flex flex-wrap items-end justify-center gap-2">
-        <span className="text-[12px] font-bold text-ink-700">작성일</span>
+        <span className="text-[13px] font-bold text-ink-700">작성일</span>
         <input
           type="date"
           value={value.date}
           onChange={(e) => set({ date: e.target.value })}
           aria-label="작성일"
           data-msd-field="date"
-          className="h-8 rounded-lg border border-ink-200 px-2 text-[12px]"
+          className="h-8 rounded-lg border border-ink-200 px-2 text-[13px]"
         />
-        <span className="text-[11px] text-ink-400">{value.date ? fmtKo(value.date) : ''}</span>
+        <span className="text-[12px] text-ink-600">{value.date ? fmtKo(value.date) : ''}</span>
       </div>
 
       {header ? (
         <>
           <div className="rounded-xl border border-ink-200 bg-white">
             <div className="flex items-center gap-1.5 border-b border-ink-100 bg-ink-50/70 px-3 py-1.5">
-              <span className="text-[12px] font-extrabold text-ink-800">I. 아래 사항을 직접 기입해 주시기 바랍니다.</span>
+              <span className="text-[13px] font-extrabold text-ink-800">I. 아래 사항을 직접 기입해 주시기 바랍니다.</span>
               <Badge tone="gray">인적·작업 기본</Badge>
             </div>
             <div className="grid gap-2 p-3 sm:grid-cols-2 xl:grid-cols-3">
@@ -127,7 +127,7 @@ export function MsdEditor({ value, onChange, header = true }: { value: MsdData; 
               <Lab t="연령 (만)">
                 <span className="flex items-center gap-1">
                   <input value={value.age} onChange={(e) => set({ age: e.target.value.replace(/[^\d]/g, '').slice(0, 3) })} placeholder="만" data-msd-field="age" className="msd-in w-[64px]" />
-                  <span className="text-[11.5px] text-ink-600">세</span>
+                  <span className="text-[12.5px] text-ink-800">세</span>
                 </span>
               </Lab>
               <Lab t="성별">
@@ -140,7 +140,7 @@ export function MsdEditor({ value, onChange, header = true }: { value: MsdData; 
                       aria-pressed={value.sex === v}
                       data-msd-field="sex"
                       data-msd-opt={v}
-                      className={cn('h-7 min-w-[52px] rounded-lg border text-[11.5px] font-bold', value.sex === v ? 'border-brand-500 bg-brand-50 text-brand-800' : 'border-ink-200 text-ink-600')}
+                      className={cn('h-7 min-w-[52px] rounded-lg border text-[12.5px] font-bold', value.sex === v ? 'border-brand-500 bg-brand-50 text-brand-800' : 'border-ink-200 text-ink-800')}
                     >
                       {value.sex === v ? '☑' : '☐'} {v}
                     </button>
@@ -150,9 +150,9 @@ export function MsdEditor({ value, onChange, header = true }: { value: MsdData; 
               <Lab t="현 직장경력">
                 <span className="flex items-center gap-1">
                   <input value={value.careerY} onChange={(e) => set({ careerY: e.target.value.replace(/[^\d]/g, '').slice(0, 2) })} className="msd-in w-[52px]" aria-label="직장경력 년" />
-                  <span className="text-[11px]">년</span>
+                  <span className="text-[12px]">년</span>
                   <input value={value.careerM} onChange={(e) => set({ careerM: e.target.value.replace(/[^\d]/g, '').slice(0, 2) })} className="msd-in w-[52px]" aria-label="직장경력 개월" />
-                  <span className="text-[11px]">개월째 근무 중</span>
+                  <span className="text-[12px]">개월째 근무 중</span>
                 </span>
               </Lab>
               <Lab t="작업부서">
@@ -172,7 +172,7 @@ export function MsdEditor({ value, onChange, header = true }: { value: MsdData; 
                       aria-pressed={value.married === v}
                       data-msd-field="married"
                       data-msd-opt={v}
-                      className={cn('h-7 min-w-[60px] rounded-lg border text-[11.5px] font-bold', value.married === v ? 'border-brand-500 bg-brand-50 text-brand-800' : 'border-ink-200 text-ink-600')}
+                      className={cn('h-7 min-w-[60px] rounded-lg border text-[12.5px] font-bold', value.married === v ? 'border-brand-500 bg-brand-50 text-brand-800' : 'border-ink-200 text-ink-800')}
                     >
                       {value.married === v ? '☑' : '☐'} {v}
                     </button>
@@ -181,35 +181,35 @@ export function MsdEditor({ value, onChange, header = true }: { value: MsdData; 
               </Lab>
               <Lab t="현재하고 있는 작업" wide>
                 <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                  <span className="text-[11px] text-ink-500">직업 내용</span>
+                  <span className="text-[12px] text-ink-700">직업 내용</span>
                   <input value={value.nowJob} onChange={(e) => set({ nowJob: e.target.value })} className="msd-in min-w-[150px] flex-1" aria-label="현재 작업 내용" />
-                  <span className="text-[11px] text-ink-500">직업 기간</span>
+                  <span className="text-[12px] text-ink-700">직업 기간</span>
                   <input value={value.nowY} onChange={(e) => set({ nowY: e.target.value.replace(/[^\d]/g, '').slice(0, 2) })} className="msd-in w-[46px]" aria-label="현재 작업 년" />
-                  <span className="text-[11px]">년</span>
+                  <span className="text-[12px]">년</span>
                   <input value={value.nowM} onChange={(e) => set({ nowM: e.target.value.replace(/[^\d]/g, '').slice(0, 2) })} className="msd-in w-[46px]" aria-label="현재 작업 개월" />
-                  <span className="text-[11px]">개월째 하고 있음</span>
+                  <span className="text-[12px]">개월째 하고 있음</span>
                 </span>
               </Lab>
               <Lab t="1일 근무시간" wide>
                 <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
                   <input value={value.workHour} onChange={(e) => set({ workHour: e.target.value.replace(/[^\d]/g, '').slice(0, 2) })} className="msd-in w-[52px]" aria-label="1일 근무시간" />
-                  <span className="text-[11px]">시간</span>
-                  <span className="text-[11px] text-ink-500">근무 중 휴식시간(식사시간 제외)</span>
+                  <span className="text-[12px]">시간</span>
+                  <span className="text-[12px] text-ink-700">근무 중 휴식시간(식사시간 제외)</span>
                   <input value={value.restMin} onChange={(e) => set({ restMin: e.target.value.replace(/[^\d]/g, '').slice(0, 3) })} className="msd-in w-[52px]" aria-label="휴식시간 분" />
-                  <span className="text-[11px]">분씩</span>
+                  <span className="text-[12px]">분씩</span>
                   <input value={value.restTimes} onChange={(e) => set({ restTimes: e.target.value.replace(/[^\d]/g, '').slice(0, 2) })} className="msd-in w-[46px]" aria-label="휴식 횟수" />
-                  <span className="text-[11px]">회 휴식</span>
+                  <span className="text-[12px]">회 휴식</span>
                 </span>
               </Lab>
               <Lab t="현 작업 전에 했던 작업" wide>
                 <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                  <span className="text-[11px] text-ink-500">직업 내용</span>
+                  <span className="text-[12px] text-ink-700">직업 내용</span>
                   <input value={value.prevJob} onChange={(e) => set({ prevJob: e.target.value })} className="msd-in min-w-[150px] flex-1" aria-label="이전 작업 내용" />
-                  <span className="text-[11px] text-ink-500">직업 기간</span>
+                  <span className="text-[12px] text-ink-700">직업 기간</span>
                   <input value={value.prevY} onChange={(e) => set({ prevY: e.target.value.replace(/[^\d]/g, '').slice(0, 2) })} className="msd-in w-[46px]" aria-label="이전 작업 년" />
-                  <span className="text-[11px]">년</span>
+                  <span className="text-[12px]">년</span>
                   <input value={value.prevM} onChange={(e) => set({ prevM: e.target.value.replace(/[^\d]/g, '').slice(0, 2) })} className="msd-in w-[46px]" aria-label="이전 작업 개월" />
-                  <span className="text-[11px]">개월 동안 했음</span>
+                  <span className="text-[12px]">개월 동안 했음</span>
                 </span>
               </Lab>
             </div>
@@ -256,12 +256,12 @@ export function MsdEditor({ value, onChange, header = true }: { value: MsdData; 
               <Attr q="diseaseY" />
               {value.diseaseYes ? (
                 <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                  <span className="text-[11px] font-bold text-ink-600">('예'인 경우 현재상태는?</span>
+                  <span className="text-[12px] font-bold text-ink-800">('예'인 경우 현재상태는?</span>
                   {['완치', '치료나 관찰 중'].map((v) => (
                     <Box key={v} on={value.diseaseState === v} label={v} onClick={() => set({ diseaseState: value.diseaseState === v ? '' : v })} />
                   ))}
                   <Attr q="diseaseState" />
-                  <span className="text-[11px] font-bold text-ink-600">)</span>
+                  <span className="text-[12px] font-bold text-ink-800">)</span>
                 </span>
               ) : null}
             </div>
@@ -274,12 +274,12 @@ export function MsdEditor({ value, onChange, header = true }: { value: MsdData; 
               <Attr q="injury" />
               {value.injuryYes ? (
                 <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                  <span className="text-[11px] font-bold text-ink-600">(예인 경우 상해 부위는?</span>
+                  <span className="text-[12px] font-bold text-ink-800">(예인 경우 상해 부위는?</span>
                   {MSD_INJURY_PARTS.map((v) => (
                     <Box key={v} on={value.injuryParts.includes(v)} label={v} onClick={() => set({ injuryParts: toggleIn(value.injuryParts, v) })} />
                   ))}
                   <Attr q="injuryParts" />
-                  <span className="text-[11px] font-bold text-ink-600">)</span>
+                  <span className="text-[12px] font-bold text-ink-800">)</span>
                 </span>
               ) : null}
             </div>
@@ -299,7 +299,7 @@ export function MsdEditor({ value, onChange, header = true }: { value: MsdData; 
       {/* ── 2쪽 II ── */}
       <div className="rounded-xl border border-ink-200 bg-white">
         <div className="border-b border-ink-100 bg-ink-50/70 px-3 py-2">
-          <div className="text-[12px] font-extrabold leading-relaxed text-ink-800">
+          <div className="text-[13px] font-extrabold leading-relaxed text-ink-800">
             II. 지난 1년 동안 손/손가락/손목, 팔/팔꿈치, 어깨, 허리, 다리/발 중 어느 한 부위에서라도 귀하의 작업과 관련하여 통증이나 불편함(통증, 쑤시는 느낌, 뻣뻣함, 화끈거리는 느낌, 무감각 혹은 찌릿찌릿함 등)을 느끼신 적이 있습니까?
           </div>
         </div>
@@ -330,11 +330,11 @@ export function MsdEditor({ value, onChange, header = true }: { value: MsdData; 
           {value.anyPain === 'yes' ? (
             <div className="animate-in">
               {painText ? (
-                <div className="mb-2 rounded-lg border border-warn-200 bg-warn-50/60 px-2.5 py-1.5 text-[11.5px] font-semibold text-warn-800">
+                <div className="mb-2 rounded-lg border border-warn-200 bg-warn-50/60 px-2.5 py-1.5 text-[12.5px] font-semibold text-warn-800">
                   통증 부위 — {painText}
                 </div>
               ) : (
-                <div className="mb-2 rounded-lg bg-ink-50 px-2.5 py-1.5 text-[11.5px] text-ink-500">
+                <div className="mb-2 rounded-lg bg-ink-50 px-2.5 py-1.5 text-[12.5px] text-ink-700">
                   아래 표에서 통증이 있는 부위의 첫 칸을 눌러 체크하세요 — 그 줄을 따라 6개 질문에 답합니다.
                 </div>
               )}
@@ -349,7 +349,7 @@ export function MsdEditor({ value, onChange, header = true }: { value: MsdData; 
                 <PartTable part={part} setPart={setPart} />
               )}
 
-              <div className="mt-2 flex flex-wrap items-center gap-2 rounded-lg bg-ink-50/70 px-2.5 py-1.5 text-[11.5px] text-ink-600">
+              <div className="mt-2 flex flex-wrap items-center gap-2 rounded-lg bg-ink-50/70 px-2.5 py-1.5 text-[12.5px] text-ink-800">
                 <Icon.check className="h-3.5 w-3.5 text-brand-600" />
                 통증 부위 <b className="text-ink-900">{MSD_PARTS.filter((p) => part(p.key).checked).length}곳</b>
                 {msdPainText(value) ? <span>· {msdPainText(value)}</span> : null}
@@ -370,7 +370,7 @@ function Attr({ q }: { q: string }) {
 function Lab({ t, wide, children }: { t: string; wide?: boolean; children: React.ReactNode }) {
   return (
     <label className={cn('block rounded-lg border border-ink-100 bg-ink-50/40 px-2 py-1.5', wide && 'sm:col-span-2 xl:col-span-3')}>
-      <span className="mb-1 block text-[10.5px] font-bold text-ink-500">{t}</span>
+      <span className="mb-1 block text-[11.5px] font-bold text-ink-700">{t}</span>
       {children}
     </label>
   )
@@ -380,8 +380,8 @@ function Q({ no, title, children }: { no: string; title: string; children: React
   return (
     <div className="rounded-xl border border-ink-200 bg-white px-3 py-2" data-msd-question={no}>
       <div className="mb-1.5 flex items-start gap-1.5">
-        <span className="num mt-[1px] grid h-4 w-4 shrink-0 place-items-center rounded bg-ink-100 text-[10.5px] font-extrabold text-ink-700">{no}</span>
-        <span className="break-keep text-[11.5px] font-semibold leading-relaxed text-ink-700">{title}</span>
+        <span className="num mt-[1px] grid h-4 w-4 shrink-0 place-items-center rounded bg-ink-100 text-[11.5px] font-extrabold text-ink-700">{no}</span>
+        <span className="break-keep text-[12.5px] font-semibold leading-relaxed text-ink-700">{title}</span>
       </div>
       {children}
     </div>
@@ -393,9 +393,9 @@ function PartCard({ partKey, label, st, onChange }: { partKey: string; label: st
   return (
     <div className={cn('rounded-xl border', st.checked ? 'border-warn-300 bg-warn-50/30' : 'border-ink-200 bg-white')} data-msd-part={partKey}>
       <button type="button" onClick={() => onChange({ checked: !st.checked })} className="flex w-full items-center gap-2 border-b border-ink-100 px-2.5 py-2 text-left" data-msd-part-toggle={partKey}>
-        <span className={cn('grid h-[17px] w-[17px] place-items-center rounded-[3px] border text-[12px] font-black', st.checked ? 'border-warn-600 bg-warn-600 text-white' : 'border-ink-300 text-transparent')}>✓</span>
+        <span className={cn('grid h-[17px] w-[17px] place-items-center rounded-[3px] border text-[13px] font-black', st.checked ? 'border-warn-600 bg-warn-600 text-white' : 'border-ink-300 text-transparent')}>✓</span>
         <span className="text-[13px] font-extrabold text-ink-900">{label}</span>
-        <span className="ml-auto text-[10.5px] font-semibold text-ink-400">{st.checked ? '통증 있음' : '눌러 체크'}</span>
+        <span className="ml-auto text-[11.5px] font-semibold text-ink-600">{st.checked ? '통증 있음' : '눌러 체크'}</span>
       </button>
       <div className={cn('space-y-1.5 px-2.5 py-2', !st.checked && 'opacity-45')}>
         {MSD_SIDES_PARTS.includes(partKey) ? (
@@ -406,7 +406,7 @@ function PartCard({ partKey, label, st, onChange }: { partKey: string; label: st
           </Row>
         ) : (
           <Row t="1. 통증의 구체적 부위">
-            <span className="text-[11px] text-ink-400">좌우를 나누지 않습니다</span>
+            <span className="text-[12px] text-ink-600">좌우를 나누지 않습니다</span>
           </Row>
         )}
         <Row t="2. 지속 기간">
@@ -451,7 +451,7 @@ function PartCard({ partKey, label, st, onChange }: { partKey: string; label: st
 function Row({ t, children }: { t: string; children: React.ReactNode }) {
   return (
     <div>
-      <div className="mb-0.5 text-[10.5px] font-bold text-ink-500">{t}</div>
+      <div className="mb-0.5 text-[11.5px] font-bold text-ink-700">{t}</div>
       <div className="flex flex-wrap gap-x-3 gap-y-0.5">{children}</div>
     </div>
   )
@@ -464,7 +464,7 @@ function PartTable({ part, setPart }: { part: (k: string) => MsdPart; setPart: (
   const cell = 'border border-ink-200 align-top px-1 py-1'
   return (
     <div className="overflow-x-auto rounded-lg border border-ink-200">
-      <table className="w-full min-w-[860px] border-collapse text-[11px]">
+      <table className="w-full min-w-[860px] border-collapse text-[12px]">
         <colgroup>
           <col style={{ width: 158 }} />
           {MSD_PARTS.map((p) => (
@@ -473,7 +473,7 @@ function PartTable({ part, setPart }: { part: (k: string) => MsdPart; setPart: (
         </colgroup>
         <thead>
           <tr className="bg-ink-100">
-            <th className="border border-ink-300 px-1 py-1 text-[11px] font-extrabold text-ink-800">통증 부위</th>
+            <th className="border border-ink-300 px-1 py-1 text-[12px] font-extrabold text-ink-800">통증 부위</th>
             {MSD_PARTS.map((p) => (
               <th key={p.key} className="border border-ink-300 px-1 py-1">
                 <button
@@ -482,11 +482,11 @@ function PartTable({ part, setPart }: { part: (k: string) => MsdPart; setPart: (
                   aria-pressed={part(p.key).checked}
                   data-msd-part-toggle={p.key}
                   className={cn(
-                    'flex w-full items-center justify-center gap-1 rounded px-1 py-[1px] text-[11.5px] font-extrabold transition',
+                    'flex w-full items-center justify-center gap-1 rounded px-1 py-[1px] text-[12.5px] font-extrabold transition',
                     part(p.key).checked ? 'bg-warn-100 text-warn-900' : 'text-ink-700 hover:bg-white',
                   )}
                 >
-                  <span className={cn('grid h-[14px] w-[14px] place-items-center rounded-[3px] border text-[10px] font-black', part(p.key).checked ? 'border-warn-600 bg-warn-600 text-white' : 'border-ink-400 text-transparent')}>✓</span>
+                  <span className={cn('grid h-[14px] w-[14px] place-items-center rounded-[3px] border text-[11px] font-black', part(p.key).checked ? 'border-warn-600 bg-warn-600 text-white' : 'border-ink-400 text-transparent')}>✓</span>
                   {p.label}( )
                 </button>
               </th>
@@ -496,7 +496,7 @@ function PartTable({ part, setPart }: { part: (k: string) => MsdPart; setPart: (
         <tbody>
           {/* 1. 구체적 부위 */}
           <tr>
-            <th className="border border-ink-300 bg-ink-50 px-1.5 py-1 text-left text-[10.5px] font-bold leading-snug text-ink-700">
+            <th className="border border-ink-300 bg-ink-50 px-1.5 py-1 text-left text-[11.5px] font-bold leading-snug text-ink-700">
               1. 통증의 구체적 부위?
             </th>
             {MSD_PARTS.map((p) => (
@@ -522,7 +522,7 @@ function PartTable({ part, setPart }: { part: (k: string) => MsdPart; setPart: (
 
           {/* 2. 지속 기간 */}
           <tr>
-            <th className="border border-ink-300 bg-ink-50 px-1.5 py-1 text-left text-[10.5px] font-bold leading-snug text-ink-700">
+            <th className="border border-ink-300 bg-ink-50 px-1.5 py-1 text-left text-[11.5px] font-bold leading-snug text-ink-700">
               2. 한번 아프기 시작하면 통증 기간은 <u>얼마 동안</u> 지속됩니까?
             </th>
             {MSD_PARTS.map((p) => (
@@ -538,7 +538,7 @@ function PartTable({ part, setPart }: { part: (k: string) => MsdPart; setPart: (
 
           {/* 3. 아픈 정도 */}
           <tr>
-            <th className="border border-ink-300 bg-ink-50 px-1.5 py-1 text-left text-[10.5px] font-bold leading-snug text-ink-700">
+            <th className="border border-ink-300 bg-ink-50 px-1.5 py-1 text-left text-[11.5px] font-bold leading-snug text-ink-700">
               3. 그때의 아픈 정도는 <u>어느 정도</u> 입니까? (보기 참조)
             </th>
             {MSD_PARTS.map((p) => (
@@ -554,11 +554,11 @@ function PartTable({ part, setPart }: { part: (k: string) => MsdPart; setPart: (
 
           {/* 보기 */}
           <tr>
-            <td className="border border-ink-300 bg-ink-50 px-1.5 py-1 text-center align-middle text-[10.5px] font-bold text-ink-500">&lt;보기&gt;</td>
+            <td className="border border-ink-300 bg-ink-50 px-1.5 py-1 text-center align-middle text-[11.5px] font-bold text-ink-700">&lt;보기&gt;</td>
             <td colSpan={MSD_PARTS.length} className="border border-ink-300 px-1.5 py-1">
               <div className="grid gap-x-3 gap-y-0.5 sm:grid-cols-2">
                 {MSD_LEVEL_HINT.map((h) => (
-                  <div key={h.label} className="text-[10px] leading-snug text-ink-700">
+                  <div key={h.label} className="text-[11px] leading-snug text-ink-700">
                     <b className="text-ink-900">{h.label}</b> : {h.text}
                   </div>
                 ))}
@@ -568,7 +568,7 @@ function PartTable({ part, setPart }: { part: (k: string) => MsdPart; setPart: (
 
           {/* 4. 빈도 */}
           <tr>
-            <th className="border border-ink-300 bg-ink-50 px-1.5 py-1 text-left text-[10.5px] font-bold leading-snug text-ink-700">
+            <th className="border border-ink-300 bg-ink-50 px-1.5 py-1 text-left text-[11.5px] font-bold leading-snug text-ink-700">
               4. 지난 1년 <u>동안 이러한 증상을 얼마나 자주</u> 경험하셨습니까?
             </th>
             {MSD_PARTS.map((p) => (
@@ -584,7 +584,7 @@ function PartTable({ part, setPart }: { part: (k: string) => MsdPart; setPart: (
 
           {/* 5. 지난 1주일 */}
           <tr>
-            <th className="border border-ink-300 bg-ink-50 px-1.5 py-1 text-left text-[10.5px] font-bold leading-snug text-ink-700">
+            <th className="border border-ink-300 bg-ink-50 px-1.5 py-1 text-left text-[11.5px] font-bold leading-snug text-ink-700">
               5. <u>지난 1주일 동안에도</u> 이러한 증상이 있었습니까?
             </th>
             {MSD_PARTS.map((p) => (
@@ -600,7 +600,7 @@ function PartTable({ part, setPart }: { part: (k: string) => MsdPart; setPart: (
 
           {/* 6. 통증으로 인한 일 */}
           <tr>
-            <th className="border border-ink-300 bg-ink-50 px-1.5 py-1 text-left text-[10.5px] font-bold leading-snug text-ink-700">
+            <th className="border border-ink-300 bg-ink-50 px-1.5 py-1 text-left text-[11.5px] font-bold leading-snug text-ink-700">
               6. 지난 1년 동안 이러한 통증으로 인해 어떤 일이 있었습니까?
             </th>
             {MSD_PARTS.map((p) => (
@@ -620,7 +620,7 @@ function PartTable({ part, setPart }: { part: (k: string) => MsdPart; setPart: (
                     onChange={(e) => setPart(p.key, { etc: e.target.value })}
                     placeholder="기타 ( )"
                     aria-label={`${MSD_PARTS.find((x) => x.key === p.key)?.label ?? p.key} 기타`}
-                    className="mt-0.5 w-full rounded border border-ink-200 px-1 py-[1px] text-[10.5px]"
+                    className="mt-0.5 w-full rounded border border-ink-200 px-1 py-[1px] text-[11.5px]"
                   />
                 </div>
               </td>
@@ -653,19 +653,19 @@ export function MsdPaper({ value, orgName, signerName, signUrl, approverLine }: 
   return (
     <div className="space-y-4">
       {/* ───────── 1쪽 ───────── */}
-      <div className="print-page bg-white px-4 py-3 text-[10px] leading-[1.4] text-black" style={{ width: 794 }} data-msd-page="1">
+      <div className="print-page bg-white px-4 py-3 text-[11px] leading-[1.4] text-black" style={{ width: 794 }} data-msd-page="1">
         <div className="text-right text-[8.5px] text-neutral-600">공단서식 49 · 근골격계질환 예방을 위한 증상조사표{orgName ? ` · ${orgName}` : ''}</div>
         <h1 className="mt-1 text-center text-[22px] font-extrabold tracking-[2px]">근골격계 증상 조사표</h1>
         <div className="mt-3 flex items-end justify-between">
           <b className="text-[13px]">I. 아래 사항을 직접 기입해 주시기 바랍니다.</b>
-          <span className="text-[11px]">
+          <span className="text-[12px]">
             작성일 : <span className="inline-block border-b border-black px-1 text-center" style={{ minWidth: 44 }}>{v.date ? v.date.slice(0, 4) : ''}</span>년{' '}
             <span className="inline-block border-b border-black px-1 text-center" style={{ minWidth: 26 }}>{v.date ? String(Number(v.date.slice(5, 7))) : ''}</span>월{' '}
             <span className="inline-block border-b border-black px-1 text-center" style={{ minWidth: 26 }}>{v.date ? String(Number(v.date.slice(8, 10))) : ''}</span>일
           </span>
         </div>
 
-        <table className="mt-1.5 w-full border-collapse text-[10px]">
+        <table className="mt-1.5 w-full border-collapse text-[11px]">
           <colgroup>
             <col style={{ width: 92 }} />
             <col />
@@ -839,7 +839,7 @@ export function MsdPaper({ value, orgName, signerName, signUrl, approverLine }: 
       </div>
 
       {/* ───────── 2쪽 ───────── */}
-      <div className="print-page bg-white px-3 py-3 text-[10px] leading-[1.4] text-black" style={{ width: 794 }} data-msd-page="2">
+      <div className="print-page bg-white px-3 py-3 text-[11px] leading-[1.4] text-black" style={{ width: 794 }} data-msd-page="2">
         <div className="flex items-start justify-between text-[8.5px] text-neutral-600">
           <span>공단서식 49 · 근골격계 증상조사표{orgName ? ` · ${orgName}` : ''}</span>
           <span>{signerName ? `작성자 ${signerName}` : ''}</span>
@@ -980,7 +980,7 @@ export function MsdPaper({ value, orgName, signerName, signUrl, approverLine }: 
           </tbody>
         </table>
 
-        <div className="mt-3 flex items-end justify-between border-t border-neutral-400 pt-2 text-[9.5px]">
+        <div className="mt-3 flex items-end justify-between border-t border-neutral-400 pt-2 text-[10.5px]">
           <span>
             통증 부위 {painParts.length ? painParts.map((p) => p.label).join(', ') : '없음'} · {fmtKo(v.date)}
             {approverLine ? ` · ${approverLine}` : ''}

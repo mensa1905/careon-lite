@@ -68,11 +68,11 @@ function Header({ onOpenMenu, onOpenRail }: { onOpenMenu: () => void; onOpenRail
         <span className="hidden leading-tight xl:block">
           <span className="flex items-center gap-1.5 whitespace-nowrap text-[13.5px] font-bold tracking-tight text-white transition group-hover:text-brand-200">
             <span className="hidden max-w-[86px] truncate sm:inline sm:max-w-none">{org?.name ?? '아름다운요양원'}</span>
-            <span className="hidden rounded-md bg-brand-400 px-1.5 py-[1px] text-[10.5px] font-extrabold tracking-wide text-hq-900 transition group-hover:bg-brand-300 sm:inline-block">
+            <span className="hidden rounded-md bg-brand-400 px-1.5 py-[1px] text-[11.5px] font-extrabold tracking-wide text-hq-900 transition group-hover:bg-brand-300 sm:inline-block">
               CareOn
             </span>
           </span>
-          <span className="hidden whitespace-nowrap text-[10.5px] font-medium text-hq-300 transition group-hover:text-hq-200 2xl:block">
+          <span className="hidden whitespace-nowrap text-[11.5px] font-medium text-hq-300 transition group-hover:text-hq-200 2xl:block">
             {IS_LITE_MODE ? '실무 간략판 · careon-lite' : '기록·평가 통합 플랫폼 · 시제품'}
           </span>
         </span>
@@ -84,7 +84,7 @@ function Header({ onOpenMenu, onOpenRail }: { onOpenMenu: () => void; onOpenRail
       <span className="mx-1 hidden h-6 w-px bg-white/15 min-[1400px]:block" />
 
       {/* 날짜만 남긴다 — 입소·외출 인원은 일일 현황판과 우측 수급자 패널이 이미 보여 준다(헤더 중복 제거) */}
-      <div className="hidden shrink-0 items-center gap-2 text-[12px] text-hq-300 min-[1400px]:flex">
+      <div className="hidden shrink-0 items-center gap-2 text-[13px] text-hq-300 min-[1400px]:flex">
         <span className="whitespace-nowrap font-semibold text-hq-100">{fmtKoFull(today)}</span>
         {out ? (
           <span className="chip shrink-0 whitespace-nowrap border-warn-400/50 bg-warn-400/20 text-warn-100">외출 {out}</span>
@@ -99,7 +99,7 @@ function Header({ onOpenMenu, onOpenRail }: { onOpenMenu: () => void; onOpenRail
           onClick={() => go('evalPrep')}
           title={`평가 서류 — ${prep.total}지표 중 충족 ${prep.done} · 부족 ${prep.short} · 주의 ${prep.warn}`}
           className={cn(
-            'hidden h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border px-2.5 text-[12px] font-bold transition sm:flex',
+            'hidden h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border px-2.5 text-[13px] font-bold transition sm:flex',
             screen === 'evalPrep'
               ? 'border-manual-300/70 bg-manual-700 text-white shadow-sm'
               : 'border-white/15 bg-white/5 text-hq-100 hover:border-white/30 hover:bg-white/10 hover:text-white',
@@ -107,24 +107,24 @@ function Header({ onOpenMenu, onOpenRail }: { onOpenMenu: () => void; onOpenRail
         >
           <Icon.doc className="h-3.5 w-3.5 text-manual-200" />
           <span className="hidden lg:inline">평가 서류</span>
-          <span className="num rounded bg-brand-400 px-1 py-[1px] text-[10.5px] font-extrabold text-hq-900">
+          <span className="num rounded bg-brand-400 px-1 py-[1px] text-[11.5px] font-extrabold text-hq-900">
             {prep.pct}%
           </span>
           {prep.short ? (
-            <span className="num hidden rounded bg-warn-300 px-1 py-[1px] text-[10px] font-extrabold text-manual-900 sm:inline">
+            <span className="num hidden rounded bg-warn-300 px-1 py-[1px] text-[11px] font-extrabold text-manual-900 sm:inline">
               {prep.short}
             </span>
           ) : null}
         </button>
         ) : null}
-        <span className="hidden shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-white/10 px-2.5 py-1 text-[11.5px] font-medium text-hq-200 min-[1600px]:flex">
+        <span className="hidden shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-white/10 px-2.5 py-1 text-[12.5px] font-medium text-hq-200 min-[1600px]:flex">
           <span className="h-1.5 w-1.5 rounded-full bg-brand-400" />
           자동 저장 {lastSaved ? lastSaved.slice(11) : '—'}
         </span>
         <button
           onClick={onOpenRail}
           title="수급자 패널"          className={cn(
-            'flex h-8 items-center gap-1.5 rounded-lg border px-2 text-[12px] font-semibold transition sm:px-2.5',
+            'flex h-8 items-center gap-1.5 rounded-lg border px-2 text-[13px] font-semibold transition sm:px-2.5',
             railOpen ? 'border-brand-400 bg-brand-400/20 text-white' : 'border-white/15 bg-transparent text-hq-100 hover:bg-white/10 hover:text-white',
           )}
         >
@@ -140,7 +140,7 @@ function Header({ onOpenMenu, onOpenRail }: { onOpenMenu: () => void; onOpenRail
           <Icon.reset className="h-4 w-4" />
         </button>
         {state.hq?.remote ? (
-          <span className="flex items-center gap-1.5 rounded-lg border border-brand-400/50 bg-white/10 px-2.5 py-1 text-[11.5px] font-bold text-hq-100">
+          <span className="flex items-center gap-1.5 rounded-lg border border-brand-400/50 bg-white/10 px-2.5 py-1 text-[12.5px] font-bold text-hq-100">
             <span className="h-1.5 w-1.5 rounded-full bg-brand-400" />
             본사 운영자 · 원격 지원
           </span>
@@ -181,16 +181,16 @@ function RemoteBanner() {
   }
 
   return (
-    <div className="z-40 flex flex-wrap items-center gap-x-2 gap-y-1 bg-hq-900 px-3 py-1.5 text-[11.5px] text-white sm:px-4">
+    <div className="z-40 flex flex-wrap items-center gap-x-2 gap-y-1 bg-hq-900 px-3 py-1.5 text-[12.5px] text-white sm:px-4">
       <span className="flex items-center gap-1.5 font-bold">
         <span aria-hidden="true">🛠️</span>
         원격 지원 중: {member?.name ?? remote.memberId}
-        {member && !member.primary ? <span className="rounded bg-white/15 px-1.5 py-[1px] text-[9.5px] font-semibold text-hq-100">가상 회원사 · 데모 데이터</span> : null}
+        {member && !member.primary ? <span className="rounded bg-white/15 px-1.5 py-[1px] text-[10.5px] font-semibold text-hq-100">가상 회원사 · 데모 데이터</span> : null}
       </span>
-      <span className="hidden text-[10.5px] text-hq-300 sm:inline">본사 운영자 · 감사로그 기록됨 · {mins}분 경과</span>
+      <span className="hidden text-[11.5px] text-hq-300 sm:inline">본사 운영자 · 감사로그 기록됨 · {mins}분 경과</span>
       <button
         onClick={back}
-        className="ml-auto shrink-0 rounded-md border border-brand-300 bg-brand-400 px-2 py-1 text-[11px] font-extrabold text-hq-900 transition hover:bg-brand-300"
+        className="ml-auto shrink-0 rounded-md border border-brand-300 bg-brand-400 px-2 py-1 text-[12px] font-extrabold text-hq-900 transition hover:bg-brand-300"
       >
         본사 어드민으로 복귀
       </button>
@@ -205,10 +205,10 @@ function ServiceBanner() {
   const b = state.hq?.service?.banner
   if (!b?.on || !b.text.trim() || closed) return null
   return (
-    <div className="z-40 flex items-center gap-2 border-b border-hq-200 bg-hq-50 px-3 py-1.5 text-[11.5px] text-hq-900 sm:px-4">
-      <span className="rounded bg-hq-800 px-1.5 py-[1px] text-[9.5px] font-extrabold text-white">본사 공지</span>
+    <div className="z-40 flex items-center gap-2 border-b border-hq-200 bg-hq-50 px-3 py-1.5 text-[12.5px] text-hq-900 sm:px-4">
+      <span className="rounded bg-hq-800 px-1.5 py-[1px] text-[10.5px] font-extrabold text-white">본사 공지</span>
       <span className="min-w-0 flex-1 truncate font-semibold">{b.text}</span>
-      <button onClick={() => setClosed(true)} className="shrink-0 rounded px-1.5 py-0.5 text-[10.5px] font-bold text-hq-700 hover:bg-hq-100">
+      <button onClick={() => setClosed(true)} className="shrink-0 rounded px-1.5 py-0.5 text-[11.5px] font-bold text-hq-700 hover:bg-hq-100">
         닫기
       </button>
     </div>
@@ -220,13 +220,13 @@ function ServiceOff({ label, feature }: { label: string; feature?: boolean }) {
   const { go } = useStore()
   return (
     <div className="mx-auto mt-10 max-w-[520px] rounded-xl border border-ink-200 bg-white p-6 text-center shadow-card">
-      <Icon.alert className="mx-auto h-8 w-8 text-ink-300" />
+      <Icon.alert className="mx-auto h-8 w-8 text-ink-500" />
       <h2 className="mt-2 text-[16px] font-bold text-ink-900">{feature ? '지금 사용하지 않는 기능입니다' : '지금 사용하지 않는 메뉴입니다'}</h2>
-      <p className="mt-1 text-[12.5px] leading-relaxed text-ink-500">
+      <p className="mt-1 text-[13.5px] leading-relaxed text-ink-700">
         운영사 케어온이 이 회원사 요금제에서 <b className="text-ink-800">{label}</b> 메뉴를 잠시 닫았습니다. 필요하시면 아래
         <b className="text-ink-800"> 7-1 시설정보 → 본사 지원·문의</b>로 요청해 주세요. 본사에서 켜면 이 화면이 바로 열립니다.
       </p>
-      <button onClick={() => go('home')} className="mt-3 rounded-lg border border-ink-200 px-3 py-1.5 text-[12px] font-semibold text-ink-600 hover:bg-ink-50">
+      <button onClick={() => go('home')} className="mt-3 rounded-lg border border-ink-200 px-3 py-1.5 text-[13px] font-semibold text-ink-800 hover:bg-ink-50">
         일일 현황으로
       </button>
     </div>
@@ -238,9 +238,9 @@ function LiteOff({ label, no }: { label?: string; no?: string }) {
   const { go } = useStore()
   return (
     <div className="mx-auto mt-10 max-w-[520px] rounded-xl border border-ink-200 bg-white p-6 text-center shadow-card">
-      <Icon.alert className="mx-auto h-8 w-8 text-ink-300" />
+      <Icon.alert className="mx-auto h-8 w-8 text-ink-500" />
       <h2 className="mt-2 text-[16px] font-bold text-ink-900">간략판에서는 열지 않는 화면입니다</h2>
-      <p className="mt-1 text-[12.5px] leading-relaxed text-ink-500">
+      <p className="mt-1 text-[13.5px] leading-relaxed text-ink-700">
         지금 보고 계신 곳은 실무 간략판(careon-lite)입니다.{' '}
         {label ? (
           <>
@@ -249,7 +249,7 @@ function LiteOff({ label, no }: { label?: string; no?: string }) {
         ) : null}
         {' '}여기에는 수급자·요양급여·간호급여·직원/근무일정 기록만 올려 두었습니다.
       </p>
-      <button onClick={() => go('home')} className="mt-3 rounded-lg border border-ink-200 px-3 py-1.5 text-[12px] font-semibold text-ink-600 hover:bg-ink-50">
+      <button onClick={() => go('home')} className="mt-3 rounded-lg border border-ink-200 px-3 py-1.5 text-[13px] font-semibold text-ink-800 hover:bg-ink-50">
         일일 현황으로
       </button>
     </div>
@@ -276,7 +276,7 @@ function UserSwitcher() {
       className="ml-0 hidden cursor-pointer items-center gap-1 rounded-lg border border-white/15 bg-white/5 py-1 pl-0.5 pr-1.5 transition hover:border-brand-400/70 hover:bg-white/10 md:ml-1 md:flex md:gap-2 md:pl-1 md:pr-2"
       title="접속 직원·직책을 바꿔 권한을 테스트합니다"
     >
-      <span className={cn('grid h-6 w-6 place-items-center rounded-md text-[11px] font-bold', roles.includes('대표') ? 'bg-brand-400 text-hq-900' : 'bg-white/15 text-hq-100')}>
+      <span className={cn('grid h-6 w-6 place-items-center rounded-md text-[12px] font-bold', roles.includes('대표') ? 'bg-brand-400 text-hq-900' : 'bg-white/15 text-hq-100')}>
         {roles.includes('대표') ? '대' : '직'}
       </span>
       <select
@@ -291,7 +291,7 @@ function UserSwitcher() {
             d.session = { userId: e.target.value, at: new Date().toISOString(), phone: s.phone }
           })
         }}
-        className="block max-w-[132px] cursor-pointer truncate bg-transparent text-[11.5px] font-semibold text-white outline-none xl:max-w-[150px]"
+        className="block max-w-[132px] cursor-pointer truncate bg-transparent text-[12.5px] font-semibold text-white outline-none xl:max-w-[150px]"
         aria-label="접속 직원·직책 전환"
         title="접속 직원·직책 전환 (같은 휴대폰 로그인으로 다시 들어갑니다)"
       >
@@ -330,11 +330,11 @@ function NoAccess() {
     <div className="mx-auto mt-10 max-w-[520px] rounded-xl border border-ink-200 bg-white p-6 text-center shadow-card">
       <Icon.alert className="mx-auto h-8 w-8 text-warn-500" />
       <h2 className="mt-2 text-[16px] font-bold text-ink-900">접근 권한이 없습니다</h2>
-      <p className="mt-1 text-[12.5px] leading-relaxed text-ink-500">
+      <p className="mt-1 text-[13.5px] leading-relaxed text-ink-700">
         현재 직책 <b className="text-ink-800">{roleText}</b>에는 {doc ? `[${doc.no} ${doc.label}]` : '이 화면'} 조회 권한이 없습니다.
         권한은 대표(원장)와 시설장이 5-4 권한 설정에서 부여합니다. 지금 로그인: {state.staff.find((s) => s.id === state.session?.userId)?.name}
       </p>
-      <button onClick={() => go('home')} className="mt-3 rounded-lg border border-ink-200 px-3 py-1.5 text-[12px] font-semibold text-ink-600 hover:bg-ink-50">
+      <button onClick={() => go('home')} className="mt-3 rounded-lg border border-ink-200 px-3 py-1.5 text-[13px] font-semibold text-ink-800 hover:bg-ink-50">
         일일 현황으로
       </button>
     </div>
@@ -360,18 +360,18 @@ function TabBar() {
             key={t}
             data-active={on ? '1' : undefined}
             className={cn(
-              'group flex shrink-0 items-center gap-1.5 rounded-t-lg border border-b-0 px-2.5 py-1.5 text-[12px] transition',
-              on ? 'border-ink-300 bg-white font-bold text-brand-700 shadow-[inset_0_2px_0_0_#03C75A]' : 'border-transparent text-ink-500 hover:bg-white/70 hover:text-ink-800',
+              'group flex shrink-0 items-center gap-1.5 rounded-t-lg border border-b-0 px-2.5 py-1.5 text-[13px] transition',
+              on ? 'border-ink-300 bg-white font-bold text-brand-700 shadow-[inset_0_2px_0_0_#03C75A]' : 'border-transparent text-ink-700 hover:bg-white/70 hover:text-ink-800',
             )}
           >
             <button onClick={() => go(t)} className="flex items-center gap-1.5" title={`${item.no} ${item.label}`}>
-              <span className={cn('num text-[10.5px] font-bold', on ? 'rounded bg-brand-50 px-1 text-brand-700' : 'text-ink-400')}>{item.no}</span>
+              <span className={cn('num text-[11.5px] font-bold', on ? 'rounded bg-brand-50 px-1 text-brand-700' : 'text-ink-600')}>{item.no}</span>
               <span className="max-w-[220px] truncate">{item.label}</span>
             </button>
             {tabs.length > 1 ? (
               <button
                 onClick={() => closeTab(t)}
-                className="rounded p-0.5 text-ink-300 transition hover:bg-ink-100 hover:text-ink-700"
+                className="rounded p-0.5 text-ink-500 transition hover:bg-ink-100 hover:text-ink-700"
                 title="탭 닫기"
               >
                 <Icon.close className="h-3 w-3" />
@@ -380,7 +380,7 @@ function TabBar() {
           </div>
         )
       })}
-      <div className="ml-auto hidden shrink-0 items-center gap-1 pr-1 text-[11px] text-ink-400 2xl:flex">
+      <div className="ml-auto hidden shrink-0 items-center gap-1 pr-1 text-[12px] text-ink-600 2xl:flex">
         <span className="kbd">전체 {VISIBLE_COUNT}개 화면</span>
         <span>좌측 메뉴에서 대분류를 펼쳐 화면을 엽니다</span>
       </div>
@@ -555,8 +555,8 @@ function Shell() {
           <div className="absolute inset-0 bg-ink-900/40" onClick={() => setDrawer(false)} />
           <div className="absolute inset-y-0 right-0 flex w-[286px] max-w-[86vw] flex-col bg-white shadow-lift">
             <div className="flex items-center justify-between border-b border-ink-100 px-3 py-2">
-              <span className="text-[12.5px] font-bold text-ink-800">수급자 선택</span>
-              <button onClick={() => setDrawer(false)} className="rounded-lg p-1 text-ink-400 hover:bg-ink-50">
+              <span className="text-[13.5px] font-bold text-ink-800">수급자 선택</span>
+              <button onClick={() => setDrawer(false)} className="rounded-lg p-1 text-ink-600 hover:bg-ink-50">
                 <Icon.close className="h-4 w-4" />
               </button>
             </div>
@@ -671,7 +671,7 @@ function LockedAccount({ name }: { name: string }) {
       <div className="w-full max-w-[420px] rounded-2xl border border-danger-200 bg-white p-6 text-center shadow-card">
         <Icon.alert className="mx-auto h-9 w-9 text-danger-500" />
         <h2 className="mt-2 text-[16px] font-bold text-ink-900">퇴사 또는 잠금 처리된 계정입니다</h2>
-        <p className="mt-1 text-[12.5px] leading-relaxed text-ink-500">
+        <p className="mt-1 text-[13.5px] leading-relaxed text-ink-700">
           <b className="text-ink-800">{name}</b> 계정은 대표(원장)가 잠금 처리했습니다. 기록 열람·작성이 모두 막힙니다.
           재직 확인이 필요하면 대표에게 잠금 해제를 요청하세요.
         </p>
@@ -682,7 +682,7 @@ function LockedAccount({ name }: { name: string }) {
             })
             setFlash('로그인 화면으로 돌아왔습니다.')
           }}
-          className="mt-3 rounded-lg bg-brand-500 px-3.5 py-2 text-[12.5px] font-bold text-white hover:bg-brand-600"
+          className="mt-3 rounded-lg bg-brand-500 px-3.5 py-2 text-[13.5px] font-bold text-white hover:bg-brand-600"
         >
           로그인 화면으로
         </button>

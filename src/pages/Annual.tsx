@@ -283,25 +283,25 @@ export function AnnualPage() {
           options={['전체', ...rooms].map((v) => ({ value: v, label: v === '전체' ? '생활실 전체' : v }))}
         />
         <div className="relative">
-          <Icon.search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink-400" />
+          <Icon.search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink-600" />
           <input
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="이름 조회"
-            className="w-[128px] rounded-lg border border-ink-200 bg-white py-1.5 pl-8 pr-2 text-[12px] focus:border-brand-400 focus:outline-none"
+            className="w-[128px] rounded-lg border border-ink-200 bg-white py-1.5 pl-8 pr-2 text-[13px] focus:border-brand-400 focus:outline-none"
           />
         </div>
         <span className="mx-1 h-5 w-px bg-ink-200" />
         <div className="flex items-center gap-1">
-          <button onClick={() => setYear((y) => y - 1)} className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-500 hover:bg-ink-50">
+          <button onClick={() => setYear((y) => y - 1)} className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-700 hover:bg-ink-50">
             <Icon.chevron className="h-3.5 w-3.5 rotate-180" />
           </button>
           <span className="num px-1 text-[13px] font-bold text-ink-900">{year}년</span>
-          <button onClick={() => setYear((y) => y + 1)} className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-500 hover:bg-ink-50">
+          <button onClick={() => setYear((y) => y + 1)} className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-700 hover:bg-ink-50">
             <Icon.chevron className="h-3.5 w-3.5" />
           </button>
         </div>
-        <label className="ml-auto flex items-center gap-1 text-[11.5px] text-ink-500">
+        <label className="ml-auto flex items-center gap-1 text-[12.5px] text-ink-700">
           정렬
           <Pick
             value={sort}
@@ -311,7 +311,7 @@ export function AnnualPage() {
             options={['현황', '수급자명', '입소일'].map((v) => ({ value: v, label: v }))}
           />
         </label>
-        <span className="text-[11px] text-ink-400">검진·접종 일자는 비어 있으면 미실시로 집계됩니다.</span>
+        <span className="text-[12px] text-ink-600">검진·접종 일자는 비어 있으면 미실시로 집계됩니다.</span>
       </div>
 
       <div className="mb-3 grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
@@ -344,12 +344,12 @@ export function AnnualPage() {
         />
 
         {/* 데스크톱 — 비율을 고정한 표 */}
-        <div className="hidden items-center gap-1 border-b border-ink-100 bg-manual-50/40 px-3 py-1 text-[10.5px] text-ink-500 lg:flex">
+        <div className="hidden items-center gap-1 border-b border-ink-100 bg-manual-50/40 px-3 py-1 text-[11.5px] text-ink-700 lg:flex">
           <Icon.chevron className="h-3 w-3 rotate-180" />
           표가 넓어 좌우로 넘겨 봅니다 — 맨 오른쪽 ‘노인인권 교육·비고’까지 함께 확인하세요.
         </div>
         <div className="hidden overflow-x-auto lg:block">
-          <table className="w-full min-w-[1040px] table-fixed border-collapse text-[12px]">
+          <table className="w-full min-w-[1040px] table-fixed border-collapse text-[13px]">
             {/* 칸 폭은 머리글 9칸에 맞춘다 — 검진·인권 칸 안에 가로 선택 버튼이 들어간다 */}
             <colgroup>
               <col className="w-[4%]" />
@@ -363,7 +363,7 @@ export function AnnualPage() {
               <col className="w-[7%]" />
             </colgroup>
             <thead>
-              <tr className="border-b border-ink-200 bg-ink-50/70 text-left text-[11px] text-ink-500">
+              <tr className="border-b border-ink-200 bg-ink-50/70 text-left text-[12px] text-ink-700">
                 <th className="px-1.5 py-2 text-center font-semibold">연번</th>
                 <th className="px-1.5 py-2 text-center font-semibold">현황</th>
                 <th className="px-1.5 py-2 font-semibold">생활실</th>
@@ -376,8 +376,8 @@ export function AnnualPage() {
               </tr>
             </thead>
             <tbody>
-              <tr className="bg-manual-50/60 text-[11px]">
-                <td colSpan={5} className="px-1.5 py-1.5 text-left font-bold text-ink-500">
+              <tr className="bg-manual-50/60 text-[12px]">
+                <td colSpan={5} className="px-1.5 py-1.5 text-left font-bold text-ink-700">
                   * 작성수급자수 / 대상자수
                 </td>
                 <td className="px-1.5 py-1.5 text-center font-bold text-ink-700 num">{sum.ck} / {sum.n}</td>
@@ -389,30 +389,30 @@ export function AnnualPage() {
               </tr>
               {rows.map(({ r, a }, i) => (
                 <tr key={r.id} className="border-b border-ink-100 align-top">
-                  <td className="num px-1.5 py-2 text-center text-[11.5px] text-ink-400">{i + 1}</td>
+                  <td className="num px-1.5 py-2 text-center text-[12.5px] text-ink-600">{i + 1}</td>
                   <td className="px-1.5 py-2 text-center">
-                    <span className={cn('rounded px-1 py-[1px] text-[10.5px] font-bold', r.status === '입소중' ? 'bg-brand-50 text-brand-700' : r.status === '외출중' ? 'bg-warn-50 text-warn-700' : 'bg-ink-100 text-ink-500')}>
+                    <span className={cn('rounded px-1 py-[1px] text-[11.5px] font-bold', r.status === '입소중' ? 'bg-brand-50 text-brand-700' : r.status === '외출중' ? 'bg-warn-50 text-warn-700' : 'bg-ink-100 text-ink-700')}>
                       {r.status}
                     </span>
                   </td>
-                  <td className="truncate px-1.5 py-2 text-[11.5px] text-ink-600">{r.room.split(' ')[0]}</td>
+                  <td className="truncate px-1.5 py-2 text-[12.5px] text-ink-800">{r.room.split(' ')[0]}</td>
                   <td className="px-1.5 py-2">
-                    <div className="truncate text-[12.5px] font-bold text-ink-800">{r.name}</div>
-                    <div className="truncate text-[10.5px] text-ink-400">{r.grade}</div>
+                    <div className="truncate text-[13.5px] font-bold text-ink-800">{r.name}</div>
+                    <div className="truncate text-[11.5px] text-ink-600">{r.grade}</div>
                   </td>
-                  <td className="num px-1.5 py-2 text-[11.5px] text-ink-600">{r.admitDate.slice(2).replace(/-/g, '.')}</td>
+                  <td className="num px-1.5 py-2 text-[12.5px] text-ink-800">{r.admitDate.slice(2).replace(/-/g, '.')}</td>
 
                   <td className="px-1.5 py-2">
                     {editing ? (
                       <div className="flex flex-wrap items-center gap-1">
-                        <Inp type="date" value={a.checkupDate} onChange={(v) => patch(r.id, { checkupDate: v })} className="w-[118px] px-1 py-1 text-[10.5px]" />
-                        <Inp value={a.checkupPlace} onChange={(v) => patch(r.id, { checkupPlace: v })} placeholder="검진기관" className="w-[92px] px-1 py-1 text-[10.5px]" />
+                        <Inp type="date" value={a.checkupDate} onChange={(v) => patch(r.id, { checkupDate: v })} className="w-[118px] px-1 py-1 text-[11.5px]" />
+                        <Inp value={a.checkupPlace} onChange={(v) => patch(r.id, { checkupPlace: v })} placeholder="검진기관" className="w-[92px] px-1 py-1 text-[11.5px]" />
                         <InlinePick ariaLabel="검진 결과" className="w-full" options={RESULT_OPTS} value={a.checkupResult} onPick={(v) => patch(r.id, { checkupResult: v })} />
                       </div>
                     ) : a.checkupDate ? (
                       <div className="flex flex-wrap items-center gap-1">
-                        <span className="num text-[11.5px] font-semibold text-ink-700">{a.checkupDate}</span>
-                        <span className="truncate text-[10.5px] text-ink-400">{a.checkupPlace || '—'}</span>
+                        <span className="num text-[12.5px] font-semibold text-ink-700">{a.checkupDate}</span>
+                        <span className="truncate text-[11.5px] text-ink-600">{a.checkupPlace || '—'}</span>
                         <Badge tone={a.checkupResult === '정상' ? 'brand' : a.checkupResult === '유소견' ? 'warn' : 'gray'}>{a.checkupResult || '미실시'}</Badge>
                       </div>
                     ) : (
@@ -430,13 +430,13 @@ export function AnnualPage() {
                         ] as const
                       ).map(([key, label]) => (
                         <div key={key} className="min-w-0">
-                          <div className="text-[9.5px] font-semibold text-ink-400">{label}</div>
+                          <div className="text-[10.5px] font-semibold text-ink-600">{label}</div>
                           {editing ? (
-                            <Inp type="date" value={a[key]} onChange={(v) => patch(r.id, { [key]: v })} className="px-1 py-0.5 text-[10px]" />
+                            <Inp type="date" value={a[key]} onChange={(v) => patch(r.id, { [key]: v })} className="px-1 py-0.5 text-[11px]" />
                           ) : a[key] ? (
-                            <div className="num text-[11px] font-bold text-brand-800">{dShort(a[key])}</div>
+                            <div className="num text-[12px] font-bold text-brand-800">{dShort(a[key])}</div>
                           ) : (
-                            <div className="text-[10.5px] text-ink-300">{label === '독감' ? '미접종' : '—'}</div>
+                            <div className="text-[11.5px] text-ink-500">{label === '독감' ? '미접종' : '—'}</div>
                           )}
                         </div>
                       ))}
@@ -446,13 +446,13 @@ export function AnnualPage() {
                   <td className="px-1.5 py-2">
                     {editing ? (
                       <div className="flex flex-wrap items-center gap-1">
-                        <Inp type="date" value={a.rightsDate} onChange={(v) => patch(r.id, { rightsDate: v })} className="w-[118px] px-1 py-1 text-[10.5px]" />
+                        <Inp type="date" value={a.rightsDate} onChange={(v) => patch(r.id, { rightsDate: v })} className="w-[118px] px-1 py-1 text-[11.5px]" />
                         <InlinePick ariaLabel="노인인권 교육 방법" className="w-full" options={METHOD_OPTS} value={a.rightsMethod} onPick={(v) => patch(r.id, { rightsMethod: v })} />
                       </div>
                     ) : a.rightsDate ? (
                       <div>
-                        <div className="num text-[11.5px] font-semibold text-ink-700">{a.rightsDate}</div>
-                        <div className="text-[10.5px] text-ink-400">{a.rightsMethod || '—'}</div>
+                        <div className="num text-[12.5px] font-semibold text-ink-700">{a.rightsDate}</div>
+                        <div className="text-[11.5px] text-ink-600">{a.rightsMethod || '—'}</div>
                       </div>
                     ) : (
                       <Badge tone="warn">미실시</Badge>
@@ -461,16 +461,16 @@ export function AnnualPage() {
 
                   <td className="px-1.5 py-2">
                     {editing ? (
-                      <Inp value={a.memo} onChange={(v) => patch(r.id, { memo: v })} placeholder="비고" className="px-1 py-1 text-[10.5px]" />
+                      <Inp value={a.memo} onChange={(v) => patch(r.id, { memo: v })} placeholder="비고" className="px-1 py-1 text-[11.5px]" />
                     ) : (
-                      <span className="line-clamp-2 text-[11px] leading-snug text-ink-500" title={a.memo}>{a.memo || '—'}</span>
+                      <span className="line-clamp-2 text-[12px] leading-snug text-ink-700" title={a.memo}>{a.memo || '—'}</span>
                     )}
                   </td>
                 </tr>
               ))}
               {!rows.length ? (
                 <tr>
-                  <td colSpan={9} className="py-10 text-center text-[12px] text-ink-400">조건에 맞는 수급자가 없습니다.</td>
+                  <td colSpan={9} className="py-10 text-center text-[13px] text-ink-600">조건에 맞는 수급자가 없습니다.</td>
                 </tr>
               ) : null}
             </tbody>
@@ -483,33 +483,33 @@ export function AnnualPage() {
             <div key={r.id} className="px-3 py-2.5">
               <div className="flex items-center gap-1.5">
                 <span className="text-[13px] font-bold text-ink-900">{r.name}</span>
-                <span className="text-[11px] text-ink-400">{r.grade} · {r.room.split(' ')[0]} · {r.admitDate.slice(2).replace(/-/g, '.')}</span>
-                <span className="ml-auto rounded bg-brand-50 px-1 py-[1px] text-[10px] font-bold text-brand-700">{r.status}</span>
+                <span className="text-[12px] text-ink-600">{r.grade} · {r.room.split(' ')[0]} · {r.admitDate.slice(2).replace(/-/g, '.')}</span>
+                <span className="ml-auto rounded bg-brand-50 px-1 py-[1px] text-[11px] font-bold text-brand-700">{r.status}</span>
               </div>
               <div className="mt-1.5 grid grid-cols-2 gap-1.5">
                 <div className={cn('rounded-lg border px-2 py-1', a.checkupDate ? 'border-brand-200 bg-brand-50/60' : 'border-dashed border-ink-200')}>
-                  <div className="text-[10px] font-semibold text-ink-400">건강검진</div>
+                  <div className="text-[11px] font-semibold text-ink-600">건강검진</div>
                   {editing ? (
                     <div className="mt-0.5 flex flex-wrap gap-1">
-                      <Inp type="date" value={a.checkupDate} onChange={(v) => patch(r.id, { checkupDate: v })} className="w-[110px] px-1 py-0.5 text-[10px]" />
-                      <Inp value={a.checkupPlace} onChange={(v) => patch(r.id, { checkupPlace: v })} placeholder="기관" className="w-[70px] px-1 py-0.5 text-[10px]" />
+                      <Inp type="date" value={a.checkupDate} onChange={(v) => patch(r.id, { checkupDate: v })} className="w-[110px] px-1 py-0.5 text-[11px]" />
+                      <Inp value={a.checkupPlace} onChange={(v) => patch(r.id, { checkupPlace: v })} placeholder="기관" className="w-[70px] px-1 py-0.5 text-[11px]" />
                       <InlinePick ariaLabel="검진 결과" className="w-full" options={RESULT_OPTS} value={a.checkupResult} onPick={(v) => patch(r.id, { checkupResult: v })} />
                     </div>
                   ) : (
-                    <div className="mt-0.5 text-[11px] font-bold text-ink-800">
+                    <div className="mt-0.5 text-[12px] font-bold text-ink-800">
                       {a.checkupDate ? `${a.checkupDate.slice(5).replace('-', '.')} · ${a.checkupResult}` : '미실시'}
                     </div>
                   )}
                 </div>
                 <div className={cn('rounded-lg border px-2 py-1', a.rightsDate ? 'border-brand-200 bg-brand-50/60' : 'border-dashed border-ink-200')}>
-                  <div className="text-[10px] font-semibold text-ink-400">노인인권 교육</div>
+                  <div className="text-[11px] font-semibold text-ink-600">노인인권 교육</div>
                   {editing ? (
                     <div className="mt-0.5 flex flex-wrap gap-1">
-                      <Inp type="date" value={a.rightsDate} onChange={(v) => patch(r.id, { rightsDate: v })} className="w-[110px] px-1 py-0.5 text-[10px]" />
+                      <Inp type="date" value={a.rightsDate} onChange={(v) => patch(r.id, { rightsDate: v })} className="w-[110px] px-1 py-0.5 text-[11px]" />
                       <InlinePick ariaLabel="노인인권 교육 방법" className="w-full" options={METHOD_OPTS} value={a.rightsMethod} onPick={(v) => patch(r.id, { rightsMethod: v })} />
                     </div>
                   ) : (
-                    <div className="mt-0.5 text-[11px] font-bold text-ink-800">
+                    <div className="mt-0.5 text-[12px] font-bold text-ink-800">
                       {a.rightsDate ? `${a.rightsDate.slice(5).replace('-', '.')} · ${a.rightsMethod || '—'}` : '미실시'}
                     </div>
                   )}
@@ -524,21 +524,21 @@ export function AnnualPage() {
                   ] as const
                 ).map(([key, label]) => (
                   <div key={key} className={cn('flex-1 rounded-lg border px-1.5 py-1 text-center', a[key] ? 'border-brand-200 bg-brand-50/60' : 'border-dashed border-ink-200')}>
-                    <div className="text-[9.5px] font-semibold text-ink-400">{label}</div>
+                    <div className="text-[10.5px] font-semibold text-ink-600">{label}</div>
                     {editing ? (
-                      <Inp type="date" value={a[key]} onChange={(v) => patch(r.id, { [key]: v })} className="px-1 py-0.5 text-[9.5px]" />
+                      <Inp type="date" value={a[key]} onChange={(v) => patch(r.id, { [key]: v })} className="px-1 py-0.5 text-[10.5px]" />
                     ) : (
-                      <div className={cn('num text-[10.5px] font-bold', a[key] ? 'text-brand-800' : 'text-ink-300')}>{a[key] ? dShort(a[key]) : '—'}</div>
+                      <div className={cn('num text-[11.5px] font-bold', a[key] ? 'text-brand-800' : 'text-ink-500')}>{a[key] ? dShort(a[key]) : '—'}</div>
                     )}
                   </div>
                 ))}
               </div>
             </div>
           ))}
-          {!rows.length ? <div className="py-8 text-center text-[12px] text-ink-400">조건에 맞는 수급자가 없습니다.</div> : null}
+          {!rows.length ? <div className="py-8 text-center text-[13px] text-ink-600">조건에 맞는 수급자가 없습니다.</div> : null}
         </div>
 
-        <div className="border-t border-ink-100 px-3 py-2 text-[11px] leading-relaxed text-ink-400">
+        <div className="border-t border-ink-100 px-3 py-2 text-[12px] leading-relaxed text-ink-600">
           건강검진·예방접종 기록은 평가 지표의 증빙으로 쓰입니다. 직원 인권교육은{' '}
           <button onClick={() => go('edu')} className="font-semibold text-brand-700 hover:underline">
             교육일지
@@ -577,7 +577,7 @@ function AnnualTabs({
     <div className="mb-3 flex flex-wrap items-center gap-1 rounded-xl bg-ink-100 p-1">
       <button onClick={() => setTab('annual')} className={cn('tab', tab === 'annual' && 'tab-active')}>
         연간 현황
-        <span className="num ml-1 text-[10.5px] opacity-60">
+        <span className="num ml-1 text-[11.5px] opacity-60">
           검진 {counts.exam}/{counts.total}
         </span>
       </button>
@@ -587,7 +587,7 @@ function AnnualTabs({
       <button onClick={() => setTab('recovery')} className={cn('tab', tab === 'recovery' && 'tab-active')} title="1-11 수급자 호전현황(관절·욕창)을 이 화면으로 합쳤습니다">
         관절 · 욕창 호전현황
       </button>
-      <span className="ml-auto hidden pr-1 text-[11px] text-ink-400 sm:inline">수급자 1명 × 연도 1행 · 호전현황은 기록 단위</span>
+      <span className="ml-auto hidden pr-1 text-[12px] text-ink-600 sm:inline">수급자 1명 × 연도 1행 · 호전현황은 기록 단위</span>
     </div>
   )
 }
@@ -752,9 +752,9 @@ function RecoveryScreen({ tab, setTab }: { tab: 'annual' | 'preadm' | 'recovery'
           right={<Badge tone={woundRows.some((w) => w.d < 0) ? 'brand' : 'gray'}>호전 {woundRows.filter((w) => w.d < 0).length}명</Badge>}
         />
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[760px] border-collapse text-[11.5px]">
+          <table className="w-full min-w-[760px] border-collapse text-[12.5px]">
             <thead>
-              <tr className="bg-ink-50 text-ink-500">
+              <tr className="bg-ink-50 text-ink-700">
                 <th className="border border-ink-200 px-2 py-1 text-left font-bold">수급자</th>
                 <th className="border border-ink-200 px-2 py-1 text-left font-bold">부위</th>
                 <th className="border border-ink-200 px-2 py-1 text-left font-bold">첫 기록 단계</th>
@@ -780,14 +780,14 @@ function RecoveryScreen({ tab, setTab }: { tab: 'annual' | 'preadm' | 'recovery'
                     <td className="border border-ink-200 px-2 py-1">{last.tool || '—'}</td>
                     <td className="border border-ink-200 px-2 py-1">
                       {rate === null ? (
-                        <span className="text-ink-300">—</span>
+                        <span className="text-ink-500">—</span>
                       ) : (
                         <span className="flex items-center gap-1.5">
                           <span className="h-1.5 w-12 overflow-hidden rounded-full bg-ink-100">
                             <span className={cn('block h-full rounded-full', rate >= 90 ? 'bg-brand-500' : 'bg-warn-400')} style={{ width: `${rate}%` }} />
                           </span>
-                          <span className={cn('num text-[10.5px] font-bold', rate >= 90 ? 'text-brand-700' : 'text-warn-700')}>{rate}%</span>
-                          <span className="text-[10px] text-ink-400">{weeks}주</span>
+                          <span className={cn('num text-[11.5px] font-bold', rate >= 90 ? 'text-brand-700' : 'text-warn-700')}>{rate}%</span>
+                          <span className="text-[11px] text-ink-600">{weeks}주</span>
                         </span>
                       )}
                     </td>
@@ -798,7 +798,7 @@ function RecoveryScreen({ tab, setTab }: { tab: 'annual' | 'preadm' | 'recovery'
                           setRid(r.id)
                           go('m-3-3')
                         }}
-                        className="text-[10.5px] font-bold text-brand-700 underline decoration-dotted hover:text-brand-800"
+                        className="text-[11.5px] font-bold text-brand-700 underline decoration-dotted hover:text-brand-800"
                       >
                         8주 추이
                       </button>
@@ -807,7 +807,7 @@ function RecoveryScreen({ tab, setTab }: { tab: 'annual' | 'preadm' | 'recovery'
                 ))
               ) : (
                 <tr>
-                  <td colSpan={8} className="border border-ink-200 px-2 py-3 text-center text-ink-400">
+                  <td colSpan={8} className="border border-ink-200 px-2 py-3 text-center text-ink-600">
                     욕창 단계 기록이 없습니다 — 12-8 욕창예방 관리에서 주 1회 기록하면 여기에 자동으로 모입니다.
                   </td>
                 </tr>
@@ -821,35 +821,35 @@ function RecoveryScreen({ tab, setTab }: { tab: 'annual' | 'preadm' | 'recovery'
         <CardHead title="관절 호전현황" sub="통증 정도(0~10)·관절가동범위(ROM)·치료 횟수를 날짜별로 남기고 변화를 봅니다." icon={<Icon.check />} right={<Badge tone={jointRows.length ? 'brand' : 'gray'}>{jointRows.length}건</Badge>} />
         <div className="grid gap-1.5 border-b border-ink-100 bg-ink-50/60 p-3 sm:grid-cols-2 xl:grid-cols-7">
           <label className="grid gap-[3px]">
-            <span className="text-[10.5px] font-bold text-ink-500">수급자</span>
+            <span className="text-[11.5px] font-bold text-ink-700">수급자</span>
             <Sel value={draft.rid} onChange={(v) => setDraft((d) => ({ ...d, rid: v }))} options={residents.map((r) => ({ value: r.id, label: `${r.name} (${r.id})` }))} />
           </label>
           <label className="grid gap-[3px]">
-            <span className="text-[10.5px] font-bold text-ink-500">구분</span>
+            <span className="text-[11.5px] font-bold text-ink-700">구분</span>
             <Sel value={draft.kind} onChange={(v) => setDraft((d) => ({ ...d, kind: v as '관절' | '욕창' }))} options={[{ value: '관절', label: '관절' }, { value: '욕창', label: '욕창' }]} />
           </label>
           <label className="grid gap-[3px]">
-            <span className="text-[10.5px] font-bold text-ink-500">날짜</span>
+            <span className="text-[11.5px] font-bold text-ink-700">날짜</span>
             <Inp type="date" value={draft.date} onChange={(v) => setDraft((d) => ({ ...d, date: v }))} />
           </label>
           <label className="grid gap-[3px]">
-            <span className="text-[10.5px] font-bold text-ink-500">부위</span>
+            <span className="text-[11.5px] font-bold text-ink-700">부위</span>
             <Sel value={draft.area} onChange={(v) => setDraft((d) => ({ ...d, area: v }))} options={JOINT_AREAS.map((a) => ({ value: a, label: a }))} />
           </label>
           {draft.kind === '관절' ? (
             <>
               <label className="grid gap-[3px]">
-                <span className="text-[10.5px] font-bold text-ink-500">통증(0~10)</span>
+                <span className="text-[11.5px] font-bold text-ink-700">통증(0~10)</span>
                 <Inp value={draft.pain} onChange={(v) => setDraft((d) => ({ ...d, pain: v.replace(/[^0-9]/g, '') }))} placeholder="4" />
               </label>
               <label className="grid gap-[3px]">
-                <span className="text-[10.5px] font-bold text-ink-500">ROM(°)</span>
+                <span className="text-[11.5px] font-bold text-ink-700">ROM(°)</span>
                 <Inp value={draft.rom} onChange={(v) => setDraft((d) => ({ ...d, rom: v.replace(/[^0-9]/g, '') }))} placeholder="110" />
               </label>
             </>
           ) : (
             <label className="grid gap-[3px]">
-              <span className="text-[10.5px] font-bold text-ink-500">단계</span>
+              <span className="text-[11.5px] font-bold text-ink-700">단계</span>
               <Sel value={draft.stage} onChange={(v) => setDraft((d) => ({ ...d, stage: v }))} options={STAGES.map((x) => ({ value: x, label: x }))} />
             </label>
           )}
@@ -859,14 +859,14 @@ function RecoveryScreen({ tab, setTab }: { tab: 'annual' | 'preadm' | 'recovery'
             </Btn>
           </div>
           <label className="grid gap-[3px] sm:col-span-2 xl:col-span-7">
-            <span className="text-[10.5px] font-bold text-ink-500">메모</span>
+            <span className="text-[11.5px] font-bold text-ink-700">메모</span>
             <Inp value={draft.note} onChange={(v) => setDraft((d) => ({ ...d, note: v }))} placeholder="예) 물리치료 주 2회 후 무릎 굴곡 통증 감소" />
           </label>
         </div>
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[720px] border-collapse text-[11.5px]">
+          <table className="w-full min-w-[720px] border-collapse text-[12.5px]">
             <thead>
-              <tr className="bg-ink-50 text-ink-500">
+              <tr className="bg-ink-50 text-ink-700">
                 <th className="border border-ink-200 px-2 py-1 text-left font-bold">날짜</th>
                 <th className="border border-ink-200 px-2 py-1 text-left font-bold">수급자</th>
                 <th className="border border-ink-200 px-2 py-1 text-left font-bold">구분</th>
@@ -899,7 +899,7 @@ function RecoveryScreen({ tab, setTab }: { tab: 'annual' | 'preadm' | 'recovery'
                       <td className="border border-ink-200 px-2 py-1">{r.values.stage || r.values.change || '—'}</td>
                       <td className="border border-ink-200 px-2 py-1">{r.values.note || (r.values.joint || r.values.pressure ? '' : '—') || (r.values.change === '호전' ? '호전' : '—')}</td>
                       <td className="border border-ink-200 px-1 py-1 text-center">
-                        <button onClick={() => del(r.id)} className="rounded px-1.5 text-[11px] font-bold text-danger-600 hover:bg-danger-50" aria-label="기록 삭제">
+                        <button onClick={() => del(r.id)} className="rounded px-1.5 text-[12px] font-bold text-danger-600 hover:bg-danger-50" aria-label="기록 삭제">
                           삭제
                         </button>
                       </td>
@@ -907,7 +907,7 @@ function RecoveryScreen({ tab, setTab }: { tab: 'annual' | 'preadm' | 'recovery'
                   ))
               ) : (
                 <tr>
-                  <td colSpan={8} className="border border-ink-200 px-2 py-3 text-center text-ink-400">
+                  <td colSpan={8} className="border border-ink-200 px-2 py-3 text-center text-ink-600">
                     아직 기록이 없습니다 — 위에서 수급자·부위·통증(또는 ROM)을 적고 [기록 추가]를 누르면 여기에 쌓입니다.
                   </td>
                 </tr>
@@ -916,7 +916,7 @@ function RecoveryScreen({ tab, setTab }: { tab: 'annual' | 'preadm' | 'recovery'
           </table>
         </div>
       </Card>
-      <div className="mt-3 rounded-xl border border-ink-200 bg-ink-50 px-3 py-2 text-[11px] text-ink-500">
+      <div className="mt-3 rounded-xl border border-ink-200 bg-ink-50 px-3 py-2 text-[12px] text-ink-700">
         예전 1-11 수급자 호전현황(관절, 욕창)을 이 화면의 탭으로 합쳤습니다 — 같은 내용을 두 메뉴에서 적지 않습니다.
       </div>
     </>
@@ -1076,9 +1076,9 @@ function PreadmScreen({ tab, setTab }: { tab: 'annual' | 'preadm' | 'recovery'; 
           right={<Badge tone={sum.exam >= sum.n && sum.rights >= sum.n ? 'brand' : 'warn'}>검진 {Math.round((sum.exam / Math.max(1, sum.n)) * 100)}% · 확인 {Math.round((sum.rights / Math.max(1, sum.n)) * 100)}%</Badge>}
         />
         <FormGate editing={gate.editing} className="overflow-x-auto">
-          <table className="w-full min-w-[820px] border-collapse text-[12px]">
+          <table className="w-full min-w-[820px] border-collapse text-[13px]">
             <thead>
-              <tr className="border-b border-ink-200 bg-ink-50/70 text-left text-[11px] text-ink-500">
+              <tr className="border-b border-ink-200 bg-ink-50/70 text-left text-[12px] text-ink-700">
                 <th className="w-[118px] px-2 py-2 font-semibold">수급자</th>
                 <th className="w-[84px] px-2 py-2 font-semibold">입소일</th>
                 <th className="w-[146px] px-2 py-2 font-semibold">입소 전 건강검진</th>
@@ -1110,34 +1110,34 @@ function PreadmScreen({ tab, setTab }: { tab: 'annual' | 'preadm' | 'recovery'; 
                             go('binder')
                           }
                         }}
-                        className="cursor-pointer text-[12.5px] font-bold text-ink-800 underline decoration-dotted decoration-ink-300 underline-offset-2 hover:text-brand-700"
+                        className="cursor-pointer text-[13.5px] font-bold text-ink-800 underline decoration-dotted decoration-ink-300 underline-offset-2 hover:text-brand-700"
                         title={`${r.name} 개인 편철(1-1) 열기 — 검진 결과지·교부 확인서 보관`}
                       >
                         {r.name}
                       </span>
-                      <div className="text-[10.5px] text-ink-400">
+                      <div className="text-[11.5px] text-ink-600">
                         {r.grade} · {r.room.split(' ')[0]}
                       </div>
                     </td>
-                    <td className="num px-2 py-2 text-[11.5px] text-ink-600">{r.admitDate.slice(2)}</td>
+                    <td className="num px-2 py-2 text-[12.5px] text-ink-800">{r.admitDate.slice(2)}</td>
                     <td className="px-2 py-1">
                       {gate.editing ? (
                         <div className="flex flex-wrap gap-1">
-                          <Inp type="date" value={a.examDate} onChange={(v) => patch(r.id, { examDate: v })} className="w-[118px] px-1 py-1 text-[10.5px]" />
-                          <Inp value={a.examOrg} onChange={(v) => patch(r.id, { examOrg: v })} placeholder="검진기관" className="w-[88px] px-1 py-1 text-[10.5px]" />
+                          <Inp type="date" value={a.examDate} onChange={(v) => patch(r.id, { examDate: v })} className="w-[118px] px-1 py-1 text-[11.5px]" />
+                          <Inp value={a.examOrg} onChange={(v) => patch(r.id, { examOrg: v })} placeholder="검진기관" className="w-[88px] px-1 py-1 text-[11.5px]" />
                         </div>
                       ) : (
                         <>
-                          <span className="num text-[11.5px] font-semibold text-ink-700">{a.examDate || <span className="text-ink-300">미실시</span>}</span>
-                          <div className="truncate text-[10.5px] text-ink-400">{a.examOrg || '—'}</div>
+                          <span className="num text-[12.5px] font-semibold text-ink-700">{a.examDate || <span className="text-ink-500">미실시</span>}</span>
+                          <div className="truncate text-[11.5px] text-ink-600">{a.examOrg || '—'}</div>
                         </>
                       )}
                     </td>
                     <td className="px-2 py-1">
                       {gate.editing ? (
-                        <Inp type="date" value={a.tbDate} onChange={(v) => patch(r.id, { tbDate: v })} className="w-[118px] px-1 py-1 text-[10.5px]" />
+                        <Inp type="date" value={a.tbDate} onChange={(v) => patch(r.id, { tbDate: v })} className="w-[118px] px-1 py-1 text-[11.5px]" />
                       ) : (
-                        <span className="num text-[11.5px] text-ink-700">{a.tbDate || <span className="text-ink-300">미실시</span>}</span>
+                        <span className="num text-[12.5px] text-ink-700">{a.tbDate || <span className="text-ink-500">미실시</span>}</span>
                       )}
                     </td>
                     <td className="px-2 py-1">
@@ -1156,18 +1156,18 @@ function PreadmScreen({ tab, setTab }: { tab: 'annual' | 'preadm' | 'recovery'; 
                     <td className="px-2 py-1">
                       {gate.editing ? (
                         <div className="flex flex-wrap gap-1">
-                          <Inp type="date" value={a.rightsDate} onChange={(v) => patch(r.id, { rightsDate: v })} className="w-[118px] px-1 py-1 text-[10.5px]" />
+                          <Inp type="date" value={a.rightsDate} onChange={(v) => patch(r.id, { rightsDate: v })} className="w-[118px] px-1 py-1 text-[11.5px]" />
                           <Sel
                             value={a.rightsBy}
                             onChange={(v) => patch(r.id, { rightsBy: v })}
                             options={state.staff.map((s) => ({ value: s.id, label: s.name }))}
-                            className="px-1 py-1 text-[11px]"
+                            className="px-1 py-1 text-[12px]"
                           />
                         </div>
                       ) : (
                         <>
-                          <span className="num text-[11.5px] text-ink-700">{a.rightsDate || <span className="text-ink-300">미교부</span>}</span>
-                          <div className="truncate text-[10.5px] text-ink-400">{state.staff.find((s) => s.id === a.rightsBy)?.name ?? a.rightsBy}</div>
+                          <span className="num text-[12.5px] text-ink-700">{a.rightsDate || <span className="text-ink-500">미교부</span>}</span>
+                          <div className="truncate text-[11.5px] text-ink-600">{state.staff.find((s) => s.id === a.rightsBy)?.name ?? a.rightsBy}</div>
                         </>
                       )}
                     </td>
@@ -1177,8 +1177,8 @@ function PreadmScreen({ tab, setTab }: { tab: 'annual' | 'preadm' | 'recovery'; 
                         disabled={!gate.editing}
                         onClick={() => patch(r.id, { rightsSigned: !a.rightsSigned })}
                         className={cn(
-                          'rounded-lg border px-2 py-1 text-[10.5px] font-bold transition',
-                          a.rightsSigned ? 'border-brand-400 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-400',
+                          'rounded-lg border px-2 py-1 text-[11.5px] font-bold transition',
+                          a.rightsSigned ? 'border-brand-400 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-600',
                           !gate.editing && 'cursor-default',
                         )}
                       >
@@ -1187,9 +1187,9 @@ function PreadmScreen({ tab, setTab }: { tab: 'annual' | 'preadm' | 'recovery'; 
                     </td>
                     <td className="px-2 py-1">
                       {gate.editing ? (
-                        <Inp value={a.memo} onChange={(v) => patch(r.id, { memo: v })} placeholder="비고" className="px-1 py-1 text-[10.5px]" />
+                        <Inp value={a.memo} onChange={(v) => patch(r.id, { memo: v })} placeholder="비고" className="px-1 py-1 text-[11.5px]" />
                       ) : (
-                        <span className="line-clamp-2 text-[11px] leading-snug text-ink-500" title={a.memo}>
+                        <span className="line-clamp-2 text-[12px] leading-snug text-ink-700" title={a.memo}>
                           {a.memo || '—'}
                         </span>
                       )}
@@ -1200,7 +1200,7 @@ function PreadmScreen({ tab, setTab }: { tab: 'annual' | 'preadm' | 'recovery'; 
             </tbody>
           </table>
         </FormGate>
-        <div className="border-t border-ink-100 px-3 py-2 text-[11px] leading-relaxed text-ink-400">
+        <div className="border-t border-ink-100 px-3 py-2 text-[12px] leading-relaxed text-ink-600">
           입소 전 건강검진은 결핵검진을 포함해 확인하고, 결과지는 1-1 제공문서(개인 편철)에 함께 보관합니다. 인권보호지침은 교부·설명 후
           수급자·보호자 확인을 받습니다.
         </div>

@@ -121,7 +121,7 @@ export function Sidebar({
       onClick={() => setHelpOpen(true)}
       className={cn(
         'flex w-full items-center justify-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-2 font-bold text-hq-100 transition hover:border-brand-400/70 hover:bg-white/10 hover:text-white',
-        short ? 'py-1 text-[10.5px]' : 'mb-2 py-1.5 text-[11.5px]',
+        short ? 'py-1 text-[11.5px]' : 'mb-2 py-1.5 text-[12.5px]',
       )}
       title="고객지원 — 본사 원격 지원 동의·문의"
     >
@@ -144,7 +144,7 @@ export function Sidebar({
       {short ? (
         /* ── 세로가 짧은 화면(가로 모드) : 머리줄 한 줄 ── 메뉴가 펼쳐질 자리를 남긴다 */
         <div className="flex items-center gap-1 px-2 pb-1 pt-1.5">
-          <span className="shrink-0 text-[11px] font-extrabold tracking-tight text-white">케어온</span>
+          <span className="shrink-0 text-[12px] font-extrabold tracking-tight text-white">케어온</span>
           <button
             onClick={() => {
               go('home')
@@ -152,7 +152,7 @@ export function Sidebar({
             }}
             title="일일 현황(홈)"
             className={cn(
-              'flex shrink-0 items-center gap-1 rounded-md border px-1.5 py-[3px] text-[10.5px] font-bold transition',
+              'flex shrink-0 items-center gap-1 rounded-md border px-1.5 py-[3px] text-[11.5px] font-bold transition',
               isHome ? 'border-brand-400 bg-white/10 text-white' : 'border-white/10 bg-white/[0.03] text-hq-100 hover:bg-white/10',
             )}
           >
@@ -166,15 +166,15 @@ export function Sidebar({
               }}
               title="평가 서류"
               className={cn(
-                'flex shrink-0 items-center gap-1 rounded-md border px-1.5 py-[3px] text-[10.5px] font-bold transition',
+                'flex shrink-0 items-center gap-1 rounded-md border px-1.5 py-[3px] text-[11.5px] font-bold transition',
                 screen === 'evalPrep' ? 'border-manual-300/70 bg-manual-700 text-white' : 'border-white/10 bg-white/[0.03] text-hq-100 hover:bg-white/10',
               )}
             >
               <Icon.doc className="h-3 w-3" /> 평가
-              <span className="num rounded bg-brand-400 px-1 text-[9.5px] text-hq-900">{prep.pct}%</span>
+              <span className="num rounded bg-brand-400 px-1 text-[10.5px] text-hq-900">{prep.pct}%</span>
             </button>
           ) : null}
-          <span className="ml-auto min-w-0 max-w-[74px] truncate text-[9px] font-medium text-hq-300" title={org?.name}>
+          <span className="ml-auto min-w-0 max-w-[74px] truncate text-[10px] font-medium text-hq-300" title={org?.name}>
             {org?.name ?? '아름다운요양원'}
           </span>
           {onClose ? (
@@ -190,9 +190,9 @@ export function Sidebar({
       ) : (
       <div className="px-2 pb-1 pt-2">
         <div className="mb-1 flex items-center gap-1.5 px-1">
-          <span className="text-[12px] font-extrabold tracking-tight text-white">케어온</span>
-          <span className="rounded bg-brand-400 px-1 py-[1px] text-[9px] font-extrabold tracking-wide text-hq-900">CareOn</span>
-          <span className="ml-auto max-w-[104px] truncate text-[9.5px] font-medium text-hq-300" title={org ? `${org.name} · ${orgTypeShort(org.type)} · ${orgCodeText(org.code)}` : undefined}>
+          <span className="text-[13px] font-extrabold tracking-tight text-white">케어온</span>
+          <span className="rounded bg-brand-400 px-1 py-[1px] text-[10px] font-extrabold tracking-wide text-hq-900">CareOn</span>
+          <span className="ml-auto max-w-[104px] truncate text-[10.5px] font-medium text-hq-300" title={org ? `${org.name} · ${orgTypeShort(org.type)} · ${orgCodeText(org.code)}` : undefined}>
             {org?.name ?? '아름다운요양원'}
           </span>
         </div>
@@ -203,7 +203,7 @@ export function Sidebar({
           }}
           title="일일 현황(홈)"
           className={cn(
-            'flex w-full items-center gap-2 rounded-xl border px-2.5 py-2 text-left text-[12px] font-bold transition',
+            'flex w-full items-center gap-2 rounded-xl border px-2.5 py-2 text-left text-[13px] font-bold transition',
             isHome
               ? 'border-brand-400 bg-white/10 text-white shadow-[inset_0_0_0_1px_rgba(47,203,116,0.25)]'
               : 'border-white/10 bg-white/[0.03] text-hq-100 hover:border-white/25 hover:bg-white/10 hover:text-white',
@@ -222,7 +222,7 @@ export function Sidebar({
           }}
           title="평가 서류 — 기관 유형별 지표 기준·배점·증빙"
           className={cn(
-            'mt-1.5 flex w-full items-center gap-2 rounded-xl border px-2.5 py-2 text-left text-[12px] font-bold transition',
+            'mt-1.5 flex w-full items-center gap-2 rounded-xl border px-2.5 py-2 text-left text-[13px] font-bold transition',
             screen === 'evalPrep'
               ? 'border-manual-300/70 bg-manual-700 text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]'
               : 'border-white/10 bg-white/[0.03] text-hq-100 hover:border-white/25 hover:bg-white/10 hover:text-white',
@@ -230,7 +230,7 @@ export function Sidebar({
         >
           <Icon.doc className={cn('h-4 w-4', screen === 'evalPrep' ? 'text-manual-100' : 'text-manual-300')} />
           평가 서류
-          <span className="num ml-auto rounded bg-brand-400 px-1.5 py-[1px] text-[10.5px] font-extrabold text-hq-900">
+          <span className="num ml-auto rounded bg-brand-400 px-1.5 py-[1px] text-[11.5px] font-extrabold text-hq-900">
             {prep.pct}%
           </span>
         </button>
@@ -239,10 +239,10 @@ export function Sidebar({
       )}
 
       <div className={cn('flex items-center justify-between', short ? 'gap-1.5 px-2 pb-1' : 'px-3 pb-1 pt-1')}>
-        <div className="flex shrink-0 items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-hq-300">
+        <div className="flex shrink-0 items-center gap-1.5 text-[12px] font-bold uppercase tracking-wider text-hq-300">
           <Icon.grid className={short ? 'h-3 w-3' : 'h-3.5 w-3.5'} />
           {short ? null : '업무 메뉴'}
-          <span className="num rounded-md bg-white/10 px-1.5 py-[1px] text-[10px] font-bold text-hq-300">{total}</span>
+          <span className="num rounded-md bg-white/10 px-1.5 py-[1px] text-[11px] font-bold text-hq-300">{total}</span>
         </div>
         {short ? null : (
           onClose ? (
@@ -266,7 +266,7 @@ export function Sidebar({
             placeholder="메뉴 검색 (1-1-4, 상담, 근무…)"
             className={cn(
               'w-full rounded-lg border border-white/15 bg-white/5 pl-7 pr-6 font-medium text-white placeholder:text-hq-300 focus:border-brand-400 focus:bg-white/10 focus:outline-none focus:ring-2 focus:ring-brand-400/30',
-              short ? 'py-[3px] text-[11px]' : 'py-1 text-[11.5px]',
+              short ? 'py-[3px] text-[12px]' : 'py-1 text-[12.5px]',
             )}
           />
           {q ? (
@@ -325,11 +325,11 @@ export function Sidebar({
                     )}
                   />
                 ) : null}
-                {sub ? <span className="mt-[2px] shrink-0 text-[10px] leading-none text-hq-500">└</span> : null}
+                {sub ? <span className="mt-[2px] shrink-0 text-[11px] leading-none text-hq-500">└</span> : null}
                 <span
                   className={cn(
                     'num shrink-0 font-bold',
-                    sub ? 'w-[33px] pt-[1px] text-[9px]' : 'w-[29px] text-[10px]',
+                    sub ? 'w-[33px] pt-[1px] text-[10px]' : 'w-[29px] text-[11px]',
                     on ? (it.key === 'evalPrep' ? 'text-manual-100' : 'text-brand-300') : it.key === 'evalPrep' ? 'text-manual-300' : 'text-hq-300',
                   )}
                 >
@@ -338,7 +338,7 @@ export function Sidebar({
                 <span
                   className={cn(
                     'min-w-0 flex-1 whitespace-normal break-keep leading-[1.35]',
-                    sub ? 'text-[10.5px]' : 'pt-[1px] text-[12px]',
+                    sub ? 'text-[11.5px]' : 'pt-[1px] text-[13px]',
                     on ? 'font-bold' : sub ? 'font-medium' : 'font-semibold',
                   )}
                 >
@@ -362,7 +362,7 @@ export function Sidebar({
               >
                 <span
                   className={cn(
-                    'num grid h-[20px] w-[20px] shrink-0 place-items-center rounded-[6px] text-[10.5px] font-extrabold',
+                    'num grid h-[20px] w-[20px] shrink-0 place-items-center rounded-[6px] text-[11.5px] font-extrabold',
                     isCurrent ? 'bg-brand-400 text-hq-900' : 'bg-white/10 text-hq-300',
                   )}
                 >
@@ -370,13 +370,13 @@ export function Sidebar({
                 </span>
                 <span
                   className={cn(
-                    'min-w-0 flex-1 truncate text-[12px] font-bold',
+                    'min-w-0 flex-1 truncate text-[13px] font-bold',
                     isCurrent ? 'text-white' : 'text-hq-100',
                   )}
                 >
                   {g.full}
                 </span>
-                <span className={cn('num text-[10px] font-bold', isCurrent ? 'text-brand-300' : 'text-hq-300')}>
+                <span className={cn('num text-[11px] font-bold', isCurrent ? 'text-brand-300' : 'text-hq-300')}>
                   {g.items.length}
                 </span>
                 {searching ? null : (
@@ -399,11 +399,11 @@ export function Sidebar({
                       <button
                         onClick={() => toggleHeld(g.id)}
                         title="지금은 쓰지 않는 서식 — 지우지 않고 여기에 모아 둡니다"
-                        className="flex w-full items-center gap-1.5 rounded-lg px-2 py-[4px] text-left text-[10.5px] font-bold text-hq-400 transition hover:bg-white/5 hover:text-hq-100"
+                        className="flex w-full items-center gap-1.5 rounded-lg px-2 py-[4px] text-left text-[11.5px] font-bold text-hq-400 transition hover:bg-white/5 hover:text-hq-100"
                       >
                         <Icon.grid className="h-3 w-3" />
                         보류 · 보관 서식
-                        <span className="num rounded bg-white/10 px-1 text-[9.5px] font-bold text-hq-200">{heldRows.length}</span>
+                        <span className="num rounded bg-white/10 px-1 text-[10.5px] font-bold text-hq-200">{heldRows.length}</span>
                         <Icon.chevronDown className={cn('ml-auto h-3 w-3 transition-transform', heldOn ? 'rotate-0' : '-rotate-90')} />
                       </button>
                       {heldOn ? <div className="mt-[1px] space-y-[1px] opacity-90">{heldRows.map((it, i) => rowOf(it, i))}</div> : null}
@@ -416,7 +416,7 @@ export function Sidebar({
         })}
 
         {!groups.length ? (
-          <div className="px-3 py-8 text-center text-[12px] text-hq-400">일치하는 메뉴가 없습니다.</div>
+          <div className="px-3 py-8 text-center text-[13px] text-hq-400">일치하는 메뉴가 없습니다.</div>
         ) : null}
       </nav>
 
@@ -428,7 +428,7 @@ export function Sidebar({
             title="공단 평가자 열람 모드 — 지표별 제출 서류를 평가자에게 그대로 보여 줍니다"
             className={cn(
               'flex w-full items-center justify-center gap-1.5 rounded-lg border border-manual-300/50 bg-manual-700/80 px-2 font-bold text-white transition hover:border-manual-200 hover:bg-manual-600',
-              short ? 'mb-1 py-1 text-[10.5px]' : 'mb-2 py-1.5 text-[11.5px]',
+              short ? 'mb-1 py-1 text-[11.5px]' : 'mb-2 py-1.5 text-[12.5px]',
             )}
           >
             <Icon.user className="h-3.5 w-3.5" /> 공단 평가자 열람 모드
@@ -436,7 +436,7 @@ export function Sidebar({
         ) : null}
         {helpBtn}
         {short ? null : (
-          <div className="text-center text-[10.5px] leading-relaxed text-hq-300">
+          <div className="text-center text-[11.5px] leading-relaxed text-hq-300">
             <span className="font-semibold text-hq-100">{org?.name ?? '아름다운요양원'} · 케어온 ERP</span>
             <br />
             {access(state, screen).roleText} 로그인{org ? ` · ${orgTypeShort(org.type)}` : ''}

@@ -23,10 +23,10 @@ export function OrgSwitcher() {
     const main = remoteMember.orgs?.find((o) => o.main) ?? remoteMember.orgs?.[0]
     return (
       <div className="flex max-w-[180px] shrink-0 items-center gap-1.5 rounded-lg border border-brand-400/50 bg-white/10 px-2 py-1" title="원격 지원 중 — 그 회원사의 사업체를 보고 있습니다">
-        <span className="grid h-5 w-5 shrink-0 place-items-center rounded-md bg-brand-400 text-[9px] font-extrabold text-hq-900">원</span>
+        <span className="grid h-5 w-5 shrink-0 place-items-center rounded-md bg-brand-400 text-[10px] font-extrabold text-hq-900">원</span>
         <span className="min-w-0 leading-tight">
-          <span className="block truncate text-[11.5px] font-bold text-white">{remoteMember.name}</span>
-          <span className="block truncate text-[9.5px] text-hq-300">
+          <span className="block truncate text-[12.5px] font-bold text-white">{remoteMember.name}</span>
+          <span className="block truncate text-[10.5px] text-hq-300">
             {main ? `${orgTypeShort(main.type)} · ${orgCodeText(main.code)}` : facilityText(remoteMember.facilityTypes)}
           </span>
         </span>
@@ -60,12 +60,12 @@ export function OrgSwitcher() {
         </span>
         <span className="min-w-0 leading-tight">
           <span className="flex items-center gap-1">
-            <span className="max-w-[96px] shrink-0 truncate text-[11.5px] font-bold text-white xl:max-w-[150px]">{org.name}</span>
-            <span className="hidden rounded bg-white/10 px-1 py-[1px] text-[9.5px] font-bold text-hq-200 xl:inline">{orgTypeShort(org.type)}</span>
-            <span className="num hidden text-[10px] font-semibold text-hq-300 xl:inline">{orgCodeText(org.code)}</span>
+            <span className="max-w-[96px] shrink-0 truncate text-[12.5px] font-bold text-white xl:max-w-[150px]">{org.name}</span>
+            <span className="hidden rounded bg-white/10 px-1 py-[1px] text-[10.5px] font-bold text-hq-200 xl:inline">{orgTypeShort(org.type)}</span>
+            <span className="num hidden text-[11px] font-semibold text-hq-300 xl:inline">{orgCodeText(org.code)}</span>
             {multi ? <Icon.chevronDown className={cn('h-3 w-3 text-hq-300 transition', open ? 'rotate-0' : '-rotate-90')} /> : null}
           </span>
-          <span className="hidden text-[9.5px] text-hq-300 sm:block">{setText}</span>
+          <span className="hidden text-[10.5px] text-hq-300 sm:block">{setText}</span>
         </span>
       </button>
 
@@ -83,7 +83,7 @@ export function OrgSwitcher() {
             aria-label="기관기호(사업체) 선택"
             className="fixed left-2 right-2 top-[54px] z-50 overflow-hidden rounded-xl border border-ink-200 bg-white shadow-lift sm:absolute sm:left-0 sm:right-auto sm:top-full sm:mt-1 sm:w-[298px]"
           >
-            <div className="border-b border-ink-100 bg-ink-50/60 px-3 py-1.5 text-[10.5px] font-bold text-ink-500">
+            <div className="border-b border-ink-100 bg-ink-50/60 px-3 py-1.5 text-[11.5px] font-bold text-ink-700">
               운영 사업체 {state.orgs.length}개 · 기관기호를 눌러 전환
             </div>
             <div className="max-h-[320px] overflow-y-auto p-1">
@@ -110,20 +110,20 @@ export function OrgSwitcher() {
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="flex flex-wrap items-center gap-1">
-                        <span className={cn('text-[12.5px] font-bold', on ? 'text-brand-900' : 'text-ink-900')}>{o.name}</span>
-                        {o.main ? <span className="rounded bg-ink-100 px-1 py-[1px] text-[9px] font-bold text-ink-500">대표</span> : null}
-                        {o.note ? <span className="rounded bg-warn-100 px-1 py-[1px] text-[9px] font-bold text-warn-800">{o.note}</span> : null}
+                        <span className={cn('text-[13.5px] font-bold', on ? 'text-brand-900' : 'text-ink-900')}>{o.name}</span>
+                        {o.main ? <span className="rounded bg-ink-100 px-1 py-[1px] text-[10px] font-bold text-ink-700">대표</span> : null}
+                        {o.note ? <span className="rounded bg-warn-100 px-1 py-[1px] text-[10px] font-bold text-warn-800">{o.note}</span> : null}
                       </span>
-                      <span className="mt-0.5 block text-[10.5px] text-ink-500">
+                      <span className="mt-0.5 block text-[11.5px] text-ink-700">
                         {orgTypeShort(o.type)} · <span className="num">{orgCodeText(o.code)}</span>
                       </span>
-                      <span className="block text-[10px] text-ink-400">{evalSetOf([o.type])}</span>
+                      <span className="block text-[11px] text-ink-600">{evalSetOf([o.type])}</span>
                     </span>
                   </button>
                 )
               })}
             </div>
-            <div className="border-t border-ink-100 bg-ink-50/60 px-3 py-1.5 text-[9.5px] leading-relaxed text-ink-500">
+            <div className="border-t border-ink-100 bg-ink-50/60 px-3 py-1.5 text-[10.5px] leading-relaxed text-ink-700">
               수급자·기록·평가증빙은 기관기호별로 분리되고, 직원·계정·권한은 회원사 공통입니다.
             </div>
           </div>

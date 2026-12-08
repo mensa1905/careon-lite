@@ -305,7 +305,7 @@ export function BillingPage({ screen = 'm-7-1' }: { screen?: string }) {
             b.state,
           ])}
         />
-        <div className="mt-1.5 flex justify-between text-[9px]">
+        <div className="mt-1.5 flex justify-between text-[10px]">
           <span>청구 {totals.issued}명 · 청구액 {won(totals.billed)} · 수납 {won(totals.collected)} · 미수 {won(totals.unpaid)}</span>
           <span>수납률 {totals.rate}%</span>
         </div>
@@ -329,7 +329,7 @@ export function BillingPage({ screen = 'm-7-1' }: { screen?: string }) {
               : [['-', '수납 내역 없음', '-', '-', '-']]
           }
         />
-        <div className="mt-1.5 text-[9px]">수납 합계 {won(rows.reduce((a, b) => a + b.paid, 0))}</div>
+        <div className="mt-1.5 text-[10px]">수납 합계 {won(rows.reduce((a, b) => a + b.paid, 0))}</div>
       </PrintPage>,
     )
   }
@@ -345,7 +345,7 @@ export function BillingPage({ screen = 'm-7-1' }: { screen?: string }) {
               : [['-', '미납 없음', '-', '-', '-', '-', '-']]
           }
         />
-        <div className="mt-1.5 text-[9px]">미납 합계 {won(unpaidTotal)} · 납부기한은 매월 5일 기준으로 계산했습니다.</div>
+        <div className="mt-1.5 text-[10px]">미납 합계 {won(unpaidTotal)} · 납부기한은 매월 5일 기준으로 계산했습니다.</div>
       </PrintPage>,
     )
 
@@ -383,7 +383,7 @@ export function BillingPage({ screen = 'm-7-1' }: { screen?: string }) {
             <Btn onClick={() => setMonth(shiftMonth(month, -1))} title="이전 달">
               <Icon.chevron className="h-4 w-4 rotate-180" />
             </Btn>
-            <span className="num min-w-[112px] rounded-lg border border-ink-200 bg-white px-2.5 py-1.5 text-center text-[12.5px] font-bold text-ink-800">
+            <span className="num min-w-[112px] rounded-lg border border-ink-200 bg-white px-2.5 py-1.5 text-center text-[13.5px] font-bold text-ink-800">
               {monthLabel(month)}
             </span>
             <Btn onClick={() => setMonth(shiftMonth(month, 1))} title="다음 달">
@@ -409,11 +409,11 @@ export function BillingPage({ screen = 'm-7-1' }: { screen?: string }) {
           <button key={t.key} onClick={() => setTab(t.key)} className={cn('tab flex items-center gap-1.5', tab === t.key && 'tab-active')} title={t.hint}>
             {t.label}
             {t.key === 'unpaid' && unpaidRows.length ? (
-              <span className="num rounded bg-warn-300 px-1.5 py-[1px] text-[10.5px] font-extrabold text-manual-900">{unpaidRows.length}</span>
+              <span className="num rounded bg-warn-300 px-1.5 py-[1px] text-[11.5px] font-extrabold text-manual-900">{unpaidRows.length}</span>
             ) : null}
           </button>
         ))}
-        <span className="ml-auto hidden items-center gap-1.5 pr-1 text-[11px] text-ink-400 md:flex">
+        <span className="ml-auto hidden items-center gap-1.5 pr-1 text-[12px] text-ink-600 md:flex">
           <Icon.check className="h-3.5 w-3.5 text-brand-500" />
           수납률 <b className="num text-ink-700">{totals.rate}%</b> · 청구 {totals.issued}/{board.length}명
         </span>
@@ -444,18 +444,18 @@ export function BillingPage({ screen = 'm-7-1' }: { screen?: string }) {
                 <div key={b.r.id} className={cn('px-3 py-2.5', b.remain > 0 && b.issued && 'bg-warn-50/30')}>
                   <div className="flex flex-wrap items-center gap-1.5">
                     <b className="text-[13px] text-ink-900">{b.r.name}</b>
-                    <span className="text-[10.5px] text-ink-400">{b.r.grade} · {b.r.room}</span>
+                    <span className="text-[11.5px] text-ink-600">{b.r.grade} · {b.r.room}</span>
                     <Badge tone={STATE_TONE[b.state]}>{b.state}</Badge>
-                    <span className="num ml-auto text-[12.5px] font-bold text-ink-900">{won(b.amount)}</span>
+                    <span className="num ml-auto text-[13.5px] font-bold text-ink-900">{won(b.amount)}</span>
                   </div>
-                  <div className="mt-0.5 text-[11px] text-ink-500">
+                  <div className="mt-0.5 text-[12px] text-ink-700">
                     수납 {won(b.paid)} · 잔액 {b.issued ? won(b.remain) : '—'}
                     {b.row?.dunning ? ` · ${b.row.dunning}` : ''}
                   </div>
-                  <div className="mt-1 rounded-lg bg-ink-50 px-2 py-1 text-[10.5px] leading-relaxed text-ink-500">
-                    급여 본인부담 ① {won(b.due.copay)} <span className="text-ink-300">({copayLabel(b.due.rate)}·{b.due.days}일)</span>
+                  <div className="mt-1 rounded-lg bg-ink-50 px-2 py-1 text-[11.5px] leading-relaxed text-ink-700">
+                    급여 본인부담 ① {won(b.due.copay)} <span className="text-ink-500">({copayLabel(b.due.rate)}·{b.due.days}일)</span>
                     <br />
-                    비급여 ⑧ {won(b.due.extra)} <span className="text-ink-300">(상급침실 {won(b.due.extras.room)}·식대 {won(b.due.extras.meal)}·간식 {won(b.due.extras.snack)})</span>
+                    비급여 ⑧ {won(b.due.extra)} <span className="text-ink-500">(상급침실 {won(b.due.extras.room)}·식대 {won(b.due.extras.meal)}·간식 {won(b.due.extras.snack)})</span>
                   </div>
                   <div className="mt-1.5 flex flex-wrap gap-1.5">
                     {!b.row || b.state === '청구 전' ? (
@@ -493,24 +493,24 @@ export function BillingPage({ screen = 'm-7-1' }: { screen?: string }) {
                 <tbody>
                   {board.map((b, i) => (
                     <tr key={b.r.id} className={cn(b.remain > 0 && b.row && 'bg-warn-50/30')}>
-                      <td className="num text-[11px] text-ink-400">{i + 1}</td>
+                      <td className="num text-[12px] text-ink-600">{i + 1}</td>
                       <td>
-                        <b className="text-[12.5px] text-ink-900">{b.r.name}</b>
-                        <div className="text-[10.5px] text-ink-400">{b.r.room}</div>
-                        <div className="num text-[9.5px] text-ink-400">
+                        <b className="text-[13.5px] text-ink-900">{b.r.name}</b>
+                        <div className="text-[11.5px] text-ink-600">{b.r.room}</div>
+                        <div className="num text-[10.5px] text-ink-600">
                           {won(b.due.daily)}×{b.due.days}일
                         </div>
                       </td>
-                      <td className="text-[11.5px] text-ink-600">{b.r.grade}</td>
-                      <td className="num text-right text-[11.5px] text-ink-600">{b.due.rate}%</td>
-                      <td className="num text-right text-[11.5px] text-ink-700">{won(b.due.copay)}</td>
-                      <td className="num text-right text-[11.5px] text-ink-700">{won(b.due.extra)}</td>
-                      <td className="num text-right text-[12px] font-bold text-ink-900">{won(b.amount)}</td>
-                      <td className="num text-right text-[12px] text-brand-700">{won(b.paid)}</td>
-                      <td className={cn('num text-right text-[12px] font-semibold', b.remain ? 'text-warn-700' : 'text-ink-400')}>{b.issued ? won(b.remain) : '—'}</td>
+                      <td className="text-[12.5px] text-ink-800">{b.r.grade}</td>
+                      <td className="num text-right text-[12.5px] text-ink-800">{b.due.rate}%</td>
+                      <td className="num text-right text-[12.5px] text-ink-700">{won(b.due.copay)}</td>
+                      <td className="num text-right text-[12.5px] text-ink-700">{won(b.due.extra)}</td>
+                      <td className="num text-right text-[13px] font-bold text-ink-900">{won(b.amount)}</td>
+                      <td className="num text-right text-[13px] text-brand-700">{won(b.paid)}</td>
+                      <td className={cn('num text-right text-[13px] font-semibold', b.remain ? 'text-warn-700' : 'text-ink-600')}>{b.issued ? won(b.remain) : '—'}</td>
                       <td>
                         <Badge tone={STATE_TONE[b.state]}>{b.state}</Badge>
-                        {b.row?.dunning ? <div className="mt-0.5 text-[9.5px] text-danger-600">{b.row.dunning}</div> : null}
+                        {b.row?.dunning ? <div className="mt-0.5 text-[10.5px] text-danger-600">{b.row.dunning}</div> : null}
                       </td>
                       <td>
                         <div className="flex items-center gap-1 whitespace-nowrap">
@@ -540,20 +540,20 @@ export function BillingPage({ screen = 'm-7-1' }: { screen?: string }) {
                 </tbody>
                 <tfoot>
                   <tr className="bg-ink-50 font-bold">
-                    <td colSpan={6} className="text-right text-[11.5px] text-ink-600">
+                    <td colSpan={6} className="text-right text-[12.5px] text-ink-800">
                       합계
                     </td>
-                    <td className="num text-right text-[12px] text-ink-900">{won(totals.billed)}</td>
-                    <td className="num text-right text-[12px] text-brand-700">{won(totals.collected)}</td>
-                    <td className="num text-right text-[12px] text-warn-700">{won(totals.unpaid)}</td>
-                    <td colSpan={2} className="text-[10.5px] text-ink-500">
+                    <td className="num text-right text-[13px] text-ink-900">{won(totals.billed)}</td>
+                    <td className="num text-right text-[13px] text-brand-700">{won(totals.collected)}</td>
+                    <td className="num text-right text-[13px] text-warn-700">{won(totals.unpaid)}</td>
+                    <td colSpan={2} className="text-[11.5px] text-ink-700">
                       수납률 {totals.rate}%
                     </td>
                   </tr>
                 </tfoot>
               </table>
             </div>
-            <div className="border-t border-ink-100 bg-ink-50/60 px-4 py-2 text-[11px] leading-relaxed text-ink-500">
+            <div className="border-t border-ink-100 bg-ink-50/60 px-4 py-2 text-[12px] leading-relaxed text-ink-700">
               · <b>청구액 ⑩</b> = 급여 본인부담 ①(일일수가 × 급여일수 × 본인부담률) + 비급여 ⑧(④ 식사재료비 + ⑤ 상급침실료 + ⑥ 이·미용비 + ⑦
               간식비·기타). 수급자의 감경(0·8·12%)은 입소 계약서의 본인부담률을 따릅니다.<br />· 청구서를 발행하기 전에는 계약서에서 비급여·본인부담률을 고쳐
               저장하면 이 화면의 예상액과 새로 발행하는 청구서에 바로 반영되고, 이미 발행한 달은 원장에 남은 금액을 그대로 청구합니다.
@@ -574,14 +574,14 @@ export function BillingPage({ screen = 'm-7-1' }: { screen?: string }) {
                         title={`${b.r.name} ${won(b.amount)} (수납 ${won(b.paid)})`}
                         className="group flex min-w-0 flex-1 flex-col items-center justify-end gap-1"
                       >
-                        <span className="num text-[9px] text-ink-400 opacity-0 group-hover:opacity-100">{Math.round(b.amount / 10000)}</span>
+                        <span className="num text-[10px] text-ink-600 opacity-0 group-hover:opacity-100">{Math.round(b.amount / 10000)}</span>
                         <span className={cn('w-full rounded-t', b.remain ? 'bg-warn-400 group-hover:bg-warn-500' : 'bg-brand-400')} style={{ height: h }} />
-                        <span className="w-full truncate text-center text-[9.5px] text-ink-500">{b.r.name}</span>
+                        <span className="w-full truncate text-center text-[10.5px] text-ink-700">{b.r.name}</span>
                       </button>
                     )
                   })}
                 </div>
-                <p className="mt-2 text-[10.5px] leading-relaxed text-ink-400">막대를 누르면 그 수급자의 수납 처리 창이 열립니다. 금액 단위 만원.</p>
+                <p className="mt-2 text-[11.5px] leading-relaxed text-ink-600">막대를 누르면 그 수급자의 수납 처리 창이 열립니다. 금액 단위 만원.</p>
               </div>
             </Card>
             <Card>
@@ -600,9 +600,9 @@ export function BillingPage({ screen = 'm-7-1' }: { screen?: string }) {
                     onClick={() => go(m.to)}
                     className="flex items-center gap-2 rounded-lg border border-transparent px-2 py-1.5 text-left transition hover:border-ink-200 hover:bg-ink-50"
                   >
-                    <span className="num w-[38px] shrink-0 rounded bg-ink-100 px-1 py-[1px] text-center text-[10px] font-bold text-ink-500">{m.no}</span>
-                    <span className="min-w-0 flex-1 text-[12px] font-semibold text-ink-800">{m.label}</span>
-                    <Icon.chevron className="h-3 w-3 text-ink-300" />
+                    <span className="num w-[38px] shrink-0 rounded bg-ink-100 px-1 py-[1px] text-center text-[11px] font-bold text-ink-700">{m.no}</span>
+                    <span className="min-w-0 flex-1 text-[13px] font-semibold text-ink-800">{m.label}</span>
+                    <Icon.chevron className="h-3 w-3 text-ink-500" />
                   </button>
                 ))}
               </div>
@@ -641,9 +641,9 @@ export function BillingPage({ screen = 'm-7-1' }: { screen?: string }) {
                     <b className="text-[13px] text-ink-900">{nameOf(b.rid)}</b>
                     <Badge tone="gray">{b.month}</Badge>
                     {b.overdue > 30 ? <Badge tone="danger">{b.overdue}일 연체</Badge> : <Badge tone="warn">{b.overdue}일</Badge>}
-                    <span className="num ml-auto text-[12px] font-bold text-danger-600">{won(b.remain)}</span>
+                    <span className="num ml-auto text-[13px] font-bold text-danger-600">{won(b.remain)}</span>
                   </div>
-                  <div className="mt-0.5 text-[11px] text-ink-500">
+                  <div className="mt-0.5 text-[12px] text-ink-700">
                     청구 {won(b.amount)} · 수납 {won(b.paid)} · {b.dunning ?? '독촉 전'}
                   </div>
                   <div className="mt-1.5 flex gap-1.5">
@@ -670,7 +670,7 @@ export function BillingPage({ screen = 'm-7-1' }: { screen?: string }) {
                   </div>
                 </div>
               ))}
-              {!unpaidRows.length ? <div className="px-3 py-8 text-center text-[12px] text-ink-400">미납이 없습니다.</div> : null}
+              {!unpaidRows.length ? <div className="px-3 py-8 text-center text-[13px] text-ink-600">미납이 없습니다.</div> : null}
             </div>
             <div className="hidden overflow-x-auto sm:block">
               <table className="grid-table min-w-[900px]">
@@ -689,18 +689,18 @@ export function BillingPage({ screen = 'm-7-1' }: { screen?: string }) {
                 <tbody>
                   {unpaidRows.map((b) => (
                     <tr key={billKey(b.month, b.rid)}>
-                      <td className="num text-[11.5px] text-ink-600">{b.month}</td>
+                      <td className="num text-[12.5px] text-ink-800">{b.month}</td>
                       <td>
-                        <b className="text-[12.5px] text-ink-900">{nameOf(b.rid)}</b>
-                        {b.memo ? <div className="truncate text-[10.5px] text-ink-400">{b.memo}</div> : null}
+                        <b className="text-[13.5px] text-ink-900">{nameOf(b.rid)}</b>
+                        {b.memo ? <div className="truncate text-[11.5px] text-ink-600">{b.memo}</div> : null}
                       </td>
-                      <td className="num text-right text-[11.5px]">{won(b.amount)}</td>
-                      <td className="num text-right text-[11.5px] text-brand-700">{won(b.paid)}</td>
-                      <td className="num text-right text-[12px] font-bold text-danger-600">{won(b.remain)}</td>
+                      <td className="num text-right text-[12.5px]">{won(b.amount)}</td>
+                      <td className="num text-right text-[12.5px] text-brand-700">{won(b.paid)}</td>
+                      <td className="num text-right text-[13px] font-bold text-danger-600">{won(b.remain)}</td>
                       <td>
                         <Badge tone={b.overdue > 30 ? 'danger' : 'warn'}>{b.overdue}일</Badge>
                       </td>
-                      <td className="text-[11.5px] text-ink-600">{b.dunning ?? '—'}</td>
+                      <td className="text-[12.5px] text-ink-800">{b.dunning ?? '—'}</td>
                       <td>
                         <div className="flex flex-wrap gap-1">
                           <Btn size="xs" variant="primary" onClick={() => openSettle(b.rid, b.month)}>
@@ -729,7 +729,7 @@ export function BillingPage({ screen = 'm-7-1' }: { screen?: string }) {
                   ))}
                   {!unpaidRows.length ? (
                     <tr>
-                      <td colSpan={8} className="px-3 py-10 text-center text-[12px] text-ink-400">
+                      <td colSpan={8} className="px-3 py-10 text-center text-[13px] text-ink-600">
                         최근 6개월 미납이 없습니다.
                       </td>
                     </tr>
@@ -755,9 +755,9 @@ export function BillingPage({ screen = 'm-7-1' }: { screen?: string }) {
                 const c = state.cms?.[r.id]
                 return (
                   <div key={r.id} className="flex flex-wrap items-center gap-1.5 px-3 py-2">
-                    <b className="text-[12.5px] text-ink-900">{r.name}</b>
+                    <b className="text-[13.5px] text-ink-900">{r.name}</b>
                     <Badge tone={!c ? 'gray' : c.state === '해지' ? 'danger' : 'brand'}>{c?.state ?? '미신청'}</Badge>
-                    <span className="num ml-auto text-[10.5px] text-ink-500">{c ? `${c.bank} ${c.account}` : '—'}</span>
+                    <span className="num ml-auto text-[11.5px] text-ink-700">{c ? `${c.bank} ${c.account}` : '—'}</span>
                     <div className="flex w-full gap-1.5 pt-1">
                       <Btn size="xs" onClick={() => (c ? setCmsEdit({ ...c }) : toggleCms(r.id))}>
                         {c ? '정보 수정' : '신청'}
@@ -791,13 +791,13 @@ export function BillingPage({ screen = 'm-7-1' }: { screen?: string }) {
                     return (
                       <tr key={r.id}>
                         <td>
-                          <b className="text-[12.5px] text-ink-900">{r.name}</b>
-                          <div className="text-[10.5px] text-ink-400">{r.grade}</div>
+                          <b className="text-[13.5px] text-ink-900">{r.name}</b>
+                          <div className="text-[11.5px] text-ink-600">{r.grade}</div>
                         </td>
-                        <td className="text-[11.5px] text-ink-600">{c?.bank ?? '—'}</td>
-                        <td className="num text-[11.5px] text-ink-600">{c?.account ?? '—'}</td>
-                        <td className="text-[11.5px] text-ink-600">{c?.holder ?? '—'}</td>
-                        <td className="num text-[11.5px] text-ink-500">{c?.start ?? '—'}</td>
+                        <td className="text-[12.5px] text-ink-800">{c?.bank ?? '—'}</td>
+                        <td className="num text-[12.5px] text-ink-800">{c?.account ?? '—'}</td>
+                        <td className="text-[12.5px] text-ink-800">{c?.holder ?? '—'}</td>
+                        <td className="num text-[12.5px] text-ink-700">{c?.start ?? '—'}</td>
                         <td>
                           <Badge tone={!c ? 'gray' : c.state === '해지' ? 'danger' : 'brand'}>{c?.state ?? '미신청'}</Badge>
                         </td>
@@ -842,11 +842,11 @@ export function BillingPage({ screen = 'm-7-1' }: { screen?: string }) {
                       .slice(0, 40)
                       .map((b) => (
                         <tr key={billKey(b.month, b.rid)}>
-                          <td className="num text-[11px] text-ink-500">{b.paidAt}</td>
-                          <td className="text-[12px] font-semibold text-ink-800">{nameOf(b.rid)}</td>
-                          <td className="num text-[11px] text-ink-500">{b.month}</td>
-                          <td className="num text-right text-[12px] text-brand-700">{won(b.paid)}</td>
-                          <td className="text-[11px] text-ink-600">{b.method ?? '—'}</td>
+                          <td className="num text-[12px] text-ink-700">{b.paidAt}</td>
+                          <td className="text-[13px] font-semibold text-ink-800">{nameOf(b.rid)}</td>
+                          <td className="num text-[12px] text-ink-700">{b.month}</td>
+                          <td className="num text-right text-[13px] text-brand-700">{won(b.paid)}</td>
+                          <td className="text-[12px] text-ink-800">{b.method ?? '—'}</td>
                         </tr>
                       ))}
                   </tbody>
@@ -877,12 +877,12 @@ export function BillingPage({ screen = 'm-7-1' }: { screen?: string }) {
               <div className="divide-y divide-ink-100">
                 {medicalRows.map((m) => (
                   <div key={m.rid} className="flex items-center gap-2 px-3.5 py-2">
-                    <b className="text-[12.5px] text-ink-800">{m.name}</b>
-                    <span className="text-[10.5px] text-ink-400">{m.months}개월</span>
-                    <span className="num ml-auto text-[12px] font-bold text-ink-900">{won(m.amount)}</span>
+                    <b className="text-[13.5px] text-ink-800">{m.name}</b>
+                    <span className="text-[11.5px] text-ink-600">{m.months}개월</span>
+                    <span className="num ml-auto text-[13px] font-bold text-ink-900">{won(m.amount)}</span>
                   </div>
                 ))}
-                {!medicalRows.length ? <div className="px-3 py-8 text-center text-[12px] text-ink-400">{year}년 납부 내역이 없습니다.</div> : null}
+                {!medicalRows.length ? <div className="px-3 py-8 text-center text-[13px] text-ink-600">{year}년 납부 내역이 없습니다.</div> : null}
               </div>
             </Card>
           </div>
@@ -903,13 +903,13 @@ export function BillingPage({ screen = 'm-7-1' }: { screen?: string }) {
                         <span className="w-[46%] rounded-t bg-accent-400" style={{ height: Math.max(2, Math.round((t.billed / max) * 150)) }} title={`청구 ${won(t.billed)}`} />
                         <span className="w-[46%] rounded-t bg-brand-500" style={{ height: Math.max(2, Math.round((t.paid / max) * 150)) }} title={`수납 ${won(t.paid)}`} />
                       </div>
-                      <span className="num text-[10px] text-ink-500">{t.month.slice(2)}</span>
-                      <span className="num text-[9.5px] text-ink-400">{t.billed ? `${Math.round((t.paid / t.billed) * 100)}%` : '—'}</span>
+                      <span className="num text-[11px] text-ink-700">{t.month.slice(2)}</span>
+                      <span className="num text-[10.5px] text-ink-600">{t.billed ? `${Math.round((t.paid / t.billed) * 100)}%` : '—'}</span>
                     </div>
                   )
                 })}
               </div>
-              <div className="mt-2 flex items-center gap-3 text-[10.5px] text-ink-500">
+              <div className="mt-2 flex items-center gap-3 text-[11.5px] text-ink-700">
                 <span className="flex items-center gap-1">
                   <span className="h-2 w-2 rounded-sm bg-accent-400" /> 청구
                 </span>
@@ -932,7 +932,7 @@ export function BillingPage({ screen = 'm-7-1' }: { screen?: string }) {
                 <div className="p-3.5">
                   <Badge tone="gray">{c.no}</Badge>
                   <div className="mt-1.5 text-[13px] font-bold text-ink-900">{c.title}</div>
-                  <div className="mt-0.5 text-[11px] text-ink-400">{c.sub}</div>
+                  <div className="mt-0.5 text-[12px] text-ink-600">{c.sub}</div>
                   <Btn size="sm" className="mt-2 w-full" onClick={c.run}>
                     <Icon.print className="h-3.5 w-3.5" /> 출력
                   </Btn>
@@ -983,24 +983,24 @@ export function BillingPage({ screen = 'm-7-1' }: { screen?: string }) {
                 <div className="space-y-2.5">
                   <div className="rounded-xl border border-ink-200">
                     <div className="flex items-center justify-between gap-2 border-b border-ink-100 bg-ink-50/70 px-3 py-2">
-                      <b className="text-[12.5px] text-ink-700">
-                        급여 ③ <span className="font-normal text-ink-400">({res?.grade} · {d.days}일 · {copayLabel(d.rate)})</span>
+                      <b className="text-[13.5px] text-ink-700">
+                        급여 ③ <span className="font-normal text-ink-600">({res?.grade} · {d.days}일 · {copayLabel(d.rate)})</span>
                       </b>
-                      <span className="num text-[12.5px] font-bold text-ink-900">{won(d.copay + d.benefit)}</span>
+                      <span className="num text-[13.5px] font-bold text-ink-900">{won(d.copay + d.benefit)}</span>
                     </div>
                     <div className="space-y-1.5 px-3 py-2.5">
                       <div className="flex items-baseline justify-between gap-2">
-                        <span className="text-[12px] font-semibold text-ink-700">① 본인부담금</span>
+                        <span className="text-[13px] font-semibold text-ink-700">① 본인부담금</span>
                         <span className="flex items-baseline gap-2">
-                          <span className="num text-[10.5px] text-ink-400">{won(d.daily)} × {d.days}일 × {d.rate}%</span>
+                          <span className="num text-[11.5px] text-ink-600">{won(d.daily)} × {d.days}일 × {d.rate}%</span>
                           <b className="num text-[13px] text-ink-900">{won(d.copay)}</b>
                         </span>
                       </div>
                       <div className="flex items-baseline justify-between gap-2">
-                        <span className="text-[12px] text-ink-600">② 공단부담금</span>
+                        <span className="text-[13px] text-ink-800">② 공단부담금</span>
                         <span className="flex items-baseline gap-2">
-                          <span className="text-[10.5px] text-ink-400">급여비용 − 본인부담</span>
-                          <b className="num text-[12.5px] text-ink-700">{won(d.benefit)}</b>
+                          <span className="text-[11.5px] text-ink-600">급여비용 − 본인부담</span>
+                          <b className="num text-[13.5px] text-ink-700">{won(d.benefit)}</b>
                         </span>
                       </div>
                     </div>
@@ -1008,34 +1008,34 @@ export function BillingPage({ screen = 'm-7-1' }: { screen?: string }) {
 
                   <div className="rounded-xl border border-ink-200">
                     <div className="flex items-center justify-between gap-2 border-b border-ink-100 bg-ink-50/70 px-3 py-2">
-                      <b className="text-[12.5px] text-ink-700">
-                        비급여 ⑧ <span className="font-normal text-ink-400">(계약서 비급여 항목 합계)</span>
+                      <b className="text-[13.5px] text-ink-700">
+                        비급여 ⑧ <span className="font-normal text-ink-600">(계약서 비급여 항목 합계)</span>
                       </b>
-                      <span className="num text-[12.5px] font-bold text-ink-900">{won(d.extra)}</span>
+                      <span className="num text-[13.5px] font-bold text-ink-900">{won(d.extra)}</span>
                     </div>
                     <div className="space-y-1.5 px-3 py-2.5">
                       {d.extras.lines.map((l) => (
                         <div key={`${l.no}-${l.key}`} className="flex items-baseline justify-between gap-2">
-                          <span className="min-w-0 text-[12px] text-ink-600">
-                            <span className="mr-1 text-[10.5px] text-ink-400">{l.no}</span>
+                          <span className="min-w-0 text-[13px] text-ink-800">
+                            <span className="mr-1 text-[11.5px] text-ink-600">{l.no}</span>
                             {l.label}
                           </span>
                           <span className="flex shrink-0 items-baseline gap-2">
-                            <span className="text-[10.5px] text-ink-400">{l.hint}</span>
-                            <b className={cn('num text-[12.5px]', l.amount ? 'text-ink-800' : 'text-ink-300')}>{won(l.amount)}</b>
+                            <span className="text-[11.5px] text-ink-600">{l.hint}</span>
+                            <b className={cn('num text-[13.5px]', l.amount ? 'text-ink-800' : 'text-ink-500')}>{won(l.amount)}</b>
                           </span>
                         </div>
                       ))}
-                      {!d.extra ? <div className="text-[11px] text-ink-400">등록된 비급여가 없습니다 — 계약서에서 ④~⑦ 칸을 채워 주세요.</div> : null}
+                      {!d.extra ? <div className="text-[12px] text-ink-600">등록된 비급여가 없습니다 — 계약서에서 ④~⑦ 칸을 채워 주세요.</div> : null}
                     </div>
                   </div>
 
                   <div className="rounded-xl bg-brand-50 px-3 py-2.5">
                     <div className="flex items-baseline justify-between gap-2">
-                      <span className="text-[11.5px] font-semibold text-brand-800">⑩ 본인부담총액 (①+⑧)</span>
+                      <span className="text-[12.5px] font-semibold text-brand-800">⑩ 본인부담총액 (①+⑧)</span>
                       <span className="num text-[20px] font-extrabold text-brand-700">{won(amount)}</span>
                     </div>
-                    <div className="mt-0.5 flex flex-wrap gap-x-3 text-[10.5px] text-brand-800/70">
+                    <div className="mt-0.5 flex flex-wrap gap-x-3 text-[11.5px] text-brand-800/70">
                       <span>수납 {won(paid)}</span>
                       <span>잔액 {won(Math.max(0, amount - paid))}</span>
                       <span>{ledger?.state ?? '청구 전'}</span>
@@ -1043,7 +1043,7 @@ export function BillingPage({ screen = 'm-7-1' }: { screen?: string }) {
                     </div>
                   </div>
 
-                  <p className="text-[10.5px] leading-relaxed text-ink-400">
+                  <p className="text-[11.5px] leading-relaxed text-ink-600">
                     본인부담률·등급은 1-1 수급자 정보와 계약서가 같은 값을 씁니다. [계약서 수정]에서 비급여 칸을 고쳐 저장하면 이 화면의 예상 청구액과 새로
                     발행하는 청구서에 바로 반영됩니다. 이미 발행한 달은 원장에 남은 금액을 그대로 청구합니다.
                   </p>
@@ -1178,7 +1178,7 @@ export function BillingPage({ screen = 'm-7-1' }: { screen?: string }) {
         ) : null}
       </Modal>
 
-      <p className="mt-3 text-[11px] text-ink-400">
+      <p className="mt-3 text-[12px] text-ink-600">
         기준일 {fmtKo(today)} · 청구액은 입소 계약서(1-1)의 수가·일수·본인부담률과 비급여(④ 식사재료비·⑤ 상급침실료·⑥ 이·미용비·⑦ 간식비·기타)로
         계산한 참고 금액입니다. 실제 청구는 공단 청구 결과와 보호자 감경 확인 후 확정됩니다. · 납부기한 매월 5일
       </p>
@@ -1384,10 +1384,10 @@ export function FeeStatement({ rid, month }: { rid: string; month: string }) {
         </tbody>
       </table>
 
-      <div className="mt-3 text-center text-[9px]">
+      <div className="mt-3 text-center text-[10px]">
         {y}년 {mo}월 {Number(todayISO().slice(8))}일
       </div>
-      <div className="mt-1 flex justify-between px-2 text-[9px]">
+      <div className="mt-1 flex justify-between px-2 text-[10px]">
         <span>장기요양기관 : {state.orgInfo.name}</span>
         <span>대표자 : {state.orgInfo.ceo} (인)</span>
       </div>

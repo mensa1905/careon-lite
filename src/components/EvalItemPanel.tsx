@@ -70,7 +70,7 @@ function ActBtn({
       title={title}
       className={cn(
         'inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg font-bold text-white shadow-sm transition focus:outline-none focus-visible:ring-2',
-        small ? 'h-8 px-3 text-[12px]' : 'h-9 min-w-[68px] px-4 text-[13px]',
+        small ? 'h-8 px-3 text-[13px]' : 'h-9 min-w-[68px] px-4 text-[13px]',
         ACT_STYLE[tone],
         dim && 'opacity-45 saturate-50',
       )}
@@ -91,7 +91,7 @@ const KICK_STYLE: Record<KickState, { dot: string; text: string }> = {
   불인정: { dot: 'bg-danger-500', text: 'text-danger-700' },
   위험: { dot: 'bg-danger-500', text: 'text-danger-600' },
   주의: { dot: 'bg-warn-500', text: 'text-warn-700' },
-  미확인: { dot: 'bg-ink-300', text: 'text-ink-500' },
+  미확인: { dot: 'bg-ink-300', text: 'text-ink-700' },
   통과: { dot: 'bg-brand-500', text: 'text-brand-700' },
 }
 
@@ -236,13 +236,13 @@ export function EvalItemPanel({
       {!hideDocsCard ? (
         <div className="overflow-hidden rounded-xl border border-ink-200 bg-white" data-docs-card={item.no}>
           <div className="flex items-center gap-2 border-b border-ink-100 px-3 py-1.5">
-            <span className="text-[12px] font-bold text-ink-700">서류</span>
-            <span className="num rounded bg-ink-100 px-1.5 py-[1px] text-[10px] font-bold text-ink-500">{mainForms.length}</span>
+            <span className="text-[13px] font-bold text-ink-700">서류</span>
+            <span className="num rounded bg-ink-100 px-1.5 py-[1px] text-[11px] font-bold text-ink-700">{mainForms.length}</span>
             {files.length ? (
               /* 2026-12-06 — 작성 창의 3단 첨부 카드(계획=초록 · 결과=파랑 · 보고서=앰버)와 같은 색 점을 붙여
                *  지표 패널에서도 어느 칸이 차 있는지 같은 색으로 읽히게 한다. */
-              <span className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[10.5px] text-ink-500">
-                <span className="num font-bold text-ink-600">첨부 {files.length}건</span>
+              <span className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11.5px] text-ink-700">
+                <span className="num font-bold text-ink-800">첨부 {files.length}건</span>
                 {([
                   ['plan', '계획', 'bg-emerald-500'],
                   ['result', '결과', 'bg-blue-500'],
@@ -252,7 +252,7 @@ export function EvalItemPanel({
                   return (
                     <span key={slot} className="inline-flex items-center gap-1">
                       <span className={cn('h-1.5 w-1.5 rounded-full', n ? dot : 'bg-ink-200')} />
-                      {label} <b className={cn('num', n ? 'text-ink-700' : 'text-ink-300')}>{n}</b>
+                      {label} <b className={cn('num', n ? 'text-ink-700' : 'text-ink-500')}>{n}</b>
                     </span>
                   )
                 })}
@@ -268,7 +268,7 @@ export function EvalItemPanel({
               type="button"
               onClick={onLedger}
               title={item.menuKey ? `${menuText(item.menuKey, item.menu)} 화면으로 이동` : '서류함으로 이동'}
-              className="ml-auto inline-flex items-center gap-0.5 text-[10.5px] font-semibold text-ink-400 hover:text-brand-700"
+              className="ml-auto inline-flex items-center gap-0.5 text-[11.5px] font-semibold text-ink-600 hover:text-brand-700"
             >
               {ledgerLabel || '서류함'} <Icon.chevron className="h-3 w-3" />
             </button>
@@ -278,16 +278,16 @@ export function EvalItemPanel({
             {mainForms.map(({ form }, idx) => (
               <div key={form.no} className="flex items-center gap-2 px-3 py-2" data-form-row={form.no}>
                 <span
-                  className="num grid h-6 min-w-[28px] shrink-0 place-items-center rounded-md bg-ink-100 px-1 text-[10.5px] font-extrabold text-ink-600"
+                  className="num grid h-6 min-w-[28px] shrink-0 place-items-center rounded-md bg-ink-100 px-1 text-[11.5px] font-extrabold text-ink-800"
                   title={`${item.no}번 지표의 ${idx + 1}번째 서류`}
                 >
                   {item.no}-{idx + 1}
                 </span>
-                <span className="min-w-0 flex-1 break-keep text-[12.5px] font-semibold leading-snug text-ink-800" title={orgFormTitle(form, state)}>
+                <span className="min-w-0 flex-1 break-keep text-[13.5px] font-semibold leading-snug text-ink-800" title={orgFormTitle(form, state)}>
                   {orgFormTitle(form, state)}
                 </span>
                 {!form.self ? (
-                  <span className="hidden shrink-0 text-[10px] font-semibold text-ink-400 sm:inline">공단서식 {form.no}</span>
+                  <span className="hidden shrink-0 text-[11px] font-semibold text-ink-600 sm:inline">공단서식 {form.no}</span>
                 ) : null}
                 <div className="flex shrink-0 items-center gap-1.5">
                   {writtenNo.has(form.no) ? (
@@ -351,9 +351,9 @@ export function EvalItemPanel({
           <span className="grid h-5 w-5 place-items-center rounded-md bg-manual-600 text-white">
             <Icon.check className="h-3.5 w-3.5" />
           </span>
-          <span className="text-[12.5px] font-extrabold text-ink-800">현장·면담 확인</span>
-          <span className="text-[11px] text-ink-600">{manual.period} · 서류가 아니라 눈으로 보고 물어서 확인하는 지표입니다</span>
-          <span className="ml-auto rounded bg-white px-1.5 py-[1px] text-[10.5px] font-bold text-manual-700 ring-1 ring-manual-200">
+          <span className="text-[13.5px] font-extrabold text-ink-800">현장·면담 확인</span>
+          <span className="text-[12px] text-ink-800">{manual.period} · 서류가 아니라 눈으로 보고 물어서 확인하는 지표입니다</span>
+          <span className="ml-auto rounded bg-white px-1.5 py-[1px] text-[11.5px] font-bold text-manual-700 ring-1 ring-manual-200">
             확인 {sub.done}/{sub.total}
           </span>
         </div>
@@ -390,20 +390,20 @@ export function EvalItemPanel({
       {item.no === 40 ? (
         <div className="overflow-hidden rounded-xl border border-ink-200 bg-white" data-nodoc-item="40">
           <div className="flex flex-wrap items-center gap-2 border-b border-ink-100 px-3 py-1.5">
-            <span className="text-[12px] font-bold text-ink-700">기관 서류 없음 — 공단 유선 조사</span>
-            <span className="ml-auto text-[10.5px] text-ink-400">{manual.period}</span>
+            <span className="text-[13px] font-bold text-ink-700">기관 서류 없음 — 공단 유선 조사</span>
+            <span className="ml-auto text-[11.5px] text-ink-600">{manual.period}</span>
           </div>
-          <div className="px-3 py-2.5 text-[11.5px] leading-relaxed text-ink-700">
+          <div className="px-3 py-2.5 text-[12.5px] leading-relaxed text-ink-700">
             공단이 <b>보호자에게 직접 전화</b>해 친절도·청결도·전반 만족도를 묻는 지표입니다. 기관이 작성·출력하거나 보관할 서류는 없습니다.
-            <div className="mt-1 text-[10.5px] text-ink-500">평가위원이 보는 것 — 평소 보호자 상담·안내(1-4 상담일지)와 정보 게시(7-8)가 유선 응답에 그대로 나타납니다.</div>
+            <div className="mt-1 text-[11.5px] text-ink-700">평가위원이 보는 것 — 평소 보호자 상담·안내(1-4 상담일지)와 정보 게시(7-8)가 유선 응답에 그대로 나타납니다.</div>
           </div>
         </div>
       ) : null}
 
       {/* ② 판정 한 줄 */}
-      <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 px-0.5 text-[11.5px]">
-        <Icon.alert className="mt-[2px] h-3.5 w-3.5 shrink-0 text-ink-300" />
-        <span className="min-w-0 flex-1 basis-[calc(100%-1.5rem)] break-keep font-medium text-ink-600 sm:basis-0">{st.note}</span>
+      <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 px-0.5 text-[12.5px]">
+        <Icon.alert className="mt-[2px] h-3.5 w-3.5 shrink-0 text-ink-500" />
+        <span className="min-w-0 flex-1 basis-[calc(100%-1.5rem)] break-keep font-medium text-ink-800 sm:basis-0">{st.note}</span>
         {st.due && st.verdict !== '충족' ? (
           <span className="num shrink-0 font-bold text-warn-700">다음 기한 {fmtKo(st.due)}</span>
         ) : null}
@@ -414,26 +414,26 @@ export function EvalItemPanel({
         <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 px-0.5">
           {missing.length ? (
             <>
-              <span className="text-[11px] font-bold text-danger-600">미완료 {missing.length}명</span>
+              <span className="text-[12px] font-bold text-danger-600">미완료 {missing.length}명</span>
               {missing.slice(0, 8).map((r) => (
                 <button
                   key={r.id}
                   type="button"
                   onClick={() => onJump(r.id)}
                   title={`${r.name} · ${item.title} 기록 화면으로 이동`}
-                  className="text-[11px] font-semibold text-danger-700 underline decoration-danger-200 underline-offset-2 hover:decoration-danger-500"
+                  className="text-[12px] font-semibold text-danger-700 underline decoration-danger-200 underline-offset-2 hover:decoration-danger-500"
                 >
                   {r.name}
                 </button>
               ))}
               {missing.length > 8 ? (
-                <button onClick={() => onJump()} className="text-[11px] font-semibold text-ink-500 underline underline-offset-2">
+                <button onClick={() => onJump()} className="text-[12px] font-semibold text-ink-700 underline underline-offset-2">
                   외 {missing.length - 8}명
                 </button>
               ) : null}
             </>
           ) : (
-            <span className="text-[11px] font-semibold text-brand-700">대상 어르신 모두 완료</span>
+            <span className="text-[12px] font-semibold text-brand-700">대상 어르신 모두 완료</span>
           )}
         </div>
       ) : null}
@@ -448,11 +448,11 @@ export function EvalItemPanel({
           <span className="text-[14px] font-extrabold tracking-tight text-emerald-900 sm:text-[14.5px]">
             {isField ? '현장·면담에서 확인할 세부사항' : '필수 확인사항'}
           </span>
-          <span className="num rounded-full bg-emerald-600 px-2 py-[2px] text-[11.5px] font-extrabold text-white shadow-sm ring-2 ring-emerald-200">
+          <span className="num rounded-full bg-emerald-600 px-2 py-[2px] text-[12.5px] font-extrabold text-white shadow-sm ring-2 ring-emerald-200">
             {doneDraft + naDraft}/{sub.total}
           </span>
-          <span className="hidden text-[10.5px] font-semibold text-emerald-800/80 sm:inline">누르면 확인 — 다시 누르면 해제</span>
-          {dirty ? <span className="rounded bg-danger-50 px-1.5 py-[1px] text-[10.5px] font-bold text-danger-600 ring-1 ring-danger-200">저장 안 됨</span> : null}
+          <span className="hidden text-[11.5px] font-semibold text-emerald-800/80 sm:inline">누르면 확인 — 다시 누르면 해제</span>
+          {dirty ? <span className="rounded bg-danger-50 px-1.5 py-[1px] text-[11.5px] font-bold text-danger-600 ring-1 ring-danger-200">저장 안 됨</span> : null}
           <div className="ml-auto flex items-center gap-1.5">
             <ActBtn tone="save" small onClick={saveSubs} title="점검 결과를 저장합니다" dim={!dirty}>
               <Icon.save className="h-3.5 w-3.5" /> 저장
@@ -473,14 +473,14 @@ export function EvalItemPanel({
                 title="누르면 확인(녹색) — 다시 누르면 해제"
                 className={cn('flex min-w-0 flex-1 items-start gap-2.5 px-3 py-2 text-left transition hover:bg-brand-50/40', qiForm && 'pr-1')}
               >
-                <span className={cn('mt-[1px] grid h-[18px] w-[18px] shrink-0 place-items-center rounded-[5px] border text-[11px] font-bold', SUB_STYLE[now].box)}>
+                <span className={cn('mt-[1px] grid h-[18px] w-[18px] shrink-0 place-items-center rounded-[5px] border text-[12px] font-bold', SUB_STYLE[now].box)}>
                   {now === '확인' ? '✓' : now === '해당 없음' ? '–' : ''}
                 </span>
-                <span className="num mt-[1px] w-4 shrink-0 text-[11.5px] font-bold text-ink-400">{s.m}</span>
+                <span className="num mt-[1px] w-4 shrink-0 text-[12.5px] font-bold text-ink-600">{s.m}</span>
                 <span className="min-w-0 flex-1">
-                  <span className={cn('block break-keep text-[12px] leading-relaxed', now === '확인' ? 'text-ink-800' : 'text-ink-600')}>{s.t}</span>
+                  <span className={cn('block break-keep text-[13px] leading-relaxed', now === '확인' ? 'text-ink-800' : 'text-ink-800')}>{s.t}</span>
                   {qiForm ? (
-                    <span className={cn('mt-[2px] block text-[10px] font-semibold', qiLatest ? 'text-brand-700' : 'text-ink-400')}>
+                    <span className={cn('mt-[2px] block text-[11px] font-semibold', qiLatest ? 'text-brand-700' : 'text-ink-600')}>
                       {qiLatest ? `최근 기록 ${qiLatest.at.slice(0, 10).replace(/-/g, '.')} · ${staffName(state, qiLatest.author)}` : '아직 기록 없음 — 오른쪽 [작성]으로 계획·결과를 남기세요'}
                     </span>
                   ) : null}
@@ -516,9 +516,9 @@ export function EvalItemPanel({
                 <Icon.alert className="h-3 w-3" />
               </span>
               <span className="text-[13px] font-extrabold tracking-tight text-amber-900">감점 방지</span>
-              <span className="text-[10.5px] font-semibold text-amber-800/80">평가위원이 지적하는 함정 — 같은 카드에서 함께 확인합니다</span>
-              {kickBlocked ? <span className="rounded bg-danger-600 px-1.5 py-[1px] text-[10px] font-extrabold text-white">막는 항목 {kickBlocked}</span> : null}
-              {kickOpen ? <span className="text-[10.5px] font-semibold text-amber-800">미확인 {kickOpen}</span> : null}
+              <span className="text-[11.5px] font-semibold text-amber-800/80">평가위원이 지적하는 함정 — 같은 카드에서 함께 확인합니다</span>
+              {kickBlocked ? <span className="rounded bg-danger-600 px-1.5 py-[1px] text-[11px] font-extrabold text-white">막는 항목 {kickBlocked}</span> : null}
+              {kickOpen ? <span className="text-[11.5px] font-semibold text-amber-800">미확인 {kickOpen}</span> : null}
             </div>
             <div className="divide-y divide-amber-100 border-t border-amber-100">
               {kicks.map(({ kick, state: ks, reason }) => {
@@ -535,19 +535,19 @@ export function EvalItemPanel({
                     >
                       <span className={cn('mt-[5px] h-2 w-2 shrink-0 rounded-full', KICK_STYLE[ks].dot)} />
                       <span className="min-w-0 flex-1">
-                        <span className={cn('block break-keep text-[12px] font-semibold leading-relaxed', done ? 'text-ink-600' : 'text-ink-900')}>
+                        <span className={cn('block break-keep text-[13px] font-semibold leading-relaxed', done ? 'text-ink-800' : 'text-ink-900')}>
                           {kick.label}
                         </span>
                         {reason ? (
-                          <span className={cn('mt-[1px] block break-keep text-[10.5px] font-semibold leading-snug', KICK_STYLE[ks].text)}>{reason}</span>
+                          <span className={cn('mt-[1px] block break-keep text-[11.5px] font-semibold leading-snug', KICK_STYLE[ks].text)}>{reason}</span>
                         ) : null}
                         {kick.basis ? (
-                          <span className="mt-[2px] block break-keep text-[10px] font-medium leading-snug text-amber-800/80">
+                          <span className="mt-[2px] block break-keep text-[11px] font-medium leading-snug text-amber-800/80">
                             <b className="font-extrabold text-amber-900">감점 포인트</b> · {kick.basis}
                           </span>
                         ) : null}
                       </span>
-                      <span className={cn('shrink-0 rounded px-1.5 py-[1px] text-[9.5px] font-extrabold', done ? 'bg-emerald-100 text-emerald-700' : ks === '미확인' ? 'bg-white text-ink-400 ring-1 ring-ink-200' : 'bg-danger-50 text-danger-700')}>
+                      <span className={cn('shrink-0 rounded px-1.5 py-[1px] text-[10.5px] font-extrabold', done ? 'bg-emerald-100 text-emerald-700' : ks === '미확인' ? 'bg-white text-ink-600 ring-1 ring-ink-200' : 'bg-danger-50 text-danger-700')}>
                         {done ? '확인' : ks === '불인정' || ks === '위험' || ks === '주의' ? ks : auto ? '자동' : '미확인'}
                       </span>
                     </button>
@@ -557,7 +557,7 @@ export function EvalItemPanel({
                         onClick={() => onKickGo(kick)}
                         title="이 칸으로 이동"
                         aria-label="이 칸으로 이동"
-                        className="grid w-7 shrink-0 place-items-center text-ink-300 hover:bg-amber-100 hover:text-ink-700"
+                        className="grid w-7 shrink-0 place-items-center text-ink-500 hover:bg-amber-100 hover:text-ink-700"
                       >
                         <Icon.chevron className="h-3.5 w-3.5" />
                       </button>
@@ -569,7 +569,7 @@ export function EvalItemPanel({
                           title={kick.basis ?? '현장에서 확인했으면 눌러 주세요'}
                           aria-label={`${kick.label} 확인`}
                           className={cn(
-                            'grid h-5 w-5 place-items-center rounded-[5px] border text-[10px] font-bold transition',
+                            'grid h-5 w-5 place-items-center rounded-[5px] border text-[11px] font-bold transition',
                             done ? 'border-emerald-700 bg-emerald-600 text-white' : 'border-amber-400 bg-white text-transparent hover:border-emerald-500 hover:text-emerald-500',
                           )}
                         >
@@ -585,18 +585,18 @@ export function EvalItemPanel({
         ) : null}
 
         {item.no === 8 ? (
-          <div className="flex flex-wrap items-center gap-2 border-t border-ink-100 px-3 py-1 text-[10.5px] text-ink-400">
+          <div className="flex flex-wrap items-center gap-2 border-t border-ink-100 px-3 py-1 text-[11.5px] text-ink-600">
             <span>증빙 첨부 {files.length}건 — ④·⑤ [작성] 창 맨 위 파일 첨부로 올립니다</span>
           </div>
         ) : null}
-        <div className="border-t border-ink-100 px-3 py-1 text-[10.5px] text-ink-400">
+        <div className="border-t border-ink-100 px-3 py-1 text-[11.5px] text-ink-600">
           {allDraft ? (
             <span className={kickBlocked ? 'font-bold text-danger-600' : 'font-bold text-brand-700'}>
               {kickBlocked ? `모두 확인했지만 감점 방지 ${kickBlocked}건이 남아 충족이 아닙니다.` : '모두 확인 — [저장]을 누르면 이 지표가 충족으로 올라갑니다.'}
             </span>
           ) : (
             <span>
-              {sub.total - doneDraft - naDraft}개 남으면 이 지표는 <b className="text-ink-600">자체 확인 완료</b>로 바뀝니다.
+              {sub.total - doneDraft - naDraft}개 남으면 이 지표는 <b className="text-ink-800">자체 확인 완료</b>로 바뀝니다.
             </span>
           )}
         </div>
@@ -610,8 +610,8 @@ export function EvalItemPanel({
       {/* ⑤ 평가자가 확인하는 것 — 매뉴얼 원문 */}
       {!isField ? (
         <div className="mt-3 px-0.5">
-          <div className="text-[11px] font-bold text-ink-500">평가자가 확인하는 것</div>
-          <p className="mt-1 text-[11.5px] leading-relaxed text-ink-700">
+          <div className="text-[12px] font-bold text-ink-700">평가자가 확인하는 것</div>
+          <p className="mt-1 text-[12.5px] leading-relaxed text-ink-700">
             {manual.lead ? <b className="text-ink-900">{manual.lead} </b> : null}
             {manual.subs.map((s) => (
               <span key={s.m}>
@@ -619,8 +619,8 @@ export function EvalItemPanel({
               </span>
             ))}
           </p>
-          {manual.ambiguous ? <p className="mt-1 text-[10.5px] text-manual-700">해석 주의 — {manual.ambiguous}</p> : null}
-          {manual.tip ? <p className="mt-1 text-[10.5px] leading-relaxed text-ink-500">{manual.tip}</p> : null}
+          {manual.ambiguous ? <p className="mt-1 text-[11.5px] text-manual-700">해석 주의 — {manual.ambiguous}</p> : null}
+          {manual.tip ? <p className="mt-1 text-[11.5px] leading-relaxed text-ink-700">{manual.tip}</p> : null}
         </div>
       ) : null}
     </div>

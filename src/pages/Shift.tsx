@@ -24,7 +24,7 @@ const STYLE: Record<ShiftSymbol, string> = {
   '◐': 'bg-brand-100 text-brand-800 border-brand-300',
   '△': 'bg-warn-50 text-warn-700 border-warn-200',
   'Ⅹ': 'bg-danger-50 text-danger-600 border-danger-200',
-  '―': 'bg-ink-50 text-ink-300 border-ink-200',
+  '―': 'bg-ink-50 text-ink-500 border-ink-200',
 }
 
 const PATTERNS: { id: PatternId; label: string; desc: string }[] = [
@@ -325,7 +325,7 @@ export function ShiftPage() {
             직원별 보기
           </button>
         </div>
-        <span className="text-[11px] text-ink-400">
+        <span className="text-[12px] text-ink-600">
           {view === 'calendar'
             ? '칸의 근무자를 누르면 다음 근무로 바뀌고, 날짜를 누르면 그 날 전체를 고칠 수 있습니다.'
             : '표의 칸을 누르면 기호가 바뀝니다. 고친 내용은 달력으로 보기에도 그대로 나타납니다.'}
@@ -333,7 +333,7 @@ export function ShiftPage() {
       </div>
 
       <Card className="mb-3">
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 px-4 py-2.5 text-[12px] text-ink-500">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 px-4 py-2.5 text-[13px] text-ink-700">
           <span>
             오늘 근무{' '}
             <b className="font-bold text-brand-700">
@@ -350,33 +350,33 @@ export function ShiftPage() {
           <span title="일요일·법정공휴일에 편성된 근무 — 8 급여관리 휴일근로 가산 판정에 쓰입니다">
             휴일 근무{' '}
             <b className="num font-bold text-ink-900">{holidayWork.days}일</b>
-            <span className="ml-1 text-[11px] text-ink-300">{holidayWork.hours}h · 가산 대상</span>
+            <span className="ml-1 text-[12px] text-ink-500">{holidayWork.hours}h · 가산 대상</span>
           </span>
           <span>
             월 기준 <b className="num font-bold text-ink-900">{baseHours}시간</b>
-            <span className="ml-1 text-[11px] text-ink-300">평일−공휴일×8</span>
+            <span className="ml-1 text-[12px] text-ink-500">평일−공휴일×8</span>
           </span>
           <span>
             공휴일 <b className="num font-bold text-ink-900">{monthHolidays.length}일</b>
           </span>
-          <span className="ml-auto text-[11px] text-ink-300">기준에 못 미치는 직원은 직원별 보기에서 &lsquo;미달&rsquo;로 표시됩니다.</span>
+          <span className="ml-auto text-[12px] text-ink-500">기준에 못 미치는 직원은 직원별 보기에서 &lsquo;미달&rsquo;로 표시됩니다.</span>
         </div>
-        <div className="border-t border-ink-100 px-4 py-1.5 text-[11px] text-ink-400">{STAFF_HOURS_TEXT}</div>
+        <div className="border-t border-ink-100 px-4 py-1.5 text-[12px] text-ink-600">{STAFF_HOURS_TEXT}</div>
       </Card>
 
       {/* ── 인력배치 판정 — 공동생활가정 9인 기준 대비 가산·감산 ── */}
       <Card className="mb-3">
         <div className="flex flex-wrap items-center gap-2 border-b border-ink-100 px-4 py-2.5">
-          <span className="text-[12.5px] font-bold text-ink-800">월간 인력배치 판정</span>
+          <span className="text-[13.5px] font-bold text-ink-800">월간 인력배치 판정</span>
           <Badge tone={staffing.tone}>{staffing.summary}</Badge>
-          <span className="text-[11px] text-ink-400">현원 {staffing.headcount}명 · 공동생활가정 9인 기준</span>
-          <span className="ml-auto text-[11px] text-ink-400">{staffingLine(staffing)}</span>
+          <span className="text-[12px] text-ink-600">현원 {staffing.headcount}명 · 공동생활가정 9인 기준</span>
+          <span className="ml-auto text-[12px] text-ink-600">{staffingLine(staffing)}</span>
         </div>
         <div className="grid gap-2 p-3 sm:grid-cols-2 xl:grid-cols-4">
           {staffing.rows.map((r) => (
             <div key={r.role} className="rounded-xl border border-ink-200 bg-white px-3 py-2">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[12px] font-bold text-ink-800">{r.role}</span>
+                <span className="text-[13px] font-bold text-ink-800">{r.role}</span>
                 <Badge tone={r.verdict === '감산' ? 'danger' : r.verdict === '가산' ? 'blue' : 'brand'}>
                   {r.verdict === '감산'
                     ? `감산 위험 ${Math.max(0, r.hoursRequired - r.hoursAssigned)}h`
@@ -387,20 +387,20 @@ export function ShiftPage() {
               </div>
               <div className="mt-1 flex items-baseline gap-1">
                 <span className="num text-[19px] font-extrabold text-ink-900">{r.assigned}</span>
-                <span className="text-[11.5px] text-ink-400">/ 기준 {r.required}명 · {r.hoursAssigned}h</span>
+                <span className="text-[12.5px] text-ink-600">/ 기준 {r.required}명 · {r.hoursAssigned}h</span>
               </div>
-              <div className="text-[10.5px] leading-relaxed text-ink-400">{r.detail}</div>
+              <div className="text-[11.5px] leading-relaxed text-ink-600">{r.detail}</div>
             </div>
           ))}
         </div>
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-ink-100 px-4 py-1.5 text-[11px] text-ink-500">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-ink-100 px-4 py-1.5 text-[12px] text-ink-700">
           <span>
             공휴일 {monthHolidays.length}일
-            {monthHolidays.length ? <span className="text-ink-400"> — {monthHolidays.map((h) => `${Number(h.date.slice(8))}일 ${h.name}`).join(' · ')}</span> : null}
+            {monthHolidays.length ? <span className="text-ink-600"> — {monthHolidays.map((h) => `${Number(h.date.slice(8))}일 ${h.name}`).join(' · ')}</span> : null}
           </span>
           {staffing.emptyDays.length ? <span className="font-semibold text-danger-600">요양보호사 미배치 {staffing.emptyDays.length}일</span> : null}
           {staffing.shortDays.length ? <span className="font-semibold text-warn-700">하루 8시간 미만 {staffing.shortDays.length}일</span> : null}
-          <span className="w-full text-[10.5px] text-ink-400">
+          <span className="w-full text-[11.5px] text-ink-600">
             판정은 사람 수가 아니라 월 근무시간(기준 인원 × 월 기준 {staffing.baseHours}시간)으로 비교합니다 — 24시간 격일 근무는 하루에 한
             명이 서도 17시간으로 잡힙니다.
           </span>
@@ -412,28 +412,28 @@ export function ShiftPage() {
           <div className="flex items-center gap-1">
             <button
               onClick={() => setYm((v) => (v.m === 1 ? { y: v.y - 1, m: 12 } : { ...v, m: v.m - 1 }))}
-              className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-500 hover:bg-ink-50"
+              className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-700 hover:bg-ink-50"
             >
               <Icon.chevron className="h-3.5 w-3.5 rotate-180" />
             </button>
             <span className="num px-1 text-[13px] font-bold text-ink-900">{monthLabel}</span>
             <button
               onClick={() => setYm((v) => (v.m === 12 ? { y: v.y + 1, m: 1 } : { ...v, m: v.m + 1 }))}
-              className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-500 hover:bg-ink-50"
+              className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-700 hover:bg-ink-50"
             >
               <Icon.chevron className="h-3.5 w-3.5" />
             </button>
             <button
               onClick={() => setYm({ y: now.getFullYear(), m: now.getMonth() + 1 })}
-              className="ml-1 rounded-lg border border-ink-200 px-2 py-1 text-[11.5px] font-semibold text-ink-500 hover:bg-ink-50"
+              className="ml-1 rounded-lg border border-ink-200 px-2 py-1 text-[12.5px] font-semibold text-ink-700 hover:bg-ink-50"
             >
               이번 달
             </button>
           </div>
-          <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-ink-500">
+          <div className="flex flex-wrap items-center gap-1.5 text-[12px] text-ink-700">
             {LEGEND.map(([s, l]) => (
               <span key={s} className="inline-flex items-center gap-1">
-                <span className={cn('grid h-5 w-5 place-items-center rounded-md border text-[11px] font-bold', STYLE[s])}>{s}</span>
+                <span className={cn('grid h-5 w-5 place-items-center rounded-md border text-[12px] font-bold', STYLE[s])}>{s}</span>
                 {l}
               </span>
             ))}
@@ -441,7 +441,7 @@ export function ShiftPage() {
           {sel ? (
             <button
               onClick={() => setSel(null)}
-              className="ml-auto rounded-lg border border-brand-300 bg-brand-50 px-2 py-1 text-[11px] font-semibold text-brand-700"
+              className="ml-auto rounded-lg border border-brand-300 bg-brand-50 px-2 py-1 text-[12px] font-semibold text-brand-700"
             >
               {sel} 강조 해제
             </button>
@@ -466,7 +466,7 @@ export function ShiftPage() {
             <table className="border-collapse">
               <thead>
                 <tr>
-                  <th className="sticky left-0 z-10 w-[128px] border-b border-r border-ink-200 bg-white px-3 py-2 text-left text-[11.5px] font-semibold text-ink-500">
+                  <th className="sticky left-0 z-10 w-[128px] border-b border-r border-ink-200 bg-white px-3 py-2 text-left text-[12.5px] font-semibold text-ink-700">
                     직원
                   </th>
                   {dates.map((d) => {
@@ -481,17 +481,17 @@ export function ShiftPage() {
                           d === today && 'bg-brand-50',
                         )}
                       >
-                        <div className={cn('num text-[10px] font-bold', d === today ? 'text-brand-700' : holidayOf(d) ? 'text-danger-600' : weekend ? 'text-ink-400' : 'text-ink-600')}>
+                        <div className={cn('num text-[11px] font-bold', d === today ? 'text-brand-700' : holidayOf(d) ? 'text-danger-600' : weekend ? 'text-ink-600' : 'text-ink-800')}>
                           {Number(d.slice(8))}
                         </div>
-                        <div className="text-[8.5px] text-ink-300">{wd}</div>
+                        <div className="text-[8.5px] text-ink-500">{wd}</div>
                         {holidayOf(d) ? <div className="truncate text-[7.5px] font-bold text-danger-600" title={holidayOf(d)}>휴</div> : null}
                       </th>
                     )
                   })}
-                  <th className="w-[52px] border-b border-l border-ink-200 bg-ink-50 px-1 text-center text-[10px] font-semibold text-ink-500">일수</th>
-                  <th className="w-[44px] border-b border-ink-200 bg-ink-50 px-1 text-center text-[10px] font-semibold text-ink-500" title="일요일·법정공휴일 근무">휴일</th>
-                  <th className="w-[76px] border-b border-ink-200 bg-ink-50 px-1 text-center text-[10px] font-semibold text-ink-500">공단인정시간</th>
+                  <th className="w-[52px] border-b border-l border-ink-200 bg-ink-50 px-1 text-center text-[11px] font-semibold text-ink-700">일수</th>
+                  <th className="w-[44px] border-b border-ink-200 bg-ink-50 px-1 text-center text-[11px] font-semibold text-ink-700" title="일요일·법정공휴일 근무">휴일</th>
+                  <th className="w-[76px] border-b border-ink-200 bg-ink-50 px-1 text-center text-[11px] font-semibold text-ink-700">공단인정시간</th>
                 </tr>
               </thead>
               <tbody>
@@ -501,8 +501,8 @@ export function ShiftPage() {
                     <tr key={s.id} className={cn('hover:bg-brand-50/20', sel === s.id && 'bg-brand-50')}>
                       <td className={cn('sticky left-0 z-10 border-b border-r border-ink-100 px-3 py-1.5', sel === s.id ? 'bg-brand-50' : 'bg-white')}>
                         <button onClick={() => setSel((v) => (v === s.id ? null : s.id))} className="block text-left">
-                          <div className="text-[12px] font-bold text-ink-800">{s.name}</div>
-                          <div className="text-[10px] text-ink-400">
+                          <div className="text-[13px] font-bold text-ink-800">{s.name}</div>
+                          <div className="text-[11px] text-ink-600">
                             {rolesSuffixOf(s) ? `${rolesSuffixOf(s)} · ` : ''}
                             {s.workType}
                           </div>
@@ -515,7 +515,7 @@ export function ShiftPage() {
                             <button
                               onClick={() => cycle(s.id, d)}
                               className={cn(
-                                'grid h-6 w-full place-items-center rounded border text-[11px] font-bold transition hover:opacity-80',
+                                'grid h-6 w-full place-items-center rounded border text-[12px] font-bold transition hover:opacity-80',
                                 STYLE[sym],
                               )}
                             >
@@ -524,13 +524,13 @@ export function ShiftPage() {
                           </td>
                         )
                       })}
-                      <td className="num border-b border-l border-ink-200 bg-ink-50/60 text-center text-[11.5px] font-bold text-ink-700">{st.days}</td>
-                      <td className={cn('num border-b border-ink-200 bg-ink-50/60 text-center text-[11px]', st.holidayDays ? 'font-bold text-warn-700' : 'text-ink-300')}>
+                      <td className="num border-b border-l border-ink-200 bg-ink-50/60 text-center text-[12.5px] font-bold text-ink-700">{st.days}</td>
+                      <td className={cn('num border-b border-ink-200 bg-ink-50/60 text-center text-[12px]', st.holidayDays ? 'font-bold text-warn-700' : 'text-ink-500')}>
                         {st.holidayDays || '—'}
                       </td>
-                      <td className="num border-b border-ink-200 bg-ink-50/60 text-center text-[11.5px] font-bold text-accent-700">
+                      <td className="num border-b border-ink-200 bg-ink-50/60 text-center text-[12.5px] font-bold text-accent-700">
                         {st.hours}h
-                        {judged(s.id) === '미달' ? <span className="ml-1 text-[9px] font-semibold text-warn-800">미달</span> : null}
+                        {judged(s.id) === '미달' ? <span className="ml-1 text-[10px] font-semibold text-warn-800">미달</span> : null}
                       </td>
                     </tr>
                   )
@@ -540,9 +540,9 @@ export function ShiftPage() {
           </FormGate>
         )}
 
-        <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 text-[11px] text-ink-400">
+        <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 text-[12px] text-ink-600">
           <span>공단인정시간: ○ 8h · ● 16h · ◉ 17h(체류 24h − 휴게 7h) · ◐ 8h · △ 4h · Ⅹ/― 0h 기준 · 휴가(연차)는 근무인정시간에 포함해 판정</span>
-          <span className="text-[11px] text-ink-300">
+          <span className="text-[12px] text-ink-500">
             판정: 월 기준(평일−공휴일)×8시간 이상이면 충족, 퐁당당(24시간 교대)은 월 기준 대신 편성 근무일수로 보아 &lsquo;교대&rsquo;로 표시합니다. 휴일(일요일·공휴일) 근무는 8 급여관리의 휴일근로 가산으로 이어집니다.
           </span>
           <span>
@@ -594,13 +594,13 @@ export function ShiftPage() {
             <table className="w-full border-collapse">
               <thead>
                 <tr>
-                  <th className="w-[104px] border border-ink-200 bg-ink-50 px-2 py-1.5 text-left text-[11px] font-bold text-ink-600">직원</th>
-                  <th className="w-[92px] border border-ink-200 bg-ink-50 px-2 py-1.5 text-left text-[11px] font-bold text-ink-600">직종</th>
-                  <th className="border border-ink-200 bg-ink-50 px-2 py-1.5 text-left text-[11px] font-bold text-ink-600">
+                  <th className="w-[104px] border border-ink-200 bg-ink-50 px-2 py-1.5 text-left text-[12px] font-bold text-ink-800">직원</th>
+                  <th className="w-[92px] border border-ink-200 bg-ink-50 px-2 py-1.5 text-left text-[12px] font-bold text-ink-800">직종</th>
+                  <th className="border border-ink-200 bg-ink-50 px-2 py-1.5 text-left text-[12px] font-bold text-ink-800">
                     근무형태 {editing ? '(눌러서 바꾸기)' : ''}
                   </th>
-                  <th className="w-[92px] border border-ink-200 bg-ink-50 px-2 py-1.5 text-center text-[11px] font-bold text-ink-600">시간</th>
-                  <th className="w-[78px] border border-ink-200 bg-ink-50 px-2 py-1.5 text-center text-[11px] font-bold text-ink-600">인정</th>
+                  <th className="w-[92px] border border-ink-200 bg-ink-50 px-2 py-1.5 text-center text-[12px] font-bold text-ink-800">시간</th>
+                  <th className="w-[78px] border border-ink-200 bg-ink-50 px-2 py-1.5 text-center text-[12px] font-bold text-ink-800">인정</th>
                 </tr>
               </thead>
               <tbody>
@@ -609,8 +609,8 @@ export function ShiftPage() {
                   const meta = shiftMetaOf(s, sym)
                   return (
                     <tr key={s.id} className={cn(sel === s.id && 'bg-brand-50')}>
-                      <td className="border border-ink-100 px-2 py-1 text-[12px] font-bold text-ink-800">{s.name}</td>
-                      <td className="border border-ink-100 px-2 py-1 text-[11.5px] text-ink-500">{rolesTextOf(s)}</td>
+                      <td className="border border-ink-100 px-2 py-1 text-[13px] font-bold text-ink-800">{s.name}</td>
+                      <td className="border border-ink-100 px-2 py-1 text-[12.5px] text-ink-700">{rolesTextOf(s)}</td>
                       <td className="border border-ink-100 px-2 py-1">
                         {editing ? (
                           <div className="flex flex-wrap gap-1">
@@ -620,7 +620,7 @@ export function ShiftPage() {
                                 onClick={() => setSym(s.id, dayDate, v)}
                                 title={SHIFT_META[v].label}
                                 className={cn(
-                                  'grid h-6 w-6 place-items-center rounded border text-[11px] font-bold transition',
+                                  'grid h-6 w-6 place-items-center rounded border text-[12px] font-bold transition',
                                   STYLE[v],
                                   v === sym ? 'ring-2 ring-brand-500' : 'opacity-60 hover:opacity-100',
                                 )}
@@ -630,19 +630,19 @@ export function ShiftPage() {
                             ))}
                           </div>
                         ) : (
-                          <span className={cn('inline-flex items-center gap-1 rounded border px-1.5 py-[1px] text-[11px] font-semibold', CHIP_STYLE[sym])}>
+                          <span className={cn('inline-flex items-center gap-1 rounded border px-1.5 py-[1px] text-[12px] font-semibold', CHIP_STYLE[sym])}>
                             {sym} {meta.label}
                           </span>
                         )}
                       </td>
-                      <td className="num border border-ink-100 px-2 py-1 text-center text-[11px] text-ink-600">{meta.time}</td>
-                      <td className="num border border-ink-100 px-2 py-1 text-center text-[11.5px] font-bold text-ink-800">{meta.hours}h</td>
+                      <td className="num border border-ink-100 px-2 py-1 text-center text-[12px] text-ink-800">{meta.time}</td>
+                      <td className="num border border-ink-100 px-2 py-1 text-center text-[12.5px] font-bold text-ink-800">{meta.hours}h</td>
                     </tr>
                   )
                 })}
               </tbody>
             </table>
-            <p className="mt-2 text-[11px] leading-relaxed text-ink-400">
+            <p className="mt-2 text-[12px] leading-relaxed text-ink-600">
               ◉ 24시간 근무는 09:00~익일 09:00까지 체류 24시간 중 휴게 7시간(주간 6h + 야간 1h)을 빼고 주간 10시간·야간 7시간,
               합쳐 17시간을 공단인정으로 봅니다. ○ 주간은 09:00~18:00에서 휴게 1시간을 뺀 8시간이며, 조리원은 07:00~16:00(휴게 1h)입니다.
             </p>
@@ -682,7 +682,7 @@ export function ShiftPage() {
                   </span>
                   {p.label}
                 </div>
-                <p className="mt-1 text-[11.5px] leading-relaxed text-ink-500">{p.desc}</p>
+                <p className="mt-1 text-[12.5px] leading-relaxed text-ink-700">{p.desc}</p>
               </button>
             ))}
           </div>
@@ -696,11 +696,11 @@ export function ShiftPage() {
                     key={s.id}
                     onClick={() => setTargets((prev) => (on ? prev.filter((x) => x !== s.id) : [...prev, s.id]))}
                     className={cn(
-                      'rounded-lg border px-2.5 py-1 text-[12px] font-semibold transition',
-                      on ? 'border-brand-400 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-400 hover:text-ink-700',
+                      'rounded-lg border px-2.5 py-1 text-[13px] font-semibold transition',
+                      on ? 'border-brand-400 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-600 hover:text-ink-700',
                     )}
                   >
-                    {s.name} <span className="text-[10.5px] font-normal">{rolesSuffixOf(s) ? `${rolesSuffixOf(s)} · ` : ''}{s.workType}</span>
+                    {s.name} <span className="text-[11.5px] font-normal">{rolesSuffixOf(s) ? `${rolesSuffixOf(s)} · ` : ''}{s.workType}</span>
                   </button>
                 )
               })}
@@ -717,8 +717,8 @@ export function ShiftPage() {
                   key={String(o.v)}
                   onClick={() => setHolidayOff(o.v)}
                   className={cn(
-                    'rounded-lg border px-2.5 py-1 text-[12px] font-semibold transition',
-                    holidayOff === o.v ? 'border-brand-400 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-400 hover:text-ink-700',
+                    'rounded-lg border px-2.5 py-1 text-[13px] font-semibold transition',
+                    holidayOff === o.v ? 'border-brand-400 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-600 hover:text-ink-700',
                   )}
                 >
                   {o.label}
@@ -726,7 +726,7 @@ export function ShiftPage() {
               ))}
             </div>
             {pattern === 'pong3' || pattern === 'clear' ? (
-              <p className="mt-1 text-[11px] text-ink-400">
+              <p className="mt-1 text-[12px] text-ink-600">
                 {pattern === 'pong3' ? '퐁당당 3일 순환은 날짜 위상으로만 돌아가므로 이 선택과 상관없이 공휴일에도 근무가 들어갑니다.' : '일정 비우기는 모든 날을 ―로 만듭니다.'}
               </p>
             ) : null}
@@ -735,14 +735,14 @@ export function ShiftPage() {
           {targets.length ? (
             <Field label={`미리보기 — ${monthLabel} 1~10일 · 이 달 합계`}>
               <div className="overflow-x-auto rounded-lg border border-ink-200">
-                <table className="w-full min-w-[560px] border-collapse text-[11px]">
+                <table className="w-full min-w-[560px] border-collapse text-[12px]">
                   <thead>
-                    <tr className="bg-ink-50 text-[10px] text-ink-500">
+                    <tr className="bg-ink-50 text-[11px] text-ink-700">
                       <th className="border-b border-ink-200 px-1.5 py-1 text-left font-semibold">직원</th>
                       {dates.slice(0, 10).map((d) => (
                         <th key={d} className={cn('border-b border-l border-ink-100 px-0.5 py-1 text-center font-semibold', holidayOf(d) && 'bg-danger-50')}>
                           {Number(d.slice(8))}
-                          <span className="ml-0.5 text-[8.5px] font-normal text-ink-400">{weekdayKo(d)}</span>
+                          <span className="ml-0.5 text-[8.5px] font-normal text-ink-600">{weekdayKo(d)}</span>
                         </th>
                       ))}
                       <th className="border-b border-l border-ink-200 px-1.5 py-1 text-center font-semibold">근무일</th>
@@ -758,7 +758,7 @@ export function ShiftPage() {
                       const sum = patternSummary(patternMonth(pattern, dates, opt))
                       return (
                         <tr key={sid} className="border-b border-ink-100 last:border-0">
-                          <td className="px-1.5 py-1 text-[11.5px] font-bold text-ink-800">{s.name}</td>
+                          <td className="px-1.5 py-1 text-[12.5px] font-bold text-ink-800">{s.name}</td>
                           {dates.slice(0, 10).map((d) => (
                             <td key={d} className={cn('border-l border-ink-100 px-0.5 py-1 text-center font-bold', STYLE[preview[d]])}>
                               {preview[d]}
@@ -766,9 +766,9 @@ export function ShiftPage() {
                           ))}
                           <td className="num border-l border-ink-200 px-1.5 py-1 text-center font-bold text-ink-800">
                             {sum.duty + sum.work}일
-                            {sum.duty ? <span className="ml-1 text-[9.5px] font-normal text-accent-700">◉{sum.duty}</span> : null}
+                            {sum.duty ? <span className="ml-1 text-[10.5px] font-normal text-accent-700">◉{sum.duty}</span> : null}
                           </td>
-                          <td className={cn('num px-1.5 py-1 text-center', sum.holidayWork ? 'font-bold text-warn-700' : 'text-ink-300')}>
+                          <td className={cn('num px-1.5 py-1 text-center', sum.holidayWork ? 'font-bold text-warn-700' : 'text-ink-500')}>
                             {sum.holidayWork}일
                           </td>
                         </tr>
@@ -777,7 +777,7 @@ export function ShiftPage() {
                   </tbody>
                 </table>
               </div>
-              <p className="mt-1 text-[11px] text-ink-400">
+              <p className="mt-1 text-[12px] text-ink-600">
                 미리보기는 실제 적용과 같은 계산식입니다. 휴일근무는 일요일·법정공휴일에 편성된 근무입니다.
               </p>
             </Field>
@@ -787,7 +787,7 @@ export function ShiftPage() {
             이미 등록된 일정은 덮어씁니다. 퐁당당 3일 순환은 대상 3명을 선택했을 때 ◉(24시간 근무, 휴게 7h · 인정 17h) 1일 →
             ―(휴무) 2일이 하루씩 돌아가고, 휴무는 연속 48시간이 됩니다. 날짜의 절대 일수로 위상을 잡아 지난달 근무와 이어집니다.
           </Banner>
-          <div className="rounded-xl bg-ink-50 p-3 text-[11.5px] text-ink-500">
+          <div className="rounded-xl bg-ink-50 p-3 text-[12.5px] text-ink-700">
             오늘({fmtKo(todayISO())}) 근무자: {workingToday.map((s) => s.name).join(' · ') || '없음'} · 이 값이 2-1 요양급여제공 기록의
             작성자 후보와 7-5 시설운영일지에 바로 반영됩니다.
           </div>

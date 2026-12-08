@@ -165,17 +165,17 @@ export function CounselPage() {
                     }`}
                   >
                     <div className="flex items-center justify-between">
-                      <span className="text-[12.5px] font-bold text-ink-900">{fmtKo(c.date)}</span>
+                      <span className="text-[13.5px] font-bold text-ink-900">{fmtKo(c.date)}</span>
                       <Badge tone={c.reflected ? 'brand' : 'gray'}>{c.reflected ? '급여 반영' : '미반영'}</Badge>
                     </div>
-                    <div className="mt-0.5 text-[11.5px] text-ink-500">
+                    <div className="mt-0.5 text-[12.5px] text-ink-700">
                       {c.kind} · {c.target}({c.relation}) · {c.method}
                     </div>
-                    <div className="mt-1 line-clamp-2 text-[11.5px] leading-relaxed text-ink-500">{c.content || '내용 없음'}</div>
+                    <div className="mt-1 line-clamp-2 text-[12.5px] leading-relaxed text-ink-700">{c.content || '내용 없음'}</div>
                   </button>
                 ))
               ) : (
-                <div className="px-3 py-8 text-center text-[12px] text-ink-400">등록된 상담일지가 없습니다.</div>
+                <div className="px-3 py-8 text-center text-[13px] text-ink-600">등록된 상담일지가 없습니다.</div>
               )}
             </div>
           </Card>
@@ -186,10 +186,10 @@ export function CounselPage() {
             <div className="min-w-0">
               <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
                 <span className="whitespace-nowrap text-[14.5px] font-bold text-ink-900">{isNew ? '상담일지 신규 작성' : '상담일지'}</span>
-                <span className="num whitespace-nowrap rounded border border-ink-200 bg-white px-1.5 py-[1px] text-[11px] font-bold text-ink-700">{draft.date}</span>
-                <span className="num whitespace-nowrap text-[11.5px] text-ink-400">{draft.start} ~ {draft.end}</span>
+                <span className="num whitespace-nowrap rounded border border-ink-200 bg-white px-1.5 py-[1px] text-[12px] font-bold text-ink-700">{draft.date}</span>
+                <span className="num whitespace-nowrap text-[12.5px] text-ink-600">{draft.start} ~ {draft.end}</span>
               </div>
-              <div className="mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 truncate whitespace-nowrap text-[11.5px] text-ink-500">
+              <div className="mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 truncate whitespace-nowrap text-[12.5px] text-ink-700">
                 <b className="text-ink-700">{resident.name}</b>
                 <span>· {resident.grade}</span>
                 <span>· {draft.kind}</span>
@@ -206,15 +206,15 @@ export function CounselPage() {
               <div className="flex items-center gap-2">
                 {editing ? <Inp type="date" value={draft.date} onChange={(v) => setDraft({ ...draft, date: v })} className="w-[132px]" /> : <span className="num px-1 text-[13px] font-semibold text-ink-800">{draft.date}</span>}
                 <Inp value={draft.start} onChange={(v) => setDraft({ ...draft, start: v })} className="w-[68px]" />
-                <span className="text-ink-400">~</span>
+                <span className="text-ink-600">~</span>
                 <Inp value={draft.end} onChange={(v) => setDraft({ ...draft, end: v })} className="w-[68px]" />
               </div>
             </Field>
             <Field label="상담 불가">
               <button
                 onClick={() => setDraft({ ...draft, unavailable: !draft.unavailable })}
-                className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-[12.5px] font-semibold transition ${
-                  draft.unavailable ? 'border-warn-300 bg-warn-50 text-warn-700' : 'border-ink-200 bg-white text-ink-400'
+                className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-[13.5px] font-semibold transition ${
+                  draft.unavailable ? 'border-warn-300 bg-warn-50 text-warn-700' : 'border-ink-200 bg-white text-ink-600'
                 }`}
               >
                 <span className={`grid h-3.5 w-3.5 place-items-center rounded border ${draft.unavailable ? 'border-warn-500 bg-warn-500 text-white' : 'border-ink-300'}`}>
@@ -226,8 +226,8 @@ export function CounselPage() {
             <Field label="급여제공 반영">
               <button
                 onClick={() => setDraft({ ...draft, reflected: !draft.reflected })}
-                className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-[12.5px] font-semibold transition ${
-                  draft.reflected ? 'border-brand-300 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-400'
+                className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-[13.5px] font-semibold transition ${
+                  draft.reflected ? 'border-brand-300 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-600'
                 }`}
               >
                 <span className={`grid h-3.5 w-3.5 place-items-center rounded border ${draft.reflected ? 'border-brand-500 bg-brand-500 text-white' : 'border-ink-300'}`}>
@@ -292,7 +292,7 @@ export function CounselPage() {
                       </div>
           </FormGate>
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-ink-100 bg-ink-50/50 px-5 py-3">
-            <span className="text-[11.5px] text-ink-400">
+            <span className="text-[12.5px] text-ink-600">
               저장 후 '급여제공 반영'을 체크하면 1-1-5 급여제공계획의 근거로 표시됩니다. 오늘 {fmtKo(today)}
             </span>
             {editing ? (
@@ -303,7 +303,7 @@ export function CounselPage() {
                 </Btn>
               </div>
             ) : (
-              <span className="text-[11.5px] font-semibold text-ink-500">조회 중 — 값을 바꾸려면 위 [수정]을 누르세요.</span>
+              <span className="text-[12.5px] font-semibold text-ink-700">조회 중 — 값을 바꾸려면 위 [수정]을 누르세요.</span>
             )}
           </div>
         </Card>

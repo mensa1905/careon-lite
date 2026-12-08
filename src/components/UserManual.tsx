@@ -39,11 +39,11 @@ export function UserManualButton() {
       <button
         onClick={() => setOpen(true)}
         title="사용 매뉴얼 — 처음 시작·기록·편철·평가자 열람·권한"
-        className="flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-white/15 bg-transparent px-2.5 text-[12px] font-semibold text-hq-100 transition hover:border-white/30 hover:bg-white/10 hover:text-white"
+        className="flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-white/15 bg-transparent px-2.5 text-[13px] font-semibold text-hq-100 transition hover:border-white/30 hover:bg-white/10 hover:text-white"
       >
         <Icon.doc className="h-3.5 w-3.5 text-brand-300" />
         <span className="hidden 2xl:inline">사용 매뉴얼</span>
-        <span className="hidden h-4 w-4 place-items-center rounded-full bg-brand-400 text-[9px] font-extrabold text-hq-900 sm:grid">?</span>
+        <span className="hidden h-4 w-4 place-items-center rounded-full bg-brand-400 text-[10px] font-extrabold text-hq-900 sm:grid">?</span>
       </button>
 
       <Modal
@@ -59,7 +59,7 @@ export function UserManualButton() {
         sub="처음 시작부터 기록·서명·평가자 열람까지, 지금 화면에서 바로 눌러 볼 수 있게 정리했습니다."
         footer={
           <>
-            <span className="mr-auto text-[11px] text-ink-400">메뉴 번호를 누르면 그 화면으로 이동합니다.</span>
+            <span className="mr-auto text-[12px] text-ink-600">메뉴 번호를 누르면 그 화면으로 이동합니다.</span>
             <Btn onClick={() => setOpen(false)}>닫기</Btn>
           </>
         }
@@ -75,13 +75,13 @@ export function UserManualButton() {
                   tab === t.k ? 'bg-white shadow-sm ring-1 ring-brand-200' : 'hover:bg-white/70',
                 )}
               >
-                <span className={cn('block text-[12.5px] font-bold', tab === t.k ? 'text-brand-800' : 'text-ink-700')}>{t.label}</span>
-                <span className="hidden text-[10.5px] text-ink-400 lg:block">{t.hint}</span>
+                <span className={cn('block text-[13.5px] font-bold', tab === t.k ? 'text-brand-800' : 'text-ink-700')}>{t.label}</span>
+                <span className="hidden text-[11.5px] text-ink-600 lg:block">{t.hint}</span>
               </button>
             ))}
           </div>
 
-          <div className="min-h-[320px] max-h-[62vh] overflow-y-auto pr-1 text-[12.5px] leading-relaxed text-ink-700">
+          <div className="min-h-[320px] max-h-[62vh] overflow-y-auto pr-1 text-[13.5px] leading-relaxed text-ink-700">
             {tab === 'start' ? <StartTab jump={jump} /> : null}
             {tab === 'record' ? <RecordTab jump={jump} /> : null}
             {tab === 'closing' ? <ClosingTab jump={jump} /> : null}
@@ -100,10 +100,10 @@ export function UserManualButton() {
 function Step({ n, title, children }: { n: number; title: string; children: React.ReactNode }) {
   return (
     <div className="flex gap-2.5">
-      <span className="mt-[2px] grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand-500 text-[10.5px] font-extrabold text-white">{n}</span>
+      <span className="mt-[2px] grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand-500 text-[11.5px] font-extrabold text-white">{n}</span>
       <div className="min-w-0">
         <div className="font-bold text-ink-900">{title}</div>
-        <div className="text-ink-600">{children}</div>
+        <div className="text-ink-800">{children}</div>
       </div>
     </div>
   )
@@ -111,14 +111,14 @@ function Step({ n, title, children }: { n: number; title: string; children: Reac
 
 function Jump({ to, label, jump }: { to: ScreenKey; label: string; jump: (s: ScreenKey) => void }) {
   return (
-    <button onClick={() => jump(to)} className="mx-0.5 inline-flex items-center gap-1 rounded-md border border-brand-200 bg-brand-50 px-1.5 py-[1px] text-[11.5px] font-bold text-brand-800 hover:bg-brand-100">
+    <button onClick={() => jump(to)} className="mx-0.5 inline-flex items-center gap-1 rounded-md border border-brand-200 bg-brand-50 px-1.5 py-[1px] text-[12.5px] font-bold text-brand-800 hover:bg-brand-100">
       {label} <Icon.chevron className="h-2.5 w-2.5" />
     </button>
   )
 }
 
 function Note({ children }: { children: React.ReactNode }) {
-  return <div className="mt-2 rounded-lg border border-warn-200 bg-warn-50 px-2.5 py-2 text-[11.5px] leading-relaxed text-warn-800">{children}</div>
+  return <div className="mt-2 rounded-lg border border-warn-200 bg-warn-50 px-2.5 py-2 text-[12.5px] leading-relaxed text-warn-800">{children}</div>
 }
 
 function ClosingTab({ jump }: { jump: (s: ScreenKey) => void }) {
@@ -247,10 +247,10 @@ function BinderTab({ jump }: { jump: (s: ScreenKey) => void }) {
           ['1-1-6', '급여제공 결과평가', '반기 결과평가와 계획 반영 확인'],
         ].map(([no, name, desc]) => (
           <div key={no} className="flex gap-2 border-b border-ink-100 px-2.5 py-1.5 last:border-0">
-            <span className="num w-[46px] shrink-0 text-[11px] font-bold text-brand-700">{no}</span>
+            <span className="num w-[46px] shrink-0 text-[12px] font-bold text-brand-700">{no}</span>
             <span className="min-w-0">
-              <b className="text-[12px] text-ink-800">{name}</b>
-              <span className="block text-[11px] text-ink-500">{desc}</span>
+              <b className="text-[13px] text-ink-800">{name}</b>
+              <span className="block text-[12px] text-ink-700">{desc}</span>
             </span>
           </div>
         ))}
@@ -362,8 +362,8 @@ function PermTab({ jump }: { jump: (s: ScreenKey) => void }) {
           ['조리원', '식단·조리실 관리일지·식사 기록'],
         ].map(([role, desc]) => (
           <div key={role} className="rounded-lg border border-ink-200 bg-white px-2.5 py-2">
-            <b className="text-[12px] text-ink-800">{role}</b>
-            <span className="mt-0.5 block text-[11px] leading-relaxed text-ink-500">{desc}</span>
+            <b className="text-[13px] text-ink-800">{role}</b>
+            <span className="mt-0.5 block text-[12px] leading-relaxed text-ink-700">{desc}</span>
           </div>
         ))}
       </div>

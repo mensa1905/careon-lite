@@ -327,17 +327,17 @@ export function HqBilling({
       <div className="flex flex-wrap items-end justify-between gap-2">
         <div>
           <h1 className="text-[20px] font-extrabold tracking-tight text-ink-900">정산 · 세금계산서</h1>
-          <p className="mt-0.5 text-[12px] text-ink-500">
+          <p className="mt-0.5 text-[13px] text-ink-700">
             회원사 전체의 월 구독료를 청구하고 카드 자동결제·계좌이체 수납과 세금계산서 발행을 처리합니다. 1,000곳 규모에서도 필터·일괄 처리로 한 번에 정리합니다.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-1.5">
           <div className="flex items-center gap-1 rounded-lg border border-ink-200 bg-white px-1">
-            <button onClick={() => shiftMonth(-1)} className="grid h-7 w-7 place-items-center rounded text-ink-500 hover:bg-ink-50" title="이전 달">
+            <button onClick={() => shiftMonth(-1)} className="grid h-7 w-7 place-items-center rounded text-ink-700 hover:bg-ink-50" title="이전 달">
               <Icon.chevron className="h-3.5 w-3.5 rotate-180" />
             </button>
-            <span className="num px-1 text-[12.5px] font-bold text-ink-900">{month}</span>
-            <button onClick={() => shiftMonth(1)} disabled={thisMonth} className="grid h-7 w-7 place-items-center rounded text-ink-500 hover:bg-ink-50 disabled:opacity-30" title="다음 달">
+            <span className="num px-1 text-[13.5px] font-bold text-ink-900">{month}</span>
+            <button onClick={() => shiftMonth(1)} disabled={thisMonth} className="grid h-7 w-7 place-items-center rounded text-ink-700 hover:bg-ink-50 disabled:opacity-30" title="다음 달">
               <Icon.chevron className="h-3.5 w-3.5" />
             </button>
           </div>
@@ -352,19 +352,19 @@ export function HqBilling({
 
       <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
         <div className="rounded-xl border border-ink-200/70 bg-white px-3.5 py-2.5">
-          <div className="text-[11.5px] font-semibold text-ink-400">이번 달 청구 (대상 {all.filter((r) => r.member.status !== '승인대기').length.toLocaleString('ko-KR')}곳)</div>
+          <div className="text-[12.5px] font-semibold text-ink-600">이번 달 청구 (대상 {all.filter((r) => r.member.status !== '승인대기').length.toLocaleString('ko-KR')}곳)</div>
           <div className="num mt-0.5 text-[17px] font-bold leading-tight text-ink-900">{won(sumFee)}</div>
         </div>
         <div className="rounded-xl border border-ink-200/70 bg-white px-3.5 py-2.5">
-          <div className="text-[11.5px] font-semibold text-ink-400">수납 완료 ({all.filter((r) => r.state === '결제 완료').length.toLocaleString('ko-KR')}곳)</div>
+          <div className="text-[12.5px] font-semibold text-ink-600">수납 완료 ({all.filter((r) => r.state === '결제 완료').length.toLocaleString('ko-KR')}곳)</div>
           <div className="num mt-0.5 text-[17px] font-bold leading-tight text-brand-700">{won(sumPaid)}</div>
         </div>
         <div className="rounded-xl border border-ink-200/70 bg-white px-3.5 py-2.5">
-          <div className="text-[11.5px] font-semibold text-ink-400">입금 예정 ({all.filter((r) => r.state === '결제 예정').length.toLocaleString('ko-KR')}곳)</div>
+          <div className="text-[12.5px] font-semibold text-ink-600">입금 예정 ({all.filter((r) => r.state === '결제 예정').length.toLocaleString('ko-KR')}곳)</div>
           <div className="num mt-0.5 text-[17px] font-bold leading-tight text-warn-700">{won(sumPlan)}</div>
         </div>
         <div className="rounded-xl border border-ink-200/70 bg-white px-3.5 py-2.5">
-          <div className="text-[11.5px] font-semibold text-ink-400">연체 · 미납 ({all.filter((r) => r.state === '연체').length.toLocaleString('ko-KR')}곳)</div>
+          <div className="text-[12.5px] font-semibold text-ink-600">연체 · 미납 ({all.filter((r) => r.state === '연체').length.toLocaleString('ko-KR')}곳)</div>
           <div className="num mt-0.5 text-[17px] font-bold leading-tight text-danger-600">{won(sumOver)}</div>
         </div>
       </div>
@@ -386,7 +386,7 @@ export function HqBilling({
         <div className="space-y-1.5 border-b border-ink-100 px-3 py-2.5">
           <div className="flex flex-wrap items-center gap-1.5">
             <div className="relative min-w-[170px] flex-1 sm:max-w-[320px]">
-              <Icon.search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink-400" />
+              <Icon.search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink-600" />
               <input
                 value={q}
                 onChange={(e) => {
@@ -395,16 +395,16 @@ export function HqBilling({
                 }}
                 placeholder="기관명 · 기관기호 · 대표자 · 연락처"
                 aria-label="정산 검색"
-                className="w-full rounded-lg border border-ink-200 bg-white py-1.5 pl-8 pr-2 text-[12px] focus:border-hq-400 focus:outline-none"
+                className="w-full rounded-lg border border-ink-200 bg-white py-1.5 pl-8 pr-2 text-[13px] focus:border-hq-400 focus:outline-none"
               />
             </div>
             {focusCount ? (
-              <button onClick={onClearFocus} className="flex items-center gap-1 rounded-lg border border-hq-400 bg-hq-50 px-2 py-1 text-[10.5px] font-bold text-hq-800">
+              <button onClick={onClearFocus} className="flex items-center gap-1 rounded-lg border border-hq-400 bg-hq-50 px-2 py-1 text-[11.5px] font-bold text-hq-800">
                 선택 기관 {focusCount.toLocaleString('ko-KR')}곳만 보는 중 <Icon.close className="h-3 w-3" />
               </button>
             ) : null}
             <div className="ml-auto flex items-center gap-1">
-              <span className="text-[10.5px] text-ink-400">페이지당</span>
+              <span className="text-[11.5px] text-ink-600">페이지당</span>
               {[20, 50, 100].map((n) => (
                 <button
                   key={n}
@@ -413,8 +413,8 @@ export function HqBilling({
                     setPage(1)
                   }}
                   className={cn(
-                    'num rounded-lg border px-2 py-1 text-[10.5px] font-semibold',
-                    pageSize === n ? 'border-hq-500 bg-hq-50 text-hq-800' : 'border-ink-200 bg-white text-ink-500',
+                    'num rounded-lg border px-2 py-1 text-[11.5px] font-semibold',
+                    pageSize === n ? 'border-hq-500 bg-hq-50 text-hq-800' : 'border-ink-200 bg-white text-ink-700',
                   )}
                 >
                   {n}
@@ -431,12 +431,12 @@ export function HqBilling({
                   setPage(1)
                 }}
                 className={cn(
-                  'rounded-lg border px-2 py-1 text-[11px] font-semibold',
-                  stateFilter === s ? 'border-hq-500 bg-hq-50 text-hq-800' : 'border-ink-200 bg-white text-ink-500',
+                  'rounded-lg border px-2 py-1 text-[12px] font-semibold',
+                  stateFilter === s ? 'border-hq-500 bg-hq-50 text-hq-800' : 'border-ink-200 bg-white text-ink-700',
                 )}
               >
                 {s}
-                <span className="num ml-1 text-[10px] text-ink-400">{all.filter((r) => (s === '전체' ? true : r.state === stateOfFilter[s])).length.toLocaleString('ko-KR')}</span>
+                <span className="num ml-1 text-[11px] text-ink-600">{all.filter((r) => (s === '전체' ? true : r.state === stateOfFilter[s])).length.toLocaleString('ko-KR')}</span>
               </button>
             ))}
             <span className="mx-1 hidden h-4 w-px bg-ink-200 sm:block" />
@@ -448,8 +448,8 @@ export function HqBilling({
                   setPage(1)
                 }}
                 className={cn(
-                  'rounded-lg border px-2 py-1 text-[10.5px] font-semibold',
-                  invFilter === s ? 'border-hq-500 bg-hq-50 text-hq-800' : 'border-ink-200 bg-white text-ink-500',
+                  'rounded-lg border px-2 py-1 text-[11.5px] font-semibold',
+                  invFilter === s ? 'border-hq-500 bg-hq-50 text-hq-800' : 'border-ink-200 bg-white text-ink-700',
                 )}
               >
                 계산서 {s}
@@ -457,7 +457,7 @@ export function HqBilling({
             ))}
           </div>
           <div className="flex flex-wrap items-center gap-1.5 rounded-lg bg-ink-50 px-2 py-1.5">
-            <span className="text-[10.5px] font-bold text-ink-500">일괄 처리</span>
+            <span className="text-[11.5px] font-bold text-ink-700">일괄 처리</span>
             <Btn size="xs" variant="primary" disabled={!uncharged.length} onClick={() => setAsk({ kind: 'charge', ids: uncharged.map((r) => r.member.id), amount: uncharged.reduce((a, r) => a + r.fee, 0) })} title="아직 청구하지 않은 회원사를 한 번에 청구합니다">
               미청구 {uncharged.length.toLocaleString('ko-KR')}곳 청구
             </Btn>
@@ -467,7 +467,7 @@ export function HqBilling({
             <Btn size="xs" disabled={!unpaidReady.length} onClick={() => setAsk({ kind: 'paid', ids: unpaidReady.map((r) => r.member.id), amount: unpaidReady.reduce((a, r) => a + r.fee, 0) })} title="입금 예정 건을 한 번에 납부 완료로 바꿉니다">
               입금 예정 {unpaidReady.length.toLocaleString('ko-KR')}건 납부 확인
             </Btn>
-            <span className="ml-auto num text-[10px] text-ink-400">필터와 무관하게 이번 달 전체 기준입니다</span>
+            <span className="ml-auto num text-[11px] text-ink-600">필터와 무관하게 이번 달 전체 기준입니다</span>
           </div>
         </div>
 
@@ -479,9 +479,9 @@ export function HqBilling({
                 <b className="text-[13px] text-ink-900">{r.member.name}</b>
                 <Badge tone={PLAN_TONE[r.member.plan]}>{r.member.plan}</Badge>
                 <Badge tone={tone(r.state)}>{r.state}</Badge>
-                <span className="num ml-auto text-[12px] font-bold text-ink-800">{won(r.fee)}</span>
+                <span className="num ml-auto text-[13px] font-bold text-ink-800">{won(r.fee)}</span>
               </div>
-              <div className="mt-0.5 text-[10.5px] text-ink-500">
+              <div className="mt-0.5 text-[11.5px] text-ink-700">
                 {r.method} · 세금계산서 {r.invoice}
                 {r.invoiceNo ? ` (${r.invoiceNo})` : ''}
                 {r.paidAt ? ` · 납부 ${r.paidAt}` : ''}
@@ -497,7 +497,7 @@ export function HqBilling({
               </div>
             </div>
           ))}
-          {!slice.length ? <div className="px-3 py-10 text-center text-[12px] text-ink-400">조건에 맞는 청구 건이 없습니다.</div> : null}
+          {!slice.length ? <div className="px-3 py-10 text-center text-[13px] text-ink-600">조건에 맞는 청구 건이 없습니다.</div> : null}
         </div>
 
         {/* 데스크톱 */}
@@ -520,19 +520,19 @@ export function HqBilling({
                 <tr key={r.member.id}>
                   <td>
                     <div className="flex items-center gap-1.5">
-                      <span className="num rounded bg-ink-100 px-1 py-[1px] text-[9.5px] font-bold text-ink-500">{memberNoText(r.member.memberNo)}</span>
-                      <b className="text-[12px] text-ink-900">{r.member.name}</b>
+                      <span className="num rounded bg-ink-100 px-1 py-[1px] text-[10.5px] font-bold text-ink-700">{memberNoText(r.member.memberNo)}</span>
+                      <b className="text-[13px] text-ink-900">{r.member.name}</b>
                       {r.member.primary ? <Badge tone="brand">이 화면</Badge> : null}
-                      {r.virtual ? <span className="rounded bg-accent-50 px-1 py-[1px] text-[9px] font-bold text-accent-700">가상</span> : null}
+                      {r.virtual ? <span className="rounded bg-accent-50 px-1 py-[1px] text-[10px] font-bold text-accent-700">가상</span> : null}
                     </div>
-                    <div className="text-[10px] text-ink-400">
+                    <div className="text-[11px] text-ink-600">
                       {r.member.status} · {r.memo || '—'}
                     </div>
                   </td>
                   <td>
                     <Badge tone={PLAN_TONE[r.member.plan]}>{r.member.plan}</Badge>
                   </td>
-                  <td className="num text-right text-[11.5px] font-bold text-ink-800">{r.fee ? won(r.fee) : '0원'}</td>
+                  <td className="num text-right text-[12.5px] font-bold text-ink-800">{r.fee ? won(r.fee) : '0원'}</td>
                   <td>
                     <div className="flex flex-wrap gap-1">
                       {(['카드 자동결제', '계좌이체'] as const).map((m) => (
@@ -540,8 +540,8 @@ export function HqBilling({
                           key={m}
                           onClick={() => setMethod(r.member, m)}
                           className={cn(
-                            'rounded-md border px-1.5 py-[2px] text-[10px] font-bold',
-                            r.method === m ? 'border-hq-500 bg-hq-50 text-hq-800' : 'border-ink-200 bg-white text-ink-400',
+                            'rounded-md border px-1.5 py-[2px] text-[11px] font-bold',
+                            r.method === m ? 'border-hq-500 bg-hq-50 text-hq-800' : 'border-ink-200 bg-white text-ink-600',
                             r.virtual && 'opacity-60',
                           )}
                           title={r.virtual ? '가상 회원사 — 결제수단 변경 불가' : undefined}
@@ -554,10 +554,10 @@ export function HqBilling({
                   <td>
                     <Badge tone={tone(r.state)}>{r.state}</Badge>
                   </td>
-                  <td className="num text-[10.5px] text-ink-500">{r.paidAt ?? '—'}</td>
+                  <td className="num text-[11.5px] text-ink-700">{r.paidAt ?? '—'}</td>
                   <td>
                     <Badge tone={invTone(r.invoice)}>{r.invoice}</Badge>
-                    {r.invoiceNo ? <div className="num mt-0.5 text-[9.5px] text-ink-400">{r.invoiceNo}</div> : null}
+                    {r.invoiceNo ? <div className="num mt-0.5 text-[10.5px] text-ink-600">{r.invoiceNo}</div> : null}
                   </td>
                   <td>
                     <div className="flex flex-wrap gap-1">
@@ -582,17 +582,17 @@ export function HqBilling({
               ))}
               {!slice.length ? (
                 <tr>
-                  <td colSpan={8} className="px-3 py-10 text-center text-[12px] text-ink-400">조건에 맞는 청구 건이 없습니다.</td>
+                  <td colSpan={8} className="px-3 py-10 text-center text-[13px] text-ink-600">조건에 맞는 청구 건이 없습니다.</td>
                 </tr>
               ) : null}
             </tbody>
             <tfoot>
               <tr className="bg-ink-50 font-bold">
-                <td colSpan={2} className="px-3 py-2 text-[11.5px] text-ink-700">
+                <td colSpan={2} className="px-3 py-2 text-[12.5px] text-ink-700">
                   표시 합계
                 </td>
-                <td className="num px-2 py-2 text-right text-[11.5px]">{won(filtered.reduce((a, r) => a + r.fee, 0))}</td>
-                <td colSpan={5} className="px-2 py-2 text-[10.5px] text-ink-500">
+                <td className="num px-2 py-2 text-right text-[12.5px]">{won(filtered.reduce((a, r) => a + r.fee, 0))}</td>
+                <td colSpan={5} className="px-2 py-2 text-[11.5px] text-ink-700">
                   이번 달 전체 수납 {won(sumPaid)} · 입금 예정 {won(sumPlan)} · 연체 {won(sumOver)}
                 </td>
               </tr>
@@ -626,16 +626,16 @@ export function HqBilling({
         }
       >
         {ask ? (
-          <div className="space-y-2 text-[12px] leading-relaxed text-ink-700">
+          <div className="space-y-2 text-[13px] leading-relaxed text-ink-700">
             <div className="rounded-xl border border-ink-200 bg-ink-50/70 px-3 py-2.5">
               <b>{ask.ids.length.toLocaleString('ko-KR')}곳</b>에 한 번에 처리합니다. 합계 <b className="num">{won(ask.amount)}</b> (VAT 별도).
             </div>
             {ask.ids.some((id) => id.startsWith('bench-')) ? (
-              <div className="rounded-xl border border-accent-200 bg-accent-50/70 px-3 py-2 text-[11px] text-accent-800">
+              <div className="rounded-xl border border-accent-200 bg-accent-50/70 px-3 py-2 text-[12px] text-accent-800">
                 가상 회원사 {ask.ids.filter((id) => id.startsWith('bench-')).length.toLocaleString('ko-KR')}곳이 포함되어 있습니다. 시뮬레이션 기록에만 반영되고 실제 저장본에는 남지 않습니다.
               </div>
             ) : null}
-            <div className="text-[11px] text-ink-400">처리 결과는 본사 감사로그에 요약 1건으로 남습니다.</div>
+            <div className="text-[12px] text-ink-600">처리 결과는 본사 감사로그에 요약 1건으로 남습니다.</div>
           </div>
         ) : null}
       </Modal>

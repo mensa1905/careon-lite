@@ -191,12 +191,12 @@ export function EvalRegisterModal({
                 on ? 'border-brand-500 bg-brand-50' : 'border-ink-200 bg-white hover:border-brand-300',
               )}
             >
-              <span className={cn('num grid h-5 w-5 shrink-0 place-items-center rounded-full text-[10.5px] font-extrabold', on ? 'bg-brand-600 text-white' : 'bg-ink-100 text-ink-500')}>
+              <span className={cn('num grid h-5 w-5 shrink-0 place-items-center rounded-full text-[11.5px] font-extrabold', on ? 'bg-brand-600 text-white' : 'bg-ink-100 text-ink-700')}>
                 {t.no}
               </span>
               <span className="min-w-0">
-                <span className={cn('block text-[12px] font-bold', on ? 'text-brand-800' : 'text-ink-700')}>{t.label}</span>
-                <span className="block truncate text-[10.5px] text-ink-400">{t.hint}</span>
+                <span className={cn('block text-[13px] font-bold', on ? 'text-brand-800' : 'text-ink-700')}>{t.label}</span>
+                <span className="block truncate text-[11.5px] text-ink-600">{t.hint}</span>
               </span>
             </button>
           )
@@ -205,8 +205,8 @@ export function EvalRegisterModal({
 
       {/* 평가 기준 — 어느 단계에서든 위에 보인다 */}
       <div className="mb-3 rounded-lg bg-ink-50 px-3 py-2">
-        <div className="text-[10.5px] font-bold text-ink-400">평가자가 확인하는 것</div>
-        <div className="mt-0.5 text-[12px] leading-relaxed text-ink-700">{item.check}</div>
+        <div className="text-[11.5px] font-bold text-ink-600">평가자가 확인하는 것</div>
+        <div className="mt-0.5 text-[13px] leading-relaxed text-ink-700">{item.check}</div>
       </div>
 
       {tab === 'write' ? (
@@ -214,42 +214,42 @@ export function EvalRegisterModal({
           <div className="space-y-3">
             <div className="grid gap-2 sm:grid-cols-2">
               <div>
-                <div className="mb-1 text-[11.5px] font-semibold text-ink-600">기록 구분</div>
-                <div className="rounded-lg border border-ink-200 bg-ink-50 px-3 py-2 text-[12px] font-bold text-ink-700">{kind}</div>
+                <div className="mb-1 text-[12.5px] font-semibold text-ink-800">기록 구분</div>
+                <div className="rounded-lg border border-ink-200 bg-ink-50 px-3 py-2 text-[13px] font-bold text-ink-700">{kind}</div>
               </div>
               <div>
-                <div className="mb-1 text-[11.5px] font-semibold text-ink-600">실시·개정일</div>
+                <div className="mb-1 text-[12.5px] font-semibold text-ink-800">실시·개정일</div>
                 <Inp value={actDate} onChange={setActDate} type="date" />
               </div>
             </div>
             <div>
-              <div className="mb-1 text-[11.5px] font-semibold text-ink-600">제목</div>
+              <div className="mb-1 text-[12.5px] font-semibold text-ink-800">제목</div>
               <Inp value={actTitle} onChange={setActTitle} placeholder="예) 2026년 운영규정 개정·공람" />
             </div>
             <div>
-              <div className="mb-1 text-[11.5px] font-semibold text-ink-600">내용</div>
+              <div className="mb-1 text-[12.5px] font-semibold text-ink-800">내용</div>
               <textarea
                 value={actContent}
                 onChange={(e) => setActContent(e.target.value.slice(0, 500))}
                 placeholder="누가·무엇을·어떻게 했는지 짧게 남깁니다."
-                className="h-24 w-full resize-none rounded-lg border border-ink-200 px-3 py-2 text-[12.5px] placeholder:text-ink-400 focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-100"
+                className="h-24 w-full resize-none rounded-lg border border-ink-200 px-3 py-2 text-[13.5px] placeholder:text-ink-500 focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-100"
               />
-              <div className="text-right text-[10.5px] text-ink-400">{actContent.length}/500</div>
+              <div className="text-right text-[11.5px] text-ink-600">{actContent.length}/500</div>
             </div>
-            <p className="text-[11px] leading-relaxed text-ink-400">
+            <p className="text-[12px] leading-relaxed text-ink-600">
               이 기록은 10-11 판정 근거로 바로 쓰입니다. 서류 원본은 [3 파일·자료 첨부]에 함께 올려 두세요.
             </p>
           </div>
         ) : (
           <div className="space-y-3">
-            <div className="rounded-lg border border-brand-200 bg-brand-50/50 px-3 py-2 text-[12px] leading-relaxed text-brand-900">
+            <div className="rounded-lg border border-brand-200 bg-brand-50/50 px-3 py-2 text-[13px] leading-relaxed text-brand-900">
               이 지표는 <b>{item.menu}</b> 화면의 기록으로 판정합니다. 화면에서 작성하면 10-11에 바로 반영됩니다.
             </div>
             {st?.per ? (
               <div>
                 <div className="mb-1 flex items-center justify-between">
-                  <span className="text-[11.5px] font-semibold text-ink-600">어르신별 작성 상태 — 이름을 누르면 그 어르신 화면으로</span>
-                  <span className="text-[10.5px] text-ink-400">{st.done ?? 0}/{st.need ?? residents.length}명</span>
+                  <span className="text-[12.5px] font-semibold text-ink-800">어르신별 작성 상태 — 이름을 누르면 그 어르신 화면으로</span>
+                  <span className="text-[11.5px] text-ink-600">{st.done ?? 0}/{st.need ?? residents.length}명</span>
                 </div>
                 <div className="flex flex-wrap gap-1.5">
                   {residents
@@ -262,7 +262,7 @@ export function EvalRegisterModal({
                           type="button"
                           onClick={() => openScreen(r.id)}
                           className={cn(
-                            'rounded-md px-2 py-1 text-[11.5px] font-bold transition',
+                            'rounded-md px-2 py-1 text-[12.5px] font-bold transition',
                             ok ? 'bg-brand-50 text-brand-700 hover:bg-brand-100' : 'bg-danger-50 text-danger-600 hover:bg-danger-100',
                           )}
                         >
@@ -273,11 +273,11 @@ export function EvalRegisterModal({
                 </div>
               </div>
             ) : (
-              <div className="rounded-lg border border-ink-200 bg-white px-3 py-2 text-[11.5px] text-ink-600">
+              <div className="rounded-lg border border-ink-200 bg-white px-3 py-2 text-[12.5px] text-ink-800">
                 지금 기록 {linked.length}건 · {item.docs}
               </div>
             )}
-            <p className="text-[11px] leading-relaxed text-ink-400">
+            <p className="text-[12px] leading-relaxed text-ink-600">
               현장 확인 지표는 화면 기록과 함께 [2 자가 점검]을 남기면 충족으로 바뀝니다.
             </p>
           </div>
@@ -293,8 +293,8 @@ export function EvalRegisterModal({
                     type="button"
                     onClick={() => pickRecord(r.id)}
                     className={cn(
-                      'rounded-lg border px-2 py-1 text-[11px] font-semibold transition',
-                      editId === r.id ? 'border-brand-500 bg-brand-50 text-brand-800' : 'border-ink-200 bg-white text-ink-600 hover:border-brand-300',
+                      'rounded-lg border px-2 py-1 text-[12px] font-semibold transition',
+                      editId === r.id ? 'border-brand-500 bg-brand-50 text-brand-800' : 'border-ink-200 bg-white text-ink-800 hover:border-brand-300',
                     )}
                   >
                     {r.values.date} · {(r.values.title ?? '').slice(0, 18) || '제목 없음'}
@@ -303,20 +303,20 @@ export function EvalRegisterModal({
               </div>
               <div className="grid gap-2 sm:grid-cols-2">
                 <div>
-                  <div className="mb-1 text-[11.5px] font-semibold text-ink-600">실시·개정일</div>
+                  <div className="mb-1 text-[12.5px] font-semibold text-ink-800">실시·개정일</div>
                   <Inp value={editDate} onChange={setEditDate} type="date" />
                 </div>
                 <div>
-                  <div className="mb-1 text-[11.5px] font-semibold text-ink-600">제목</div>
+                  <div className="mb-1 text-[12.5px] font-semibold text-ink-800">제목</div>
                   <Inp value={editTitle} onChange={setEditTitle} />
                 </div>
               </div>
               <div>
-                <div className="mb-1 text-[11.5px] font-semibold text-ink-600">내용</div>
+                <div className="mb-1 text-[12.5px] font-semibold text-ink-800">내용</div>
                 <textarea
                   value={editContent}
                   onChange={(e) => setEditContent(e.target.value.slice(0, 500))}
-                  className="h-24 w-full resize-none rounded-lg border border-ink-200 px-3 py-2 text-[12.5px] focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-100"
+                  className="h-24 w-full resize-none rounded-lg border border-ink-200 px-3 py-2 text-[13.5px] focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-100"
                 />
               </div>
             </div>
@@ -326,15 +326,15 @@ export function EvalRegisterModal({
         ) : (
           <div className="space-y-2.5">
             <div className="rounded-lg border border-ink-200 bg-white px-3 py-2">
-              <div className="text-[11.5px] font-semibold text-ink-700">{item.menu} 기록 {linked.length}건</div>
-              <div className="mt-0.5 text-[11px] text-ink-500">화면에서 [수정]을 누르면 그 기록을 고칩니다. 고친 내용은 10-11 판정에 바로 반영됩니다.</div>
+              <div className="text-[12.5px] font-semibold text-ink-700">{item.menu} 기록 {linked.length}건</div>
+              <div className="mt-0.5 text-[12px] text-ink-700">화면에서 [수정]을 누르면 그 기록을 고칩니다. 고친 내용은 10-11 판정에 바로 반영됩니다.</div>
             </div>
             {linked.length ? (
               <div className="overflow-x-auto rounded-lg border border-ink-200">
                 <table className="w-full min-w-[420px] border-collapse text-left">
                   <tbody>
                     {linked.slice(0, 5).map((r) => (
-                      <tr key={r.id} className="border-b border-ink-100 last:border-b-0 text-[11.5px] text-ink-700">
+                      <tr key={r.id} className="border-b border-ink-100 last:border-b-0 text-[12.5px] text-ink-700">
                         <td className="px-2.5 py-1.5 font-semibold">{r.values.date ?? ''}</td>
                         <td className="px-2.5 py-1.5">
                           {Object.entries(r.values)
@@ -352,7 +352,7 @@ export function EvalRegisterModal({
               <Empty text="아직 화면에 기록이 없습니다. [1 기록 남기기]에서 화면을 열어 작성해 주세요." />
             )}
             {saved ? (
-              <div className="rounded-lg border border-ink-200 px-3 py-2 text-[11.5px] text-ink-600">
+              <div className="rounded-lg border border-ink-200 px-3 py-2 text-[12.5px] text-ink-800">
                 보관 서류 — <b className="text-ink-800">{saved.name}</b> ({saved.date})
               </div>
             ) : null}
@@ -360,23 +360,23 @@ export function EvalRegisterModal({
         )
       ) : (
         <div className="space-y-2.5">
-          <div className="text-[11.5px] text-ink-500">필수 증빙 — {item.docs}</div>
+          <div className="text-[12.5px] text-ink-700">필수 증빙 — {item.docs}</div>
           <div className="grid gap-2 sm:grid-cols-2">
             <div>
-              <div className="mb-1 text-[11.5px] font-semibold text-ink-600">문서명</div>
+              <div className="mb-1 text-[12.5px] font-semibold text-ink-800">문서명</div>
               <Inp value={fileName} onChange={setFileName} placeholder="예) 2026년 운영규정 개정본.hwp" />
             </div>
             <div>
-              <div className="mb-1 text-[11.5px] font-semibold text-ink-600">등록일</div>
+              <div className="mb-1 text-[12.5px] font-semibold text-ink-800">등록일</div>
               <Inp value={fileDate} onChange={setFileDate} type="date" />
             </div>
           </div>
           {saved ? (
-            <div className="rounded-lg bg-brand-50 px-3 py-2 text-[11.5px] text-brand-800">
+            <div className="rounded-lg bg-brand-50 px-3 py-2 text-[12.5px] text-brand-800">
               보관함에 <b>{saved.name}</b>이(가) 등록되어 있습니다. 이름을 고쳐 다시 등록하면 바뀝니다.
             </div>
           ) : null}
-          <p className="text-[11px] leading-relaxed text-ink-400">
+          <p className="text-[12px] leading-relaxed text-ink-600">
             시제품이라 파일 자체는 저장하지 않고 문서명·등록일만 보관함에 남깁니다. 등록하면 이 지표가 바로 충족으로 바뀝니다.
           </p>
         </div>
@@ -386,5 +386,5 @@ export function EvalRegisterModal({
 }
 
 function Empty({ text }: { text: string }) {
-  return <div className="rounded-lg border border-dashed border-ink-200 px-3 py-6 text-center text-[11.5px] text-ink-400">{text}</div>
+  return <div className="rounded-lg border border-dashed border-ink-200 px-3 py-6 text-center text-[12.5px] text-ink-600">{text}</div>
 }

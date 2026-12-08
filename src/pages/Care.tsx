@@ -555,18 +555,18 @@ export function CarePage() {
               className={cn('tab flex items-center gap-1.5', tab === k && 'tab-active')}
             >
               {label}
-              {k !== 'sheet' ? <span className="rounded bg-ink-100 px-1 py-[1px] text-[9.5px] font-bold text-ink-500">통합</span> : null}
+              {k !== 'sheet' ? <span className="rounded bg-ink-100 px-1 py-[1px] text-[10.5px] font-bold text-ink-700">통합</span> : null}
             </button>
           ))}
         </div>
-        <span className="text-[11px] text-ink-400">
+        <span className="text-[12px] text-ink-600">
           예전 2-1-1·2-1-3 메뉴는 이 화면의 탭으로 합쳤습니다 — 같은 내용을 두 번 적지 않습니다.
         </span>
       </div>
 
       {/* 2026-12-03 — 뒷면 4개 기록지는 2-2~2-5 화면으로 나갔다(원본 양식 그대로) */}
       <div className="mb-3 flex flex-wrap items-center gap-1.5 rounded-xl border border-ink-200 bg-white px-2.5 py-2">
-        <span className="mr-1 text-[11px] font-bold text-ink-500">뒷면 기록지</span>
+        <span className="mr-1 text-[12px] font-bold text-ink-700">뒷면 기록지</span>
         {(
           [
             ['care-diet', '2-2', '식이형태 및 섭취량'],
@@ -579,14 +579,14 @@ export function CarePage() {
             key={key}
             type="button"
             onClick={() => go(key)}
-            className="inline-flex items-center gap-1 rounded-lg border border-ink-200 bg-white px-2 py-[5px] text-[11.5px] font-semibold text-ink-600 transition hover:border-brand-300 hover:bg-brand-50/60 hover:text-brand-700"
+            className="inline-flex items-center gap-1 rounded-lg border border-ink-200 bg-white px-2 py-[5px] text-[12.5px] font-semibold text-ink-800 transition hover:border-brand-300 hover:bg-brand-50/60 hover:text-brand-700"
           >
-            <span className="num rounded bg-ink-100 px-1 text-[10px] font-bold text-ink-500">{no}</span>
+            <span className="num rounded bg-ink-100 px-1 text-[11px] font-bold text-ink-700">{no}</span>
             {label}
             <Icon.chevron className="h-3 w-3" />
           </button>
         ))}
-        <span className="ml-auto hidden text-[10.5px] text-ink-400 sm:inline">목욕·배설 기록은 2-5·2-4에서 봅니다(같은 저장값)</span>
+        <span className="ml-auto hidden text-[11.5px] text-ink-600 sm:inline">목욕·배설 기록은 2-5·2-4에서 봅니다(같은 저장값)</span>
       </div>
 
       {tab === 'sheet' ? (
@@ -644,19 +644,19 @@ export function CarePage() {
       <div className="mb-2 flex items-center gap-2 rounded-xl border border-ink-200 bg-white px-3 py-2 md:hidden">
         <Icon.user className="h-4 w-4 shrink-0 text-brand-600" />
         <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-x-1.5 text-[11.5px]">
+          <div className="flex flex-wrap items-center gap-x-1.5 text-[12.5px]">
             <b className="text-ink-900">{resident.name}</b>
-            <span className="text-ink-400">{resident.grade} · {resident.room}</span>
+            <span className="text-ink-600">{resident.grade} · {resident.room}</span>
             {resident.posture !== '활동' ? <Badge tone="warn">{resident.posture}</Badge> : null}
-            <span className="text-ink-400">상태 {status.conditions.length}개</span>
+            <span className="text-ink-600">상태 {status.conditions.length}개</span>
           </div>
-          <div className="truncate text-[10.5px] text-ink-400">
+          <div className="truncate text-[11.5px] text-ink-600">
             {status.conditions.length ? status.conditions.slice(0, 6).join(' · ') : '표시된 상태 없음'}
           </div>
         </div>
         <button
           onClick={() => setStatusOpen((v) => !v)}
-          className="shrink-0 rounded-lg border border-ink-200 px-2 py-1 text-[11px] font-bold text-ink-600"
+          className="shrink-0 rounded-lg border border-ink-200 px-2 py-1 text-[12px] font-bold text-ink-800"
         >
           {statusOpen ? '상세 접기' : '상세 펼치기'}
         </button>
@@ -672,7 +672,7 @@ export function CarePage() {
         />
         <FormGate editing={editing} className="block">
           <div className="grid gap-4 p-4 xl:grid-cols-[268px_minmax(0,1fr)]">
-          <div className="grid gap-y-1 text-[12px]">
+          <div className="grid gap-y-1 text-[13px]">
             {[
               ['수급자명', resident.name],
               ['생년월일', resident.birth],
@@ -682,8 +682,8 @@ export function CarePage() {
               ['장기요양기관', '아름다운요양원'],
             ].map(([k, v]) => (
               <div key={k} className="flex items-center gap-2 border-b border-dashed border-ink-100 pb-0.5">
-                <span className="w-[92px] shrink-0 whitespace-nowrap text-ink-400">{k}</span>
-                <span className={cn('font-semibold text-ink-800', k === '장기요양기관' ? 'text-[11.5px]' : 'num')}>{v}</span>
+                <span className="w-[104px] shrink-0 whitespace-nowrap text-ink-700">{k}</span>
+                <span className={cn('font-semibold text-ink-800', k === '장기요양기관' ? 'text-[12.5px]' : 'num')}>{v}</span>
               </div>
             ))}
           </div>
@@ -694,13 +694,13 @@ export function CarePage() {
                   key={c}
                   onClick={() => toggleCondition(c)}
                   className={cn(
-                    'inline-flex items-center gap-1 rounded-lg border px-2 py-[5px] text-[11.5px] font-semibold transition',
+                    'inline-flex items-center gap-1 rounded-lg border px-2 py-[5px] text-[12.5px] font-semibold transition',
                     status.conditions.includes(c)
                       ? 'border-brand-300 bg-brand-50 text-brand-700'
-                      : 'border-ink-200 bg-white text-ink-500 hover:border-ink-300 hover:text-ink-700',
+                      : 'border-ink-200 bg-white text-ink-700 hover:border-ink-300 hover:text-ink-700',
                   )}
                 >
-                  <span className={cn('text-[10px]', status.conditions.includes(c) ? 'text-brand-600' : 'text-ink-300')}>
+                  <span className={cn('text-[11px]', status.conditions.includes(c) ? 'text-brand-600' : 'text-ink-500')}>
                     {status.conditions.includes(c) ? '☑' : '□'}
                   </span>
                   {c}
@@ -708,7 +708,7 @@ export function CarePage() {
               ))}
             </div>
             <div className="mt-2 grid gap-2 sm:grid-cols-2">
-              <label className="flex items-center gap-2 text-[11.5px] font-semibold text-ink-500">
+              <label className="flex items-center gap-2 text-[12.5px] font-semibold text-ink-700">
                 욕창 부위
                 <input
                   value={status.pressureSite}
@@ -717,7 +717,7 @@ export function CarePage() {
                   className="field-sm flex-1"
                 />
               </label>
-              <label className="flex items-center gap-2 text-[11.5px] font-semibold text-ink-500">
+              <label className="flex items-center gap-2 text-[12.5px] font-semibold text-ink-700">
                 욕창방지 보조도구
                 <input
                   value={status.antiTool}
@@ -738,7 +738,7 @@ export function CarePage() {
           <div className="flex items-center gap-1">
             <button
               onClick={() => setWeekStart(addDays(weekStart, -7))}
-              className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-500 hover:bg-ink-50"
+              className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-700 hover:bg-ink-50"
             >
               <Icon.chevron className="h-3.5 w-3.5 rotate-180" />
             </button>
@@ -747,7 +747,7 @@ export function CarePage() {
             </span>
             <button
               onClick={() => setWeekStart(addDays(weekStart, 7))}
-              className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-500 hover:bg-ink-50"
+              className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-700 hover:bg-ink-50"
             >
               <Icon.chevron className="h-3.5 w-3.5" />
             </button>
@@ -762,31 +762,31 @@ export function CarePage() {
           <Badge tone="blue">{resident.dietKind}</Badge>
           {resident.posture !== '활동' ? <Badge tone="warn">{resident.posture}</Badge> : null}
           <span className="hidden h-4 w-px bg-ink-200 sm:block" />
-          <span className="flex items-center gap-2 text-[11.5px]">
-            <span className="font-semibold text-ink-500">
+          <span className="flex items-center gap-2 text-[12.5px]">
+            <span className="font-semibold text-ink-700">
               제공 <b className="num text-brand-700">{counts.on}</b>
             </span>
-            <span className="font-semibold text-ink-500">
+            <span className="font-semibold text-ink-700">
               미제공 <b className="num text-danger-600">{counts.off}</b>
             </span>
-            <span className="font-semibold text-ink-500">
+            <span className="font-semibold text-ink-700">
               미기록 <b className={cn('num', counts.missing ? 'text-warn-700' : 'text-brand-700')}>{counts.missing}</b>
             </span>
-            <span className="hidden font-semibold text-ink-500 sm:inline">
+            <span className="hidden font-semibold text-ink-700 sm:inline">
               오늘 근무 <b className="text-accent-700">{workingToday.join('·') || '없음'}</b>
             </span>
           </span>
-          <div className="ml-auto hidden items-center gap-2 text-[11.5px] text-ink-500 md:flex">
+          <div className="ml-auto hidden items-center gap-2 text-[12.5px] text-ink-700 md:flex">
             <span className="inline-flex items-center gap-1">
-              <span className="grid h-5 w-5 place-items-center rounded-md border border-brand-200 bg-brand-50 text-[11px] font-bold text-brand-700">✓</span>
+              <span className="grid h-5 w-5 place-items-center rounded-md border border-brand-200 bg-brand-50 text-[12px] font-bold text-brand-700">✓</span>
               제공
             </span>
             <span className="inline-flex items-center gap-1">
-              <span className="grid h-5 w-5 place-items-center rounded-md border border-danger-200 bg-danger-50 text-[11px] font-bold text-danger-600">●</span>
+              <span className="grid h-5 w-5 place-items-center rounded-md border border-danger-200 bg-danger-50 text-[12px] font-bold text-danger-600">●</span>
               미제공
             </span>
             <span className="inline-flex items-center gap-1">
-              <span className="grid h-5 w-5 place-items-center rounded-md border border-ink-200 bg-white text-[11px] text-ink-300">–</span>
+              <span className="grid h-5 w-5 place-items-center rounded-md border border-ink-200 bg-white text-[12px] text-ink-500">–</span>
               미기록
             </span>
           </div>
@@ -795,20 +795,20 @@ export function CarePage() {
         {/* 5-2 근무일정표 연동 줄 — 날짜별 근무자는 작성자를 고르는 대표·시설장에게만 보여 준다
          *  (일반 직원 화면은 원본 서식처럼 이름 없이 깔끔하게 둔다). */}
         {isManager ? (
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 border-y border-ink-100 bg-ink-50/50 px-4 py-2 text-[11px]">
-            <span className="inline-flex items-center gap-1 font-bold text-ink-600">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 border-y border-ink-100 bg-ink-50/50 px-4 py-2 text-[12px]">
+            <span className="inline-flex items-center gap-1 font-bold text-ink-800">
               <Icon.clock className="h-3.5 w-3.5 text-brand-600" /> 5-2 연동
             </span>
             {days.map((d) => {
               const on = workingOn(state, d)
               return (
                 <span key={`r-${d}`} className="hidden items-center gap-1 rounded-md border border-ink-100 bg-white px-1.5 py-[2px] sm:inline-flex">
-                  <b className="text-ink-400">{DOW[dowIdx(d)]}</b>
+                  <b className="text-ink-600">{DOW[dowIdx(d)]}</b>
                   <span className={cn('font-semibold', on.length ? 'text-ink-700' : 'text-danger-600')}>{on.length ? rosterLine(state, d) : '미배치'}</span>
                 </span>
               )
             })}
-            <span className="text-[11px] font-semibold text-ink-500 sm:hidden">
+            <span className="text-[12px] font-semibold text-ink-700 sm:hidden">
               {dayHasNoStaff.length ? `근무자 없는 날 ${dayHasNoStaff.length}일` : '날짜별 근무자는 표 머리글에'}
             </span>
             <Btn size="xs" className="ml-auto" onClick={() => go('shift')}>
@@ -817,7 +817,7 @@ export function CarePage() {
           </div>
         ) : null}
         {dayHasNoStaff.length ? (
-          <div className="border-b border-warn-200 bg-warn-50 px-4 py-1.5 text-[11.5px] font-semibold text-warn-800">
+          <div className="border-b border-warn-200 bg-warn-50 px-4 py-1.5 text-[12.5px] font-semibold text-warn-800">
             <span className="sm:hidden">근무자 없는 날 {dayHasNoStaff.length}일 — 기록지 작성자를 먼저 지정하세요.</span>
             <span className="hidden sm:inline">
               {dayHasNoStaff.map((d) => fmtKo(d)).join(', ')} — 5-2 근무일정표에 근무자가 없습니다. 기록지 작성자를 먼저 지정하세요.
@@ -827,20 +827,20 @@ export function CarePage() {
 
         {/* 조회 모드 안내 — 표 칸 안 버튼이 바로 찍힌다 */}
         {!editing ? (
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 border-b border-brand-100 bg-brand-50/40 px-3 py-1.5 text-[11px] font-semibold text-brand-800 sm:px-4">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 border-b border-brand-100 bg-brand-50/40 px-3 py-1.5 text-[12px] font-semibold text-brand-800 sm:px-4">
             <Icon.pen className="h-3 w-3" />
             <span>칸 안 버튼을 한 번 누르면 수정 모드로 바뀌며 그 값이 찍힙니다</span>
             <span className="text-brand-600">· 고른 버튼을 한 번 더 누르면 지워집니다</span>
             {isManager ? (
-              <span className="hidden text-ink-500 sm:inline">· 영역마다 맨 아래 작성자 줄은 5-2 근무자 버튼을 눌러 바로 지정합니다</span>
+              <span className="hidden text-ink-700 sm:inline">· 영역마다 맨 아래 작성자 줄은 5-2 근무자 버튼을 눌러 바로 지정합니다</span>
             ) : null}
           </div>
         ) : null}
 
         {/* 모바일: 어느 칸부터 손대야 하는지 바로 보이게 */}
-        <div className="flex items-center justify-between gap-2 border-b border-ink-100 bg-white px-3 py-1.5 text-[11px] font-semibold text-ink-500 sm:hidden">
+        <div className="flex items-center justify-between gap-2 border-b border-ink-100 bg-white px-3 py-1.5 text-[12px] font-semibold text-ink-700 sm:hidden">
           <span>옆으로 밀면 나머지 요일 · 칸 안 버튼을 그냥 누르세요</span>
-          <span className="shrink-0 text-[10px] text-ink-400">✓제공 · ●미제공</span>
+          <span className="shrink-0 text-[11px] text-ink-600">✓제공 · ●미제공</span>
         </div>
 
         {/* 표 칸 안 버튼 — 조회 모드에서 한 번 누르면 수정 모드로 바뀌며 그 값이 찍힌다. */}
@@ -848,8 +848,8 @@ export function CarePage() {
           <table className="care-matrix w-full border-collapse">
             <thead>
               <tr>
-                <th className="c-sec sticky left-0 top-0 z-30 border-b border-r border-ink-200 bg-white" />
-                <th className="c-svc sticky top-0 z-30 border-b border-r border-ink-200 bg-white px-3 py-2 text-left text-[11.5px] font-semibold text-ink-500">
+                <th className="c-sec tbl-head sticky left-0 top-0 z-30 border-b border-r border-ink-200" />
+                <th className="c-svc tbl-head sticky top-0 z-30 border-b border-r border-ink-200 px-3 py-2 text-left text-[12.5px] font-bold text-ink-800">
                   제공 서비스 · 항목
                 </th>
                 {days.map((date) => {
@@ -859,14 +859,14 @@ export function CarePage() {
                       key={date}
                       className={cn(
                         'c-day-h sticky top-0 z-20 border-b border-l border-ink-100 text-center',
-                        isWeekend(date) ? 'bg-ink-50' : 'bg-white',
+                        'tbl-head',
                         isToday && 'bg-brand-50',
                       )}
                     >
-                      <div className={cn('text-[12px] font-bold leading-tight', isToday ? 'text-brand-700' : isWeekend(date) ? 'text-ink-500' : 'text-ink-700')}>
+                      <div className={cn('text-[13px] font-bold leading-tight', isToday ? 'text-brand-700' : isWeekend(date) ? 'text-ink-700' : 'text-ink-700')}>
                         {DOW[dowIdx(date)]}
                       </div>
-                      <div className={cn('num flex items-baseline justify-center gap-[2px] whitespace-nowrap text-[10.5px] leading-tight', isToday ? 'text-brand-600' : 'text-ink-400')}>
+                      <div className={cn('num flex items-baseline justify-center gap-[2px] whitespace-nowrap text-[11.5px] leading-tight', isToday ? 'text-brand-600' : 'text-ink-600')}>
                         {date.slice(5).replace('-', '.')}
                         {isToday ? <span className="text-[8.5px] font-bold">오늘</span> : null}
                       </div>
@@ -885,7 +885,7 @@ export function CarePage() {
                   <Fragment key={sec.key}>
                     {/* 모바일에서만: 구분 열 대신 섹션 머리줄 */}
                     <tr className="sm:hidden">
-                      <th className="c-svc sticky left-0 z-10 border-y border-r border-ink-200 bg-brand-50 px-2 py-1 text-left text-[11px] font-extrabold text-brand-800">
+                      <th className="c-svc sticky left-0 z-10 border-y border-r border-ink-200 bg-brand-50 px-2 py-1 text-left text-[12px] font-extrabold text-brand-800">
                         {SEC_SHORT[sec.label] ?? sec.label}
                       </th>
                       <td colSpan={7} className="border-y border-ink-200 bg-brand-50/40" />
@@ -895,7 +895,7 @@ export function CarePage() {
                         {i === 0 ? (
                           /* 영역 이름 칸 — 항목 줄 + 특이사항 + 작성자 성명을 한 칸으로 묶는다 */
                           <td rowSpan={rows.length + 2} className="c-sec sticky left-0 z-10 border-b border-r border-ink-200 bg-ink-50 px-0 py-2 text-center align-middle">
-                            <span className="block text-[10px] font-bold leading-tight text-ink-600">
+                            <span className="block text-[11px] font-bold leading-tight text-ink-800">
                               {(SEC_LINES[sec.label] ?? sec.label.split(' ')).map((w) => (
                                 <span key={w} className="block whitespace-nowrap">
                                   {w}
@@ -906,12 +906,12 @@ export function CarePage() {
                         ) : null}
                         <td
                           className={cn(
-                            'c-svc sticky z-10 border-b border-r border-ink-100 bg-white px-3 py-[5px] text-[12px] font-medium text-ink-700',
+                            'c-svc tbl-side sticky z-10 border-b border-r border-ink-200 px-3 py-[5px] text-[13px] font-semibold text-ink-800',
                             i === 0 && 'border-t-2 border-ink-200',
                           )}
                         >
                           {row.label}
-                          {row.key === 'bath' ? <span className="ml-1 text-[10px] text-ink-400">(요일 {resident.bathDay})</span> : null}
+                          {row.key === 'bath' ? <span className="ml-1 text-[11px] text-ink-600">(요일 {resident.bathDay})</span> : null}
                         </td>
                         {days.map((date) => {
                           const day = getDay(date)
@@ -966,7 +966,7 @@ export function CarePage() {
                     {/* 작성자 성명(서명) — 원본 서식처럼 그 영역의 맨 아래 줄.
                      *  건강 및 간호관리는 3-1 간호일지에서 가져온 내용이므로 서명도 간호조무사(및 대표·시설장)만 넣는다. */}
                     <tr data-writer-row={sec.key}>
-                      <td className="c-svc sticky z-10 border-b border-r border-ink-200 bg-ink-50 px-3 py-1.5 text-[11px] font-semibold text-ink-600">
+                      <td className="c-svc sticky z-10 border-b border-r border-ink-200 bg-ink-50 px-3 py-1.5 text-[12px] font-semibold text-ink-800">
                         작성자 성명
                       </td>
                       {days.map((d) => {
@@ -1051,8 +1051,8 @@ export function CarePage() {
                                   className={cn(
                                     'shrink-0 rounded border px-[3px] py-[1px] text-[8.5px] font-bold leading-none transition active:scale-[.96]',
                                     showAll
-                                      ? 'border-ink-300 bg-ink-100 text-ink-600'
-                                      : 'border-ink-200 bg-white text-ink-400 hover:border-brand-300 hover:bg-brand-50/60 hover:text-brand-700',
+                                      ? 'border-ink-300 bg-ink-100 text-ink-800'
+                                      : 'border-ink-200 bg-white text-ink-600 hover:border-brand-300 hover:bg-brand-50/60 hover:text-brand-700',
                                   )}
                                 >
                                   {showAll ? '근무자만' : '전체'}
@@ -1134,16 +1134,16 @@ export function CarePage() {
             linkedDays.map((l) => (
               <div key={l.date} className="rounded-xl border border-brand-200 bg-brand-50/40 px-2.5 py-2">
                 <div className="flex items-center gap-1.5">
-                  <b className="num text-[11.5px] text-brand-800">{fmtKo(l.date)}</b>
+                  <b className="num text-[12.5px] text-brand-800">{fmtKo(l.date)}</b>
                   <span className="ml-auto flex gap-1">
                     {l.from.map((f) => (
-                      <span key={f} className="rounded bg-white px-1 py-[1px] text-[9px] font-bold text-brand-700 ring-1 ring-brand-200">
+                      <span key={f} className="rounded bg-white px-1 py-[1px] text-[10px] font-bold text-brand-700 ring-1 ring-brand-200">
                         {f} 자동
                       </span>
                     ))}
                   </span>
                 </div>
-                <div className="mt-1 space-y-[2px] text-[10.5px] leading-snug text-ink-600">
+                <div className="mt-1 space-y-[2px] text-[11.5px] leading-snug text-ink-800">
                   {vitalText(l) ? (
                     <div>
                       <b className="text-ink-700">활력</b> {vitalText(l)}
@@ -1179,7 +1179,7 @@ export function CarePage() {
               </div>
             ))
           ) : (
-            <div className="sm:col-span-2 xl:col-span-4 rounded-xl border border-dashed border-ink-200 px-3 py-4 text-center text-[11.5px] text-ink-400">
+            <div className="sm:col-span-2 xl:col-span-4 rounded-xl border border-dashed border-ink-200 px-3 py-4 text-center text-[12.5px] text-ink-600">
               이번 주에 3-1 간호기록(활력·투약) 기록이 없습니다. 간호조무사가 기록하면 같은 날짜 칸에 자동으로 표시됩니다.
             </div>
           )}
@@ -1225,13 +1225,13 @@ export function CarePage() {
               <div key={a.key} className="flex items-center justify-between gap-3 rounded-xl border border-ink-100 px-3 py-2.5">
                 <span className="text-[13px] font-semibold text-ink-700">
                   {a.label}
-                  {note && !note.working ? <span className="ml-1.5 text-[11px] font-bold text-danger-600">오늘 {note.label}</span> : null}
+                  {note && !note.working ? <span className="ml-1.5 text-[12px] font-bold text-danger-600">오늘 {note.label}</span> : null}
                 </span>
                 <Sel
                   value={cur}
                   onChange={(v) => setAreaWriter(a.key, v)}
                   options={state.staff.map((s) => ({ value: s.id, label: `${s.name} (${rolesTextOf(s)})` }))}
-                  className="w-[190px] py-1.5 text-[12.5px]"
+                  className="w-[190px] py-1.5 text-[13.5px]"
                 />
               </div>
             )
@@ -1252,7 +1252,7 @@ export function CarePage() {
             const prev = days[i]
             return (
               <div key={d} className="flex items-center justify-between gap-3 rounded-xl border border-ink-100 px-3 py-2">
-                <div className="text-[12.5px] text-ink-600">
+                <div className="text-[13.5px] text-ink-800">
                   <b className="text-ink-800">{fmtKo(prev)}</b> 기록 → <b className="text-ink-800">{fmtKo(d)}</b>
                 </div>
                 <Btn size="sm" onClick={() => copyPrev(prev, d)}>
@@ -1322,20 +1322,20 @@ function MealTab({
         />
         <div className="flex flex-wrap items-center gap-2 border-b border-ink-100 px-4 py-2">
           <div className="flex items-center gap-1">
-            <button onClick={() => setWeekStart(addDays(weekStart, -7))} className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-500 hover:bg-ink-50">
+            <button onClick={() => setWeekStart(addDays(weekStart, -7))} className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-700 hover:bg-ink-50">
               <Icon.chevron className="h-3.5 w-3.5 rotate-180" />
             </button>
             <span className="num px-1 text-[13px] font-bold text-ink-900">
               {days[0].replace(/-/g, '.')} ~ {days[6].replace(/-/g, '.')}
             </span>
-            <button onClick={() => setWeekStart(addDays(weekStart, 7))} className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-500 hover:bg-ink-50">
+            <button onClick={() => setWeekStart(addDays(weekStart, 7))} className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-700 hover:bg-ink-50">
               <Icon.chevron className="h-3.5 w-3.5" />
             </button>
             <Btn size="sm" className="ml-1" onClick={() => setWeekStart(startOfWeek(todayISO()))}>
               이번 주
             </Btn>
           </div>
-          <span className="text-[11px] text-ink-400">식사 종류는 1 일반식 · 2 죽 · 3 유동식 · 4 보충식, 섭취량은 전량 · 1/2 이상 · 1/2 미만입니다.</span>
+          <span className="text-[12px] text-ink-600">식사 종류는 1 일반식 · 2 죽 · 3 유동식 · 4 보충식, 섭취량은 전량 · 1/2 이상 · 1/2 미만입니다.</span>
         </div>
         <div className="freeze-tbl overflow-x-auto">
           <table className="grid-table min-w-[760px]">
@@ -1355,10 +1355,10 @@ function MealTab({
                 <tr key={r.id} className={cn(r.id === rid && 'bg-brand-50/40')}>
                   <td>
                     <button onClick={() => setRid(r.id)} className="flex items-center gap-1.5 text-left">
-                      <span className={cn('text-[12.5px] font-bold', r.id === rid ? 'text-brand-800' : 'text-ink-800')}>{r.name}</span>
-                      <span className="rounded bg-ink-100 px-1 text-[10px] font-bold text-ink-500">{r.grade}</span>
+                      <span className={cn('text-[13.5px] font-bold', r.id === rid ? 'text-brand-800' : 'text-ink-800')}>{r.name}</span>
+                      <span className="rounded bg-ink-100 px-1 text-[11px] font-bold text-ink-700">{r.grade}</span>
                     </button>
-                    <div className="text-[10.5px] text-ink-400">{r.mealForm}</div>
+                    <div className="text-[11.5px] text-ink-600">{r.mealForm}</div>
                   </td>
                   {days.map((d) => {
                     const c = cellOf(r.id, d)
@@ -1367,17 +1367,17 @@ function MealTab({
                     return (
                       <td key={d} className="text-center align-top">
                         {empty ? (
-                          <span className="text-[11px] text-ink-300">미기록</span>
+                          <span className="text-[12px] text-ink-500">미기록</span>
                         ) : (
                           <div className="leading-tight">
-                            <div className="num text-[11.5px] font-semibold text-ink-800">
+                            <div className="num text-[12.5px] font-semibold text-ink-800">
                               {c.kind ? c.kind.replace(/^\d+\s*/, '') : '—'}
                             </div>
-                            <div className="text-[10.5px] text-ink-500">{c.intake ? (c.intake === '1' ? '전량' : c.intake) : ''}</div>
+                            <div className="text-[11.5px] text-ink-700">{c.intake ? (c.intake === '1' ? '전량' : c.intake) : ''}</div>
                           </div>
                         )}
                         {help ? (
-                          <div className="mx-auto mt-0.5 w-fit rounded bg-accent-50 px-1 text-[9.5px] font-bold text-accent-700" title="예전 2-1-1에 적어 둔 도움 정도">
+                          <div className="mx-auto mt-0.5 w-fit rounded bg-accent-50 px-1 text-[10.5px] font-bold text-accent-700" title="예전 2-1-1에 적어 둔 도움 정도">
                             도움 {help}
                           </div>
                         ) : null}
@@ -1392,7 +1392,7 @@ function MealTab({
             </tbody>
           </table>
         </div>
-        <div className="border-t border-ink-100 bg-ink-50/60 px-4 py-2 text-[11px] leading-relaxed text-ink-500">
+        <div className="border-t border-ink-100 bg-ink-50/60 px-4 py-2 text-[12px] leading-relaxed text-ink-700">
           · 값은 모두 2-1 주간 기록지의 식사 칸과 같습니다. 여기서 고치지 않고 <b>[주간 기록지에서 입력]</b>으로 옮겨 적습니다.<br />
           · 3일 이상 비어 있는 어르신은 평가(급여제공 기록의 연속성)에서 지적되므로 먼저 채워 주세요.
         </div>
@@ -1462,13 +1462,13 @@ function SpecialTab({
       />
       <div className="flex flex-wrap items-center gap-2 border-b border-ink-100 px-4 py-2">
         <div className="flex items-center gap-1">
-          <button onClick={() => setWeekStart(addDays(weekStart, -7))} className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-500 hover:bg-ink-50">
+          <button onClick={() => setWeekStart(addDays(weekStart, -7))} className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-700 hover:bg-ink-50">
             <Icon.chevron className="h-3.5 w-3.5 rotate-180" />
           </button>
           <span className="num px-1 text-[13px] font-bold text-ink-900">
             {days[0].replace(/-/g, '.')} ~ {days[6].replace(/-/g, '.')}
           </span>
-          <button onClick={() => setWeekStart(addDays(weekStart, 7))} className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-500 hover:bg-ink-50">
+          <button onClick={() => setWeekStart(addDays(weekStart, 7))} className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-700 hover:bg-ink-50">
             <Icon.chevron className="h-3.5 w-3.5" />
           </button>
         </div>
@@ -1482,17 +1482,17 @@ function SpecialTab({
           {rows.map(({ d, notes, extra }) => (
             <div key={d} className="px-4 py-2.5">
               <div className="flex items-center gap-1.5">
-                <b className="num text-[12px] text-ink-800">
+                <b className="num text-[13px] text-ink-800">
                   {DOW[dowIdx(d)]} {Number(d.slice(5, 7))}.{d.slice(8)}
                 </b>
-                <span className="rounded bg-ink-100 px-1 text-[9.5px] font-bold text-ink-500">{notes.length + extra.length}건</span>
-                <span className="ml-auto text-[10.5px] font-semibold text-brand-700">{resident.name}</span>
+                <span className="rounded bg-ink-100 px-1 text-[10.5px] font-bold text-ink-700">{notes.length + extra.length}건</span>
+                <span className="ml-auto text-[11.5px] font-semibold text-brand-700">{resident.name}</span>
               </div>
               {notes.length ? (
                 <ul className="mt-1 space-y-1">
                   {notes.map((n) => (
-                    <li key={n.area} className="flex gap-1.5 text-[12px] leading-snug">
-                      <span className="w-[104px] shrink-0 text-[10.5px] font-bold text-brand-700">{n.area}</span>
+                    <li key={n.area} className="flex gap-1.5 text-[13px] leading-snug">
+                      <span className="w-[104px] shrink-0 text-[11.5px] font-bold text-brand-700">{n.area}</span>
                       <span className="text-ink-700">{n.text}</span>
                     </li>
                   ))}
@@ -1501,10 +1501,10 @@ function SpecialTab({
               {extra.length ? (
                 <ul className="mt-1 space-y-1">
                   {extra.map((r) => (
-                    <li key={r.id} className="flex flex-wrap gap-1.5 text-[12px] leading-snug">
-                      <span className="rounded bg-accent-50 px-1 text-[10px] font-bold text-accent-700">{r.values.kind || '특이'}</span>
+                    <li key={r.id} className="flex flex-wrap gap-1.5 text-[13px] leading-snug">
+                      <span className="rounded bg-accent-50 px-1 text-[11px] font-bold text-accent-700">{r.values.kind || '특이'}</span>
                       <span className="text-ink-700">{r.values.content}</span>
-                      {r.values.action ? <span className="text-ink-500">→ 조치 {r.values.action}</span> : null}
+                      {r.values.action ? <span className="text-ink-700">→ 조치 {r.values.action}</span> : null}
                     </li>
                   ))}
                 </ul>
@@ -1513,12 +1513,12 @@ function SpecialTab({
           ))}
         </div>
       ) : (
-        <div className="px-4 py-10 text-center text-[12px] text-ink-400">
+        <div className="px-4 py-10 text-center text-[13px] text-ink-600">
           이번 주에 기록된 특이사항이 없습니다. 2-1 주간 기록지 영역마다 맨 아래 '특이사항' 칸에 적으면 여기에 모입니다.
         </div>
       )}
-      <div className="border-t border-ink-100 bg-ink-50/60 px-4 py-2 text-[11px] leading-relaxed text-ink-500">
-        · 예전 2-1-3에 적어 둔 기록(구분·조치)은 <span className="rounded bg-accent-50 px-1 text-[10px] font-bold text-accent-700">구분</span> 표시로 함께 나옵니다 — 기록은 지우지 않았습니다.
+      <div className="border-t border-ink-100 bg-ink-50/60 px-4 py-2 text-[12px] leading-relaxed text-ink-700">
+        · 예전 2-1-3에 적어 둔 기록(구분·조치)은 <span className="rounded bg-accent-50 px-1 text-[11px] font-bold text-accent-700">구분</span> 표시로 함께 나옵니다 — 기록은 지우지 않았습니다.
       </div>
     </Card>
   )
@@ -1548,7 +1548,7 @@ function DayCell({
 }) {
   const ro = !editing
   const inputCls =
-    'num w-full rounded-[6px] border border-ink-200 bg-white px-1 text-center text-[10.5px] text-ink-800 placeholder:text-ink-300 focus:border-brand-400 focus:outline-none'
+    'num w-full rounded-[6px] border border-ink-200 bg-white px-1 text-center text-[11.5px] text-ink-800 placeholder:text-ink-400 focus:border-brand-400 focus:outline-none'
 
   if (row.key === 'bath')
     return (
@@ -1582,11 +1582,11 @@ function DayCell({
             inputMode="numeric"
             placeholder="0"
             aria-label={row.label}
-            className="num h-[30px] w-[38px] rounded-[6px] border border-ink-200 bg-white text-center text-[11.5px] font-bold text-ink-800 placeholder:text-ink-300 focus:border-brand-400 focus:outline-none sm:h-[28px]"
+            className="num h-[30px] w-[38px] rounded-[6px] border border-ink-200 bg-white text-center text-[12.5px] font-bold text-ink-800 placeholder:text-ink-400 focus:border-brand-400 focus:outline-none sm:h-[28px]"
           />
           <StepBtn dir="+" label={`${row.label} 늘리기`} onClick={() => onStep(row.key, 1)} />
         </div>
-        <span className="text-[8.5px] leading-none text-ink-400">{row.unit}</span>
+        <span className="text-[8.5px] leading-none text-ink-600">{row.unit}</span>
       </div>
     )
   }
@@ -1600,16 +1600,16 @@ function DayCell({
         onChange={(e) => onType(row.key, e.target.value)}
         placeholder={row.placeholder ?? '-'}
         aria-label={row.label}
-        className="h-[30px] w-full rounded-[6px] border border-ink-200 bg-white px-1 text-center text-[10.5px] sm:h-[28px] text-ink-800 placeholder:text-ink-300 focus:border-brand-400 focus:outline-none"
+        className="h-[30px] w-full rounded-[6px] border border-ink-200 bg-white px-1 text-center text-[11.5px] sm:h-[28px] text-ink-800 placeholder:text-ink-400 focus:border-brand-400 focus:outline-none"
       />
     )
 
   if (row.key === 'meal')
     return (
       <div className="grid grid-cols-[15px_minmax(0,1fr)] items-center gap-x-[3px] gap-y-[3px]">
-        <span className="text-[8px] font-bold leading-none text-ink-400">식사</span>
+        <span className="text-[9.5px] font-bold leading-none text-ink-700">식사</span>
         <InlinePick ariaLabel="식사 종류" options={MEAL_OPTS} value={day.texts.mealKind ?? ''} onPick={(v) => onPick('mealKind', v)} />
-        <span className="text-[8px] font-bold leading-none text-ink-400">섭취</span>
+        <span className="text-[9.5px] font-bold leading-none text-ink-700">섭취</span>
         <InlinePick ariaLabel="섭취량" options={INTAKE_OPTS} value={day.texts.intake ?? ''} onPick={(v) => onPick('intake', v)} />
       </div>
     )
@@ -1679,7 +1679,7 @@ function TextRow({
   return (
     <tr>
       {noSec ? null : <td className="c-sec sticky left-0 z-10 border-b border-r border-ink-200 bg-ink-50" />}
-      <td className="c-svc sticky z-10 border-b border-r border-ink-200 bg-ink-50 px-3 py-1.5 text-[11.5px] font-bold text-ink-600">
+      <td className="c-svc sticky z-10 border-b border-r border-ink-200 bg-ink-50 px-3 py-1.5 text-[12.5px] font-bold text-ink-800">
         {label}
       </td>
       {days.map((d) => {
@@ -1693,10 +1693,10 @@ function TextRow({
               onChange={(e) => onChange(d, e.target.value)}
               rows={2}
               placeholder={placeholder}
-              className="w-full resize-none rounded-md border border-transparent bg-transparent px-1.5 py-1 text-[11px] leading-snug text-ink-700 placeholder:text-ink-300 hover:border-ink-200 focus:border-brand-400 focus:bg-white focus:outline-none"
+              className="w-full resize-none rounded-md border border-transparent bg-transparent px-1.5 py-1 text-[12px] leading-snug text-ink-700 placeholder:text-ink-400 hover:border-ink-200 focus:border-brand-400 focus:bg-white focus:outline-none"
             />
             {h ? (
-              <div className="mx-1 mb-1 rounded bg-brand-50 px-1 py-[2px] text-[9.5px] leading-tight text-brand-800" title={h}>
+              <div className="mx-1 mb-1 rounded bg-brand-50 px-1 py-[2px] text-[10.5px] leading-tight text-brand-800" title={h}>
                 <span className="mr-0.5 rounded bg-brand-600 px-1 text-[8px] font-bold text-white">자동</span>
                 {h}
               </div>
@@ -1755,7 +1755,7 @@ function WeeklyCareNoteCard({
         right={<Badge tone={val.trim() ? 'brand' : 'gray'}>{val.trim() ? '기록됨' : '미기록'}</Badge>}
       />
       <div className="p-3">
-        <div className="mb-1 text-[10.5px] font-semibold text-ink-400">
+        <div className="mb-1 text-[11.5px] font-semibold text-ink-600">
           주간 특이사항 및 조치사항 (목욕/배설/식이/수면/욕창/어르신교육-낙상예방,욕창예방,관절구축예방,노인학대예방)
         </div>
         <textarea
@@ -1766,9 +1766,9 @@ function WeeklyCareNoteCard({
           rows={4}
           placeholder="예) 12/01 목욕 후 어지럼 호소 — 30분 휴식, 활력 안정 확인 / 12/02 저녁 식사량 감소 — 죽으로 변경 제공"
           aria-label="주간 특이사항 및 조치사항"
-          className="w-full resize-y rounded-lg border border-ink-200 bg-white px-2.5 py-2 text-[12px] leading-relaxed text-ink-800 placeholder:text-ink-300 read-only:bg-ink-50/40 focus:border-brand-400 focus:outline-none"
+          className="w-full resize-y rounded-lg border border-ink-200 bg-white px-2.5 py-2 text-[13px] leading-relaxed text-ink-800 placeholder:text-ink-400 read-only:bg-ink-50/40 focus:border-brand-400 focus:outline-none"
         />
-        <div className="mt-1 text-[10.5px] text-ink-400">적은 내용은 [주간 기록지] 인쇄물 맨 아래 같은 칸에 그대로 함께 인쇄됩니다.</div>
+        <div className="mt-1 text-[11.5px] text-ink-600">적은 내용은 [주간 기록지] 인쇄물 맨 아래 같은 칸에 그대로 함께 인쇄됩니다.</div>
       </div>
     </Card>
   )

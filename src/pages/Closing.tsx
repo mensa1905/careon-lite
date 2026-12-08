@@ -281,7 +281,7 @@ export function ClosingPage() {
           <span className="ml-1 flex items-center gap-1">
             <button
               onClick={() => setDate(addDays(date, -1))}
-              className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-500 hover:bg-ink-50"
+              className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-700 hover:bg-ink-50"
               title="이전 날"
             >
               ‹
@@ -290,27 +290,27 @@ export function ClosingPage() {
               type="date"
               value={date}
               onChange={(e) => setDate(e.target.value || today)}
-              className="num rounded-lg border border-ink-200 px-2 py-1 text-[12px] font-bold text-ink-800 outline-none focus:border-brand-400"
+              className="num rounded-lg border border-ink-200 px-2 py-1 text-[13px] font-bold text-ink-800 outline-none focus:border-brand-400"
             />
             <button
               onClick={() => setDate(addDays(date, 1))}
               disabled={date >= today}
-              className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-500 hover:bg-ink-50 disabled:opacity-30"
+              className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-700 hover:bg-ink-50 disabled:opacity-30"
               title="다음 날"
             >
               ›
             </button>
             {date !== today ? (
-              <button onClick={() => setDate(today)} className="rounded-lg border border-brand-200 bg-brand-50 px-2 py-1 text-[11.5px] font-bold text-brand-700">
+              <button onClick={() => setDate(today)} className="rounded-lg border border-brand-200 bg-brand-50 px-2 py-1 text-[12.5px] font-bold text-brand-700">
                 오늘
               </button>
             ) : null}
           </span>
         ) : null}
-        <span className="ml-auto flex flex-wrap items-center gap-1.5 pr-1 text-[11px] text-ink-400">
+        <span className="ml-auto flex flex-wrap items-center gap-1.5 pr-1 text-[12px] text-ink-600">
           <span className="rounded bg-brand-50 px-1.5 py-[1px] font-bold text-brand-700">✓ 마감</span>
           <span className="rounded bg-danger-50 px-1.5 py-[1px] font-bold text-danger-700">빨간 숫자 = 빈칸</span>
-          <span className="rounded bg-ink-100 px-1.5 py-[1px] font-bold text-ink-600">· 미마감</span>
+          <span className="rounded bg-ink-100 px-1.5 py-[1px] font-bold text-ink-800">· 미마감</span>
           <span className="rounded bg-warn-50 px-1.5 py-[1px] font-bold text-warn-700">✉ 요청함</span>
         </span>
       </div>
@@ -324,8 +324,8 @@ export function ClosingPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2 rounded-xl border border-ink-200 bg-white px-3 py-2">
-            <b className="text-[12.5px] font-bold text-ink-800">{date} 하루 마감</b>
-            <span className="text-[11.5px] text-ink-500">
+            <b className="text-[13.5px] font-bold text-ink-800">{date} 하루 마감</b>
+            <span className="text-[12.5px] text-ink-700">
               빈칸 없는 어르신 {closeable.length}명 · 최근 7일 마감 남음 {unclosedBefore(state, date).reduce((a, x) => a + x.dates.length, 0)}일
             </span>
             <Btn
@@ -351,7 +351,7 @@ export function ClosingPage() {
           <div className="grid gap-3 lg:grid-cols-[250px_1fr]">
             {/* 왼쪽: 어르신 목록 */}
             <Card className="h-fit">
-              <div className="border-b border-ink-100 px-3 py-2 text-[11.5px] font-bold text-ink-500">어르신 {residents.length}명</div>
+              <div className="border-b border-ink-100 px-3 py-2 text-[12.5px] font-bold text-ink-700">어르신 {residents.length}명</div>
               <ul className="max-h-[280px] overflow-y-auto lg:max-h-[560px]">
                 {residents.map((r) => {
                   const row = rowOf(r.id)
@@ -369,23 +369,23 @@ export function ClosingPage() {
                         <span className="min-w-0 flex-1">
                           <span className="flex items-center gap-1.5">
                             <b className="text-[13px] text-ink-900">{r.name}</b>
-                            <span className="text-[11px] text-ink-500">{r.grade}</span>
-                            {row.out ? <span className="rounded bg-ink-100 px-1 text-[9.5px] font-bold text-ink-500">외출</span> : null}
+                            <span className="text-[12px] text-ink-700">{r.grade}</span>
+                            {row.out ? <span className="rounded bg-ink-100 px-1 text-[10.5px] font-bold text-ink-700">외출</span> : null}
                           </span>
                           <span className="mt-0.5 flex items-center gap-1">
                             {row.c ? (
-                              <span className="rounded bg-brand-50 px-1.5 py-[1px] text-[10px] font-extrabold text-brand-700">
+                              <span className="rounded bg-brand-50 px-1.5 py-[1px] text-[11px] font-extrabold text-brand-700">
                                 ✓ 마감{row.c.reason ? ' · 사유' : ''}
                               </span>
                             ) : row.miss.length ? (
-                              <span className="rounded bg-danger-50 px-1.5 py-[1px] text-[10px] font-extrabold text-danger-700">빈칸 {row.miss.length}</span>
+                              <span className="rounded bg-danger-50 px-1.5 py-[1px] text-[11px] font-extrabold text-danger-700">빈칸 {row.miss.length}</span>
                             ) : (
-                              <span className="rounded bg-ink-100 px-1.5 py-[1px] text-[10px] font-bold text-ink-600">미마감</span>
+                              <span className="rounded bg-ink-100 px-1.5 py-[1px] text-[11px] font-bold text-ink-800">미마감</span>
                             )}
-                            {row.rq.length ? <span className="rounded bg-warn-50 px-1.5 py-[1px] text-[10px] font-bold text-warn-700">✉ 요청</span> : null}
+                            {row.rq.length ? <span className="rounded bg-warn-50 px-1.5 py-[1px] text-[11px] font-bold text-warn-700">✉ 요청</span> : null}
                           </span>
                         </span>
-                        <Icon.chevron className={cn('h-3 w-3 shrink-0', on ? 'text-brand-500' : 'text-ink-300')} />
+                        <Icon.chevron className={cn('h-3 w-3 shrink-0', on ? 'text-brand-500' : 'text-ink-500')} />
                       </button>
                     </li>
                   )
@@ -402,7 +402,7 @@ export function ClosingPage() {
                       {resident.name}
                     </b>
                     <Badge tone="blue">{resident.grade}</Badge>
-                    <span className="text-[11.5px] text-ink-500">
+                    <span className="text-[12.5px] text-ink-700">
                       {date} · 담당 {staffName(state, resident.staffId)}
                     </span>
                     {closed ? (
@@ -422,8 +422,8 @@ export function ClosingPage() {
                   <ul className="divide-y divide-ink-100">
                     {items.map((it) => (
                       <li key={it.key} data-closing-item={it.key} className={cn('flex flex-wrap items-center gap-2 px-4 py-2.5', !it.done && 'bg-danger-50/30')}>
-                        <span className="w-[168px] shrink-0 text-[12.5px] font-semibold text-ink-800">{it.label}</span>
-                        <span className={cn('min-w-0 flex-1 text-[11.5px]', it.done ? 'text-ink-500' : 'font-semibold text-danger-700')}>{it.detail}</span>
+                        <span className="w-[168px] shrink-0 text-[13.5px] font-semibold text-ink-800">{it.label}</span>
+                        <span className={cn('min-w-0 flex-1 text-[12.5px]', it.done ? 'text-ink-700' : 'font-semibold text-danger-700')}>{it.detail}</span>
                         {it.done ? (
                           <Badge tone="brand">작성</Badge>
                         ) : (
@@ -461,7 +461,7 @@ export function ClosingPage() {
                   </ul>
 
                   {reqs.length ? (
-                    <div className="border-t border-warn-200 bg-warn-50/60 px-4 py-2 text-[11.5px] text-warn-800">
+                    <div className="border-t border-warn-200 bg-warn-50/60 px-4 py-2 text-[12.5px] text-warn-800">
                       ✉ {reqs.map((r) => `${staffName(state, r.toId)}에게 ${r.items.join('·')} 요청`).join(' / ')} — 그 직원 화면 위 띠에 떠 있습니다.
                     </div>
                   ) : null}
@@ -469,7 +469,7 @@ export function ClosingPage() {
                   <div className="flex flex-wrap items-center gap-2 border-t border-ink-200 bg-ink-50/60 px-4 py-3">
                     {closed ? (
                       <>
-                        <span className="text-[12px] font-semibold text-ink-600">
+                        <span className="text-[13px] font-semibold text-ink-800">
                           {closed.at.slice(0, 16).replace('T', ' ')} · {staffName(state, closed.by)} 마감
                           {closed.reason ? ` — ${closed.reason}` : ''}
                         </span>
@@ -496,7 +496,7 @@ export function ClosingPage() {
                         >
                           사유 남기고 마감
                         </Btn>
-                        <span className="ml-auto text-[11px] text-ink-400">
+                        <span className="ml-auto text-[12px] text-ink-600">
                           {missing.length ? `빈칸 ${missing.length}개 — 요청·대리 입력·사유 마감 중 하나를 고르세요.` : '빈칸 없음 — 바로 마감할 수 있습니다.'}
                         </span>
                       </>
@@ -514,29 +514,29 @@ export function ClosingPage() {
       {tab === 'month' ? (
         <Card>
           <div className="flex flex-wrap items-center gap-2 border-b border-ink-100 px-4 py-2.5">
-            <button onClick={() => moveMonth(-1)} className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-500 hover:bg-ink-50">
+            <button onClick={() => moveMonth(-1)} className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-700 hover:bg-ink-50">
               ‹
             </button>
             <b className="num px-1 text-[14px] font-extrabold text-ink-900">
               {cursor.y}년 {cursor.m}월
             </b>
-            <button onClick={() => moveMonth(1)} className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-500 hover:bg-ink-50">
+            <button onClick={() => moveMonth(1)} className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-700 hover:bg-ink-50">
               ›
             </button>
-            <span className="text-[11.5px] text-ink-500">
+            <span className="text-[12.5px] text-ink-700">
               마감 {monthStat.closedN}칸 · 지난 날 빈칸 {monthStat.missN}개
             </span>
-            <span className="ml-auto text-[11px] text-ink-400">칸을 누르면 그날 하루 마감으로 갑니다.</span>
+            <span className="ml-auto text-[12px] text-ink-600">칸을 누르면 그날 하루 마감으로 갑니다.</span>
           </div>
           <div className="freeze-tbl overflow-x-auto">
-            <table className="w-full min-w-[980px] border-collapse text-[11px]">
+            <table className="w-full min-w-[980px] border-collapse text-[12px]">
               <thead>
-                <tr className="border-b border-ink-200 bg-ink-50 text-ink-500">
+                <tr className="border-b border-ink-200 bg-ink-50 text-ink-700">
                   <th className="sticky left-0 z-10 w-[92px] bg-ink-50 px-2 py-1.5 text-left font-semibold">어르신</th>
                   {days.map((d) => (
                     <th key={d} className={cn('px-0.5 py-1.5 text-center font-semibold', d === today && 'bg-brand-50 text-brand-700')}>
                       <span className="block">{Number(d.slice(8))}</span>
-                      <span className="block text-[9px] text-ink-400">{DOW[dowIdx(d)]}</span>
+                      <span className="block text-[10px] text-ink-600">{DOW[dowIdx(d)]}</span>
                     </th>
                   ))}
                 </tr>
@@ -544,7 +544,7 @@ export function ClosingPage() {
               <tbody>
                 {grid.map((row) => (
                   <tr key={row.rid} className="border-b border-ink-100">
-                    <th className="sticky left-0 z-10 bg-white px-2 py-1 text-left text-[12px] font-bold text-ink-800">{residentName(state, row.rid)}</th>
+                    <th className="sticky left-0 z-10 bg-white px-2 py-1 text-left text-[13px] font-bold text-ink-800">{residentName(state, row.rid)}</th>
                     {row.cells.map((c) => (
                       <td key={c.date} className="p-0 text-center">
                         <button
@@ -557,8 +557,8 @@ export function ClosingPage() {
                             setTab('day')
                           }}
                           className={cn(
-                            'grid h-7 w-full place-items-center text-[11px] font-bold transition hover:bg-brand-50',
-                            c.closed ? 'bg-brand-50/70 text-brand-700' : c.missing ? 'bg-danger-50/60 text-danger-700' : 'text-ink-400',
+                            'grid h-7 w-full place-items-center text-[12px] font-bold transition hover:bg-brand-50',
+                            c.closed ? 'bg-brand-50/70 text-brand-700' : c.missing ? 'bg-danger-50/60 text-danger-700' : 'text-ink-600',
                             c.out && !c.closed && 'opacity-40',
                           )}
                           title={`${residentName(state, row.rid)} ${c.date} — ${c.closed ? '마감' : c.missing ? `빈칸 ${c.missing}` : '미마감'}${c.requested ? ' · 요청함' : ''}`}
@@ -572,7 +572,7 @@ export function ClosingPage() {
               </tbody>
             </table>
           </div>
-          <p className="border-t border-ink-100 px-4 py-2 text-[11px] leading-relaxed text-ink-400">
+          <p className="border-t border-ink-100 px-4 py-2 text-[12px] leading-relaxed text-ink-600">
             ✓ 마감 · 빨간 숫자 = 그날 빈칸 수 · ✉ = 담당자에게 요청함 · · = 마감 안 됨 · 외출·외박 중인 날은 흐리게 보입니다.
           </p>
         </Card>
@@ -582,13 +582,13 @@ export function ClosingPage() {
         <Card>
           <div className="flex items-center gap-2 border-b border-ink-100 px-4 py-2.5">
             <b className="text-[13.5px] font-bold text-ink-900">변경 이력</b>
-            <span className="text-[11.5px] text-ink-500">누가 · 언제 · 무엇을 · 왜 고쳤는지 남습니다. (최근 {log.length}건)</span>
+            <span className="text-[12.5px] text-ink-700">누가 · 언제 · 무엇을 · 왜 고쳤는지 남습니다. (최근 {log.length}건)</span>
           </div>
           {log.length ? (
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[760px] border-collapse text-[12px]">
+              <table className="w-full min-w-[760px] border-collapse text-[13px]">
                 <thead>
-                  <tr className="border-b border-ink-200 bg-ink-50/70 text-left text-[11px] text-ink-500">
+                  <tr className="border-b border-ink-200 bg-ink-50/70 text-left text-[12px] text-ink-700">
                     <th className="w-[132px] px-3 py-2 font-semibold">일시</th>
                     <th className="w-[92px] px-2 py-2 font-semibold">직원</th>
                     <th className="w-[72px] px-2 py-2 font-semibold">구분</th>
@@ -600,16 +600,16 @@ export function ClosingPage() {
                 <tbody>
                   {log.map((e) => (
                     <tr key={e.id} className="border-b border-ink-100 align-top">
-                      <td className="num px-3 py-1.5 text-[11.5px] text-ink-600">{e.at.slice(0, 16).replace('T', ' ')}</td>
+                      <td className="num px-3 py-1.5 text-[12.5px] text-ink-800">{e.at.slice(0, 16).replace('T', ' ')}</td>
                       <td className="px-2 py-1.5 text-ink-800">{staffName(state, e.by)}</td>
                       <td className="px-2 py-1.5">
                         <Badge tone={e.action === '취소' || e.action === '마감해제' ? 'danger' : e.action === '대리입력' ? 'warn' : 'blue'}>{e.action}</Badge>
                       </td>
                       <td className="px-2 py-1.5 text-ink-700">{e.target}</td>
-                      <td className="px-2 py-1.5 text-[11.5px] text-ink-500">
+                      <td className="px-2 py-1.5 text-[12.5px] text-ink-700">
                         {e.before || e.after ? `${e.before ?? '—'} → ${e.after ?? '—'}` : '—'}
                       </td>
-                      <td className="px-2 py-1.5 text-[11.5px] font-medium text-ink-700">{e.reason}</td>
+                      <td className="px-2 py-1.5 text-[12.5px] font-medium text-ink-700">{e.reason}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -637,7 +637,7 @@ export function ClosingPage() {
         }
       >
         <div className="space-y-3">
-          <div className="rounded-lg border border-warn-200 bg-warn-50 px-3 py-2 text-[12px] text-warn-900">
+          <div className="rounded-lg border border-warn-200 bg-warn-50 px-3 py-2 text-[13px] text-warn-900">
             빠진 기록: <b>{reqOpen?.items.map((i) => i.label).join(' · ')}</b>
           </div>
           <Field label="받을 직원">
@@ -669,7 +669,7 @@ export function ClosingPage() {
         }
       >
         <div className="space-y-3">
-          <div className="rounded-lg border border-ink-200 bg-ink-50 px-3 py-2 text-[12px] text-ink-700">
+          <div className="rounded-lg border border-ink-200 bg-ink-50 px-3 py-2 text-[13px] text-ink-700">
             {subOpen?.item.label} · {date}
           </div>
           <Field label="대신 입력할 내용">

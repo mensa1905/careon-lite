@@ -359,7 +359,7 @@ export function NurseMedPage() {
               type="button"
               onClick={() => setYm((v) => (v.m === 1 ? { y: v.y - 1, m: 12 } : { ...v, m: v.m - 1 }))}
               aria-label="이전 달"
-              className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-500 hover:bg-ink-50"
+              className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-700 hover:bg-ink-50"
             >
               <Icon.chevron className="h-3.5 w-3.5 rotate-180" />
             </button>
@@ -368,7 +368,7 @@ export function NurseMedPage() {
               type="button"
               onClick={() => setYm((v) => (v.m === 12 ? { y: v.y + 1, m: 1 } : { ...v, m: v.m + 1 }))}
               aria-label="다음 달"
-              className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-500 hover:bg-ink-50"
+              className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-700 hover:bg-ink-50"
             >
               <Icon.chevron className="h-3.5 w-3.5" />
             </button>
@@ -382,7 +382,7 @@ export function NurseMedPage() {
                 key={`sg-${s.key}`}
                 type="button"
                 onClick={() => setSeg(s.key)}
-                className={cn('rounded-md px-2.5 py-1 text-[11.5px] font-bold transition', seg === s.key ? 'bg-white text-brand-700 shadow-sm' : 'text-ink-500 hover:text-ink-800')}
+                className={cn('rounded-md px-2.5 py-1 text-[12.5px] font-bold transition', seg === s.key ? 'bg-white text-brand-700 shadow-sm' : 'text-ink-700 hover:text-ink-800')}
               >
                 {s.label}
               </button>
@@ -408,7 +408,7 @@ export function NurseMedPage() {
               <button
                 type="button"
                 onClick={() => void openAttach(plan.rx)}
-                className="rounded-lg border border-brand-300 bg-brand-50 px-2 py-1 text-[11px] font-bold text-brand-700 hover:bg-brand-100"
+                className="rounded-lg border border-brand-300 bg-brand-50 px-2 py-1 text-[12px] font-bold text-brand-700 hover:bg-brand-100"
               >
                 처방전 보기
               </button>
@@ -425,22 +425,22 @@ export function NurseMedPage() {
           <Stat label="0개 임박·소진" value={data.near} unit="건" tone={data.near ? 'danger' : 'gray'} />
           <Stat label="중지(입원 등)" value={data.stopDays} unit="일" tone={data.stopDays ? 'warn' : 'gray'} />
         </div>
-        <div className="flex flex-wrap items-center gap-2 border-b border-ink-100 bg-brand-50/30 px-3 py-1.5 text-[11px] text-ink-600 sm:px-4">
+        <div className="flex flex-wrap items-center gap-2 border-b border-ink-100 bg-brand-50/30 px-3 py-1.5 text-[12px] text-ink-800 sm:px-4">
           <span>
             오늘 투약 체크 <b className="num text-brand-700">{data.checkedGroups}</b>/{activeGroups.length} 시간대
           </span>
-          <span className="text-ink-300">·</span>
+          <span className="text-ink-500">·</span>
           <span>0개에서 멈춤 · 중지 기간은 차감 없음 · 칸에 숫자를 적으면 그날부터 다시 셉니다</span>
-          <span className="ml-auto text-[10.5px] text-ink-400">잔여는 오늘 기준</span>
+          <span className="ml-auto text-[11.5px] text-ink-600">잔여는 오늘 기준</span>
         </div>
 
         {/* 처방과 줄 · 중지 기간 */}
         <FormGate editing={editing} hint={false}>
           <div className="border-b border-ink-100 px-3 py-2.5 sm:px-4">
             <div className="mb-1.5 flex flex-wrap items-center gap-1.5">
-              <span className="text-[12px] font-bold text-ink-800">처방과 · 자동 차감</span>
-              <span className="rounded bg-ink-100 px-1.5 py-[1px] text-[9.5px] font-bold text-ink-500">[평가지표-28]</span>
-              <span className="text-[10.5px] text-ink-400">처방과마다 시작일과 시작 잔여 개수를 적으면 하루 1개씩 줄어듭니다.</span>
+              <span className="text-[13px] font-bold text-ink-800">처방과 · 자동 차감</span>
+              <span className="rounded bg-ink-100 px-1.5 py-[1px] text-[10.5px] font-bold text-ink-700">[평가지표-28]</span>
+              <span className="text-[11.5px] text-ink-600">처방과마다 시작일과 시작 잔여 개수를 적으면 하루 1개씩 줄어듭니다.</span>
             </div>
             <div className="space-y-2">
               {MED_GROUPS.map((g) => {
@@ -448,26 +448,26 @@ export function NurseMedPage() {
                 return (
                   <div key={`pl-${g.key}`} className="rounded-xl border border-ink-200 bg-white">
                     <div className="flex flex-wrap items-center gap-1.5 border-b border-ink-100 bg-ink-50/70 px-2 py-1">
-                      <b className="text-[11px] text-ink-700">
+                      <b className="text-[12px] text-ink-700">
                         {g.key === 'prn' ? (
                           <input
                             value={plan.prnLabel ?? '필요 시 / 아침 식전'}
                             readOnly={!editing}
                             onChange={(e) => setPlanMeta({ prnLabel: e.target.value.slice(0, 20) })}
                             aria-label="필요 시 구분명"
-                            className="w-[132px] rounded border border-transparent bg-transparent px-1 text-[11px] font-bold text-ink-700 read-only:bg-transparent hover:border-ink-200 focus:border-brand-400 focus:bg-white focus:outline-none"
+                            className="w-[132px] rounded border border-transparent bg-transparent px-1 text-[12px] font-bold text-ink-700 read-only:bg-transparent hover:border-ink-200 focus:border-brand-400 focus:bg-white focus:outline-none"
                           />
                         ) : (
                           g.label
                         )}
                       </b>
-                      <span className="text-[9.5px] text-ink-400">{g.hint}</span>
+                      <span className="text-[10.5px] text-ink-600">{g.hint}</span>
                       <Badge tone={groupRows.length ? 'gray' : 'warn'}>{groupRows.length}줄</Badge>
                       {editing ? (
                         <button
                           type="button"
                           onClick={() => addRow(g.key)}
-                          className="ml-auto rounded-md border border-brand-300 bg-brand-50 px-1.5 py-[2px] text-[10.5px] font-bold text-brand-700 hover:bg-brand-100"
+                          className="ml-auto rounded-md border border-brand-300 bg-brand-50 px-1.5 py-[2px] text-[11.5px] font-bold text-brand-700 hover:bg-brand-100"
                         >
                           + 처방과 추가
                         </button>
@@ -483,7 +483,7 @@ export function NurseMedPage() {
                                 disabled={!editing}
                                 onChange={(e) => patchRow(r.id, { timing: e.target.value as '전' | '후' | '' })}
                                 aria-label={`${g.label} ${r.dept || '처방과'} 전후`}
-                                className="h-[26px] w-[52px] rounded-md border border-ink-200 bg-white px-1 text-[10.5px] font-semibold disabled:border-transparent disabled:bg-transparent"
+                                className="h-[26px] w-[52px] rounded-md border border-ink-200 bg-white px-1 text-[11.5px] font-semibold disabled:border-transparent disabled:bg-transparent"
                               >
                                 {g.timings.map((t) => (
                                   <option key={t} value={t}>
@@ -492,7 +492,7 @@ export function NurseMedPage() {
                                 ))}
                               </select>
                             ) : (
-                              <span className="w-[52px] text-center text-[10.5px] text-ink-400">{r.timing || '—'}</span>
+                              <span className="w-[52px] text-center text-[11.5px] text-ink-600">{r.timing || '—'}</span>
                             )}
                             <input
                               value={r.dept}
@@ -500,9 +500,9 @@ export function NurseMedPage() {
                               onChange={(e) => patchRow(r.id, { dept: e.target.value.slice(0, 20) })}
                               placeholder="처방과 (예: 내과)"
                               aria-label={`${g.label} 처방과`}
-                              className="h-[26px] min-w-[92px] flex-1 rounded-md border border-ink-200 px-1.5 text-[11px] read-only:border-transparent read-only:bg-transparent"
+                              className="h-[26px] min-w-[92px] flex-1 rounded-md border border-ink-200 px-1.5 text-[12px] read-only:border-transparent read-only:bg-transparent"
                             />
-                            <label className="flex items-center gap-1 text-[10px] text-ink-500">
+                            <label className="flex items-center gap-1 text-[11px] text-ink-700">
                               시작일
                               <input
                                 type="date"
@@ -510,10 +510,10 @@ export function NurseMedPage() {
                                 readOnly={!editing}
                                 onChange={(e) => patchRow(r.id, { startDate: e.target.value })}
                                 aria-label={`${r.dept || g.label} 시작일`}
-                                className="num h-[26px] rounded-md border border-ink-200 px-1 text-[10.5px] read-only:border-transparent read-only:bg-transparent"
+                                className="num h-[26px] rounded-md border border-ink-200 px-1 text-[11.5px] read-only:border-transparent read-only:bg-transparent"
                               />
                             </label>
-                            <label className="flex items-center gap-1 text-[10px] text-ink-500">
+                            <label className="flex items-center gap-1 text-[11px] text-ink-700">
                               시작
                               <input
                                 value={String(r.startCount ?? '')}
@@ -521,7 +521,7 @@ export function NurseMedPage() {
                                 onChange={(e) => patchRow(r.id, { startCount: Number(e.target.value.replace(/[^0-9]/g, '').slice(0, 3)) || 0 })}
                                 inputMode="numeric"
                                 aria-label={`${r.dept || g.label} 시작 개수`}
-                                className="num h-[26px] w-[46px] rounded-md border border-ink-200 px-1 text-center text-[11px] font-bold read-only:border-transparent read-only:bg-transparent"
+                                className="num h-[26px] w-[46px] rounded-md border border-ink-200 px-1 text-center text-[12px] font-bold read-only:border-transparent read-only:bg-transparent"
                               />
                               개
                             </label>
@@ -529,7 +529,7 @@ export function NurseMedPage() {
                               <button
                                 type="button"
                                 onClick={() => removeRow(r.id)}
-                                className="rounded-md px-1.5 py-1 text-[10.5px] font-bold text-danger-600 hover:bg-danger-50"
+                                className="rounded-md px-1.5 py-1 text-[11.5px] font-bold text-danger-600 hover:bg-danger-50"
                               >
                                 삭제
                               </button>
@@ -538,7 +538,7 @@ export function NurseMedPage() {
                         ))}
                       </div>
                     ) : (
-                      <div className="px-2 py-2 text-[10.5px] text-ink-400">처방과 줄이 없습니다. {editing ? '[+ 처방과 추가]로 등록하세요.' : '[수정]에서 추가할 수 있습니다.'}</div>
+                      <div className="px-2 py-2 text-[11.5px] text-ink-600">처방과 줄이 없습니다. {editing ? '[+ 처방과 추가]로 등록하세요.' : '[수정]에서 추가할 수 있습니다.'}</div>
                     )}
                   </div>
                 )
@@ -548,29 +548,29 @@ export function NurseMedPage() {
             {/* 중지 기간 */}
             <div className="mt-2 rounded-xl border border-ink-200 bg-white px-2 py-2">
               <div className="flex flex-wrap items-center gap-1.5">
-                <b className="text-[11px] text-ink-700">자동 차감 중지</b>
-                <span className="text-[10px] text-ink-400">병원입원 등 — 중지 기간은 개수가 줄지 않습니다.</span>
+                <b className="text-[12px] text-ink-700">자동 차감 중지</b>
+                <span className="text-[11px] text-ink-600">병원입원 등 — 중지 기간은 개수가 줄지 않습니다.</span>
                 <input
                   type="date"
                   value={stopFrom}
                   onChange={(e) => setStopFrom(e.target.value)}
                   aria-label="중지 시작일"
-                  className="num h-[26px] rounded-md border border-ink-200 px-1 text-[10.5px]"
+                  className="num h-[26px] rounded-md border border-ink-200 px-1 text-[11.5px]"
                 />
-                <span className="text-[10px] text-ink-400">~</span>
+                <span className="text-[11px] text-ink-600">~</span>
                 <input
                   type="date"
                   value={stopTo}
                   onChange={(e) => setStopTo(e.target.value)}
                   aria-label="중지 종료일"
-                  className="num h-[26px] rounded-md border border-ink-200 px-1 text-[10.5px]"
+                  className="num h-[26px] rounded-md border border-ink-200 px-1 text-[11.5px]"
                 />
                 <input
                   value={stopReason}
                   onChange={(e) => setStopReason(e.target.value.slice(0, 20))}
                   placeholder="사유 (병원입원)"
                   aria-label="중지 사유"
-                  className="h-[26px] w-[110px] rounded-md border border-ink-200 px-1 text-[10.5px]"
+                  className="h-[26px] w-[110px] rounded-md border border-ink-200 px-1 text-[11.5px]"
                 />
                 {editing ? (
                   <Btn size="sm" onClick={addStop}>
@@ -581,7 +581,7 @@ export function NurseMedPage() {
               <div className="mt-1.5 flex flex-wrap gap-1">
                 {(plan.stops ?? []).length ? (
                   (plan.stops ?? []).map((s) => (
-                    <span key={s.id} className="inline-flex items-center gap-1 rounded-md border border-warn-300 bg-warn-50 px-1.5 py-[2px] text-[10.5px] font-bold text-warn-800">
+                    <span key={s.id} className="inline-flex items-center gap-1 rounded-md border border-warn-300 bg-warn-50 px-1.5 py-[2px] text-[11.5px] font-bold text-warn-800">
                       {s.from.replace(/-/g, '.')}
                       {s.to ? `~${s.to.replace(/-/g, '.')}` : '부터'} · {s.reason}
                       {editing ? (
@@ -592,7 +592,7 @@ export function NurseMedPage() {
                     </span>
                   ))
                 ) : (
-                  <span className="text-[10px] text-ink-400">등록된 중지 기간이 없습니다.</span>
+                  <span className="text-[11px] text-ink-600">등록된 중지 기간이 없습니다.</span>
                 )}
               </div>
             </div>
@@ -600,16 +600,16 @@ export function NurseMedPage() {
             {/* 투약시간 자동 설정 — 전/후 시각 프리셋 */}
             <div className="mt-2 rounded-xl border border-ink-200 bg-white px-2 py-2">
               <div className="flex flex-wrap items-center gap-1.5">
-                <b className="text-[11px] text-ink-700">투약시간 자동 설정</b>
-                <span className="text-[10px] text-ink-400">
+                <b className="text-[12px] text-ink-700">투약시간 자동 설정</b>
+                <span className="text-[11px] text-ink-600">
                   처방과를 전·후로 나눈 대로 그날 시각이 자동으로 채워집니다. 칸에 직접 적은 시각이 우선하고, 비우면 다시 자동입니다.
                 </span>
               </div>
               <div className="mt-1.5 flex flex-wrap gap-1.5">
                 {MED_GROUPS.filter((g) => g.key !== 'prn').map((g) => (
                   <span key={`tp-${g.key}`} className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-ink-200 bg-ink-50/40 px-1.5 py-1">
-                    <b className="text-[10.5px] text-ink-700">{g.label.replace(' 식사', '')}</b>
-                    <label className="inline-flex items-center gap-0.5 text-[9.5px] text-ink-500">
+                    <b className="text-[11.5px] text-ink-700">{g.label.replace(' 식사', '')}</b>
+                    <label className="inline-flex items-center gap-0.5 text-[10.5px] text-ink-700">
                       전
                       <input
                         type="time"
@@ -618,11 +618,11 @@ export function NurseMedPage() {
                         disabled={!editing}
                         onChange={(e) => setPreset(g.key, '전', e.target.value)}
                         aria-label={`${g.label} 전 투약시간 프리셋`}
-                        className="num h-[26px] w-[76px] rounded-md border border-ink-200 bg-white px-1 text-[10px] disabled:border-transparent disabled:bg-transparent"
+                        className="num h-[26px] w-[76px] rounded-md border border-ink-200 bg-white px-1 text-[11px] disabled:border-transparent disabled:bg-transparent"
                       />
                     </label>
                     {g.key !== 'bed' ? (
-                      <label className="inline-flex items-center gap-0.5 text-[9.5px] text-ink-500">
+                      <label className="inline-flex items-center gap-0.5 text-[10.5px] text-ink-700">
                         후
                         <input
                           type="time"
@@ -631,14 +631,14 @@ export function NurseMedPage() {
                           disabled={!editing}
                           onChange={(e) => setPreset(g.key, '후', e.target.value)}
                           aria-label={`${g.label} 후 투약시간 프리셋`}
-                          className="num h-[26px] w-[76px] rounded-md border border-ink-200 bg-white px-1 text-[10px] disabled:border-transparent disabled:bg-transparent"
+                          className="num h-[26px] w-[76px] rounded-md border border-ink-200 bg-white px-1 text-[11px] disabled:border-transparent disabled:bg-transparent"
                         />
                       </label>
                     ) : null}
                   </span>
                 ))}
               </div>
-              <p className="mt-1 text-[10px] leading-relaxed text-ink-400">
+              <p className="mt-1 text-[11px] leading-relaxed text-ink-600">
                 기본값 — 아침 {DEFAULT_TIME_PRESETS.am.pre}/{DEFAULT_TIME_PRESETS.am.post} · 점심 {DEFAULT_TIME_PRESETS.pm.pre}/{DEFAULT_TIME_PRESETS.pm.post} · 저녁{' '}
                 {DEFAULT_TIME_PRESETS.ev.pre}/{DEFAULT_TIME_PRESETS.ev.post} · 취침 {DEFAULT_TIME_PRESETS.bed.pre}
               </p>
@@ -649,9 +649,9 @@ export function NurseMedPage() {
         {/* 투약기록 표 — PC */}
         <FormGate editing={editing} hint={false}>
           <div className="freeze-tbl hidden overflow-x-auto md:block">
-            <table className="w-full min-w-[1040px] table-fixed border-collapse text-[10px]">
+            <table className="w-full min-w-[1040px] table-fixed border-collapse text-[11px]">
               <thead>
-                <tr className="bg-ink-50 text-ink-500">
+                <tr className="bg-ink-50 text-ink-700">
                   <th className="w-[104px] border border-ink-200 px-1 py-1 text-left font-bold">처방과</th>
                   <th className="w-[38px] border border-ink-200 px-0 py-1 text-center font-bold">구분</th>
                   {segDays.map((d) => (
@@ -659,11 +659,11 @@ export function NurseMedPage() {
                       key={`h-${d.date}`}
                       className={cn('h-[38px] border border-ink-200 px-0 py-1 text-center align-middle font-bold', d.date === today && 'bg-brand-50 text-brand-700')}
                     >
-                      <span className="num block text-[11px] leading-[13px]">{Number(d.date.slice(8))}일</span>
-                      <span className="block text-[9px] font-medium leading-[11px] text-ink-400">{DOW[dowIdx(d.date)]}</span>
+                      <span className="num block text-[12px] leading-[13px]">{Number(d.date.slice(8))}일</span>
+                      <span className="block text-[10px] font-medium leading-[11px] text-ink-600">{DOW[dowIdx(d.date)]}</span>
                     </th>
                   ))}
-                  <th className="w-[38px] border border-ink-200 px-0 py-1 text-center text-[9px] font-bold">합계</th>
+                  <th className="w-[38px] border border-ink-200 px-0 py-1 text-center text-[10px] font-bold">합계</th>
                 </tr>
               </thead>
               <tbody>
@@ -672,19 +672,19 @@ export function NurseMedPage() {
                   return (
                     <>
                       <tr key={`g-${g.key}`}>
-                        <td colSpan={3 + segDays.length} className="border border-ink-200 bg-ink-100/80 px-2 py-1 text-left text-[10px] font-bold text-ink-700">
+                        <td colSpan={3 + segDays.length} className="border border-ink-200 bg-ink-100/80 px-2 py-1 text-left text-[11px] font-bold text-ink-700">
                           {g.key === 'prn' ? plan.prnLabel || '필요 시 / 아침 식전' : g.label}
-                          <span className="ml-1.5 font-medium text-ink-400">{groupRows.length}줄</span>
+                          <span className="ml-1.5 font-medium text-ink-600">{groupRows.length}줄</span>
                         </td>
                       </tr>
                       {groupRows.map((r) => {
                         const tot = segDays.reduce((a, d) => a + (d.counts[r.id] ?? 0), 0)
                         return (
                           <tr key={`r-${r.id}`} className="align-middle">
-                            <td className="border border-ink-200 px-1 py-[2px] text-[10px] font-semibold text-ink-800">
+                            <td className="border border-ink-200 px-1 py-[2px] text-[11px] font-semibold text-ink-800">
                               <span className="block max-w-[96px] truncate" title={r.dept}>{r.dept || '처방과 미입력'}</span>
                             </td>
-                            <td className="border border-ink-200 px-0 py-[2px] text-center text-[9.5px] text-ink-500">{r.timing || '—'}</td>
+                            <td className="border border-ink-200 px-0 py-[2px] text-center text-[10.5px] text-ink-700">{r.timing || '—'}</td>
                             {segDays.map((d) => {
                               const v = d.counts[r.id]
                               return (
@@ -702,7 +702,7 @@ export function NurseMedPage() {
                                       placeholder="·"
                                       aria-label={`${Number(d.date.slice(8))}일 ${r.dept || g.label} ${r.timing} 개수`}
                                       className={cn(
-                                        'num h-[24px] w-full rounded-[4px] border border-transparent bg-transparent px-0 text-center text-[11px] font-bold read-only:bg-transparent focus:border-brand-400 focus:bg-white focus:outline-none',
+                                        'num h-[24px] w-full rounded-[4px] border border-transparent bg-transparent px-0 text-center text-[12px] font-bold read-only:bg-transparent focus:border-brand-400 focus:bg-white focus:outline-none',
                                         v === 0 ? 'text-danger-600' : v !== null && v <= 3 ? 'text-warn-700' : 'text-ink-900',
                                       )}
                                     />
@@ -710,14 +710,14 @@ export function NurseMedPage() {
                                 </td>
                               )
                             })}
-                            <td className="num border border-ink-200 px-0 py-[2px] text-center text-[10px] font-bold text-brand-700">{tot || ''}</td>
+                            <td className="num border border-ink-200 px-0 py-[2px] text-center text-[11px] font-bold text-brand-700">{tot || ''}</td>
                           </tr>
                         )
                       })}
                       <tr key={`t-${g.key}`}>
-                        <td colSpan={2} className="border border-ink-200 bg-ink-50/50 px-1 py-[2px] text-left text-[9px] font-semibold text-ink-500">
+                        <td colSpan={2} className="border border-ink-200 bg-ink-50/50 px-1 py-[2px] text-left text-[10px] font-semibold text-ink-700">
                           투약시간
-                          <span className="ml-1 text-[8px] font-normal text-ink-400">전/후 자동</span>
+                          <span className="ml-1 text-[8px] font-normal text-ink-600">전/후 자동</span>
                         </td>
                         {segDays.map((d) => (
                           <td key={`t-${d.date}-${g.key}`} className="border border-ink-200 px-[1px] py-[1px] align-top">
@@ -728,7 +728,7 @@ export function NurseMedPage() {
                                 const auto = !!v && !d.manualTimes[tk]
                                 return (
                                   <label key={tk} className="flex items-center justify-center gap-[1px] leading-none">
-                                    {t ? <span className="w-[7px] shrink-0 text-[7.5px] text-ink-400">{t}</span> : null}
+                                    {t ? <span className="w-[7px] shrink-0 text-[7.5px] text-ink-600">{t}</span> : null}
                                     <input
                                       value={v}
                                       readOnly={!editing}
@@ -737,8 +737,8 @@ export function NurseMedPage() {
                                       aria-label={`${Number(d.date.slice(8))}일 ${g.label} ${t} 투약시간`}
                                       title={auto ? `${v} — 자동(전/후 프리셋). 고치면 그날만 이 시각으로 바뀝니다` : ''}
                                       className={cn(
-                                        'num h-[18px] w-full min-w-0 rounded-[3px] border border-transparent bg-transparent px-[1px] text-center text-[9px] read-only:bg-transparent focus:border-brand-400 focus:bg-white focus:outline-none',
-                                        auto ? 'text-ink-400' : 'text-ink-700',
+                                        'num h-[18px] w-full min-w-0 rounded-[3px] border border-transparent bg-transparent px-[1px] text-center text-[10px] read-only:bg-transparent focus:border-brand-400 focus:bg-white focus:outline-none',
+                                        auto ? 'text-ink-600' : 'text-ink-700',
                                       )}
                                     />
                                   </label>
@@ -750,9 +750,9 @@ export function NurseMedPage() {
                         <td className="border border-ink-200" />
                       </tr>
                       <tr key={`b-${g.key}`}>
-                        <td colSpan={2} className="border border-ink-200 bg-ink-50/50 px-1 py-[2px] text-left text-[9px] font-semibold text-ink-500">
+                        <td colSpan={2} className="border border-ink-200 bg-ink-50/50 px-1 py-[2px] text-left text-[10px] font-semibold text-ink-700">
                           제공자
-                          <span className="ml-1 block text-[8px] font-normal text-ink-400">이 시간대만 서명</span>
+                          <span className="ml-1 block text-[8px] font-normal text-ink-600">이 시간대만 서명</span>
                         </td>
                         {segDays.map((d) => (
                           <td key={`b-${d.date}-${g.key}`} className={cn('border border-ink-200 px-0 py-0 text-center align-middle', d.date === today && 'bg-brand-50/20')}>
@@ -772,7 +772,7 @@ export function NurseMedPage() {
                             />
                             {!groupSigners(d.date, g.key).length && staffName(d.bys[g.key]) ? (
                               <span
-                                className="block max-w-full truncate px-0 text-[8px] leading-tight text-ink-400"
+                                className="block max-w-full truncate px-0 text-[8px] leading-tight text-ink-600"
                                 title={`${staffName(d.bys[g.key])} — 예전 하루 일괄 서명으로 채워진 제공자 이름`}
                               >
                                 {staffName(d.bys[g.key])}
@@ -786,16 +786,16 @@ export function NurseMedPage() {
                   )
                 })}
                 <tr>
-                  <td colSpan={2} className="border border-ink-200 bg-ink-50/60 px-2 py-1 text-left text-[10px] font-bold text-ink-600">일 합계(개)</td>
+                  <td colSpan={2} className="border border-ink-200 bg-ink-50/60 px-2 py-1 text-left text-[11px] font-bold text-ink-800">일 합계(개)</td>
                   {segDays.map((d) => {
                     const n = rows.reduce((a, r) => a + (d.counts[r.id] ?? 0), 0)
                     return (
-                      <td key={`dt-${d.date}`} className={cn('num border border-ink-200 px-0 py-1 text-center text-[10.5px] font-bold', n ? 'text-ink-900' : 'text-ink-300')}>
+                      <td key={`dt-${d.date}`} className={cn('num border border-ink-200 px-0 py-1 text-center text-[11.5px] font-bold', n ? 'text-ink-900' : 'text-ink-500')}>
                         {n || '·'}
                       </td>
                     )
                   })}
-                  <td className="num border border-ink-200 px-0 py-1 text-center text-[10.5px] font-bold text-brand-700">
+                  <td className="num border border-ink-200 px-0 py-1 text-center text-[11.5px] font-bold text-brand-700">
                     {segDays.reduce((a, d) => a + rows.reduce((b, r) => b + (d.counts[r.id] ?? 0), 0), 0)}
                   </td>
                 </tr>
@@ -815,17 +815,17 @@ export function NurseMedPage() {
                     'flex min-w-[46px] shrink-0 flex-col items-center rounded-lg border px-2 py-1',
                     Number(d.date.slice(8)) === (mDayCell ? Number(mDayCell.date.slice(8)) : 0)
                       ? 'border-brand-500 bg-brand-50 text-brand-700'
-                      : 'border-ink-200 bg-white text-ink-600',
+                      : 'border-ink-200 bg-white text-ink-800',
                   )}
                 >
-                  <span className="num text-[12px] font-bold">{Number(d.date.slice(8))}</span>
-                  <span className="text-[9.5px] font-medium text-ink-400">{DOW[dowIdx(d.date)]}</span>
+                  <span className="num text-[13px] font-bold">{Number(d.date.slice(8))}</span>
+                  <span className="text-[10.5px] font-medium text-ink-600">{DOW[dowIdx(d.date)]}</span>
                 </button>
               ))}
             </div>
             {mDayCell ? (
               <>
-                <div className="flex items-center justify-between bg-brand-50/40 px-2.5 py-1.5 text-[10.5px] font-semibold text-brand-800">
+                <div className="flex items-center justify-between bg-brand-50/40 px-2.5 py-1.5 text-[11.5px] font-semibold text-brand-800">
                   <span>{Number(mDayCell.date.slice(8))}일 ({DOW[dowIdx(mDayCell.date)]}) 투약</span>
                   <span className="num">합계 {rows.reduce((a, r) => a + (mDayCell.counts[r.id] ?? 0), 0)}개{mDayCell.stop ? ` · ${mDayCell.stop}` : ''}</span>
                 </div>
@@ -834,17 +834,17 @@ export function NurseMedPage() {
                   if (!groupRows.length) return null
                   return (
                     <div key={`mg-${g.key}`} className="border-b border-ink-100">
-                      <div className="flex items-center gap-1.5 bg-ink-50/70 px-2.5 py-1 text-[10.5px] font-bold text-ink-600">
+                      <div className="flex items-center gap-1.5 bg-ink-50/70 px-2.5 py-1 text-[11.5px] font-bold text-ink-800">
                         {g.key === 'prn' ? plan.prnLabel || '필요 시 / 아침 식전' : g.label}
-                        <span className="font-medium text-ink-400">{groupRows.length}줄</span>
+                        <span className="font-medium text-ink-600">{groupRows.length}줄</span>
                       </div>
                       {groupRows.map((r) => {
                         const v = mDayCell.counts[r.id]
                         return (
                           <div key={`ms-${r.id}`} className="flex items-center gap-2 border-b border-ink-100 px-2.5 py-2 last:border-0">
                             <span className="min-w-0 flex-1">
-                              <span className="block text-[11.5px] font-bold text-ink-800">{r.dept || '처방과 미입력'} <span className="text-[9.5px] font-medium text-ink-400">{r.timing}</span></span>
-                              <span className="block text-[9.5px] text-ink-400">시작 {r.startDate?.slice(5)} · {r.startCount}개</span>
+                              <span className="block text-[12.5px] font-bold text-ink-800">{r.dept || '처방과 미입력'} <span className="text-[10.5px] font-medium text-ink-600">{r.timing}</span></span>
+                              <span className="block text-[10.5px] text-ink-600">시작 {r.startDate?.slice(5)} · {r.startCount}개</span>
                             </span>
                             <input
                               value={v === null ? '' : String(v)}
@@ -862,14 +862,14 @@ export function NurseMedPage() {
                         )
                       })}
                       <div className="flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-ink-100 px-2.5 py-1.5">
-                        <span className="text-[10px] font-bold text-ink-500">투약시간</span>
+                        <span className="text-[11px] font-bold text-ink-700">투약시간</span>
                         {groupTimings(rows, g.key).map((t) => {
                           const tk = `${g.key}|${t}`
                           const v = mDayCell.partTimes[tk] ?? ''
                           const auto = !!v && !mDayCell.manualTimes[tk]
                           return (
                             <span key={tk} className="inline-flex items-center gap-1">
-                              {t ? <span className="text-[10px] text-ink-400">{t}</span> : null}
+                              {t ? <span className="text-[11px] text-ink-600">{t}</span> : null}
                               <input
                                 value={v}
                                 readOnly={!editing}
@@ -877,12 +877,12 @@ export function NurseMedPage() {
                                 placeholder="08:00"
                                 aria-label={`${Number(mDayCell.date.slice(8))}일 ${g.label} ${t} 투약시간`}
                                 title={auto ? '자동(전/후 프리셋) — 고치면 그날만 바뀝니다' : ''}
-                                className={cn('num h-8 w-[66px] rounded-md border border-ink-200 px-1 text-center text-[11px]', auto && 'text-ink-400')}
+                                className={cn('num h-8 w-[66px] rounded-md border border-ink-200 px-1 text-center text-[12px]', auto && 'text-ink-600')}
                               />
                             </span>
                           )
                         })}
-                        <span className="ml-auto text-[10px] font-bold text-ink-500">제공자</span>
+                        <span className="ml-auto text-[11px] font-bold text-ink-700">제공자</span>
                         <RecordSign
                           screen="nurse-med"
                           docKey="nurse-med"
@@ -908,8 +908,8 @@ export function NurseMedPage() {
         {/* 비고 */}
         <div className="border-t border-ink-100 px-3 py-2.5 sm:px-4">
           <div className="mb-1 flex items-center gap-1.5">
-            <span className="text-[12px] font-bold text-ink-800">[비고]</span>
-            <span className="text-[10.5px] text-ink-400">의약품 폐기 정보 및 투약 시 특이사항 등을 적어 주세요.</span>
+            <span className="text-[13px] font-bold text-ink-800">[비고]</span>
+            <span className="text-[11.5px] text-ink-600">의약품 폐기 정보 및 투약 시 특이사항 등을 적어 주세요.</span>
           </div>
           <FormGate editing={editing} hint={false}>
             <textarea
@@ -919,12 +919,12 @@ export function NurseMedPage() {
               rows={2}
               placeholder="예) 12/02 어지럼으로 아침 투약 1회 보류(의사 확인). 12/10 유효기간 경과 약품 3정 폐기 — 폐기대장 기록."
               aria-label="투약 비고"
-              className="w-full rounded-lg border border-ink-200 px-2 py-1.5 text-[11.5px] leading-relaxed read-only:border-transparent read-only:bg-ink-50/50"
+              className="w-full rounded-lg border border-ink-200 px-2 py-1.5 text-[12.5px] leading-relaxed read-only:border-transparent read-only:bg-ink-50/50"
             />
           </FormGate>
         </div>
 
-        <div className="border-t border-ink-100 px-3 py-2 text-[11px] leading-relaxed text-ink-400">
+        <div className="border-t border-ink-100 px-3 py-2 text-[12px] leading-relaxed text-ink-600">
           · 처방과 줄마다 시작일·시작 개수를 적으면 하루 1개씩 자동 차감되고 0에서 멈춥니다. 같은 날 숫자를 고치면 그날부터 그 숫자로 다시 셉니다.
           <br />· 중지 기간(병원입원 등)은 개수가 줄지 않고 칸에 사유가 표시됩니다.
           <br />· 투약시간은 처방과의 전/후 구분에 맞춰 프리셋에서 자동으로 채워집니다(위 「투약시간 자동 설정」). 직접 적으면 그날만 그 시각으로 바뀝니다.

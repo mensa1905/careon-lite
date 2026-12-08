@@ -139,7 +139,7 @@ export function AdmissionPage() {
                   : [['', '', '기록 없음', '', '', '', '', '', '']]
               }
             />
-            <div className="mt-2 text-[9px] leading-relaxed">
+            <div className="mt-2 text-[10px] leading-relaxed">
               퇴소 시 본인부담금 정산, 개인물품·제공문서 반환, 보호자 통보를 확인하고 퇴소 확인서를 보관합니다. 계약기간 만료 30일 전에 재계약 여부를 확인합니다.
             </div>
           </PrintPage>
@@ -175,11 +175,11 @@ export function AdmissionPage() {
               ['처리자', nameOfStaff(e.author)],
             ]}
           />
-          <div className="mt-3 text-[9.5px] leading-relaxed">
+          <div className="mt-3 text-[10.5px] leading-relaxed">
             위와 같이 장기요양급여 이용계약의 {e.kind === '입소' ? '체결' : e.kind === '퇴소' ? '종료' : '변경'}을 확인합니다.
             {e.kind === '퇴소' ? ' 퇴소 후에는 개인정보 보유기간에 따라 기록을 보관하고, 보호자에게 정산 내역을 안내합니다.' : ''}
           </div>
-          <div className="mt-6 flex justify-end gap-10 pr-6 text-[10px]">
+          <div className="mt-6 flex justify-end gap-10 pr-6 text-[11px]">
             <div className="text-center">
               <div className="mb-6">수급자(보호자) 확인</div>
               <div className="border-t border-neutral-500 px-6">서명</div>
@@ -236,29 +236,29 @@ export function AdmissionPage() {
       ) : null}
 
       <Card className="my-3">
-        <div className="flex flex-wrap items-center gap-2 px-4 py-2.5 text-[12px]">
-          <span className="text-[11.5px] font-semibold text-ink-400">처리연도</span>
+        <div className="flex flex-wrap items-center gap-2 px-4 py-2.5 text-[13px]">
+          <span className="text-[12.5px] font-semibold text-ink-600">처리연도</span>
           <Pick value={year} onPick={setYear} ariaLabel="처리연도" size="sm" options={['전체', ...years].map((v) => ({ value: v, label: v === '전체' ? '연도 전체' : `${v}년` }))} />
           <Pick value={kind} onPick={setKind} ariaLabel="처리 구분" size="sm" options={['전체', ...KINDS].map((v) => ({ value: v, label: v === '전체' ? '구분 전체' : v }))} />
           <div className="relative">
-            <Icon.search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink-400" />
+            <Icon.search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink-600" />
             <input
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder="수급자·사유"
-              className="w-[150px] rounded-lg border border-ink-200 bg-white py-1.5 pl-8 pr-2 text-[12px] focus:border-brand-400 focus:outline-none"
+              className="w-[150px] rounded-lg border border-ink-200 bg-white py-1.5 pl-8 pr-2 text-[13px] focus:border-brand-400 focus:outline-none"
             />
           </div>
-          <span className="ml-auto text-[11.5px] text-ink-400">{list.length}건 · 처리자 {nameOfStaff(author)}</span>
+          <span className="ml-auto text-[12.5px] text-ink-600">{list.length}건 · 처리자 {nameOfStaff(author)}</span>
         </div>
       </Card>
 
       <Card>
         <CardHead title="입·퇴소 및 계약 처리 대장" sub="행을 누르면 수정" icon={<Icon.doc />} right={<Badge tone="gray">{list.length}건</Badge>} />
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[860px] border-collapse text-[12.5px]">
+          <table className="w-full min-w-[860px] border-collapse text-[13.5px]">
             <thead>
-              <tr className="border-b border-ink-200 bg-ink-50/70 text-left text-[11.5px] text-ink-500">
+              <tr className="border-b border-ink-200 bg-ink-50/70 text-left text-[12.5px] text-ink-700">
                 <th className="w-[92px] px-2 py-2 font-semibold">처리일</th>
                 <th className="w-[86px] px-2 py-2 font-semibold">수급자</th>
                 <th className="w-[92px] px-2 py-2 font-semibold">구분</th>
@@ -272,27 +272,27 @@ export function AdmissionPage() {
             <tbody>
               {list.map((e) => (
                 <tr key={e.id} className="row-hover border-b border-ink-100">
-                  <td className="num px-2 py-1.5 text-[12px] text-ink-700">{e.date}</td>
+                  <td className="num px-2 py-1.5 text-[13px] text-ink-700">{e.date}</td>
                   <td className="px-2 py-1.5">
                     <button onClick={() => { setRid(e.rid); openDetail(e) }} className="font-bold text-ink-800 hover:text-brand-700">
                       {nameOf(e.rid)}
                     </button>
-                    <span className="block text-[10.5px] text-ink-400">{e.room}</span>
+                    <span className="block text-[11.5px] text-ink-600">{e.room}</span>
                   </td>
                   <td className="px-2 py-1.5">
                     <Badge tone={e.kind === '퇴소' ? 'danger' : e.kind === '입소' ? 'brand' : 'blue'}>{e.kind}</Badge>
                   </td>
-                  <td className="num px-2 py-1.5 text-[11.5px] text-ink-600">
+                  <td className="num px-2 py-1.5 text-[12.5px] text-ink-800">
                     {e.from} ~ {e.to}
                   </td>
-                  <td className="px-2 py-1.5 text-[11.5px] text-ink-600">{e.reason || '-'}</td>
+                  <td className="px-2 py-1.5 text-[12.5px] text-ink-800">{e.reason || '-'}</td>
                   <td className="px-2 py-1.5">
-                    <span className={cn('text-[11.5px] font-semibold', e.settleState === '미납' ? 'text-danger-600' : 'text-ink-600')}>{e.settleState}</span>
-                    {Number(e.settle) ? <span className="num block text-[10.5px] text-ink-400">{Number(e.settle).toLocaleString('ko-KR')}원</span> : null}
+                    <span className={cn('text-[12.5px] font-semibold', e.settleState === '미납' ? 'text-danger-600' : 'text-ink-800')}>{e.settleState}</span>
+                    {Number(e.settle) ? <span className="num block text-[11.5px] text-ink-600">{Number(e.settle).toLocaleString('ko-KR')}원</span> : null}
                   </td>
-                  <td className="px-2 py-1.5 text-[11.5px] text-ink-600">{nameOfStaff(e.author)}</td>
+                  <td className="px-2 py-1.5 text-[12.5px] text-ink-800">{nameOfStaff(e.author)}</td>
                   <td className="px-2 py-1.5 text-center">
-                    <button onClick={() => openDetail(e)} className="rounded-md border border-ink-200 px-1.5 py-0.5 text-[11px] font-semibold text-ink-600 hover:bg-ink-50">
+                    <button onClick={() => openDetail(e)} className="rounded-md border border-ink-200 px-1.5 py-0.5 text-[12px] font-semibold text-ink-800 hover:bg-ink-50">
                       조회
                     </button>
                   </td>
@@ -300,7 +300,7 @@ export function AdmissionPage() {
               ))}
               {!list.length ? (
                 <tr>
-                  <td colSpan={8} className="px-3 py-10 text-center text-[12px] text-ink-400">
+                  <td colSpan={8} className="px-3 py-10 text-center text-[13px] text-ink-600">
                     조건에 맞는 처리 기록이 없습니다. [입·퇴소 처리]로 기록을 남겨 주세요.
                   </td>
                 </tr>
@@ -340,7 +340,7 @@ export function AdmissionPage() {
         }
       >
         {detail ? (
-          <div className="grid gap-2 text-[12.5px] sm:grid-cols-2">
+          <div className="grid gap-2 text-[13.5px] sm:grid-cols-2">
             {[
               ['처리일', detail.date],
               ['구분', detail.kind],
@@ -352,16 +352,16 @@ export function AdmissionPage() {
               ['인계 확인', detail.handover || '—'],
             ].map(([k, v]) => (
               <div key={k} className="flex items-start justify-between gap-3 rounded-lg border border-ink-100 px-3 py-2">
-                <span className="shrink-0 text-[11.5px] font-semibold text-ink-400">{k}</span>
+                <span className="shrink-0 text-[12.5px] font-semibold text-ink-600">{k}</span>
                 <span className="text-right font-semibold text-ink-800">{v}</span>
               </div>
             ))}
             <div className="rounded-lg border border-ink-100 px-3 py-2 sm:col-span-2">
-              <div className="mb-1 text-[11.5px] font-semibold text-ink-400">반환·회수 확인</div>
+              <div className="mb-1 text-[12.5px] font-semibold text-ink-600">반환·회수 확인</div>
               <div className="font-semibold text-ink-800">{detail.returned.length ? detail.returned.join(' · ') : '해당 없음'}</div>
             </div>
             <div className="rounded-lg border border-ink-100 px-3 py-2 sm:col-span-2">
-              <div className="mb-1 text-[11.5px] font-semibold text-ink-400">특이사항</div>
+              <div className="mb-1 text-[12.5px] font-semibold text-ink-600">특이사항</div>
               <p className="whitespace-pre-line leading-relaxed text-ink-700">{detail.note || '—'}</p>
             </div>
           </div>
@@ -410,7 +410,7 @@ export function AdmissionPage() {
             <Field label="계약(급여제공) 기간">
               <div className="flex items-center gap-1.5">
                 <Inp type="date" value={form.from} onChange={(v) => setForm({ ...form, from: v })} />
-                <span className="text-ink-300">~</span>
+                <span className="text-ink-500">~</span>
                 <Inp type="date" value={form.to} onChange={(v) => setForm({ ...form, to: v })} />
               </div>
             </Field>
@@ -478,7 +478,7 @@ export function AdmissionPage() {
                   if (!prev) return
                   setForm({ ...form, handover: prev.handover, note: prev.note, returned: prev.returned })
                 }}
-                className="ml-2 rounded border border-brand-300 bg-white px-1.5 py-[1px] text-[11px] font-bold text-brand-700"
+                className="ml-2 rounded border border-brand-300 bg-white px-1.5 py-[1px] text-[12px] font-bold text-brand-700"
               >
                 지난 {form.kind} 기록 불러오기
               </button>

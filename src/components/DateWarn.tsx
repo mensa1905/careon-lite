@@ -19,7 +19,7 @@ export function DateWarn({
   const orderBad = c.level !== 'warn' && !!date && !!orderDate && date > orderDate
   if (c.level !== 'warn' && !orderBad) return null
   return (
-    <div className="flex min-w-0 max-w-full items-start gap-1.5 rounded-lg border border-danger-200 bg-danger-50 px-2 py-1.5 text-[11px] font-semibold leading-relaxed text-danger-700">
+    <div className="flex min-w-0 max-w-full items-start gap-1.5 rounded-lg border border-danger-200 bg-danger-50 px-2 py-1.5 text-[12px] font-semibold leading-relaxed text-danger-700">
       <Icon.alert className="mt-[1px] h-3.5 w-3.5 shrink-0" />
       <span className="min-w-0 break-words [overflow-wrap:anywhere]">
         {c.level === 'warn'

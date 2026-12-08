@@ -181,11 +181,11 @@ export function EvalFormIssueModal({
       sub={
         <span className="inline-flex items-center gap-1.5">
           {[1, 2, 3].map((n) => (
-            <span key={n} className={cn('inline-flex items-center gap-1', n === stepNo ? 'font-bold text-brand-700' : 'text-ink-400')}>
+            <span key={n} className={cn('inline-flex items-center gap-1', n === stepNo ? 'font-bold text-brand-700' : 'text-ink-600')}>
               <span
                 className={cn(
-                  'grid h-4 w-4 place-items-center rounded-full text-[9.5px] font-extrabold',
-                  n === stepNo ? 'bg-brand-600 text-white' : n < stepNo ? 'bg-brand-100 text-brand-700' : 'bg-ink-100 text-ink-400',
+                  'grid h-4 w-4 place-items-center rounded-full text-[10.5px] font-extrabold',
+                  n === stepNo ? 'bg-brand-600 text-white' : n < stepNo ? 'bg-brand-100 text-brand-700' : 'bg-ink-100 text-ink-600',
                 )}
               >
                 {n}
@@ -228,28 +228,28 @@ export function EvalFormIssueModal({
         <div className="space-y-3">
           <div className="rounded-xl border border-ink-200 bg-ink-50/60 px-3.5 py-3">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[12px] font-bold text-ink-700">{periodLabel(form)}</span>
+              <span className="text-[13px] font-bold text-ink-700">{periodLabel(form)}</span>
               <input
                 value={period}
                 onChange={(e) => setPeriod(e.target.value)}
                 type={form.period === 'year' ? 'number' : form.period === 'month' ? 'month' : 'text'}
-                className="h-8 rounded-lg border border-ink-200 bg-white px-2 text-[12px]"
+                className="h-8 rounded-lg border border-ink-200 bg-white px-2 text-[13px]"
               />
-              <span className="text-[11.5px] text-ink-500">
+              <span className="text-[12.5px] text-ink-700">
                 {form.period === 'none' ? '기간 없이 그날 기준으로 발급합니다.' : `${period} 기준`}
               </span>
             </div>
             {form.target === '어르신별' ? (
               <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
-                <span className="text-[11.5px] font-bold text-ink-600">대상 (어르신 {residents.length}명)</span>
+                <span className="text-[12.5px] font-bold text-ink-800">대상 (어르신 {residents.length}명)</span>
                 {residents.map((r) => (
                   <button
                     key={r.id}
                     type="button"
                     onClick={() => setRid(r.id)}
                     className={cn(
-                      'rounded-lg border px-2 py-[3px] text-[11.5px] font-semibold transition',
-                      rid === r.id ? 'border-brand-600 bg-brand-600 text-white' : 'border-ink-200 bg-white text-ink-600 hover:border-brand-300',
+                      'rounded-lg border px-2 py-[3px] text-[12.5px] font-semibold transition',
+                      rid === r.id ? 'border-brand-600 bg-brand-600 text-white' : 'border-ink-200 bg-white text-ink-800 hover:border-brand-300',
                     )}
                   >
                     {r.name}
@@ -258,19 +258,19 @@ export function EvalFormIssueModal({
               </div>
             ) : null}
           </div>
-          <p className="text-[11.5px] leading-relaxed text-ink-500">
+          <p className="text-[12.5px] leading-relaxed text-ink-700">
             칸을 채우는 곳: <b className="text-ink-700">서류함 › 쓰기 › 쓴 서류의 [공단 양식으로]</b>. 기간을 고르고 다음을 누르면, 앱 기록으로
             채운 칸과 손으로 적을 칸을 나눠 보여 드립니다.
           </p>
         </div>
       ) : step === 'fill' ? (
         <div className="space-y-3">
-          <p className="rounded-lg border border-brand-200 bg-brand-50/60 px-3 py-2 text-[11.5px] leading-relaxed text-brand-900">
+          <p className="rounded-lg border border-brand-200 bg-brand-50/60 px-3 py-2 text-[12.5px] leading-relaxed text-brand-900">
             데이터로 채운 칸 <b className="num">{auto.length}</b>개 · 손으로 적을 칸 <b className="num">{hand.length}</b>개. 못 채운 칸을 여기서
             적어 출력해요. 비워 두면 종이에 빈칸으로 나옵니다.
           </p>
           {form.hasPhotos || photoFiles.length ? (
-            <p className="rounded-lg border border-ink-200 bg-ink-50/70 px-3 py-2 text-[11.5px] leading-relaxed text-ink-700">
+            <p className="rounded-lg border border-ink-200 bg-ink-50/70 px-3 py-2 text-[12.5px] leading-relaxed text-ink-700">
               <b className="text-brand-700">증빙 사진 {photoFiles.length}장</b>이 이 서식에 붙어 있습니다 — [발급하고 출력]을 누르면 종이에 사진
               격자로 함께 인쇄됩니다. 사진은 서류함 › 쓰기 창의 「증빙 사진」 칸에서 붙입니다.
             </p>
@@ -279,14 +279,14 @@ export function EvalFormIssueModal({
             <button
               type="button"
               onClick={loadPrevFill}
-              className="flex items-center gap-1 rounded-lg border border-ink-200 bg-white px-2.5 py-1 text-[11.5px] font-semibold text-ink-600 hover:bg-ink-50"
+              className="flex items-center gap-1 rounded-lg border border-ink-200 bg-white px-2.5 py-1 text-[12.5px] font-semibold text-ink-800 hover:bg-ink-50"
             >
               <Icon.history className="h-3.5 w-3.5" /> 지난 발급본에서 적은 칸 불러오기
             </button>
             <button
               type="button"
               onClick={openDoc}
-              className="flex items-center gap-1 rounded-lg border border-ink-200 bg-white px-2.5 py-1 text-[11.5px] font-semibold text-ink-600 hover:bg-ink-50"
+              className="flex items-center gap-1 rounded-lg border border-ink-200 bg-white px-2.5 py-1 text-[12.5px] font-semibold text-ink-800 hover:bg-ink-50"
             >
               <Icon.doc className="h-3.5 w-3.5" /> 서류함에서 이 서류 쓰기·열기
             </button>
@@ -296,14 +296,14 @@ export function EvalFormIssueModal({
 
           {hand.length ? (
             <section>
-              <h4 className="mb-1.5 text-[12px] font-bold text-ink-800">
+              <h4 className="mb-1.5 text-[13px] font-bold text-ink-800">
                 그때만 쓰는 칸 · {hand.length}
-                <span className="ml-1.5 text-[10.5px] font-semibold text-ink-400">서식을 낼 때마다 달라지는 칸이에요</span>
+                <span className="ml-1.5 text-[11.5px] font-semibold text-ink-600">서식을 낼 때마다 달라지는 칸이에요</span>
               </h4>
               <div className="space-y-1.5">
                 {hand.map((f) => (
                   <label key={f.key} className="flex items-center gap-2">
-                    <span className="w-[118px] shrink-0 text-[11.5px] font-semibold text-ink-600">
+                    <span className="w-[118px] shrink-0 text-[12.5px] font-semibold text-ink-800">
                       {f.label}
                       {f.required ? <span className="text-danger-600">*</span> : null}
                     </span>
@@ -313,7 +313,7 @@ export function EvalFormIssueModal({
                         onChange={(e) => setValue(f.key, e.target.value)}
                         rows={2}
                         placeholder={f.placeholder}
-                        className="min-h-[40px] flex-1 rounded-lg border border-ink-200 px-2 py-1 text-[12px] focus:border-brand-400 focus:outline-none"
+                        className="min-h-[40px] flex-1 rounded-lg border border-ink-200 px-2 py-1 text-[13px] focus:border-brand-400 focus:outline-none"
                       />
                     ) : (
                       <input
@@ -321,7 +321,7 @@ export function EvalFormIssueModal({
                         onChange={(e) => setValue(f.key, e.target.value)}
                         type={f.kind === 'date' ? 'date' : 'text'}
                         placeholder={f.placeholder}
-                        className="h-8 flex-1 rounded-lg border border-ink-200 px-2 text-[12px] focus:border-brand-400 focus:outline-none"
+                        className="h-8 flex-1 rounded-lg border border-ink-200 px-2 text-[13px] focus:border-brand-400 focus:outline-none"
                       />
                     )}
                   </label>
@@ -331,15 +331,15 @@ export function EvalFormIssueModal({
           ) : null}
 
           <section>
-            <h4 className="mb-1 text-[12px] font-bold text-ink-800">
+            <h4 className="mb-1 text-[13px] font-bold text-ink-800">
               서류함에서 쓰는 칸 · {auto.length}
-              <span className="ml-1.5 text-[10.5px] font-semibold text-ink-400">서류함에서 그 서류를 쓰고 [공단 양식으로]를 누르면 채워져요</span>
+              <span className="ml-1.5 text-[11.5px] font-semibold text-ink-600">서류함에서 그 서류를 쓰고 [공단 양식으로]를 누르면 채워져요</span>
             </h4>
             <div className="rounded-lg border border-ink-100 bg-ink-50/50 px-3 py-1.5">
-              <ul className="space-y-0.5 text-[11px] text-ink-600">
+              <ul className="space-y-0.5 text-[12px] text-ink-800">
                 {auto.map((f) => (
                   <li key={f.key} className="flex gap-2">
-                    <span className="text-ink-400">·</span>
+                    <span className="text-ink-600">·</span>
                     <span className="w-[92px] shrink-0">{f.label}</span>
                     <span className="min-w-0 flex-1 truncate font-semibold text-ink-700">{autoValues[f.key] || '—'}</span>
                   </li>
@@ -350,7 +350,7 @@ export function EvalFormIssueModal({
 
           {form.checkTables?.length ? (
             <section>
-              <h4 className="mb-1 text-[12px] font-bold text-ink-800">점검표</h4>
+              <h4 className="mb-1 text-[13px] font-bold text-ink-800">점검표</h4>
               <CheckTableHead tables={form.checkTables} values={merged} />
               <div className="mt-1.5">
                 <CheckTableGrid
@@ -364,16 +364,16 @@ export function EvalFormIssueModal({
           ) : null}
 
           {form.attachmentBoard ? (
-            <p className="rounded-lg border border-ink-200 bg-ink-50/70 px-3 py-2 text-[11.5px] leading-relaxed text-ink-700">
+            <p className="rounded-lg border border-ink-200 bg-ink-50/70 px-3 py-2 text-[12.5px] leading-relaxed text-ink-700">
               <b className="text-ink-900">첨부가 본체인 서식입니다.</b> {form.boardHint ?? '원본 서류는 서류함 › 쓰기 창에서 올립니다.'}
             </p>
           ) : null}
 
           {form.tables?.length ? (
             <section>
-              <h4 className="mb-1 text-[12px] font-bold text-ink-800">표</h4>
-              <p className="text-[11px] text-ink-500">표 칸은 여기서 적지 않아요 — 원본 표를 그대로 두고 종이에 손으로 적습니다.</p>
-              <ul className="mt-1 space-y-0.5 text-[11px] text-ink-600">
+              <h4 className="mb-1 text-[13px] font-bold text-ink-800">표</h4>
+              <p className="text-[12px] text-ink-700">표 칸은 여기서 적지 않아요 — 원본 표를 그대로 두고 종이에 손으로 적습니다.</p>
+              <ul className="mt-1 space-y-0.5 text-[12px] text-ink-800">
                 {form.tables.map((t, i) => (
                   <li key={i}>· {t.title ?? t.cols.join(' / ')}</li>
                 ))}
@@ -383,8 +383,8 @@ export function EvalFormIssueModal({
         </div>
       ) : (
         <div>
-          <div className="mb-2 flex flex-wrap items-center gap-2 text-[11.5px] text-ink-500">
-            <span className="rounded bg-ink-100 px-2 py-[2px] font-bold text-ink-600">미리보기</span>
+          <div className="mb-2 flex flex-wrap items-center gap-2 text-[12.5px] text-ink-700">
+            <span className="rounded bg-ink-100 px-2 py-[2px] font-bold text-ink-800">미리보기</span>
             <span>화면에서 확인한 뒤 [발급하고 출력]을 누르면 인쇄 창이 열립니다.</span>
           </div>
           <div ref={wrapRef} className="max-h-[62vh] overflow-y-auto rounded-xl border border-ink-200 bg-ink-100/60 p-2">

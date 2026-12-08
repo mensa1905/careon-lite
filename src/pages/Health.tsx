@@ -73,7 +73,7 @@ export function HealthPage() {
   const print = () =>
     printDoc(
       <PrintPage title="직원 건강검진·근골격계 관리대장" sub={`${year}년 · ${state.orgInfo.name}`}>
-        <table className="w-full border-collapse text-[9px]">
+        <table className="w-full border-collapse text-[10px]">
           <thead>
             <tr>
               <th className="border border-neutral-500 bg-neutral-100 px-1 py-0.5" style={{ width: '42px' }}>직원</th>
@@ -102,7 +102,7 @@ export function HealthPage() {
             })}
           </tbody>
         </table>
-        <div className="mt-2 text-[9px] leading-relaxed">
+        <div className="mt-2 text-[10px] leading-relaxed">
           검진 실시 {stat.done}/{state.staff.length}명 · 유소견 {stat.find}명 · 근골격계 유소견 {stat.musculo}명. 유소견자는 2차 검진·업무 조정 결과를 비고에 기록한다.
         </div>
       </PrintPage>,
@@ -152,9 +152,9 @@ export function HealthPage() {
           }
         />
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[860px] border-collapse text-[12.5px]">
+          <table className="w-full min-w-[860px] border-collapse text-[13.5px]">
             <thead>
-              <tr className="border-b border-ink-200 bg-ink-50/70 text-left text-[11.5px] text-ink-500">
+              <tr className="border-b border-ink-200 bg-ink-50/70 text-left text-[12.5px] text-ink-700">
                 <th className="px-3 py-2 font-semibold">직원</th>
                 <th className="px-3 py-2 font-semibold">직종</th>
                 <th className="w-[86px] px-2 py-2 font-semibold">건강검진</th>
@@ -171,18 +171,18 @@ export function HealthPage() {
                 return (
                   <tr key={s.id} className="row-hover border-b border-ink-100">
                     <td className="px-3 py-1.5 font-bold text-ink-800">
-                      {s.name} <span className="text-[10.5px] font-normal text-ink-400">{s.id}</span>
+                      {s.name} <span className="text-[11.5px] font-normal text-ink-600">{s.id}</span>
                     </td>
-                    <td className="px-3 py-1.5 text-[12px] text-ink-600">{rolesTextOf(s)}</td>
+                    <td className="px-3 py-1.5 text-[13px] text-ink-800">{rolesTextOf(s)}</td>
                     <td className="px-2 py-1.5">
                       <Badge tone={v?.checkup === '실시' ? 'brand' : v?.checkup === '미실시' ? 'warn' : 'gray'}>{v?.checkup ?? '미입력'}</Badge>
                     </td>
-                    <td className="num px-2 py-1.5 text-[11.5px] text-ink-600">{v?.date || '—'}</td>
-                    <td className="px-2 py-1.5 text-[12px] text-ink-700">{v?.result || '—'}</td>
+                    <td className="num px-2 py-1.5 text-[12.5px] text-ink-800">{v?.date || '—'}</td>
+                    <td className="px-2 py-1.5 text-[13px] text-ink-700">{v?.result || '—'}</td>
                     <td className="px-2 py-1.5">
                       <Badge tone={v?.musculo === '유소견' ? 'danger' : 'gray'}>{v?.musculo || '—'}</Badge>
                     </td>
-                    <td className="px-2 py-1.5 text-[11.5px] text-ink-500">{[v?.action, v?.memo].filter(Boolean).join(' / ') || '—'}</td>
+                    <td className="px-2 py-1.5 text-[12.5px] text-ink-700">{[v?.action, v?.memo].filter(Boolean).join(' / ') || '—'}</td>
                     <td className="px-2 py-1.5 text-center">
                       <Btn size="xs" disabled={!canEdit} onClick={() => open(s.id)}>
                         {v ? '수정' : '입력'}
@@ -255,7 +255,7 @@ export function HealthPage() {
             <Field label="비고" className="sm:col-span-2">
               <Inp value={form.values.memo} onChange={(v) => setForm({ ...form, values: { ...form.values, memo: v } })} />
             </Field>
-            <div className="sm:col-span-2 text-[11.5px] text-ink-400">오늘 {todayISO()} 기준 · 직원 {form.values.staff}</div>
+            <div className="sm:col-span-2 text-[12.5px] text-ink-600">오늘 {todayISO()} 기준 · 직원 {form.values.staff}</div>
           </div>
         ) : null}
       </Modal>

@@ -42,11 +42,11 @@ export function CommitteeAttendPicker({ period, onPick }: { period: string; onPi
   return (
     <div className="rounded-xl border border-manual-200 bg-manual-50/40 px-3 py-2" data-attend-picker>
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-[11.5px] font-extrabold text-ink-800">참석 위원</span>
-        <span className="rounded bg-white px-1.5 py-[1px] text-[10.5px] font-bold text-manual-700 ring-1 ring-manual-200">
+        <span className="text-[12.5px] font-extrabold text-ink-800">참석 위원</span>
+        <span className="rounded bg-white px-1.5 py-[1px] text-[11.5px] font-bold text-manual-700 ring-1 ring-manual-200">
           {picked.length}/{all.length}
         </span>
-        <span className="hidden text-[10.5px] text-ink-500 sm:inline">고른 위원의 등록 서명이 회의록 서명란에 그대로 찍힙니다</span>
+        <span className="hidden text-[11.5px] text-ink-700 sm:inline">고른 위원의 등록 서명이 회의록 서명란에 그대로 찍힙니다</span>
       </div>
       <div className="mt-1.5 flex flex-wrap gap-1">
         {all.map((m) => {
@@ -58,18 +58,18 @@ export function CommitteeAttendPicker({ period, onPick }: { period: string; onPi
               type="button"
               onClick={() => toggle(m.id)}
               className={cn(
-                'inline-flex items-center gap-1 rounded-lg border px-2 py-[3px] text-[11px] font-semibold transition',
-                on ? 'border-manual-600 bg-manual-600 text-white' : 'border-ink-200 bg-white text-ink-500 hover:border-manual-300',
+                'inline-flex items-center gap-1 rounded-lg border px-2 py-[3px] text-[12px] font-semibold transition',
+                on ? 'border-manual-600 bg-manual-600 text-white' : 'border-ink-200 bg-white text-ink-700 hover:border-manual-300',
               )}
             >
               {m.name}
-              <span className={cn('text-[9.5px] font-bold', on ? 'text-white/80' : 'text-ink-400')}>{m.role.replace('(위원장)', '')}</span>
+              <span className={cn('text-[10.5px] font-bold', on ? 'text-white/80' : 'text-ink-600')}>{m.role.replace('(위원장)', '')}</span>
               {ev ? (
                 ev.demo ? (
-                  <span className={cn('text-[9px] font-bold', on ? 'text-white/70' : 'text-warn-600')}>시연</span>
+                  <span className={cn('text-[10px] font-bold', on ? 'text-white/70' : 'text-warn-600')}>시연</span>
                 ) : null
               ) : (
-                <span className={cn('text-[9px]', on ? 'text-white/70' : 'text-danger-500')}>서명 전</span>
+                <span className={cn('text-[10px]', on ? 'text-white/70' : 'text-danger-500')}>서명 전</span>
               )}
             </button>
           )
@@ -211,7 +211,7 @@ export function CommitteeMemberDialog({
             ariaLabel="위원 소속·비고"
           />
         </Field>
-        <div className="rounded-lg bg-ink-50 px-2.5 py-1.5 text-[11px] leading-relaxed text-ink-500">
+        <div className="rounded-lg bg-ink-50 px-2.5 py-1.5 text-[12px] leading-relaxed text-ink-700">
           내부 직원은 5-1에 등록한 전자서명이 그대로 쓰입니다. 보호자 대표·지역사회/외부 전문가는 명부에 올린 뒤 [서명 등록]으로
           본인 서명을 받아 두세요.
         </div>
@@ -324,16 +324,16 @@ export function CommitteeSigDialog({
     >
       <div className="space-y-3" data-committee-sign-dialog>
         <div className="flex flex-wrap items-center gap-2 rounded-xl border border-ink-200 bg-ink-50/60 px-3 py-2">
-          <span className="text-[11.5px] font-bold text-ink-700">지금 등록된 서명</span>
+          <span className="text-[12.5px] font-bold text-ink-700">지금 등록된 서명</span>
           {current ? (
             <>
               <SigImage dataUrl={current.dataUrl} label="서명" height={30} className="max-w-[140px]" />
-              <span className="text-[10.5px] text-ink-500">
+              <span className="text-[11.5px] text-ink-700">
                 {current.demo ? '시연 기본 서명' : current.from} · {current.at.slice(0, 10).replace(/-/g, '.')}
               </span>
             </>
           ) : (
-            <span className="text-[11px] text-ink-400">아직 없습니다 — 아래에서 서명해 주세요.</span>
+            <span className="text-[12px] text-ink-600">아직 없습니다 — 아래에서 서명해 주세요.</span>
           )}
         </div>
 
@@ -346,8 +346,8 @@ export function CommitteeSigDialog({
               setPadKey((k) => k + 1)
             }}
             className={cn(
-              'rounded-lg border px-2.5 py-1 text-[11.5px] font-bold transition',
-              mode === 'pad' ? 'border-brand-600 bg-brand-600 text-white' : 'border-ink-200 bg-white text-ink-600 hover:border-brand-300',
+              'rounded-lg border px-2.5 py-1 text-[12.5px] font-bold transition',
+              mode === 'pad' ? 'border-brand-600 bg-brand-600 text-white' : 'border-ink-200 bg-white text-ink-800 hover:border-brand-300',
             )}
           >
             손으로 서명
@@ -355,13 +355,13 @@ export function CommitteeSigDialog({
           <Btn size="xs" variant="soft" onClick={() => void auto()} disabled={busy} title="이름을 필기체 사인으로 만들어 둡니다">
             <Icon.sparkle className="h-3.5 w-3.5" /> {busy ? '만드는 중…' : '자동 필기체 서명 생성'}
           </Btn>
-          <span className="text-[10.5px] text-ink-400">마우스·손가락·펜 모두 됩니다</span>
+          <span className="text-[11.5px] text-ink-600">마우스·손가락·펜 모두 됩니다</span>
         </div>
 
         {mode === 'auto' && sig ? (
           <div className="rounded-xl border-2 border-dashed border-brand-200 bg-white p-2" data-auto-sign>
             <img src={sig} alt={`${member.name} 자동 서명`} className="mx-auto block max-h-[190px] w-full object-contain" />
-            <div className="mt-1 text-center text-[10.5px] text-ink-400">
+            <div className="mt-1 text-center text-[11.5px] text-ink-600">
               자동으로 만든 서명입니다 — 실제 위원 서명으로 다시 등록하면 이 값이 바뀝니다.
             </div>
           </div>
@@ -369,7 +369,7 @@ export function CommitteeSigDialog({
           <SignaturePad key={padKey} onChange={setSig} height={190} hint="위원 본인이 손가락·펜으로 서명해 주세요." />
         )}
 
-        <div className="rounded-lg bg-ink-50 px-2.5 py-1.5 text-[11px] leading-relaxed text-ink-500">
+        <div className="rounded-lg bg-ink-50 px-2.5 py-1.5 text-[12px] leading-relaxed text-ink-700">
           등록한 서명은 <b>평가 서류 3번 운영위원회 회의록(공단서식 8)</b>의 참석 위원 서명란과 인쇄물에 그대로 찍힙니다. 서명한
           일시·방법은 증빙으로 함께 저장됩니다.
         </div>
@@ -396,25 +396,25 @@ export function CommitteeSignPanel() {
         <span className="grid h-5 w-5 place-items-center rounded-md bg-manual-600 text-white">
           <Icon.pen className="h-3 w-3" />
         </span>
-        <span className="text-[12.5px] font-extrabold text-ink-800">운영위원 명부·서명</span>
-        <span className="rounded bg-white px-1.5 py-[1px] text-[10.5px] font-bold text-manual-700 ring-1 ring-manual-200">
+        <span className="text-[13.5px] font-extrabold text-ink-800">운영위원 명부·서명</span>
+        <span className="rounded bg-white px-1.5 py-[1px] text-[11.5px] font-bold text-manual-700 ring-1 ring-manual-200">
           서명 {chk.signed}/{chk.count}
         </span>
-        <span className="hidden text-[10.5px] text-ink-500 sm:inline">
+        <span className="hidden text-[11.5px] text-ink-700 sm:inline">
           한 번 등록하면 분기 회의록(공단서식 8) 참석 위원 서명란에 그대로 찍힙니다
         </span>
         <div className="ml-auto flex items-center gap-1.5">
           <button
             type="button"
             onClick={() => setAddOpen(true)}
-            className="inline-flex h-7 items-center gap-1 rounded-lg border border-ink-200 bg-white px-2 text-[11px] font-bold text-ink-600 hover:border-manual-300 hover:text-manual-700"
+            className="inline-flex h-7 items-center gap-1 rounded-lg border border-ink-200 bg-white px-2 text-[12px] font-bold text-ink-800 hover:border-manual-300 hover:text-manual-700"
           >
             <Icon.plus className="h-3 w-3" /> 위원 추가
           </button>
           <button
             type="button"
             onClick={() => go('committee')}
-            className="inline-flex h-7 items-center gap-1 rounded-lg bg-manual-600 px-2 text-[11px] font-bold text-white hover:bg-manual-700"
+            className="inline-flex h-7 items-center gap-1 rounded-lg bg-manual-600 px-2 text-[12px] font-bold text-white hover:bg-manual-700"
           >
             5-6 운영위원 명부 <Icon.chevron className="h-3 w-3" />
           </button>
@@ -427,15 +427,15 @@ export function CommitteeSignPanel() {
           const staff = m.staffId ? state.staff.find((s) => s.id === m.staffId) : undefined
           return (
             <div key={m.id} className="flex items-center gap-2 rounded-lg border border-ink-100 px-2 py-1.5" data-member={m.id}>
-              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-ink-100 text-[11.5px] font-extrabold text-ink-600">
+              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-ink-100 text-[12.5px] font-extrabold text-ink-800">
                 {m.name.slice(0, 1)}
               </span>
               <span className="min-w-0 flex-1">
                 <span className="flex items-center gap-1">
-                  <b className="truncate text-[12px] font-bold text-ink-900">{m.name}</b>
-                  <span className="shrink-0 rounded bg-manual-50 px-1 py-[1px] text-[9.5px] font-bold text-manual-700">{m.role}</span>
+                  <b className="truncate text-[13px] font-bold text-ink-900">{m.name}</b>
+                  <span className="shrink-0 rounded bg-manual-50 px-1 py-[1px] text-[10.5px] font-bold text-manual-700">{m.role}</span>
                 </span>
-                <span className="mt-0.5 block truncate text-[10px] text-ink-400">
+                <span className="mt-0.5 block truncate text-[11px] text-ink-600">
                   {ev
                     ? `${ev.demo ? '시연 서명' : ev.from} · ${ev.at.slice(0, 10).replace(/-/g, '.')}`
                     : staff
@@ -448,8 +448,8 @@ export function CommitteeSignPanel() {
                 type="button"
                 onClick={() => setSign(m)}
                 className={cn(
-                  'shrink-0 rounded-md px-1.5 py-[3px] text-[10.5px] font-bold transition',
-                  ev ? 'border border-ink-200 bg-white text-ink-500 hover:text-ink-800' : 'bg-manual-600 text-white hover:bg-manual-700',
+                  'shrink-0 rounded-md px-1.5 py-[3px] text-[11.5px] font-bold transition',
+                  ev ? 'border border-ink-200 bg-white text-ink-700 hover:text-ink-800' : 'bg-manual-600 text-white hover:bg-manual-700',
                 )}
                 title={ev ? '서명을 다시 등록합니다' : '서명 패드로 서명을 등록합니다'}
               >
@@ -460,9 +460,9 @@ export function CommitteeSignPanel() {
         })}
       </div>
 
-      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-manual-100 bg-manual-50/40 px-3 py-1.5 text-[10.5px] text-ink-500">
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-manual-100 bg-manual-50/40 px-3 py-1.5 text-[11.5px] text-ink-700">
         <span>회의록을 쓸 때 참석 위원을 고르면 그 위원 서명만 서명란에 찍힙니다.</span>
-        <span className="ml-auto text-ink-400">명부·연락처·위촉일은 5-6 운영위원에서 관리합니다</span>
+        <span className="ml-auto text-ink-600">명부·연락처·위촉일은 5-6 운영위원에서 관리합니다</span>
       </div>
 
       <CommitteeSigDialog open={sign !== null} onClose={() => setSign(null)} member={sign} />

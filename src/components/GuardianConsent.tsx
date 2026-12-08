@@ -98,7 +98,7 @@ export function GuardianConsentPanel({
   return (
     <div className={cn('rounded-xl border border-ink-200 bg-ink-50/40', className)}>
       <div className="flex flex-wrap items-center gap-2 border-b border-ink-200 bg-white/70 px-3 py-2">
-        <span className="flex items-center gap-1.5 text-[12.5px] font-extrabold text-ink-800">
+        <span className="flex items-center gap-1.5 text-[13.5px] font-extrabold text-ink-800">
           <Icon.check className="h-3.5 w-3.5 text-brand-600" /> 보호자 동의란
         </span>
         <Badge tone={tone}>{form.state}</Badge>
@@ -158,18 +158,18 @@ export function GuardianConsentPanel({
       </div>
 
       <div className="flex flex-wrap items-center gap-2 border-t border-ink-200 px-3 py-2">
-        <span className="text-[11px] font-bold text-ink-500">보호자 서명</span>
+        <span className="text-[12px] font-bold text-ink-700">보호자 서명</span>
         <SigImage dataUrl={sig?.dataUrl} height={34} label="보호자 서명" />
         {sig ? (
-          <span className="text-[11px] text-ink-500">
+          <span className="text-[12px] text-ink-700">
             {sig.signerName}({sig.relation}) · {sig.signedAt.replace('T', ' ').slice(0, 16)} · 전자서명
           </span>
         ) : (
-          <span className="text-[11px] text-ink-400">아직 회수된 전자서명이 없습니다 — 직접 서명이면 인쇄물 서명란에 받습니다.</span>
+          <span className="text-[12px] text-ink-600">아직 회수된 전자서명이 없습니다 — 직접 서명이면 인쇄물 서명란에 받습니다.</span>
         )}
         <span className="ml-auto flex items-center gap-2">
           {form.at ? (
-            <span className="text-[10.5px] text-ink-400">
+            <span className="text-[11.5px] text-ink-600">
               마지막 처리 {form.by || '—'} · {form.at.replace('T', ' ').slice(0, 16)}
             </span>
           ) : null}
@@ -260,15 +260,15 @@ export function DocConsentCard({
         className={cn('flex w-full items-center gap-2 px-3 py-2.5 text-left transition', open ? 'bg-brand-50/60' : 'hover:bg-ink-50')}
         title={`${title} — 눌러서 본문 보기`}
       >
-        <Icon.doc className={cn('h-4 w-4 shrink-0', done ? 'text-brand-600' : 'text-ink-400')} />
+        <Icon.doc className={cn('h-4 w-4 shrink-0', done ? 'text-brand-600' : 'text-ink-600')} />
         <span className="min-w-0 flex-1">
-          <span className="block truncate text-[12.5px] font-bold text-ink-900">{title}</span>
-          {subtitle ? <span className="block truncate text-[11px] text-ink-400">{subtitle}</span> : null}
+          <span className="block truncate text-[13.5px] font-bold text-ink-900">{title}</span>
+          {subtitle ? <span className="block truncate text-[12px] text-ink-600">{subtitle}</span> : null}
         </span>
         <Badge tone={tone}>{c.state}</Badge>
         {sig ? <Badge tone="blue">서명</Badge> : null}
-        <span className="shrink-0 text-[11px] font-bold text-brand-700">{open ? '본문 접기' : '본문 보기'}</span>
-        <Icon.chevronDown className={cn('h-3.5 w-3.5 shrink-0 text-ink-400 transition-transform', open && 'rotate-180')} />
+        <span className="shrink-0 text-[12px] font-bold text-brand-700">{open ? '본문 접기' : '본문 보기'}</span>
+        <Icon.chevronDown className={cn('h-3.5 w-3.5 shrink-0 text-ink-600 transition-transform', open && 'rotate-180')} />
       </button>
 
       {open ? (
@@ -276,12 +276,12 @@ export function DocConsentCard({
           {/* 본문(전문) */}
           <div className="bg-white px-3 py-3">
             <div className="mb-1.5 flex items-center justify-between">
-              <span className="text-[10.5px] font-bold tracking-wide text-ink-400">문서 본문</span>
-              <span className="text-[10.5px] text-ink-400">아름다운요양원</span>
+              <span className="text-[11.5px] font-bold tracking-wide text-ink-600">문서 본문</span>
+              <span className="text-[11.5px] text-ink-600">아름다운요양원</span>
             </div>
-            <div className="rounded-lg border border-ink-200 bg-white px-4 py-3 text-[11.5px] leading-relaxed text-ink-700">{body}</div>
+            <div className="rounded-lg border border-ink-200 bg-white px-4 py-3 text-[12.5px] leading-relaxed text-ink-700">{body}</div>
             {sig?.dataUrl ? (
-              <div className="mt-2 flex items-center gap-2 text-[11px] text-ink-500">
+              <div className="mt-2 flex items-center gap-2 text-[12px] text-ink-700">
                 <span className="font-bold">보호자 서명</span>
                 <img src={sig.dataUrl} alt="보호자 서명" style={{ height: 30 }} className="rounded border border-ink-100 bg-white object-contain px-1" />
                 {sig.signerName}({sig.relation}) · {sig.signedAt.slice(0, 10)}
@@ -314,14 +314,14 @@ export function DocConsentCard({
             <Btn size="xs" variant="ai" onClick={approve} title="보호자가 직접 확인한 경우 한 번에 동의 완료로 남깁니다">
               <Icon.check className="h-3.5 w-3.5" /> 동의 완료 처리
             </Btn>
-            <span className="ml-auto text-[10.5px] text-ink-400">
+            <span className="ml-auto text-[11.5px] text-ink-600">
               {done ? `${c.date || '—'} · ${c.method}` : '아직 보호자 동의가 없습니다'}
             </span>
           </div>
 
           {edit && editor ? (
             <div className="border-t border-ink-100 px-3 py-3">
-              <div className="mb-2 text-[11px] font-bold text-brand-700">이 자리에서 작성·수정 — 저장하면 바로 반영됩니다.</div>
+              <div className="mb-2 text-[12px] font-bold text-brand-700">이 자리에서 작성·수정 — 저장하면 바로 반영됩니다.</div>
               {editor}
             </div>
           ) : null}
@@ -355,8 +355,8 @@ export function PrintConsentBlock({
   const st: ConsentState = c.state
   return (
     <div className={cn('mb-2 border border-neutral-500', className)}>
-      <div className="border-b border-neutral-500 bg-neutral-100 px-1.5 py-1 text-[10px] font-bold">보호자 동의 — {label}</div>
-      <table className="w-full border-collapse text-[9.5px]">
+      <div className="border-b border-neutral-500 bg-neutral-100 px-1.5 py-1 text-[11px] font-bold">보호자 동의 — {label}</div>
+      <table className="w-full border-collapse text-[10.5px]">
         <tbody>
           <tr>
             <th className="w-[13%] border border-neutral-400 bg-neutral-50 px-1 py-0.5 text-left font-bold">보호자 성명</th>

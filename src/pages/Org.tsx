@@ -101,7 +101,7 @@ export function OrgPage() {
   const printCheck = () =>
     printDoc(
       <PrintPage title="직인·도장 날인 확인" sub="등록된 직인·도장이 서식 하단 날인 자리에 이렇게 찍힙니다." seal={KINDS}>
-        <table className="mt-2 w-full border-collapse text-[10px]">
+        <table className="mt-2 w-full border-collapse text-[11px]">
           <tbody>
             <tr>
               <th className="w-[120px] border border-neutral-400 bg-neutral-100 px-2 py-1.5 text-left">등록 직인</th>
@@ -116,7 +116,7 @@ export function OrgPage() {
             </tr>
           </tbody>
         </table>
-        <div className="mt-3 border border-neutral-400 p-3 text-[9.5px] leading-relaxed">
+        <div className="mt-3 border border-neutral-400 p-3 text-[10.5px] leading-relaxed">
           위와 같이 「아름다운요양원」의 직인과 대표자·시설장 도장을 등록하였음을 확인합니다.
           <div className="mt-6 flex items-end justify-end gap-8 pb-2">
             <span>아름다운요양원장</span>
@@ -155,7 +155,7 @@ export function OrgPage() {
             {label}
           </button>
         ))}
-        <span className="ml-auto pr-1 text-[11.5px] text-ink-400">
+        <span className="ml-auto pr-1 text-[12.5px] text-ink-600">
           {org1 ? (
             <>
               지금 기관기호 <b className="text-ink-700">{org1.name}</b> · {orgTypeShort(org1.type)} ·{' '}
@@ -231,7 +231,7 @@ export function OrgPage() {
             <div className="space-y-4">
               <Card>
                 <CardHead title="날인 자동 적용" sub="등록한 직인은 인쇄물에 자동" icon={<Icon.check />} />
-                <div className="space-y-2 p-4 text-[12px] leading-relaxed text-ink-600">
+                <div className="space-y-2 p-4 text-[13px] leading-relaxed text-ink-800">
                   {[
                     ['1-1 입소 계약서', '장기요양급여 이용계약서 계약 당사자 날인', () => go('basic')],
                     ['5-5 회의록', '운영위원회 회의록·결과 보고 기안', () => go('m-8-5')],
@@ -246,11 +246,11 @@ export function OrgPage() {
                       <Icon.doc className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-600" />
                       <span>
                         <b className="text-ink-800">{String(name)}</b>
-                        <span className="mt-0.5 block text-[11px] text-ink-400">{String(desc)}</span>
+                        <span className="mt-0.5 block text-[12px] text-ink-600">{String(desc)}</span>
                       </span>
                     </button>
                   ))}
-                  <p className="rounded-lg bg-ink-50 px-2.5 py-2 text-[11px] text-ink-500">
+                  <p className="rounded-lg bg-ink-50 px-2.5 py-2 text-[12px] text-ink-700">
                     직인·도장이 등록되지 않은 서식은 날인 자리를 비워 두고 「직인 미등록」 안내만 표시합니다.
                   </p>
                 </div>
@@ -261,9 +261,9 @@ export function OrgPage() {
                   {KINDS.map((k) => (
                     <div key={k} className="rounded-xl border border-ink-100 px-2 py-2.5 text-center">
                       <div className="mx-auto grid h-[52px] place-items-center">
-                        {state.seals[k] ? <SealImg kind={k} size={46} /> : <span className="text-[10px] text-ink-300">미등록</span>}
+                        {state.seals[k] ? <SealImg kind={k} size={46} /> : <span className="text-[11px] text-ink-500">미등록</span>}
                       </div>
-                      <div className="mt-1 text-[10.5px] font-semibold text-ink-500">{SEAL_LABEL[k]}</div>
+                      <div className="mt-1 text-[11.5px] font-semibold text-ink-700">{SEAL_LABEL[k]}</div>
                       <Badge tone={state.seals[k] ? 'brand' : 'warn'} className="mt-1">
                         {state.seals[k] ? (state.seals[k]!.source === 'sample' ? '샘플' : '등록') : '없음'}
                       </Badge>
@@ -311,13 +311,13 @@ export function OrgPage() {
                       {seal ? (
                         <SealImg kind={kind} size={132} />
                       ) : (
-                        <div className="text-center text-[12px] text-ink-400">
-                          <Icon.doc className="mx-auto h-7 w-7 text-ink-300" />
+                        <div className="text-center text-[13px] text-ink-600">
+                          <Icon.doc className="mx-auto h-7 w-7 text-ink-500" />
                           <div className="mt-1.5">등록된 {SEAL_LABEL[kind]}이 없습니다.</div>
                         </div>
                       )}
                     </div>
-                    <div className="mt-2 flex items-center justify-between text-[11px] text-ink-400">
+                    <div className="mt-2 flex items-center justify-between text-[12px] text-ink-600">
                       <span>{seal?.updatedAt || '—'}</span>
                       <span>{seal ? (seal.source === 'upload' ? '업로드' : seal.source === 'generated' ? '글자로 생성' : '샘플') : ''}</span>
                     </div>
@@ -326,7 +326,7 @@ export function OrgPage() {
                       <div className="mt-2 grid gap-1.5">
                         <label
                           className={cn(
-                            'flex cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-brand-300 bg-brand-50 px-3 py-2 text-[12.5px] font-bold text-brand-700 transition hover:bg-brand-100',
+                            'flex cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-brand-300 bg-brand-50 px-3 py-2 text-[13.5px] font-bold text-brand-700 transition hover:bg-brand-100',
                             busy === kind && 'pointer-events-none opacity-60',
                           )}
                         >
@@ -352,7 +352,7 @@ export function OrgPage() {
                         </div>
                       </div>
                     ) : (
-                      <p className="mt-2 rounded-lg bg-ink-50 px-2.5 py-2 text-[11px] text-ink-500">
+                      <p className="mt-2 rounded-lg bg-ink-50 px-2.5 py-2 text-[12px] text-ink-700">
                         {seal ? '교체·삭제하려면 상단 [수정]을 누르세요.' : '상단 [수정]을 누르면 이미지를 등록할 수 있습니다.'}
                       </p>
                     )}
@@ -374,21 +374,21 @@ export function OrgPage() {
                 <div className="grid h-[190px] place-items-center rounded-xl border border-dashed border-ink-200 bg-[linear-gradient(45deg,#f8fafc_25%,transparent_25%,transparent_50%,#f8fafc_50%,#f8fafc_75%,transparent_75%)] bg-[length:14px_14px]">
                   <img src={sealDataUrl(gen.design)} alt="만든 도장 미리보기" style={{ height: 148, width: 148, objectFit: 'contain' }} draggable={false} />
                 </div>
-                <div className="mt-1.5 text-center text-[11px] text-ink-400">
+                <div className="mt-1.5 text-center text-[12px] text-ink-600">
                   {SEAL_LABEL[gen.kind]} · {gen.design.shape} · 미리보기
                 </div>
               </div>
 
               <div className="space-y-2.5">
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="w-[58px] shrink-0 text-[11.5px] font-bold text-ink-500">등록 대상</span>
+                  <span className="w-[58px] shrink-0 text-[12.5px] font-bold text-ink-700">등록 대상</span>
                   {KINDS.map((k) => (
                     <button
                       key={k}
                       onClick={() => pickGen(k)}
                       className={cn(
-                        'rounded-md border px-2 py-1 text-[11.5px] font-semibold transition',
-                        gen.kind === k ? 'border-brand-500 bg-brand-50 text-brand-800' : 'border-ink-200 bg-white text-ink-500 hover:border-brand-300',
+                        'rounded-md border px-2 py-1 text-[12.5px] font-semibold transition',
+                        gen.kind === k ? 'border-brand-500 bg-brand-50 text-brand-800' : 'border-ink-200 bg-white text-ink-700 hover:border-brand-300',
                       )}
                     >
                       {SEAL_LABEL[k]}
@@ -396,20 +396,20 @@ export function OrgPage() {
                   ))}
                 </div>
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="w-[58px] shrink-0 text-[11.5px] font-bold text-ink-500">모양</span>
+                  <span className="w-[58px] shrink-0 text-[12.5px] font-bold text-ink-700">모양</span>
                   {(['원형', '사각'] as const).map((s) => (
                     <button
                       key={s}
                       onClick={() => patchGen({ shape: s })}
                       className={cn(
-                        'rounded-md border px-2 py-1 text-[11.5px] font-semibold transition',
-                        gen.design.shape === s ? 'border-brand-500 bg-brand-50 text-brand-800' : 'border-ink-200 bg-white text-ink-500 hover:border-brand-300',
+                        'rounded-md border px-2 py-1 text-[12.5px] font-semibold transition',
+                        gen.design.shape === s ? 'border-brand-500 bg-brand-50 text-brand-800' : 'border-ink-200 bg-white text-ink-700 hover:border-brand-300',
                       )}
                     >
                       {s}
                     </button>
                   ))}
-                  <span className="ml-2 w-[34px] shrink-0 text-[11.5px] font-bold text-ink-500">색</span>
+                  <span className="ml-2 w-[34px] shrink-0 text-[12.5px] font-bold text-ink-700">색</span>
                   {SEAL_COLORS.map((c) => (
                     <button
                       key={c.value}
@@ -426,19 +426,19 @@ export function OrgPage() {
                 </div>
                 <div className="grid gap-2 sm:grid-cols-3">
                   <label className="block">
-                    <span className="mb-0.5 block text-[11px] font-semibold text-ink-500">위 글자(기관명)</span>
-                    <Inp value={gen.design.top} onChange={(v) => patchGen({ top: v })} maxLength={16} placeholder="아름다운요양원" className="px-2 py-1.5 text-[12px]" />
+                    <span className="mb-0.5 block text-[12px] font-semibold text-ink-700">위 글자(기관명)</span>
+                    <Inp value={gen.design.top} onChange={(v) => patchGen({ top: v })} maxLength={16} placeholder="아름다운요양원" className="px-2 py-1.5 text-[13px]" />
                   </label>
                   <label className="block">
-                    <span className="mb-0.5 block text-[11px] font-semibold text-ink-500">가운데 글자</span>
-                    <Inp value={gen.design.center} onChange={(v) => patchGen({ center: v })} maxLength={8} placeholder="직인" className="px-2 py-1.5 text-[12px]" />
+                    <span className="mb-0.5 block text-[12px] font-semibold text-ink-700">가운데 글자</span>
+                    <Inp value={gen.design.center} onChange={(v) => patchGen({ center: v })} maxLength={8} placeholder="직인" className="px-2 py-1.5 text-[13px]" />
                   </label>
                   <label className="block">
-                    <span className="mb-0.5 block text-[11px] font-semibold text-ink-500">아래 글자(이름)</span>
-                    <Inp value={gen.design.bottom} onChange={(v) => patchGen({ bottom: v })} maxLength={10} placeholder="대표1" className="px-2 py-1.5 text-[12px]" />
+                    <span className="mb-0.5 block text-[12px] font-semibold text-ink-700">아래 글자(이름)</span>
+                    <Inp value={gen.design.bottom} onChange={(v) => patchGen({ bottom: v })} maxLength={10} placeholder="대표1" className="px-2 py-1.5 text-[13px]" />
                   </label>
                 </div>
-                <p className="rounded-lg bg-ink-50 px-2.5 py-1.5 text-[11px] leading-relaxed text-ink-500">
+                <p className="rounded-lg bg-ink-50 px-2.5 py-1.5 text-[12px] leading-relaxed text-ink-700">
                   위 글자는 7-1 기관 정보의 기관명·대표자·시설장 값을 기본으로 채웁니다. 등록 대상·모양을 바꾸면 그 기준으로 다시 채워집니다.
                 </p>
                 <div className="flex flex-wrap gap-1.5">
@@ -448,7 +448,7 @@ export function OrgPage() {
                   <Btn size="sm" onClick={autoAll}>
                     <Icon.sparkle className="h-3.5 w-3.5" /> 기본 도장 3종 자동 생성
                   </Btn>
-                  {!seals.editing ? <span className="self-center text-[11px] text-ink-400">등록하려면 상단 [수정]을 누르세요.</span> : null}
+                  {!seals.editing ? <span className="self-center text-[12px] text-ink-600">등록하려면 상단 [수정]을 누르세요.</span> : null}
                 </div>
               </div>
             </div>
@@ -458,8 +458,8 @@ export function OrgPage() {
             <CardHead title="서식 적용 미리보기" sub="계약서·기안문 날인 자리" icon={<Icon.doc />} />
             <div className="grid gap-3 p-4 sm:grid-cols-2">
               <div className="rounded-xl border border-ink-200 bg-white p-4">
-                <div className="text-center text-[12.5px] font-bold text-ink-800">장기요양급여 이용계약서</div>
-                <div className="mt-4 flex items-end justify-between text-[11px] text-ink-500">
+                <div className="text-center text-[13.5px] font-bold text-ink-800">장기요양급여 이용계약서</div>
+                <div className="mt-4 flex items-end justify-between text-[12px] text-ink-700">
                   <div>
                     <div>수급자 박종수 (서명)</div>
                     <div className="mt-3">보호자 박지훈 (서명)</div>
@@ -468,8 +468,8 @@ export function OrgPage() {
                 </div>
               </div>
               <div className="rounded-xl border border-ink-200 bg-white p-4">
-                <div className="text-center text-[12.5px] font-bold text-ink-800">운영위원회 결과 보고</div>
-                <div className="mt-4 text-right text-[11px] text-ink-500">
+                <div className="text-center text-[13.5px] font-bold text-ink-800">운영위원회 결과 보고</div>
+                <div className="mt-4 text-right text-[12px] text-ink-700">
                   <div>아름다운요양원장</div>
                   <div className="mt-1 flex justify-end gap-1">
                     <SealSlot kind="org" size={44} label="직인" />

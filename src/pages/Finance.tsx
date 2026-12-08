@@ -71,7 +71,7 @@ export function FinancePage() {
   const print = () =>
     printDoc(
       <PrintPage title="2026년 예산 집행 현황" sub={`${state.orgInfo.name} · 실버케어존 재무회계 기준`}>
-        <table className="w-full border-collapse text-[9px]">
+        <table className="w-full border-collapse text-[10px]">
           <tbody>
             <tr>
               <th className="w-[80px] border border-neutral-500 bg-neutral-100 px-2 py-1 text-left">세입 예산</th>
@@ -87,7 +87,7 @@ export function FinancePage() {
             </tr>
           </tbody>
         </table>
-        <table className="mt-2 w-full border-collapse text-[9px]">
+        <table className="mt-2 w-full border-collapse text-[10px]">
           <thead>
             <tr>
               <th className="border border-neutral-500 bg-neutral-100 px-2 py-1 text-left">계정과목</th>
@@ -143,9 +143,9 @@ export function FinancePage() {
           <Card>
             <CardHead title="계정과목별 예산 집행" sub="결산 누계·승인 결의서 기준" icon={<Icon.grid />} right={<Badge tone="gray">단식부기</Badge>} />
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[620px] border-collapse text-[12.5px]">
+              <table className="w-full min-w-[620px] border-collapse text-[13.5px]">
                 <thead>
-                  <tr className="border-b border-ink-200 bg-ink-50/70 text-left text-[11.5px] text-ink-500">
+                  <tr className="border-b border-ink-200 bg-ink-50/70 text-left text-[12.5px] text-ink-700">
                     <th className="px-3 py-2 font-semibold">계정과목</th>
                     <th className="px-3 py-2 text-right font-semibold">예산액</th>
                     <th className="px-3 py-2 text-right font-semibold">집행액</th>
@@ -169,7 +169,7 @@ export function FinancePage() {
                             <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-ink-100">
                               <div className={cn('h-full rounded-full', r > 100 ? 'bg-danger-500' : r >= 90 ? 'bg-warn-500' : 'bg-brand-500')} style={{ width: `${Math.min(100, r)}%` }} />
                             </div>
-                            <span className="num w-9 text-right text-[11px] font-bold text-ink-600">{r}%</span>
+                            <span className="num w-9 text-right text-[12px] font-bold text-ink-800">{r}%</span>
                           </div>
                         </td>
                       </tr>
@@ -177,7 +177,7 @@ export function FinancePage() {
                   })}
                   {!byAccount.length ? (
                     <tr>
-                      <td colSpan={5} className="px-3 py-8 text-center text-[12px] text-ink-400">12-2 예산편성에 예산을 먼저 등록해 주세요.</td>
+                      <td colSpan={5} className="px-3 py-8 text-center text-[13px] text-ink-600">12-2 예산편성에 예산을 먼저 등록해 주세요.</td>
                     </tr>
                   ) : null}
                 </tbody>
@@ -199,16 +199,16 @@ export function FinancePage() {
                   onClick={() => go('m-12-4')}
                   className="flex w-full flex-wrap items-center gap-2 px-4 py-2 text-left transition hover:bg-ink-50/60"
                 >
-                  <span className="num w-[84px] shrink-0 text-[11.5px] text-ink-500">{j.values.date}</span>
+                  <span className="num w-[84px] shrink-0 text-[12.5px] text-ink-700">{j.values.date}</span>
                   <Badge tone={j.values.kind?.includes('세입') ? 'brand' : 'blue'}>{j.values.kind}</Badge>
-                  <span className="min-w-0 flex-1 truncate text-[12px] font-semibold text-ink-800">
+                  <span className="min-w-0 flex-1 truncate text-[13px] font-semibold text-ink-800">
                     {j.values.account} · {j.values.summary}
                   </span>
-                  <span className="num text-[12px] font-bold text-ink-800">{won(num(j.values.amount))}</span>
+                  <span className="num text-[13px] font-bold text-ink-800">{won(num(j.values.amount))}</span>
                   <Badge tone={j.values.state === '승인' ? 'brand' : 'warn'}>{j.values.state}</Badge>
                 </button>
               ))}
-              {!recent.length ? <div className="px-4 py-8 text-center text-[12px] text-ink-400">등록된 결의서가 없습니다.</div> : null}
+              {!recent.length ? <div className="px-4 py-8 text-center text-[13px] text-ink-600">등록된 결의서가 없습니다.</div> : null}
             </div>
           </Card>
         </div>
@@ -218,20 +218,20 @@ export function FinancePage() {
             <CardHead title="처리할 일" icon={<Icon.alert />} />
             <div className="space-y-1.5 p-3">
               <button onClick={() => go('m-12-5')} className="flex w-full items-center justify-between rounded-lg border border-ink-100 px-3 py-2 text-left hover:border-brand-300 hover:bg-brand-50/40">
-                <span className="text-[12px] font-semibold text-ink-700">미결전표</span>
+                <span className="text-[13px] font-semibold text-ink-700">미결전표</span>
                 <Badge tone={pending ? 'warn' : 'brand'}>{pending}건</Badge>
               </button>
               <button onClick={() => go('m-12-11')} className="flex w-full items-center justify-between rounded-lg border border-ink-100 px-3 py-2 text-left hover:border-brand-300 hover:bg-brand-50/40">
-                <span className="text-[12px] font-semibold text-ink-700">희망이음 전송 대기</span>
+                <span className="text-[13px] font-semibold text-ink-700">희망이음 전송 대기</span>
                 <Badge tone={waitSend ? 'warn' : 'brand'}>{waitSend}건</Badge>
               </button>
               <button onClick={() => go('m-12-7')} className="flex w-full items-center justify-between rounded-lg border border-ink-100 px-3 py-2 text-left hover:border-brand-300 hover:bg-brand-50/40">
-                <span className="text-[12px] font-semibold text-ink-700">통장 대사 확인</span>
+                <span className="text-[13px] font-semibold text-ink-700">통장 대사 확인</span>
                 <Badge tone="blue">{(state.records['m-12-7'] ?? []).filter((t) => t.values.matched === '확인 필요').length}건</Badge>
               </button>
               <button onClick={() => go('m-12-9')} className="flex w-full items-center justify-between rounded-lg border border-ink-100 px-3 py-2 text-left hover:border-brand-300 hover:bg-brand-50/40">
-                <span className="text-[12px] font-semibold text-ink-700">후원금 수입</span>
-                <span className="num text-[12px] font-bold text-ink-800">{won(donation)}</span>
+                <span className="text-[13px] font-semibold text-ink-700">후원금 수입</span>
+                <span className="num text-[13px] font-bold text-ink-800">{won(donation)}</span>
               </button>
             </div>
           </Card>
@@ -245,12 +245,12 @@ export function FinancePage() {
                   onClick={() => go(m.key)}
                   className="flex items-center gap-2 rounded-lg border border-transparent px-2 py-1.5 text-left transition hover:border-ink-200 hover:bg-ink-50"
                 >
-                  <span className="num w-[38px] shrink-0 rounded bg-ink-100 px-1 py-[1px] text-center text-[10px] font-bold text-ink-500">{m.no}</span>
+                  <span className="num w-[38px] shrink-0 rounded bg-ink-100 px-1 py-[1px] text-center text-[11px] font-bold text-ink-700">{m.no}</span>
                   <span className="min-w-0 flex-1">
-                    <span className="block text-[12px] font-semibold text-ink-800">{m.label}</span>
-                    <span className="block text-[10.5px] text-ink-400">{m.desc}</span>
+                    <span className="block text-[13px] font-semibold text-ink-800">{m.label}</span>
+                    <span className="block text-[11.5px] text-ink-600">{m.desc}</span>
                   </span>
-                  <Icon.chevron className="h-3 w-3 shrink-0 text-ink-300" />
+                  <Icon.chevron className="h-3 w-3 shrink-0 text-ink-500" />
                 </button>
               ))}
             </div>

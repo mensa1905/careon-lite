@@ -242,12 +242,12 @@ export function PlanPage({ embedded = false }: { embedded?: boolean } = {}) {
             head={['총괄확인자', '공단 통보일', '동의일', '동의자', '관계', '기관장(대표자)']}
             rows={[[staffName(state, p.supervisor), p.noticeDate || '—', p.agreeDate || '—', p.agreeBy || '—', p.agreeRel || '—', staffName(state, p.director)]]}
           />
-          <p className="mt-1 flex items-center gap-1 text-[9.5px]">
+          <p className="mt-1 flex items-center gap-1 text-[10.5px]">
             위의 급여제공계획에 대해 상세히 설명 들었음을 확인합니다. 동의자 : {p.agreeBy || '(서명)'} (서명 또는 인)
             {state.signatures[`staff:${p.author}`] ? <img src={state.signatures[`staff:${p.author}`].dataUrl} alt="작성자 서명" style={{ height: 24 }} /> : null}
           </p>
           {state.signatures[`guardian:${rid}:plan`] ? (
-            <div className="mt-1 flex items-center gap-2 text-[9px]">
+            <div className="mt-1 flex items-center gap-2 text-[10px]">
               <span>보호자 전자서명</span>
               <img src={state.signatures[`guardian:${rid}:plan`].dataUrl} alt="보호자 서명" style={{ height: 36 }} />
               <span className="text-neutral-500">
@@ -418,13 +418,13 @@ export function PlanPage({ embedded = false }: { embedded?: boolean } = {}) {
               if (!s) return null
               return (
                 <div key={id} className="rounded-xl border border-ink-100 p-2.5">
-                  <div className="mb-1 flex items-center justify-between text-[11.5px] font-bold text-ink-600">
+                  <div className="mb-1 flex items-center justify-between text-[12.5px] font-bold text-ink-800">
                     <span>
                       {s.no}. {s.label.split(' (')[0]}
                     </span>
                     <Badge tone={lines.length ? 'brand' : 'gray'}>{lines.length ? `${lines.length}항목` : '미작성'}</Badge>
                   </div>
-                  <p className="line-clamp-3 text-[11.5px] leading-relaxed text-ink-500">
+                  <p className="line-clamp-3 text-[12.5px] leading-relaxed text-ink-700">
                     {lines
                       .filter((l) => !/^(키|체중|혈압|체온|아들|딸|병원 연락처|기피식품 내용)/.test(l))
                       .map((l) => l.replace(': ', ' '))
@@ -434,14 +434,14 @@ export function PlanPage({ embedded = false }: { embedded?: boolean } = {}) {
               )
             })}
             <div className="rounded-xl border border-ink-100 p-2.5">
-              <div className="mb-1 text-[11.5px] font-bold text-ink-600">욕구사정 총평</div>
-              <p className="line-clamp-5 whitespace-pre-wrap text-[11.5px] leading-relaxed text-ink-500">
+              <div className="mb-1 text-[12.5px] font-bold text-ink-800">욕구사정 총평</div>
+              <p className="line-clamp-5 whitespace-pre-wrap text-[12.5px] leading-relaxed text-ink-700">
                 {assessment?.form?.vals.summaryText || assessment?.needs.basis.summary || '총평 미작성'}
               </p>
             </div>
           </div>
           <div className="space-y-1.5">
-            <div className="rounded-xl border border-ink-100 p-2.5 text-[11.5px] text-ink-600">
+            <div className="rounded-xl border border-ink-100 p-2.5 text-[12.5px] text-ink-800">
               <b className="text-ink-800">낙상위험도</b> {sum(state, rid, 'fall')}점 · <b className="text-ink-800">욕창위험도</b>{' '}
               {sum(state, rid, 'pressure')}점 · <b className="text-ink-800">인지기능</b> {sum(state, rid, 'cognition')}점
             </div>
@@ -449,7 +449,7 @@ export function PlanPage({ embedded = false }: { embedded?: boolean } = {}) {
               {editing ? (
                 <Area value={p.goal} onChange={(v) => dm.patch({ goal: v })} rows={3} placeholder="이번 적용기간의 급여제공 목표" />
               ) : (
-                <p className="whitespace-pre-wrap text-[12.5px] leading-relaxed text-ink-800">{p.goal || <span className="text-ink-300">—</span>}</p>
+                <p className="whitespace-pre-wrap text-[13.5px] leading-relaxed text-ink-800">{p.goal || <span className="text-ink-500">—</span>}</p>
               )}
             </Field>
             <Field
@@ -459,7 +459,7 @@ export function PlanPage({ embedded = false }: { embedded?: boolean } = {}) {
               {editing ? (
                 <Area value={p.opinion} onChange={(v) => dm.patch({ opinion: v })} rows={4} placeholder="상태·욕구·제공 방향을 종합한 의견" />
               ) : (
-                <p className="whitespace-pre-wrap text-[12.5px] leading-relaxed text-ink-800">{p.opinion || <span className="text-ink-300">—</span>}</p>
+                <p className="whitespace-pre-wrap text-[13.5px] leading-relaxed text-ink-800">{p.opinion || <span className="text-ink-500">—</span>}</p>
               )}
             </Field>
           </div>
@@ -473,13 +473,13 @@ export function PlanPage({ embedded = false }: { embedded?: boolean } = {}) {
             key={t.label}
             onClick={() => setTab(t.label)}
             className={cn(
-              'flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[12px] font-semibold transition',
-              tab === t.label ? 'bg-white text-brand-800 shadow-sm ring-1 ring-ink-200' : 'text-ink-500 hover:bg-white/60 hover:text-ink-800',
+              'flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[13px] font-semibold transition',
+              tab === t.label ? 'bg-white text-brand-800 shadow-sm ring-1 ring-ink-200' : 'text-ink-700 hover:bg-white/60 hover:text-ink-800',
             )}
           >
             {t.label}
             {t.label !== '기본정보' ? (
-              <span className={cn('num rounded px-1 text-[10px] font-bold', areaCount(t.label) ? 'bg-brand-100 text-brand-700' : 'bg-ink-200/60 text-ink-400')}>
+              <span className={cn('num rounded px-1 text-[11px] font-bold', areaCount(t.label) ? 'bg-brand-100 text-brand-700' : 'bg-ink-200/60 text-ink-600')}>
                 {areaCount(t.label)}
               </span>
             ) : null}
@@ -514,7 +514,7 @@ export function PlanPage({ embedded = false }: { embedded?: boolean } = {}) {
               {editing ? <Area value={p.note} onChange={(v) => dm.patch({ note: v })} rows={2} /> : <Ro value={p.note} className="font-normal" />}
             </Field>
           </div>
-          <div className="flex flex-wrap items-center gap-3 border-t border-ink-100 bg-ink-50/50 px-4 py-2.5 text-[11.5px] text-ink-500">
+          <div className="flex flex-wrap items-center gap-3 border-t border-ink-100 bg-ink-50/50 px-4 py-2.5 text-[12.5px] text-ink-700">
             <Badge tone="brand">서명</Badge>
             <SigImage dataUrl={state.signatures[`guardian:${rid}:plan`]?.dataUrl} height={38} label="보호자 서명" />
             <GuardianSignButton
@@ -548,9 +548,9 @@ export function PlanPage({ embedded = false }: { embedded?: boolean } = {}) {
             </div>
             {p.changes?.length ? (
               <div className="overflow-x-auto">
-                <table className="grid-table min-w-[720px] text-[12px]">
+                <table className="grid-table min-w-[720px] text-[13px]">
                   <thead>
-                    <tr className="border-b border-ink-200 text-left text-[11px] text-ink-500">
+                    <tr className="border-b border-ink-200 text-left text-[12px] text-ink-700">
                       <th className="px-2 py-2">일자</th>
                       <th className="px-2 py-2">사유</th>
                       <th className="px-2 py-2">대상</th>
@@ -566,14 +566,14 @@ export function PlanPage({ embedded = false }: { embedded?: boolean } = {}) {
                         <td className="px-2 py-1.5 num">{c.date}</td>
                         <td className="px-2 py-1.5">{c.reason}</td>
                         <td className="px-2 py-1.5 font-semibold text-ink-800">{c.target}</td>
-                        <td className="px-2 py-1.5 text-ink-500">{c.before}</td>
+                        <td className="px-2 py-1.5 text-ink-700">{c.before}</td>
                         <td className="px-2 py-1.5 text-ink-700">{c.after}</td>
                         <td className="px-2 py-1.5">{staffName(state, c.author)}</td>
                         {editing ? (
                           <td className="px-2 py-1.5">
                             <button
                               onClick={() => dm.patch({ changes: (p.changes ?? []).filter((x) => x.id !== c.id) })}
-                              className="rounded p-1 text-ink-300 hover:bg-danger-50 hover:text-danger-600"
+                              className="rounded p-1 text-ink-500 hover:bg-danger-50 hover:text-danger-600"
                             >
                               <Icon.close className="h-3.5 w-3.5" />
                             </button>
@@ -585,13 +585,13 @@ export function PlanPage({ embedded = false }: { embedded?: boolean } = {}) {
                 </table>
               </div>
             ) : (
-              <div className="rounded-xl border border-dashed border-ink-200 bg-ink-50/50 px-4 py-6 text-center text-[12.5px] text-ink-400">
+              <div className="rounded-xl border border-dashed border-ink-200 bg-ink-50/50 px-4 py-6 text-center text-[13.5px] text-ink-600">
                 변경 내역이 없습니다. 제공내역을 추가·수정하고 저장하면 변경 기록이 자동으로 쌓입니다.
               </div>
             )}
             {editing ? (
               <div className="mt-3 rounded-xl border border-ink-200 bg-ink-50/40 p-3">
-                <div className="mb-2 text-[12px] font-bold text-ink-700">변경 기록 직접 추가</div>
+                <div className="mb-2 text-[13px] font-bold text-ink-700">변경 기록 직접 추가</div>
                 <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
                   <Field label="일자">
                     <Inp type="date" value={changeDraft.date} onChange={(v) => setChangeDraft({ ...changeDraft, date: v })} />
@@ -637,7 +637,7 @@ export function PlanPage({ embedded = false }: { embedded?: boolean } = {}) {
                 </Btn>
               </div>
             ) : null}
-            <p className="mt-3 text-[11.5px] leading-relaxed text-ink-400">
+            <p className="mt-3 text-[12.5px] leading-relaxed text-ink-600">
               변경 사유는 결과평가(반기)·상담·사례관리에서 발생한 변경을 구분하기 위해 케어포와 같은 목록(급여제공 결과평가 / 상담관리 / 사례관리 / 기타)을 사용합니다.
             </p>
           </div>
@@ -679,7 +679,7 @@ export function PlanPage({ embedded = false }: { embedded?: boolean } = {}) {
 
       {editing ? (
         <div className="sticky bottom-3 z-10 mt-3 flex items-center justify-between gap-3 rounded-xl border border-brand-300 bg-white/95 px-4 py-2.5 shadow-lift backdrop-blur">
-          <span className="text-[12px] font-semibold text-ink-600">
+          <span className="text-[13px] font-semibold text-ink-800">
             수정 중 · 제공내역 {p.items.length}개
             {dm.dirty ? <span className="ml-2 text-warn-700">저장하지 않은 변경이 있습니다.</span> : null}
           </span>
@@ -717,8 +717,8 @@ export function PlanPage({ embedded = false }: { embedded?: boolean } = {}) {
                 setPickGroup({ area: pickGroup?.area ?? '', group: g.label })
               }}
               className={cn(
-                'rounded-lg border px-2 py-1 text-[11.5px] font-semibold transition',
-                pickGroup?.group === g.label ? 'border-brand-500 bg-brand-50 text-brand-800' : 'border-ink-200 bg-white text-ink-500 hover:text-ink-800',
+                'rounded-lg border px-2 py-1 text-[12.5px] font-semibold transition',
+                pickGroup?.group === g.label ? 'border-brand-500 bg-brand-50 text-brand-800' : 'border-ink-200 bg-white text-ink-700 hover:text-ink-800',
               )}
             >
               {g.label}
@@ -726,15 +726,15 @@ export function PlanPage({ embedded = false }: { embedded?: boolean } = {}) {
           ))}
         </div>
         <div className="rounded-xl border border-ink-100">
-          <div className="border-b border-ink-100 bg-ink-50/60 px-3 py-2 text-[11.5px] font-bold text-ink-600">세부목표 · {picker?.goal}</div>
+          <div className="border-b border-ink-100 bg-ink-50/60 px-3 py-2 text-[12.5px] font-bold text-ink-800">세부목표 · {picker?.goal}</div>
           <div className="divide-y divide-ink-100">
             {(picker?.items ?? []).map((i) => (
               <label key={i.need} className="flex cursor-pointer items-start gap-2 px-3 py-2 hover:bg-brand-50/40">
                 <input type="checkbox" checked={picked.includes(i.need)} onChange={() => togglePick(i.need)} className="mt-0.5 h-3.5 w-3.5 accent-brand-600" />
                 <span className="min-w-0">
-                  <span className="block text-[12.5px] font-semibold text-ink-800">{i.need}</span>
-                  <span className="block text-[11.5px] leading-relaxed text-ink-500">{i.detail}</span>
-                  <span className="mt-0.5 block text-[10.5px] text-ink-400">
+                  <span className="block text-[13.5px] font-semibold text-ink-800">{i.need}</span>
+                  <span className="block text-[12.5px] leading-relaxed text-ink-700">{i.detail}</span>
+                  <span className="mt-0.5 block text-[11.5px] text-ink-600">
                     기본 주기 {i.cycle || '—'} · {i.count || '—'}회 · {i.minutes || '—'}분
                   </span>
                 </span>
@@ -821,7 +821,7 @@ function AreaSection({
         <div className="overflow-x-auto p-3">
           <table className="grid-table min-w-[1040px]">
             <thead>
-              <tr className="border-b border-ink-200 text-left text-[11px] text-ink-500">
+              <tr className="border-b border-ink-200 text-left text-[12px] text-ink-700">
                 <th className="w-[190px] px-2 py-2 font-semibold">장기요양 세부목표</th>
                 <th className="w-[120px] px-2 py-2 font-semibold">급여항목</th>
                 <th className="w-[168px] px-2 py-2 font-semibold">장기요양 필요내용</th>
@@ -838,9 +838,9 @@ function AreaSection({
                 <tr key={it.key} className="border-b border-ink-100 align-top">
                   <td className="px-1.5 py-1">
                     {editing ? (
-                      <Area value={it.goal} onChange={(v) => onSet(it.key, { goal: v })} rows={2} className="!text-[12px]" />
+                      <Area value={it.goal} onChange={(v) => onSet(it.key, { goal: v })} rows={2} className="!text-[13px]" />
                     ) : (
-                      <span className="block whitespace-pre-wrap text-[12px] leading-relaxed text-ink-700">{it.goal || '—'}</span>
+                      <span className="block whitespace-pre-wrap text-[13px] leading-relaxed text-ink-700">{it.goal || '—'}</span>
                     )}
                   </td>
                   <td className="px-1.5 py-1">
@@ -852,10 +852,10 @@ function AreaSection({
                           onSet(it.key, { group: v, goal: g?.goal ?? it.goal })
                         }}
                         options={groups.map((g) => ({ value: g.label, label: g.label }))}
-                        className="!text-[12px]"
+                        className="!text-[13px]"
                       />
                     ) : (
-                      <span className="text-[12px] font-semibold text-ink-800">{it.group || '—'}</span>
+                      <span className="text-[13px] font-semibold text-ink-800">{it.group || '—'}</span>
                     )}
                   </td>
                   <td className="px-1.5 py-1">
@@ -877,47 +877,47 @@ function AreaSection({
                           { value: it.need, label: it.need || '선택' },
                           ...((groups.find((x) => x.label === it.group)?.items ?? []).filter((x) => x.need !== it.need).map((x) => ({ value: x.need, label: x.need }))),
                         ]}
-                        className="!text-[12px]"
+                        className="!text-[13px]"
                       />
                     ) : (
-                      <span className="text-[12px] font-semibold text-ink-800">{it.need || '—'}</span>
+                      <span className="text-[13px] font-semibold text-ink-800">{it.need || '—'}</span>
                     )}
                   </td>
                   <td className="px-1.5 py-1">
                     {editing ? (
                       <div className="flex items-start gap-1">
-                        <Area value={it.detail} onChange={(v) => onSet(it.key, { detail: v })} rows={2} className="!text-[12px]" />
+                        <Area value={it.detail} onChange={(v) => onSet(it.key, { detail: v })} rows={2} className="!text-[13px]" />
                         <button onClick={() => onAi(idx)} className="mt-0.5 shrink-0 rounded border border-violet-200 bg-violet-50 p-1 text-violet-600" title="AI 다듬기">
                           <Icon.sparkle className="h-3 w-3" />
                         </button>
                       </div>
                     ) : (
-                      <span className="block text-[12px] leading-relaxed text-ink-700">{it.detail || '—'}</span>
+                      <span className="block text-[13px] leading-relaxed text-ink-700">{it.detail || '—'}</span>
                     )}
                   </td>
                   <td className="px-1.5 py-1">
                     {editing ? (
                       <InlinePick ariaLabel="주기" className="w-full" value={it.cycle} onPick={(v) => onSet(it.key, { cycle: v })} options={CYCLE_OPTS} />
                     ) : (
-                      <span className="text-[12px]">{it.cycle || '—'}</span>
+                      <span className="text-[13px]">{it.cycle || '—'}</span>
                     )}
                   </td>
                   <td className="px-1.5 py-1">
-                    {editing ? <Inp value={it.count} onChange={(v) => onSet(it.key, { count: v })} className="!text-[12px]" /> : <span className="num text-[12px]">{it.count || '—'}</span>}
+                    {editing ? <Inp value={it.count} onChange={(v) => onSet(it.key, { count: v })} className="!text-[13px]" /> : <span className="num text-[13px]">{it.count || '—'}</span>}
                   </td>
                   <td className="px-1.5 py-1">
-                    {editing ? <Inp value={it.minutes} onChange={(v) => onSet(it.key, { minutes: v })} className="!text-[12px]" /> : <span className="num text-[12px]">{it.minutes || '—'}</span>}
+                    {editing ? <Inp value={it.minutes} onChange={(v) => onSet(it.key, { minutes: v })} className="!text-[13px]" /> : <span className="num text-[13px]">{it.minutes || '—'}</span>}
                   </td>
                   <td className="px-1.5 py-1">
                     {editing ? (
-                      <Sel value={it.author} onChange={(v) => onSet(it.key, { author: v })} options={staffOptions} className="!text-[12px]" />
+                      <Sel value={it.author} onChange={(v) => onSet(it.key, { author: v })} options={staffOptions} className="!text-[13px]" />
                     ) : (
-                      <span className="text-[12px]">{it.author || '—'}</span>
+                      <span className="text-[13px]">{it.author || '—'}</span>
                     )}
                   </td>
                   {editing ? (
                     <td className="px-1 py-1">
-                      <button onClick={() => onDelete(it.key)} className="rounded p-1 text-ink-300 hover:bg-danger-50 hover:text-danger-600" title="삭제">
+                      <button onClick={() => onDelete(it.key)} className="rounded p-1 text-ink-500 hover:bg-danger-50 hover:text-danger-600" title="삭제">
                         <Icon.close className="h-3.5 w-3.5" />
                       </button>
                     </td>
@@ -930,8 +930,8 @@ function AreaSection({
       ) : (
         <div className="p-4">
           <div className="rounded-xl border border-dashed border-ink-200 bg-ink-50/50 px-4 py-5 text-center">
-            <p className="text-[12.5px] font-semibold text-ink-600">{areaLabel} 영역에 제공내역이 없습니다.</p>
-            <p className="mt-1 text-[11.5px] text-ink-400">
+            <p className="text-[13.5px] font-semibold text-ink-800">{areaLabel} 영역에 제공내역이 없습니다.</p>
+            <p className="mt-1 text-[12.5px] text-ink-600">
               {editing ? '급여항목을 골라 필요내용을 추가하세요.' : '[수정]을 누르면 필요내용을 추가할 수 있습니다.'}
             </p>
             {editing ? (
@@ -940,7 +940,7 @@ function AreaSection({
                   <button
                     key={g.id}
                     onClick={() => onQuickAdd(g.label, g.items[0].need)}
-                    className="rounded-lg border border-ink-200 bg-white px-2 py-1 text-[11.5px] font-semibold text-ink-600 hover:border-brand-300 hover:text-brand-700"
+                    className="rounded-lg border border-ink-200 bg-white px-2 py-1 text-[12.5px] font-semibold text-ink-800 hover:border-brand-300 hover:text-brand-700"
                   >
                     + {g.label}
                   </button>
@@ -950,7 +950,7 @@ function AreaSection({
           </div>
         </div>
       )}
-      <div className="border-t border-ink-100 bg-ink-50/40 px-4 py-2 text-[11px] text-ink-400">
+      <div className="border-t border-ink-100 bg-ink-50/40 px-4 py-2 text-[12px] text-ink-600">
         필요영역·세부목표·필요내용·세부제공내용·주기·횟수·시간은 공단 급여제공계획 연동 양식(아름다운요양원 2026 양식)과 같은 항목입니다 · 현재 영역 {areaOfGroup(items[0]?.group ?? '') === areaLabel ? '' : ''}
         {items.length}건
       </div>

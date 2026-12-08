@@ -130,26 +130,26 @@ export function BasicPage({
           <button key={k} onClick={() => setTab(k)} className={cn('tab', tab === k && 'tab-active')}>
             {label}
             {k === 'contract' ? (
-              <span className={cn('ml-1 rounded px-1 py-[1px] text-[9.5px] font-bold', state.contracts[rid]?.guardianSigned || state.signatures[`guardian:${rid}:contract`] ? 'bg-brand-100 text-brand-700' : 'bg-warn-50 text-warn-700')}>
+              <span className={cn('ml-1 rounded px-1 py-[1px] text-[10.5px] font-bold', state.contracts[rid]?.guardianSigned || state.signatures[`guardian:${rid}:contract`] ? 'bg-brand-100 text-brand-700' : 'bg-warn-50 text-warn-700')}>
                 {state.contracts[rid]?.guardianSigned || state.signatures[`guardian:${rid}:contract`] ? '서명' : '대기'}
               </span>
             ) : null}
             {k === 'change' ? (
-              <span className="ml-1 rounded bg-ink-100 px-1 py-[1px] text-[9.5px] font-bold text-ink-500">{state.changeReqs.filter((c) => c.rid === rid).length}</span>
+              <span className="ml-1 rounded bg-ink-100 px-1 py-[1px] text-[10.5px] font-bold text-ink-700">{state.changeReqs.filter((c) => c.rid === rid).length}</span>
             ) : null}
           </button>
         ))}
         <span className={cn('ml-auto flex items-center gap-1 pr-1', embedded && 'hidden')}>
-          <button onClick={() => go('assess')} className="rounded-md border border-ink-200 px-2 py-[3px] text-[11px] font-semibold text-ink-500 hover:bg-ink-50">
+          <button onClick={() => go('assess')} className="rounded-md border border-ink-200 px-2 py-[3px] text-[12px] font-semibold text-ink-700 hover:bg-ink-50">
             기초평가
           </button>
-          <button onClick={() => go('counsel')} className="rounded-md border border-ink-200 px-2 py-[3px] text-[11px] font-semibold text-ink-500 hover:bg-ink-50">
+          <button onClick={() => go('counsel')} className="rounded-md border border-ink-200 px-2 py-[3px] text-[12px] font-semibold text-ink-700 hover:bg-ink-50">
             상담일지
           </button>
-          <button onClick={() => go('binder')} className="rounded-md border border-brand-200 bg-brand-50 px-2 py-[3px] text-[11px] font-bold text-brand-700 hover:bg-brand-100">
+          <button onClick={() => go('binder')} className="rounded-md border border-brand-200 bg-brand-50 px-2 py-[3px] text-[12px] font-bold text-brand-700 hover:bg-brand-100">
             개인 편철
           </button>
-          <button onClick={() => go('sign')} className="rounded-md border border-ink-200 px-2 py-[3px] text-[11px] font-semibold text-ink-500 hover:bg-ink-50">
+          <button onClick={() => go('sign')} className="rounded-md border border-ink-200 px-2 py-[3px] text-[12px] font-semibold text-ink-700 hover:bg-ink-50">
             서명 관리
           </button>
         </span>
@@ -241,7 +241,7 @@ export function BasicPage({
                 {editing ? (
                   <div className="flex items-center gap-2">
                     <Inp type="date" value={draft.certFrom} onChange={(v) => patch({ certFrom: v })} />
-                    <span className="text-ink-400">~</span>
+                    <span className="text-ink-600">~</span>
                     <Inp type="date" value={draft.certTo} onChange={(v) => patch({ certTo: v })} />
                   </div>
                 ) : (
@@ -271,7 +271,7 @@ export function BasicPage({
                         onChange={(v) => patch({ copayRate: Math.min(100, Number(v.replace(/[^0-9]/g, '').slice(0, 2)) || 0) })}
                         className="w-[52px] text-center"
                       />
-                      <span className="text-[12px] font-semibold text-ink-400">%</span>
+                      <span className="text-[13px] font-semibold text-ink-600">%</span>
                     </div>
                   </div>
                 ) : (
@@ -289,9 +289,9 @@ export function BasicPage({
                 {editing ? (
                   <div className="flex items-center gap-2">
                     <Inp value={String(draft.height)} onChange={(v) => patch({ height: Number(v) || 0 })} />
-                    <span className="text-[12px] text-ink-400">cm</span>
+                    <span className="text-[13px] text-ink-600">cm</span>
                     <Inp value={String(draft.weight)} onChange={(v) => patch({ weight: Number(v) || 0 })} />
-                    <span className="text-[12px] text-ink-400">kg</span>
+                    <span className="text-[13px] text-ink-600">kg</span>
                   </div>
                 ) : (
                   <span className="num text-[13px] font-semibold text-ink-800">
@@ -342,16 +342,16 @@ export function BasicPage({
                   <div className="flex gap-1.5">
                     <button
                       onClick={() => patch({ foley: !draft.foley })}
-                      className={`rounded-lg border px-2.5 py-1.5 text-[12px] font-semibold transition ${
-                        draft.foley ? 'border-accent-400 bg-accent-50 text-accent-700' : 'border-ink-200 bg-white text-ink-400'
+                      className={`rounded-lg border px-2.5 py-1.5 text-[13px] font-semibold transition ${
+                        draft.foley ? 'border-accent-400 bg-accent-50 text-accent-700' : 'border-ink-200 bg-white text-ink-600'
                       }`}
                     >
                       유치도뇨 {draft.foley ? 'ON' : 'OFF'}
                     </button>
                     <button
                       onClick={() => patch({ ltube: !draft.ltube })}
-                      className={`rounded-lg border px-2.5 py-1.5 text-[12px] font-semibold transition ${
-                        draft.ltube ? 'border-violet-400 bg-violet-50 text-violet-700' : 'border-ink-200 bg-white text-ink-400'
+                      className={`rounded-lg border px-2.5 py-1.5 text-[13px] font-semibold transition ${
+                        draft.ltube ? 'border-violet-400 bg-violet-50 text-violet-700' : 'border-ink-200 bg-white text-ink-600'
                       }`}
                     >
                       L-tube {draft.ltube ? 'ON' : 'OFF'}
@@ -423,16 +423,16 @@ export function BasicPage({
                 {draft.ltube ? <Badge tone="violet">비위관</Badge> : null}
                 {draft.status === '외출중' ? <Badge tone="warn">외출 중</Badge> : null}
               </div>
-              <div className="rounded-xl bg-ink-50 p-3 text-[12px] leading-relaxed text-ink-600">
-                <div className="mb-1 flex items-center justify-between text-[11.5px] font-semibold text-ink-400">
+              <div className="rounded-xl bg-ink-50 p-3 text-[13px] leading-relaxed text-ink-800">
+                <div className="mb-1 flex items-center justify-between text-[12.5px] font-semibold text-ink-600">
                   <span>인정기간</span>
                   <span>{draft.certFrom} ~ {draft.certTo}</span>
                 </div>
-                <div className="flex items-center justify-between text-[11.5px] font-semibold text-ink-400">
+                <div className="flex items-center justify-between text-[12.5px] font-semibold text-ink-600">
                   <span>입소일</span>
                   <span>{fmtKo(draft.admitDate)}</span>
                 </div>
-                <div className="mt-1 flex items-center justify-between text-[11.5px] font-semibold text-ink-400">
+                <div className="mt-1 flex items-center justify-between text-[12.5px] font-semibold text-ink-600">
                   <span>오늘</span>
                   <span>{fmtKo(today)}</span>
                 </div>
@@ -457,7 +457,7 @@ export function BasicPage({
               <div className="space-y-1.5 p-4">
               {draft.docs.map((doc) => (
                 <div key={doc.key} className="flex items-center justify-between gap-2 rounded-lg border border-ink-100 px-2.5 py-2">
-                  <span className="text-[12.5px] font-medium text-ink-700">{doc.label}</span>
+                  <span className="text-[13.5px] font-medium text-ink-700">{doc.label}</span>
                   <Pick
                     value={doc.state}
                     ariaLabel={`${doc.label} 제공 상태`}
@@ -471,7 +471,7 @@ export function BasicPage({
                   />
                 </div>
               ))}
-              <div className="pt-1 text-[11px] leading-relaxed text-ink-400">
+              <div className="pt-1 text-[12px] leading-relaxed text-ink-600">
                 제출·서명이 끝난 문서는 '제공'으로 바꿔 두면 10-10 평가 지표 15·24 출력에 반영됩니다.
               </div>
               </div>
@@ -483,8 +483,8 @@ export function BasicPage({
             <div className="space-y-2.5 p-4">
               <div className="flex items-center justify-between gap-2 rounded-lg border border-ink-100 px-2.5 py-2">
                 <div>
-                  <div className="text-[12px] font-bold text-ink-700">보호자 서명</div>
-                  <div className="text-[10.5px] text-ink-400">
+                  <div className="text-[13px] font-bold text-ink-700">보호자 서명</div>
+                  <div className="text-[11.5px] text-ink-600">
                     {state.signatures[`guardian:${rid}:contract`]
                       ? `${state.signatures[`guardian:${rid}:contract`].signerName}(${state.signatures[`guardian:${rid}:contract`].relation}) · ${state.signatures[`guardian:${rid}:contract`].signedAt.slice(0, 10)}`
                       : '아직 받지 않음'}
@@ -501,8 +501,8 @@ export function BasicPage({
               />
               <div className="flex items-center justify-between gap-2 rounded-lg border border-ink-100 px-2.5 py-2">
                 <div>
-                  <div className="text-[12px] font-bold text-ink-700">담당 직원 서명</div>
-                  <div className="text-[10.5px] text-ink-400">{state.staff.find((s) => s.id === draft.staffId)?.name ?? '—'}</div>
+                  <div className="text-[13px] font-bold text-ink-700">담당 직원 서명</div>
+                  <div className="text-[11.5px] text-ink-600">{state.staff.find((s) => s.id === draft.staffId)?.name ?? '—'}</div>
                 </div>
                 <SigImage dataUrl={state.signatures[`staff:${draft.staffId}`]?.dataUrl} height={34} label="직원 서명" />
               </div>
@@ -514,7 +514,7 @@ export function BasicPage({
 
           <Card>
             <CardHead title="프로그램 권한 참고" sub="직원 5-1 연동" icon={<Icon.user />} />
-            <div className="p-4 text-[11.5px] leading-relaxed text-ink-500">
+            <div className="p-4 text-[12.5px] leading-relaxed text-ink-700">
               담당 직원{' '}
               <b className="text-ink-800">
                 {state.staff.find((s) => s.id === draft.staffId)?.name} ({rolesTextOf(state.staff.find((s) => s.id === draft.staffId))})

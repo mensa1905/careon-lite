@@ -113,7 +113,7 @@ function AttachBox({ stKey, title, hint, editing }: { stKey: string; title: stri
 /** 머리 정보 — 수급자·성별·연령·등급·작성일 */
 function SheetMeta({ name, gender, age, grade, date }: { name: string; gender: string; age: number; grade: string; date?: string }) {
   return (
-    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-ink-200 px-3 py-2 text-[11.5px] text-ink-600">
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-ink-200 px-3 py-2 text-[12.5px] text-ink-800">
       <span>
         수급자명 <b className="text-ink-900">{name}</b>
       </span>
@@ -169,7 +169,7 @@ export function ContagionPage() {
           ]}
         />
         <PrintDateWarn date={values.date} admit={r.admitDate} label="검진일" />
-        <div className="mt-2 text-[9px] text-neutral-500">
+        <div className="mt-2 text-[10px] text-neutral-500">
           첨부: {attachListOf(state, `${r.id}|checkup`).length ? `${attachListOf(state, `${r.id}|checkup`).length}장 (${attachListOf(state, `${r.id}|checkup`).map((f) => f.name).join(', ')})` : '건강진단서 스캔본 없음'}
         </div>
       </PrintPage>,
@@ -207,25 +207,25 @@ export function ContagionPage() {
           <FormGate editing={editing}>
             <div className="grid gap-2 p-3 sm:grid-cols-2">
               <label className="grid gap-1">
-                <span className="text-[11px] font-bold text-ink-500">검진일 <span className="font-normal text-ink-400">(입소일 이전)</span></span>
+                <span className="text-[12px] font-bold text-ink-700">검진일 <span className="font-normal text-ink-600">(입소일 이전)</span></span>
                 <Inp type="date" value={values.date ?? ''} onChange={(v) => set('date', v)} />
                 <DateWarn date={values.date} admit={r.admitDate} label="검진일" />
-                {r.admitDate ? <span className="text-[10.5px] text-ink-400">입소일 {r.admitDate} — 입소일 이전(당일 포함)이면 정상이고, 이후면 경고가 뜽니다. 기본값은 입소일입니다.</span> : null}
+                {r.admitDate ? <span className="text-[11.5px] text-ink-600">입소일 {r.admitDate} — 입소일 이전(당일 포함)이면 정상이고, 이후면 경고가 뜽니다. 기본값은 입소일입니다.</span> : null}
               </label>
               <label className="grid gap-1">
-                <span className="text-[11px] font-bold text-ink-500">검진기관</span>
+                <span className="text-[12px] font-bold text-ink-700">검진기관</span>
                 <Inp value={values.agency ?? ''} onChange={(v) => set('agency', v)} placeholder="예) 000보건소 / 000병원(가상)" />
               </label>
               <label className="grid gap-1">
-                <span className="text-[11px] font-bold text-ink-500">결핵(흉부X선) 검사 결과</span>
+                <span className="text-[12px] font-bold text-ink-700">결핵(흉부X선) 검사 결과</span>
                 <Sel value={values.tb ?? ''} onChange={(v) => set('tb', v)} options={[{ value: '', label: '선택' }, ...TB_RESULTS.map((x) => ({ value: x, label: x }))]} />
               </label>
               <label className="grid gap-1">
-                <span className="text-[11px] font-bold text-ink-500">잠복결핵 검사</span>
+                <span className="text-[12px] font-bold text-ink-700">잠복결핵 검사</span>
                 <Sel value={values.latent ?? ''} onChange={(v) => set('latent', v)} options={[{ value: '', label: '선택' }, ...CHECKUP_RESULTS.map((x) => ({ value: x, label: x }))]} />
               </label>
               <div className="sm:col-span-2">
-                <div className="mb-1 text-[11px] font-bold text-ink-500">예방접종</div>
+                <div className="mb-1 text-[12px] font-bold text-ink-700">예방접종</div>
                 <div className="flex flex-wrap gap-1.5">
                   {VACCINES.map((v) => {
                     const on = vaccines.includes(v)
@@ -235,8 +235,8 @@ export function ContagionPage() {
                         type="button"
                         onClick={() => sheet.toggle('vaccines', v)}
                         className={cn(
-                          'rounded-lg border px-2 py-1 text-[11.5px] font-semibold transition',
-                          on ? 'border-brand-400 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-600',
+                          'rounded-lg border px-2 py-1 text-[12.5px] font-semibold transition',
+                          on ? 'border-brand-400 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-800',
                         )}
                       >
                         {on ? '☑' : '☐'} {v}
@@ -246,7 +246,7 @@ export function ContagionPage() {
                 </div>
               </div>
               <label className="grid gap-1 sm:col-span-2">
-                <span className="text-[11px] font-bold text-ink-500">특이사항</span>
+                <span className="text-[12px] font-bold text-ink-700">특이사항</span>
                 <Area value={values.memo ?? ''} onChange={(v) => set('memo', v)} rows={3} placeholder="검진 결과·조치·재검 안내 등" />
               </label>
             </div>
@@ -341,7 +341,7 @@ export function MedDocsPage() {
       />
       {rows.length === 0 ? (
         <Card>
-          <div className="px-4 py-10 text-center text-[12.5px] text-ink-400">
+          <div className="px-4 py-10 text-center text-[13.5px] text-ink-600">
             등록된 의료서류가 없습니다. [서류 등록]을 눌러 진단서·검사결과서 스캔본을 올려 주세요.
           </div>
         </Card>
@@ -355,8 +355,8 @@ export function MedDocsPage() {
               <Card key={rec.id}>
                 <div className="flex flex-wrap items-center gap-2 border-b border-ink-100 px-3 py-2">
                   <Badge tone="brand">{d.kind}</Badge>
-                  <span className="num text-[12px] font-bold text-ink-800">{d.date}</span>
-                  <span className="text-[12px] text-ink-600">{d.hospital || '발급기관 미입력'}</span>
+                  <span className="num text-[13px] font-bold text-ink-800">{d.date}</span>
+                  <span className="text-[13px] text-ink-800">{d.hospital || '발급기관 미입력'}</span>
                   <div className="ml-auto flex gap-1">
                     {files.length ? (
                       <Btn size="sm" onClick={() => openAttach(file)}>
@@ -381,10 +381,10 @@ export function MedDocsPage() {
                     </Btn>
                   </div>
                 </div>
-                <div className="px-3 py-2 text-[11.5px] leading-relaxed text-ink-600">
+                <div className="px-3 py-2 text-[12.5px] leading-relaxed text-ink-800">
                   {d.memo || '메모 없음'}
                   <DateWarn date={d.date} admit={r.admitDate} label="발급일" />
-                  <div className="mt-1 text-[10.5px] text-ink-400">{file ? file.name : '첨부 파일 없음'}</div>
+                  <div className="mt-1 text-[11.5px] text-ink-600">{file ? file.name : '첨부 파일 없음'}</div>
                 </div>
               </Card>
             )
@@ -396,23 +396,23 @@ export function MedDocsPage() {
         {open ? (
           <div className="grid gap-2">
             <label className="grid gap-1">
-              <span className="text-[11px] font-bold text-ink-500">서류 종류</span>
+              <span className="text-[12px] font-bold text-ink-700">서류 종류</span>
               <Sel value={open.kind} onChange={(v) => setOpen({ ...open, kind: v })} options={MED_DOC_KINDS.map((x) => ({ value: x, label: x }))} />
             </label>
             <div className="grid gap-2 sm:grid-cols-2">
               <label className="grid gap-1">
-                <span className="text-[11px] font-bold text-ink-500">발급일 <span className="font-normal text-ink-400">(입소일 이전)</span></span>
+                <span className="text-[12px] font-bold text-ink-700">발급일 <span className="font-normal text-ink-600">(입소일 이전)</span></span>
                 <Inp type="date" value={open.date} onChange={(v) => setOpen({ ...open, date: v })} />
                 <DateWarn date={open.date} admit={r.admitDate} label="발급일" />
-                {r.admitDate ? <span className="text-[10.5px] text-ink-400">입소일 {r.admitDate} — 입소일 이전(당일 포함)이면 정상입니다.</span> : null}
+                {r.admitDate ? <span className="text-[11.5px] text-ink-600">입소일 {r.admitDate} — 입소일 이전(당일 포함)이면 정상입니다.</span> : null}
               </label>
               <label className="grid gap-1">
-                <span className="text-[11px] font-bold text-ink-500">발급기관</span>
+                <span className="text-[12px] font-bold text-ink-700">발급기관</span>
                 <Inp value={open.hospital} onChange={(v) => setOpen({ ...open, hospital: v })} placeholder="예) 000병원(가상)" />
               </label>
             </div>
             <label className="grid gap-1">
-              <span className="text-[11px] font-bold text-ink-500">메모(검사 결과 요약)</span>
+              <span className="text-[12px] font-bold text-ink-700">메모(검사 결과 요약)</span>
               <Area value={open.memo} onChange={(v) => setOpen({ ...open, memo: v })} rows={2} />
             </label>
             <AttachBox stKey={open.fileKey} title="서류 스캔본 · PDF" editing />
@@ -455,7 +455,7 @@ export function NurseAssessPage({ part }: { part?: 'fall' | 'braden' | 'cog' | '
       <div className="mb-3 flex flex-wrap items-center gap-1 rounded-xl bg-ink-100 p-1">
         {ASSESS_TABS.map((t) => (
           <button key={t.k} onClick={() => setTab(t.k)} className={cn('tab flex items-center gap-1', active === t.k && 'tab-active')}>
-            <span className="num text-[10px] font-bold opacity-70">{t.no}</span>
+            <span className="num text-[11px] font-bold opacity-70">{t.no}</span>
             {t.label}
           </button>
         ))}
@@ -496,7 +496,7 @@ function ScaleHead({ title, sub, onPrint, hasData, editing, begin, save, cancel,
       canEdit={acc.canEdit}
       lockReason={acc.lockReason}
       meta={meta}
-      extra={<span className="hidden text-[11px] text-ink-400 sm:inline">{sub}</span>}
+      extra={<span className="hidden text-[12px] text-ink-600 sm:inline">{sub}</span>}
     />
   )
 }
@@ -526,8 +526,8 @@ function FallSheet() {
           }).concat([['점수 합계', '', '', '', '', `${total}점 · ${level}`]])}
         />
         <PrintDateWarn date={values.date} admit={r.admitDate} label="작성일" />
-        <div className="mt-2 text-[9px]">※ {HUHN_NOTE}</div>
-        <div className="mt-1 text-[9px]">조치: {actions.join(' / ') || '-'}</div>
+        <div className="mt-2 text-[10px]">※ {HUHN_NOTE}</div>
+        <div className="mt-1 text-[10px]">조치: {actions.join(' / ') || '-'}</div>
       </PrintPage>,
     )
 
@@ -550,21 +550,21 @@ function FallSheet() {
         <FormGate editing={editing} hint={false}>
           <div className="grid gap-2 border-b border-ink-100 p-3 sm:grid-cols-3">
             <label className="grid gap-1">
-              <span className="text-[11px] font-bold text-ink-500">작성일 <span className="font-normal text-ink-400">(기본: 입소일)</span></span>
+              <span className="text-[12px] font-bold text-ink-700">작성일 <span className="font-normal text-ink-600">(기본: 입소일)</span></span>
               <Inp type="date" value={values.date ?? ''} onChange={(v) => set('date', v)} />
               <DateWarn date={values.date} admit={r.admitDate} label="작성일" orderDate={assessDay} />
             </label>
             <label className="grid gap-1">
-              <span className="text-[11px] font-bold text-ink-500">다음 측정 예정일</span>
+              <span className="text-[12px] font-bold text-ink-700">다음 측정 예정일</span>
               <Inp type="date" value={values.next ?? ''} onChange={(v) => set('next', v)} />
             </label>
             <label className="grid gap-1">
-              <span className="text-[11px] font-bold text-ink-500">작성자</span>
+              <span className="text-[12px] font-bold text-ink-700">작성자</span>
               <Inp value={values.author ?? ''} onChange={(v) => set('author', v)} />
             </label>
           </div>
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[720px] border-collapse text-[11.5px]">
+            <table className="w-full min-w-[720px] border-collapse text-[12.5px]">
               <thead>
                 <tr className="bg-ink-50">
                   <th className="border border-ink-200 px-2 py-1.5 text-left">구분</th>
@@ -590,9 +590,9 @@ function FallSheet() {
                               type="button"
                               onClick={() => set(`h_${row.id}`, on ? '' : col)}
                               className={cn(
-                                'h-full min-h-[46px] w-full whitespace-pre-line px-2 py-1.5 text-left text-[10.5px] leading-snug transition',
-                                on ? 'bg-brand-50 font-bold text-brand-800 ring-2 ring-inset ring-brand-400' : 'text-ink-600 hover:bg-ink-50',
-                                text === '-' && 'text-ink-300',
+                                'h-full min-h-[46px] w-full whitespace-pre-line px-2 py-1.5 text-left text-[11.5px] leading-snug transition',
+                                on ? 'bg-brand-50 font-bold text-brand-800 ring-2 ring-inset ring-brand-400' : 'text-ink-800 hover:bg-ink-50',
+                                text === '-' && 'text-ink-500',
                               )}
                             >
                               {on ? '◉ ' : ''}
@@ -612,15 +612,15 @@ function FallSheet() {
               </tbody>
             </table>
           </div>
-          <div className="border-t border-ink-100 bg-ink-50/40 px-3 py-2 text-[11px] text-ink-600">※ {HUHN_NOTE}</div>
+          <div className="border-t border-ink-100 bg-ink-50/40 px-3 py-2 text-[12px] text-ink-800">※ {HUHN_NOTE}</div>
           <div className="grid gap-2 p-3">
             <div>
-              <div className="mb-1 text-[11px] font-bold text-ink-500">낙상위험 예방을 위한 기관 조치 내용</div>
+              <div className="mb-1 text-[12px] font-bold text-ink-700">낙상위험 예방을 위한 기관 조치 내용</div>
               <div className="grid gap-1 sm:grid-cols-2">
                 {HUHN_ACTIONS.map((a) => {
                   const on = actions.includes(a)
                   return (
-                    <button key={a} type="button" onClick={() => s.toggle('actions', a)} className={cn('flex items-start gap-1.5 rounded-lg border px-2 py-1.5 text-left text-[11px] leading-snug transition', on ? 'border-brand-300 bg-brand-50 text-brand-800' : 'border-ink-200 bg-white text-ink-600')}>
+                    <button key={a} type="button" onClick={() => s.toggle('actions', a)} className={cn('flex items-start gap-1.5 rounded-lg border px-2 py-1.5 text-left text-[12px] leading-snug transition', on ? 'border-brand-300 bg-brand-50 text-brand-800' : 'border-ink-200 bg-white text-ink-800')}>
                       <span>{on ? '☑' : '☐'}</span>
                       <span>{a}</span>
                     </button>
@@ -629,7 +629,7 @@ function FallSheet() {
               </div>
             </div>
             <label className="grid gap-1">
-              <span className="text-[11px] font-bold text-ink-500">작성자 의견</span>
+              <span className="text-[12px] font-bold text-ink-700">작성자 의견</span>
               <Area value={values.note ?? ''} onChange={(v) => set('note', v)} rows={2} />
             </label>
           </div>
@@ -686,21 +686,21 @@ function BradenSheet() {
         <FormGate editing={editing} hint={false}>
           <div className="grid gap-2 border-b border-ink-100 p-3 sm:grid-cols-4">
             <label className="grid gap-1">
-              <span className="text-[11px] font-bold text-ink-500">작성일 <span className="font-normal text-ink-400">(기본: 입소일)</span></span>
+              <span className="text-[12px] font-bold text-ink-700">작성일 <span className="font-normal text-ink-600">(기본: 입소일)</span></span>
               <Inp type="date" value={values.date ?? ''} onChange={(v) => set('date', v)} />
               <DateWarn date={values.date} admit={r.admitDate} label="작성일" orderDate={assessDay} />
             </label>
             <label className="grid gap-1">
-              <span className="text-[11px] font-bold text-ink-500">요양등급</span>
+              <span className="text-[12px] font-bold text-ink-700">요양등급</span>
               <Inp value={values.grade ?? r.grade} onChange={(v) => set('grade', v)} />
             </label>
             <label className="grid gap-1 sm:col-span-2">
-              <span className="text-[11px] font-bold text-ink-500">작성자</span>
+              <span className="text-[12px] font-bold text-ink-700">작성자</span>
               <Inp value={values.author ?? ''} onChange={(v) => set('author', v)} />
             </label>
           </div>
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[880px] border-collapse text-[11px]">
+            <table className="w-full min-w-[880px] border-collapse text-[12px]">
               <thead>
                 <tr className="bg-ink-50">
                   <th className="w-[120px] border border-ink-200 px-2 py-1.5">구분</th>
@@ -717,17 +717,17 @@ function BradenSheet() {
                       return (
                         <tr key={`${row.id}-${o.score}`} className={on ? 'bg-brand-50/70' : undefined}>
                           {i === 0 ? (
-                            <th rowSpan={row.options.length} className="border border-ink-200 bg-white px-2 py-1 text-left text-[11.5px] font-bold text-ink-700">
+                            <th rowSpan={row.options.length} className="border border-ink-200 bg-white px-2 py-1 text-left text-[12.5px] font-bold text-ink-700">
                               {row.label}
                             </th>
                           ) : null}
                           <td className="border border-ink-200 p-0">
-                            <button type="button" onClick={() => set(row.id, on ? '' : String(o.score))} className={cn('h-full min-h-[40px] w-full px-2 py-1 text-left text-[10.5px] leading-snug transition', on ? 'font-bold text-brand-800' : 'text-ink-600 hover:bg-ink-50')}>
+                            <button type="button" onClick={() => set(row.id, on ? '' : String(o.score))} className={cn('h-full min-h-[40px] w-full px-2 py-1 text-left text-[11.5px] leading-snug transition', on ? 'font-bold text-brand-800' : 'text-ink-800 hover:bg-ink-50')}>
                               {on ? '◉ ' : ''}
                               {o.label}
                             </button>
                           </td>
-                          <td className="border border-ink-200 px-2 py-1 text-[10px] leading-snug text-ink-600">{o.text}</td>
+                          <td className="border border-ink-200 px-2 py-1 text-[11px] leading-snug text-ink-800">{o.text}</td>
                           <td className="num border border-ink-200 bg-ink-50/50 px-1 py-1 text-center font-bold">{on ? o.score : ''}</td>
                         </tr>
                       )
@@ -741,7 +741,7 @@ function BradenSheet() {
               </tbody>
             </table>
           </div>
-          <div className="whitespace-pre-line border-t border-ink-100 bg-ink-50/40 px-3 py-2 text-[10.5px] leading-relaxed text-ink-600">
+          <div className="whitespace-pre-line border-t border-ink-100 bg-ink-50/40 px-3 py-2 text-[11.5px] leading-relaxed text-ink-800">
             {'※ 욕창위험도평가 결과 — 9 이하: 위험이 매우 높음 / 10-12: 위험이 높음 / 13-14: 중간 정도의 위험 있음 / 15-18: 약간의 위험 있음 / 19-23: 위험 없음'}
             {'\n※ 18점 이하면서 ‘활동상태’ 1점 또는 ‘움직임’ 1점인 경우 체위변경서비스 대상자입니다.'}
           </div>
@@ -793,17 +793,17 @@ function CogSheet() {
         <FormGate editing={editing} hint={false}>
           <div className="grid gap-2 border-b border-ink-100 p-3 sm:grid-cols-3">
             <label className="grid gap-1">
-              <span className="text-[11px] font-bold text-ink-500">작성일 <span className="font-normal text-ink-400">(기본: 입소일)</span></span>
+              <span className="text-[12px] font-bold text-ink-700">작성일 <span className="font-normal text-ink-600">(기본: 입소일)</span></span>
               <Inp type="date" value={values.date ?? ''} onChange={(v) => set('date', v)} />
               <DateWarn date={values.date} admit={r.admitDate} label="작성일" orderDate={assessDay} />
             </label>
             <label className="grid gap-1 sm:col-span-2">
-              <span className="text-[11px] font-bold text-ink-500">특이사항(무학·문맹 교정 등)</span>
+              <span className="text-[12px] font-bold text-ink-700">특이사항(무학·문맹 교정 등)</span>
               <Inp value={values.note ?? ''} onChange={(v) => set('note', v)} />
             </label>
           </div>
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[760px] border-collapse text-[11px]">
+            <table className="w-full min-w-[760px] border-collapse text-[12px]">
               <thead>
                 <tr className="bg-ink-50">
                   <th className="w-[120px] border border-ink-200 px-2 py-1.5">영역</th>
@@ -816,15 +816,15 @@ function CogSheet() {
               <tbody>
                 {MMSE_ROWS.map((row) => (
                   <tr key={row.id}>
-                    <td className="border border-ink-200 bg-white px-2 py-1 text-[10.5px] font-semibold text-ink-700">{row.group}</td>
-                    <td className="border border-ink-200 bg-white px-2 py-1 text-[10.5px] text-ink-600">{row.label}</td>
-                    <td className="border border-ink-200 px-2 py-1 text-[10px] leading-snug text-ink-600">{row.question}</td>
+                    <td className="border border-ink-200 bg-white px-2 py-1 text-[11.5px] font-semibold text-ink-700">{row.group}</td>
+                    <td className="border border-ink-200 bg-white px-2 py-1 text-[11.5px] text-ink-800">{row.label}</td>
+                    <td className="border border-ink-200 px-2 py-1 text-[11px] leading-snug text-ink-800">{row.question}</td>
                     <td className="num border border-ink-200 bg-ink-50/50 px-1 py-1 text-center">{row.max}</td>
                     <td className="border border-ink-200 p-0">
                       <select
                         value={values[row.id] ?? '0'}
                         onChange={(e) => set(row.id, e.target.value)}
-                        className="num h-full w-full bg-transparent px-1 py-1 text-center text-[11.5px] font-bold text-ink-800 focus:outline-none"
+                        className="num h-full w-full bg-transparent px-1 py-1 text-center text-[12.5px] font-bold text-ink-800 focus:outline-none"
                       >
                         {Array.from({ length: row.max + 1 }, (_, i) => (
                           <option key={i} value={String(i)}>
@@ -842,7 +842,7 @@ function CogSheet() {
               </tbody>
             </table>
           </div>
-          <div className="whitespace-pre-line border-t border-ink-100 bg-ink-50/40 px-3 py-2 text-[10.5px] leading-relaxed text-ink-600">
+          <div className="whitespace-pre-line border-t border-ink-100 bg-ink-50/40 px-3 py-2 text-[11.5px] leading-relaxed text-ink-800">
             {'※ 점수 교정(무학 또는 문맹인 경우) — 시간지남력 1점, 주의집중 및 계산 2점, 언어기능 1점 가산(영역별 만점 초과 불가)'}
             {'\n※ 판정 — ① 확정적 치매: 19점 이하 또는 치매약 복용 ② 치매의심: 20~23점 ③ 확정적 정상: 24점 이상'}
           </div>
@@ -876,7 +876,7 @@ function NeedSheet() {
     printDoc(
       <PrintPage title="[통합적 사정] 수급자 간호사정" sub={`${r.name} · ${r.grade} · 작성일 ${values.date ?? ''}`} wide>
         <PrintTable head={['기초정보', '값']} widths={['30%', '70%']} rows={vitals.map(([k, label]) => [label, values[k] ?? '-'])} />
-        <div className="mt-2 text-[9px] leading-relaxed">주요병력: {hx.join(', ') || '-'}\n현재 복용약: {values.drug ?? '-'}</div>
+        <div className="mt-2 text-[10px] leading-relaxed">주요병력: {hx.join(', ') || '-'}\n현재 복용약: {values.drug ?? '-'}</div>
         <div className="mt-2">
           <PrintTable head={['세부 건강상태', '선택']} widths={['26%', '74%']} rows={HEALTH_ROWS.map((row) => [row.label, values[`t_${row.id}`] ?? '-']).concat([['간호계획', values.plan ?? '-']])} />
         </div>
@@ -902,34 +902,34 @@ function NeedSheet() {
         <FormGate editing={editing} hint={false}>
           <div className="grid gap-2 border-b border-ink-100 p-3 sm:grid-cols-3">
             <label className="grid gap-1 sm:col-span-2">
-              <span className="text-[11px] font-bold text-ink-500">상담일자 <span className="font-normal text-ink-400">(기본: 입소일)</span></span>
+              <span className="text-[12px] font-bold text-ink-700">상담일자 <span className="font-normal text-ink-600">(기본: 입소일)</span></span>
               <Inp type="date" value={values.date ?? ''} onChange={(v) => set('date', v)} />
               <DateWarn date={values.date} admit={r.admitDate} label="작성일" />
             </label>
             <label className="grid gap-1">
-              <span className="text-[11px] font-bold text-ink-500">상담자</span>
+              <span className="text-[12px] font-bold text-ink-700">상담자</span>
               <Inp value={values.author ?? ''} onChange={(v) => set('author', v)} />
             </label>
           </div>
           <div className="grid grid-cols-2 gap-2 border-b border-ink-100 p-3 sm:grid-cols-4 xl:grid-cols-7">
             {vitals.map(([k, label]) => (
               <label key={k} className="grid gap-1">
-                <span className="text-[10.5px] font-bold text-ink-500">{label}</span>
+                <span className="text-[11.5px] font-bold text-ink-700">{label}</span>
                 <Inp value={values[k] ?? ''} onChange={(v) => set(k, v)} placeholder="—" />
               </label>
             ))}
           </div>
           <div className="border-b border-ink-100 p-3">
-            <div className="mb-1.5 text-[11.5px] font-bold text-ink-700">현 증상 및 주요병력</div>
+            <div className="mb-1.5 text-[12.5px] font-bold text-ink-700">현 증상 및 주요병력</div>
             <div className="grid gap-2">
               {HX_GROUPS.map((g) => (
                 <div key={g.group} className="flex flex-wrap items-start gap-1.5">
-                  <span className="mt-0.5 w-[132px] shrink-0 text-[10.5px] font-bold text-ink-500">{g.group}</span>
+                  <span className="mt-0.5 w-[132px] shrink-0 text-[11.5px] font-bold text-ink-700">{g.group}</span>
                   <div className="flex flex-1 flex-wrap gap-1">
                     {g.items.map((it) => {
                       const on = hx.includes(it)
                       return (
-                        <button key={it} type="button" onClick={() => s.toggle('hx', it)} className={cn('rounded-md border px-1.5 py-[3px] text-[10.5px] transition', on ? 'border-brand-400 bg-brand-50 font-bold text-brand-700' : 'border-ink-200 bg-white text-ink-600')}>
+                        <button key={it} type="button" onClick={() => s.toggle('hx', it)} className={cn('rounded-md border px-1.5 py-[3px] text-[11.5px] transition', on ? 'border-brand-400 bg-brand-50 font-bold text-brand-700' : 'border-ink-200 bg-white text-ink-800')}>
                           {on ? '☑' : '☐'} {it}
                         </button>
                       )
@@ -941,7 +941,7 @@ function NeedSheet() {
           </div>
           <div className="p-3">
             <label className="grid gap-1">
-              <span className="text-[11px] font-bold text-ink-500">현재 복용약</span>
+              <span className="text-[12px] font-bold text-ink-700">현재 복용약</span>
               <Area value={values.drug ?? ''} onChange={(v) => set('drug', v)} rows={2} placeholder="예) 아모디핀 5mg 1일 1회(아침) …" />
             </label>
           </div>
@@ -956,12 +956,12 @@ function NeedSheet() {
               const cur = values[`t_${row.id}`] ?? ''
               return (
                 <div key={row.id} className="rounded-lg border border-ink-200 p-2">
-                  <div className="mb-1 text-[11px] font-bold text-ink-700">{row.label}</div>
+                  <div className="mb-1 text-[12px] font-bold text-ink-700">{row.label}</div>
                   <div className="grid gap-[3px]">
                     {row.options.map((o) => {
                       const on = cur === o
                       return (
-                        <button key={o} type="button" onClick={() => set(`t_${row.id}`, on ? '' : o)} className={cn('rounded px-1.5 py-[3px] text-left text-[10.5px] leading-snug transition', on ? 'bg-brand-50 font-bold text-brand-800' : 'text-ink-600 hover:bg-ink-50')}>
+                        <button key={o} type="button" onClick={() => set(`t_${row.id}`, on ? '' : o)} className={cn('rounded px-1.5 py-[3px] text-left text-[11.5px] leading-snug transition', on ? 'bg-brand-50 font-bold text-brand-800' : 'text-ink-800 hover:bg-ink-50')}>
                           {on ? '◉' : '○'} {o}
                         </button>
                       )
@@ -973,7 +973,7 @@ function NeedSheet() {
           </div>
           <div className="border-t border-ink-100 p-3">
             <label className="grid gap-1">
-              <span className="text-[11px] font-bold text-ink-500">간호계획</span>
+              <span className="text-[12px] font-bold text-ink-700">간호계획</span>
               <Area value={values.plan ?? ''} onChange={(v) => set('plan', v)} rows={3} placeholder="사정 결과에 따른 간호계획" />
             </label>
           </div>
@@ -1041,7 +1041,7 @@ export function VisitPage() {
       <Card>
         <CardHead title="진료기록" sub="▣ [평가지표-34] 간호 및 의료서비스" icon={<Icon.check />} right={<Badge tone="gray">{rows.length}건</Badge>} />
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[680px] border-collapse text-[11.5px]">
+          <table className="w-full min-w-[680px] border-collapse text-[12.5px]">
             <thead>
               <tr className="bg-ink-50">
                 {['날짜', '진료구분', '병원명', '진료사유', ''].map((h, i) => (
@@ -1056,7 +1056,7 @@ export function VisitPage() {
                     <td className="num border border-ink-200 px-2 py-1.5 whitespace-nowrap">{x.values.date}</td>
                     <td className="border border-ink-200 px-2 py-1.5"><Badge tone="blue">{x.values.kind}</Badge></td>
                     <td className="border border-ink-200 px-2 py-1.5">{x.values.hospital}</td>
-                    <td className="whitespace-pre-line border border-ink-200 px-2 py-1.5 text-ink-600">{x.values.reason}</td>
+                    <td className="whitespace-pre-line border border-ink-200 px-2 py-1.5 text-ink-800">{x.values.reason}</td>
                     <td className="border border-ink-200 px-1 py-1 text-right whitespace-nowrap">
                       <Btn size="sm" variant="soft" onClick={() => setForm(x)}>수정</Btn>
                       <Btn
@@ -1076,7 +1076,7 @@ export function VisitPage() {
                 ))
               ) : (
                 <tr>
-                  <td colSpan={5} className="border border-ink-200 px-2 py-8 text-center text-[12px] text-ink-400">진료기록이 없습니다 — [진료 추가]로 등록합니다.</td>
+                  <td colSpan={5} className="border border-ink-200 px-2 py-8 text-center text-[13px] text-ink-600">진료기록이 없습니다 — [진료 추가]로 등록합니다.</td>
                 </tr>
               )}
             </tbody>
@@ -1089,25 +1089,25 @@ export function VisitPage() {
           <div className="grid gap-2">
             <div className="grid gap-2 sm:grid-cols-2">
               <label className="grid gap-1">
-                <span className="text-[11px] font-bold text-ink-500">날짜</span>
+                <span className="text-[12px] font-bold text-ink-700">날짜</span>
                 <Inp type="date" value={form.values.date ?? ''} onChange={(v) => setForm({ ...form, values: { ...form.values, date: v } })} />
               </label>
               <label className="grid gap-1">
-                <span className="text-[11px] font-bold text-ink-500">진료구분</span>
+                <span className="text-[12px] font-bold text-ink-700">진료구분</span>
                 <div className="flex flex-wrap gap-1">
                   {VISIT_KINDS.map((k) => (
-                    <button key={k} type="button" onClick={() => setForm({ ...form, values: { ...form.values, kind: k } })} className={cn('rounded-lg border px-2 py-1 text-[11.5px] font-semibold', form.values.kind === k ? 'border-brand-400 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-600')}>
+                    <button key={k} type="button" onClick={() => setForm({ ...form, values: { ...form.values, kind: k } })} className={cn('rounded-lg border px-2 py-1 text-[12.5px] font-semibold', form.values.kind === k ? 'border-brand-400 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-800')}>
                       {form.values.kind === k ? '◉' : '○'} {k}
                     </button>
                   ))}
                 </div>
               </label>
               <label className="grid gap-1 sm:col-span-2">
-                <span className="text-[11px] font-bold text-ink-500">병원명</span>
+                <span className="text-[12px] font-bold text-ink-700">병원명</span>
                 <Inp value={form.values.hospital ?? ''} onChange={(v) => setForm({ ...form, values: { ...form.values, hospital: v } })} placeholder="예) 한빛요양병원(가상)" />
               </label>
               <label className="grid gap-1 sm:col-span-2">
-                <span className="text-[11px] font-bold text-ink-500">진료사유</span>
+                <span className="text-[12px] font-bold text-ink-700">진료사유</span>
                 <Area value={form.values.reason ?? ''} onChange={(v) => setForm({ ...form, values: { ...form.values, reason: v } })} rows={3} />
               </label>
             </div>
@@ -1157,9 +1157,9 @@ export function PressureWatchPage() {
         }
       />
       <div className="mb-3 flex flex-wrap items-center gap-2">
-        <input type="month" value={month} onChange={(e) => setMonth(e.target.value || MONTH_NOW())} className="num rounded-lg border border-ink-200 px-2 py-1 text-[12px]" />
+        <input type="month" value={month} onChange={(e) => setMonth(e.target.value || MONTH_NOW())} className="num rounded-lg border border-ink-200 px-2 py-1 text-[13px]" />
         <Badge tone="gray">{r.name} · {r.grade}</Badge>
-        <span className="text-[11px] text-ink-400">▣ [평가지표-27] 욕창 예방 및 관리 — 고위험군 1일 1회 관찰</span>
+        <span className="text-[12px] text-ink-600">▣ [평가지표-27] 욕창 예방 및 관리 — 고위험군 1일 1회 관찰</span>
       </div>
 
       {(
@@ -1182,13 +1182,13 @@ export function PressureWatchPage() {
             <CardHead title={`(${Number(month.slice(5, 7))}월) 욕창발생 고위험군 관찰 기록`} sub="▣ [평가지표-27] 욕창 예방 및 관리 — 칸을 누르면 ○(있음) → -(없음) → 빈칸 순서로 바뀝니다." icon={<Icon.check />} />
             <FormGate editing={editing} hint={false}>
               <div className="flex flex-wrap items-center gap-2 border-b border-ink-100 px-3 py-2">
-                <label className="flex items-center gap-1 text-[11px] font-bold text-ink-500">
+                <label className="flex items-center gap-1 text-[12px] font-bold text-ink-700">
                   확인자
                   <Inp value={values.checker ?? ''} onChange={(v) => set('checker', v)} className="w-[120px]" />
                 </label>
               </div>
               <div className="overflow-x-auto">
-                <table className="w-full min-w-[860px] border-collapse text-[10.5px]">
+                <table className="w-full min-w-[860px] border-collapse text-[11.5px]">
                   <thead>
                     <tr className="bg-ink-50">
                       <th className="w-[52px] border border-ink-200 px-1 py-1.5">날짜</th>
@@ -1210,7 +1210,7 @@ export function PressureWatchPage() {
                               <button
                                 type="button"
                                 onClick={() => set(k, v === '' ? '○' : v === '○' ? '-' : '')}
-                                className={cn('h-full min-h-[24px] w-full text-[12px] font-bold', v === '○' ? 'bg-danger-50 text-danger-700' : v === '-' ? 'text-ink-500' : 'text-ink-300')}
+                                className={cn('h-full min-h-[24px] w-full text-[13px] font-bold', v === '○' ? 'bg-danger-50 text-danger-700' : v === '-' ? 'text-ink-700' : 'text-ink-500')}
                               >
                                 {v || '·'}
                               </button>
@@ -1218,7 +1218,7 @@ export function PressureWatchPage() {
                           )
                         })}
                         <td className="border border-ink-200 p-0">
-                          <input value={values[`check${d}`] ?? ''} onChange={(e) => set(`check${d}`, e.target.value)} className="h-full min-h-[24px] w-full bg-transparent px-1 text-center text-[10px]" />
+                          <input value={values[`check${d}`] ?? ''} onChange={(e) => set(`check${d}`, e.target.value)} className="h-full min-h-[24px] w-full bg-transparent px-1 text-center text-[11px]" />
                         </td>
                       </tr>
                     ))}
@@ -1309,20 +1309,20 @@ export function FoleyPage() {
         <FormGate editing={editing} hint={false}>
           <div className="grid gap-2 border-b border-ink-100 p-3 sm:grid-cols-3">
             <label className="grid gap-1">
-              <span className="text-[11px] font-bold text-ink-500">유치도뇨관 최초삽입일</span>
+              <span className="text-[12px] font-bold text-ink-700">유치도뇨관 최초삽입일</span>
               <Inp type="date" value={values.first ?? ''} onChange={(v) => set('first', v)} />
             </label>
             <label className="grid gap-1">
-              <span className="text-[11px] font-bold text-ink-500">유치도뇨관 삽입사유</span>
+              <span className="text-[12px] font-bold text-ink-700">유치도뇨관 삽입사유</span>
               <Inp value={values.reason ?? ''} onChange={(v) => set('reason', v)} />
             </label>
             <label className="grid gap-1">
-              <span className="text-[11px] font-bold text-ink-500">특이사항</span>
+              <span className="text-[12px] font-bold text-ink-700">특이사항</span>
               <Inp value={values.memo ?? ''} onChange={(v) => set('memo', v)} />
             </label>
           </div>
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[980px] border-collapse text-[10.5px]">
+            <table className="w-full min-w-[980px] border-collapse text-[11.5px]">
               <thead>
                 <tr className="bg-ink-50">
                   <th rowSpan={2} className="w-[44px] border border-ink-200 px-1">주차</th>
@@ -1346,9 +1346,9 @@ export function FoleyPage() {
                     const v = values[k(f)] ?? ''
                     return (
                       <div className="flex items-center gap-1">
-                        <span className="w-[26px] text-[10px] text-ink-500">{label}</span>
+                        <span className="w-[26px] text-[11px] text-ink-700">{label}</span>
                         {['유', '무'].map((o) => (
-                          <button key={o} type="button" onClick={() => set(k(f), v === o ? '' : o)} className={cn('rounded border px-1 py-[1px] text-[10px]', v === o ? 'border-brand-400 bg-brand-50 font-bold text-brand-700' : 'border-ink-200 text-ink-600')}>
+                          <button key={o} type="button" onClick={() => set(k(f), v === o ? '' : o)} className={cn('rounded border px-1 py-[1px] text-[11px]', v === o ? 'border-brand-400 bg-brand-50 font-bold text-brand-700' : 'border-ink-200 text-ink-800')}>
                             {v === o ? '☑' : '☐'}{o}
                           </button>
                         ))}
@@ -1358,11 +1358,11 @@ export function FoleyPage() {
                   return (
                     <tr key={w}>
                       <th className="border border-ink-200 bg-ink-50/40 px-1 py-1 text-center font-semibold">{w}</th>
-                      <td className="border border-ink-200 p-0"><input type="date" value={values[k('date')] ?? ''} onChange={(e) => set(k('date'), e.target.value)} className="h-full min-h-[26px] w-full bg-transparent px-1 text-[10px]" /></td>
+                      <td className="border border-ink-200 p-0"><input type="date" value={values[k('date')] ?? ''} onChange={(e) => set(k('date'), e.target.value)} className="h-full min-h-[26px] w-full bg-transparent px-1 text-[11px]" /></td>
                       <td className="border border-ink-200 p-1">
                         <div className="flex flex-col gap-[2px]">
                           {FOLEY_CLEAN.map((o) => (
-                            <button key={o} type="button" onClick={() => set(k('clean'), values[k('clean')] === o ? '' : o)} className={cn('rounded px-1 text-left text-[10px]', values[k('clean')] === o ? 'bg-brand-50 font-bold text-brand-700' : 'text-ink-600')}>
+                            <button key={o} type="button" onClick={() => set(k('clean'), values[k('clean')] === o ? '' : o)} className={cn('rounded px-1 text-left text-[11px]', values[k('clean')] === o ? 'bg-brand-50 font-bold text-brand-700' : 'text-ink-800')}>
                               {values[k('clean')] === o ? '◉' : '○'} {o}
                             </button>
                           ))}
@@ -1378,7 +1378,7 @@ export function FoleyPage() {
                       <td className="border border-ink-200 p-1">
                         <div className="flex flex-col gap-[2px]">
                           {FOLEY_POSITION.map((o) => (
-                            <button key={o} type="button" onClick={() => set(k('pos'), values[k('pos')] === o ? '' : o)} className={cn('rounded px-1 text-left text-[10px]', values[k('pos')] === o ? 'bg-brand-50 font-bold text-brand-700' : 'text-ink-600')}>
+                            <button key={o} type="button" onClick={() => set(k('pos'), values[k('pos')] === o ? '' : o)} className={cn('rounded px-1 text-left text-[11px]', values[k('pos')] === o ? 'bg-brand-50 font-bold text-brand-700' : 'text-ink-800')}>
                               {values[k('pos')] === o ? '◉' : '○'} {o}
                             </button>
                           ))}
@@ -1387,16 +1387,16 @@ export function FoleyPage() {
                       <td className="border border-ink-200 p-1">
                         <div className="flex flex-col gap-[2px]">
                           {FOLEY_BAG.map((o) => (
-                            <button key={o} type="button" onClick={() => set(k('bag'), values[k('bag')] === o ? '' : o)} className={cn('rounded px-1 text-left text-[10px]', values[k('bag')] === o ? 'bg-brand-50 font-bold text-brand-700' : 'text-ink-600')}>
+                            <button key={o} type="button" onClick={() => set(k('bag'), values[k('bag')] === o ? '' : o)} className={cn('rounded px-1 text-left text-[11px]', values[k('bag')] === o ? 'bg-brand-50 font-bold text-brand-700' : 'text-ink-800')}>
                               {values[k('bag')] === o ? '◉' : '○'} {o}
                             </button>
                           ))}
                         </div>
                       </td>
-                      <td className="border border-ink-200 p-0"><input value={values[k('note')] ?? ''} onChange={(e) => set(k('note'), e.target.value)} className="h-full min-h-[26px] w-full bg-transparent px-1 text-[10px]" /></td>
+                      <td className="border border-ink-200 p-0"><input value={values[k('note')] ?? ''} onChange={(e) => set(k('note'), e.target.value)} className="h-full min-h-[26px] w-full bg-transparent px-1 text-[11px]" /></td>
                       <td className="border border-ink-200 p-1 text-center align-middle">
                         {!recordSigners(state, 'nurse-foley', `${r.id}|foley|w${n}`).length && values[k('who')] ? (
-                          <div className="mb-[2px] text-[9.5px] text-ink-500">{values[k('who')]}</div>
+                          <div className="mb-[2px] text-[10.5px] text-ink-700">{values[k('who')]}</div>
                         ) : null}
                         <RecordSign
                           screen="nurse-foley"

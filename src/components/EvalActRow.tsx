@@ -30,7 +30,7 @@ export function ActBtn({
       title={title}
       className={cn(
         'inline-flex shrink-0 items-center justify-center gap-1 rounded-md font-bold text-white shadow-sm transition',
-        small ? 'h-7 px-2 text-[11px]' : 'h-8 px-3 text-[12px]',
+        small ? 'h-7 px-2 text-[12px]' : 'h-8 px-3 text-[13px]',
         tone === 'write' && 'bg-brand-600 hover:bg-brand-700',
         tone === 'edit' && 'bg-blue-600 hover:bg-blue-700',
         tone === 'save' && 'bg-emerald-700 hover:bg-emerald-800',
@@ -74,7 +74,7 @@ export function ActRow({
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5">
         <span
           className={cn(
-            'grid h-6 min-w-[32px] shrink-0 place-items-center rounded-md px-1 text-[10px] font-extrabold ring-1',
+            'grid h-6 min-w-[32px] shrink-0 place-items-center rounded-md px-1 text-[11px] font-extrabold ring-1',
             tone === 'brand' && 'bg-brand-50 text-brand-700 ring-brand-200',
             tone === 'hq' && 'bg-hq-50 text-hq-700 ring-hq-200',
             tone === 'manual' && 'bg-manual-50 text-manual-700 ring-manual-200',
@@ -83,8 +83,8 @@ export function ActRow({
           {tag}
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block text-[12.5px] font-bold text-ink-900">{title}</span>
-          <span className={cn('block text-[10.5px] leading-snug', ok ? 'text-brand-700' : 'text-ink-400')}>{stateText}</span>
+          <span className="block text-[13.5px] font-bold text-ink-900">{title}</span>
+          <span className={cn('block text-[11.5px] leading-snug', ok ? 'text-brand-700' : 'text-ink-600')}>{stateText}</span>
         </span>
         <span className="flex shrink-0 flex-wrap items-center gap-1.5 max-sm:order-last max-sm:w-full max-sm:justify-end">{buttons}</span>
       </div>
@@ -108,10 +108,10 @@ export function PanelHead({
       <span className="grid h-5 w-5 place-items-center rounded-md bg-manual-600 text-white">
         <Icon.check className="h-3 w-3" />
       </span>
-      <span className="text-[12.5px] font-extrabold text-ink-800">{title}</span>
-      {sub ? <span className="hidden text-[10.5px] text-ink-500 sm:inline">{sub}</span> : null}
+      <span className="text-[13.5px] font-extrabold text-ink-800">{title}</span>
+      {sub ? <span className="hidden text-[11.5px] text-ink-700 sm:inline">{sub}</span> : null}
       {count ? (
-        <span className="ml-auto rounded bg-white px-1.5 py-[1px] text-[10.5px] font-bold text-ink-600 ring-1 ring-ink-200">{count}</span>
+        <span className="ml-auto rounded bg-white px-1.5 py-[1px] text-[11.5px] font-bold text-ink-800 ring-1 ring-ink-200">{count}</span>
       ) : null}
     </div>
   )

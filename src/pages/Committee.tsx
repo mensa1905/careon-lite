@@ -88,10 +88,10 @@ ${latestMinute.decision || '—'}
       {/* 구성 요건 — 5인 이상, 시설장·종사자·보호자·지역사회(외부) 각 1명 */}
       <div className="mb-3 grid gap-2 sm:grid-cols-2 xl:grid-cols-4" data-committee-summary>
         <div className="rounded-xl border border-ink-200 bg-white px-3 py-2.5">
-          <div className="text-[11px] font-semibold text-ink-500">운영위원</div>
+          <div className="text-[12px] font-semibold text-ink-700">운영위원</div>
           <div className="mt-0.5 flex items-baseline gap-1.5">
             <b className="num text-[22px] font-extrabold tracking-tight text-ink-900">{chk.count}</b>
-            <span className="text-[12px] font-semibold text-ink-500">명</span>
+            <span className="text-[13px] font-semibold text-ink-700">명</span>
             <Badge tone={chk.quorum ? 'brand' : 'danger'} className="ml-auto">
               {chk.quorum ? `${COMMITTEE_QUORUM}인 이상 충족` : `${COMMITTEE_QUORUM}인 이상 필요`}
             </Badge>
@@ -99,22 +99,22 @@ ${latestMinute.decision || '—'}
         </div>
 
         <div className="rounded-xl border border-ink-200 bg-white px-3 py-2.5">
-          <div className="text-[11px] font-semibold text-ink-500">서명 등록</div>
+          <div className="text-[12px] font-semibold text-ink-700">서명 등록</div>
           <div className="mt-0.5 flex items-baseline gap-1.5">
             <b className={cn('num text-[22px] font-extrabold tracking-tight', chk.unsigned ? 'text-warn-700' : 'text-ink-900')}>{chk.signed}</b>
-            <span className="text-[12px] font-semibold text-ink-500">/ {chk.count}명</span>
+            <span className="text-[13px] font-semibold text-ink-700">/ {chk.count}명</span>
             {chk.demo ? <Badge tone="warn" className="ml-auto">시연 {chk.demo}건</Badge> : null}
           </div>
         </div>
 
         <div className="rounded-xl border border-ink-200 bg-white px-3 py-2.5">
-          <div className="text-[11px] font-semibold text-ink-500">직책 구성</div>
+          <div className="text-[12px] font-semibold text-ink-700">직책 구성</div>
           <div className="mt-1 flex flex-wrap gap-1">
             {chk.seats.map((s) => (
               <span
                 key={s.label}
                 className={cn(
-                  'inline-flex items-center gap-1 rounded-md px-1.5 py-[1px] text-[10.5px] font-bold ring-1',
+                  'inline-flex items-center gap-1 rounded-md px-1.5 py-[1px] text-[11.5px] font-bold ring-1',
                   s.filled ? 'bg-brand-50 text-brand-700 ring-brand-200' : 'bg-danger-50 text-danger-700 ring-danger-200',
                 )}
               >
@@ -125,23 +125,23 @@ ${latestMinute.decision || '—'}
         </div>
 
         <div className="rounded-xl border border-ink-200 bg-white px-3 py-2.5">
-          <div className="text-[11px] font-semibold text-ink-500">회의록 연동</div>
+          <div className="text-[12px] font-semibold text-ink-700">회의록 연동</div>
           <button
             type="button"
             onClick={() => {
               requestEvalOpen(3)
               go('evalPrep')
             }}
-            className="mt-1 inline-flex items-center gap-1 rounded-lg border border-manual-200 bg-manual-50 px-2 py-1 text-[11.5px] font-bold text-manual-700 transition hover:bg-manual-100"
+            className="mt-1 inline-flex items-center gap-1 rounded-lg border border-manual-200 bg-manual-50 px-2 py-1 text-[12.5px] font-bold text-manual-700 transition hover:bg-manual-100"
           >
             <Icon.doc className="h-3.5 w-3.5" /> 3번 운영위원회 회의록 <Icon.chevron className="h-3 w-3" />
           </button>
-          <div className="mt-1 text-[10.5px] leading-snug text-ink-400">참석 위원을 고르면 등록 서명이 서명란에 찍힙니다</div>
+          <div className="mt-1 text-[11.5px] leading-snug text-ink-600">참석 위원을 고르면 등록 서명이 서명란에 찍힙니다</div>
         </div>
       </div>
 
       {chk.demo ? (
-        <div className="mb-3 flex flex-wrap items-center gap-2 rounded-xl border border-warn-200 bg-warn-50/70 px-3 py-2 text-[11.5px] text-warn-800">
+        <div className="mb-3 flex flex-wrap items-center gap-2 rounded-xl border border-warn-200 bg-warn-50/70 px-3 py-2 text-[12.5px] text-warn-800">
           <Icon.alert className="h-4 w-4" />
           <span>
             지금 명부의 서명 <b>{chk.demo}건</b>은 공개 시연용 기본 서명입니다. 실제 위원 서명으로 다시 등록해야 회의록에 본인 서명이
@@ -156,14 +156,14 @@ ${latestMinute.decision || '—'}
             <Icon.user className="h-3.5 w-3.5" />
           </span>
           <span className="text-[13px] font-extrabold text-ink-900">운영위원 명부</span>
-          <span className="text-[11px] text-ink-400">명부 {list.length}명 · 서명 {chk.signed}명</span>
+          <span className="text-[12px] text-ink-600">명부 {list.length}명 · 서명 {chk.signed}명</span>
           <div className="ml-auto w-full sm:w-[220px]">
             <Inp value={q} onChange={setQ} placeholder="성명·직책·소속으로 찾기" ariaLabel="운영위원 찾기" />
           </div>
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[880px] table-fixed border-collapse text-[12.5px]" data-committee-table>
+          <table className="w-full min-w-[880px] table-fixed border-collapse text-[13.5px]" data-committee-table>
             <colgroup>
               <col className="w-[40px]" />
               <col className="w-[120px]" />
@@ -175,7 +175,7 @@ ${latestMinute.decision || '—'}
               <col className="w-[112px]" />
             </colgroup>
             <thead>
-              <tr className="border-b border-ink-200 bg-ink-50/70 text-left text-[11.5px] text-ink-500">
+              <tr className="border-b border-ink-200 bg-ink-50/70 text-left text-[12.5px] text-ink-700">
                 <th className="px-2 py-2 text-center font-semibold">번호</th>
                 <th className="px-2 py-2 font-semibold">성명</th>
                 <th className="px-2 py-2 font-semibold">구분·직책</th>
@@ -191,10 +191,10 @@ ${latestMinute.decision || '—'}
                 const ev = memberSigOf(state, m)
                 return (
                   <tr key={m.id} className="border-b border-ink-100 last:border-b-0 hover:bg-ink-50/40" data-committee-row={m.id}>
-                    <td className="px-2 py-2 text-center text-ink-400">{i + 1}</td>
+                    <td className="px-2 py-2 text-center text-ink-600">{i + 1}</td>
                     <td className="px-2 py-2">
                       <span className="flex items-center gap-1.5">
-                        <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-ink-100 text-[11px] font-extrabold text-ink-600">
+                        <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-ink-100 text-[12px] font-extrabold text-ink-800">
                           {m.name.slice(0, 1)}
                         </span>
                         <b className="truncate font-bold text-ink-900">{m.name}</b>
@@ -203,31 +203,31 @@ ${latestMinute.decision || '—'}
                     <td className="px-2 py-2">
                       <span
                         className={cn(
-                          'inline-block rounded px-1.5 py-[1px] text-[10.5px] font-bold',
+                          'inline-block rounded px-1.5 py-[1px] text-[11.5px] font-bold',
                           m.role.includes('위원장') ? 'bg-manual-100 text-manual-800' : 'bg-manual-50 text-manual-700',
                         )}
                       >
                         {m.role}
                       </span>
                     </td>
-                    <td className="px-2 py-2 text-[11.5px] text-ink-600">
+                    <td className="px-2 py-2 text-[12.5px] text-ink-800">
                       {m.note || (m.staffId ? `직원 ${state.staff.find((s) => s.id === m.staffId)?.name ?? ''}` : '—')}
                     </td>
-                    <td className="px-2 py-2 text-[11.5px] text-ink-600">{m.phone || '—'}</td>
-                    <td className="px-2 py-2 text-[11.5px] text-ink-600">{(m.since ?? m.at ?? '').replace(/-/g, '.') || '—'}</td>
+                    <td className="px-2 py-2 text-[12.5px] text-ink-800">{m.phone || '—'}</td>
+                    <td className="px-2 py-2 text-[12.5px] text-ink-800">{(m.since ?? m.at ?? '').replace(/-/g, '.') || '—'}</td>
                     <td className="px-2 py-2">
                       {ev ? (
                         <span className="flex items-center gap-1.5">
                           <SigImage dataUrl={ev.dataUrl} label="서명" height={24} className="max-w-[74px]" />
                           <span className="flex flex-col whitespace-nowrap leading-tight">
-                            <span className={cn('text-[9.5px] font-bold', ev.demo ? 'text-warn-700' : 'text-ink-500')}>
+                            <span className={cn('text-[10.5px] font-bold', ev.demo ? 'text-warn-700' : 'text-ink-700')}>
                               {ev.demo ? '시연' : ev.from === '직원 전자서명' ? '직원 서명' : '등록'}
                             </span>
-                            <span className="text-[9px] text-ink-400">{ev.at.slice(0, 10).replace(/-/g, '.')}</span>
+                            <span className="text-[10px] text-ink-600">{ev.at.slice(0, 10).replace(/-/g, '.')}</span>
                           </span>
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 rounded-md bg-danger-50 px-1.5 py-[1px] text-[10px] font-bold text-danger-700 ring-1 ring-danger-200">
+                        <span className="inline-flex items-center gap-1 rounded-md bg-danger-50 px-1.5 py-[1px] text-[11px] font-bold text-danger-700 ring-1 ring-danger-200">
                           미등록
                         </span>
                       )}
@@ -239,20 +239,20 @@ ${latestMinute.decision || '—'}
                           onClick={() => setSignTarget(m)}
                           disabled={!perm.canSign && !perm.canWrite}
                           className={cn(
-                            'w-full rounded-md px-2 py-[4px] text-[11px] font-bold transition disabled:opacity-40',
+                            'w-full rounded-md px-2 py-[4px] text-[12px] font-bold transition disabled:opacity-40',
                             ev
-                              ? 'border border-ink-200 bg-white text-ink-600 hover:border-ink-300 hover:text-ink-900'
+                              ? 'border border-ink-200 bg-white text-ink-800 hover:border-ink-300 hover:text-ink-900'
                               : 'bg-manual-600 text-white hover:bg-manual-700',
                           )}
                         >
                           {ev ? '서명 수정' : '서명 등록'}
                         </button>
-                        <div className="flex items-center gap-2 text-[10.5px] font-bold">
+                        <div className="flex items-center gap-2 text-[11.5px] font-bold">
                           <button
                             type="button"
                             onClick={() => setEditTarget(m)}
                             disabled={!perm.canEdit && !perm.canWrite}
-                            className="text-ink-500 transition hover:text-ink-900 disabled:opacity-40"
+                            className="text-ink-700 transition hover:text-ink-900 disabled:opacity-40"
                           >
                             수정
                           </button>
@@ -261,7 +261,7 @@ ${latestMinute.decision || '—'}
                             type="button"
                             onClick={() => del(m)}
                             disabled={!perm.canDelete}
-                            className="text-ink-400 transition hover:text-danger-700 disabled:opacity-40"
+                            className="text-ink-600 transition hover:text-danger-700 disabled:opacity-40"
                           >
                             삭제
                           </button>
@@ -273,7 +273,7 @@ ${latestMinute.decision || '—'}
               })}
               {!rows.length ? (
                 <tr>
-                  <td colSpan={8} className="px-3 py-8 text-center text-[12px] text-ink-400">
+                  <td colSpan={8} className="px-3 py-8 text-center text-[13px] text-ink-600">
                     {list.length ? '찾는 위원이 없습니다.' : '아직 운영위원이 없습니다 — [+ 운영위원 등록]으로 명부를 만들어 주세요.'}
                   </td>
                 </tr>
@@ -282,7 +282,7 @@ ${latestMinute.decision || '—'}
           </table>
         </div>
 
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-ink-100 bg-ink-50/50 px-3 py-2 text-[11px] text-ink-500">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-ink-100 bg-ink-50/50 px-3 py-2 text-[12px] text-ink-700">
           <span>
             <b className="text-ink-700">서명 등록</b>은 위원 본인이 태블릿·휴대폰으로 직접 하거나, 자리에 없을 때 [자동 필기체 서명
             생성]으로 시연 서명을 만들어 둡니다.
@@ -293,7 +293,7 @@ ${latestMinute.decision || '—'}
         </div>
       </Card>
 
-      <div className="mt-3 rounded-xl border border-manual-200 bg-manual-50/40 px-3 py-2 text-[11.5px] leading-relaxed text-ink-600">
+      <div className="mt-3 rounded-xl border border-manual-200 bg-manual-50/40 px-3 py-2 text-[12.5px] leading-relaxed text-ink-800">
         <b className="text-ink-800">연동</b> — 여기서 등록한 명부와 서명은 <b>평가 서류 3번 운영위원회</b>의 회의록 작성 창
         ‘참석 위원’과 인쇄물의 <b>참석 위원 서명</b>란에 실시간으로 반영됩니다. 위원을 빼도 이미 쓴 회의록의 서명 기록은 남습니다.
       </div>

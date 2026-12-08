@@ -256,15 +256,15 @@ export function StaffHealthSelfPage() {
         }
       />
 
-      <div className="mb-3 flex flex-wrap items-center gap-2 rounded-xl border border-brand-200 bg-brand-50/50 px-3 py-2 text-[12px] text-ink-700">
-        <span className="rounded bg-brand-600 px-1.5 py-[1px] text-[10px] font-extrabold text-white">본인 작성</span>
+      <div className="mb-3 flex flex-wrap items-center gap-2 rounded-xl border border-brand-200 bg-brand-50/50 px-3 py-2 text-[13px] text-ink-700">
+        <span className="rounded bg-brand-600 px-1.5 py-[1px] text-[11px] font-extrabold text-white">본인 작성</span>
         <b>{me?.name}</b> · {rolesTextOf(me)} · {year}년
         {sig ? (
-          <span className="inline-flex items-center gap-1 text-[11px] text-ink-500">
+          <span className="inline-flex items-center gap-1 text-[12px] text-ink-700">
             <SigImage dataUrl={sig.dataUrl} height={22} label="내 서명" /> 등록된 내 서명으로 날인합니다
           </span>
         ) : (
-          <span className="text-[11px] text-ink-500">아직 등록된 서명이 없습니다 — 아래 [서명 등록]에서 휴대폰으로 한 번 등록하세요</span>
+          <span className="text-[12px] text-ink-700">아직 등록된 서명이 없습니다 — 아래 [서명 등록]에서 휴대폰으로 한 번 등록하세요</span>
         )}
       </div>
 
@@ -280,11 +280,11 @@ export function StaffHealthSelfPage() {
           <MsdEditor value={msd} onChange={setMsd} />
         </div>
         <div className="flex flex-wrap items-center gap-2 border-t border-ink-100 bg-ink-50/60 px-3 py-2">
-          <span className="text-[11px] text-ink-500">
+          <span className="text-[12px] text-ink-700">
             작성자 <b className="text-ink-800">{me?.name}</b> · {fmtKo(msd.date || todayISO())} · 근골격계 {musculo}
             {painText ? ` (${painText})` : ''}
           </span>
-          <span className="inline-flex items-center gap-1 text-[11px] text-ink-500">
+          <span className="inline-flex items-center gap-1 text-[12px] text-ink-700">
             본인 서명 <SigImage dataUrl={sig?.dataUrl} height={24} label="서명" />
           </span>
           <span className="ml-auto flex items-center gap-1.5">
@@ -303,28 +303,28 @@ export function StaffHealthSelfPage() {
         <CardHead title="② 조치 기록 (관리자 확인용)" sub="공단서식 49에는 없는 칸입니다 — 5번 직원건강관리의 조치·비고로 남습니다." icon={<Icon.doc />} />
         <div className="grid gap-2 p-3 sm:grid-cols-2">
           <label className="block">
-            <span className="mb-1 block text-[11px] font-bold text-ink-500">특이사항</span>
+            <span className="mb-1 block text-[12px] font-bold text-ink-700">특이사항</span>
             <textarea
               value={form.etc}
               onChange={(e) => setForm({ ...form, etc: e.target.value })}
               rows={3}
               placeholder="예: 허리 통증은 2024년부터, 2시간 이상 서 있으면 심해짐. 업무 조정 상담 희망."
-              className="w-full rounded-lg border border-ink-200 px-2 py-1.5 text-[11.5px] leading-relaxed focus:border-brand-400 focus:outline-none"
+              className="w-full rounded-lg border border-ink-200 px-2 py-1.5 text-[12.5px] leading-relaxed focus:border-brand-400 focus:outline-none"
             />
           </label>
           <label className="block">
-            <span className="mb-1 block text-[11px] font-bold text-ink-500">요청·조치 (관리자 확인용)</span>
+            <span className="mb-1 block text-[12px] font-bold text-ink-700">요청·조치 (관리자 확인용)</span>
             <textarea
               value={form.action}
               onChange={(e) => setForm({ ...form, action: e.target.value })}
               rows={3}
               placeholder={hasPain ? '예: 중량물 들기 업무 조정, 보건관리자 상담 예약' : '해당 없음'}
-              className="w-full rounded-lg border border-ink-200 px-2 py-1.5 text-[11.5px] leading-relaxed focus:border-brand-400 focus:outline-none"
+              className="w-full rounded-lg border border-ink-200 px-2 py-1.5 text-[12.5px] leading-relaxed focus:border-brand-400 focus:outline-none"
             />
           </label>
         </div>
         <div className="flex flex-wrap items-center gap-2 border-t border-ink-100 bg-ink-50/60 px-3 py-2">
-          <span className="text-[11px] text-ink-500">이번 저장으로 5번 직원건강관리 상태 — <b className={hasPain ? 'text-warn-700' : 'text-brand-700'}>{musculo}</b></span>
+          <span className="text-[12px] text-ink-700">이번 저장으로 5번 직원건강관리 상태 — <b className={hasPain ? 'text-warn-700' : 'text-brand-700'}>{musculo}</b></span>
           <Btn size="sm" variant="primary" className="ml-auto" onClick={save}>
             <Icon.save className="h-3.5 w-3.5" /> 저장
           </Btn>
@@ -337,14 +337,14 @@ export function StaffHealthSelfPage() {
           <CardHead title="③ 건강진단 결과통보서(결핵 포함)" sub="근무 시작일까지 제출 — 공단 EDI 확인용" icon={<Icon.doc />} right={<Badge tone={files.length ? 'brand' : 'warn'}>첨부 {files.length}건</Badge>} />
           <div className="space-y-3 p-4">
             <div className="flex flex-wrap items-center gap-2 rounded-xl border border-amber-200 bg-amber-50/60 px-3 py-2">
-              <span className="text-[12px] font-bold text-ink-800">결과통보서 파일</span>
-              <span className="text-[10.5px] text-ink-500">PDF·사진·스캔 무엇이든 (IndexedDB 보관)</span>
+              <span className="text-[13px] font-bold text-ink-800">결과통보서 파일</span>
+              <span className="text-[11.5px] text-ink-700">PDF·사진·스캔 무엇이든 (IndexedDB 보관)</span>
               <button
                 type="button"
                 onClick={() => fileRef.current?.click()}
                 disabled={busy}
                 data-self-attach
-                className="ml-auto inline-flex h-8 items-center gap-1.5 rounded-lg bg-amber-600 px-3 text-[12px] font-bold text-white hover:bg-amber-700 disabled:opacity-60"
+                className="ml-auto inline-flex h-8 items-center gap-1.5 rounded-lg bg-amber-600 px-3 text-[13px] font-bold text-white hover:bg-amber-700 disabled:opacity-60"
               >
                 <Icon.plus className="h-3.5 w-3.5" /> {busy ? '올리는 중…' : '파일 첨부'}
               </button>
@@ -362,44 +362,44 @@ export function StaffHealthSelfPage() {
             {files.length ? (
               <ul className="divide-y divide-ink-100 overflow-hidden rounded-lg border border-ink-200 bg-white">
                 {files.map((f, i) => (
-                  <li key={`${f.name}-${i}`} className="flex items-center gap-2 px-2 py-1.5 text-[11.5px]">
-                    <Icon.doc className="h-3.5 w-3.5 shrink-0 text-ink-400" />
+                  <li key={`${f.name}-${i}`} className="flex items-center gap-2 px-2 py-1.5 text-[12.5px]">
+                    <Icon.doc className="h-3.5 w-3.5 shrink-0 text-ink-600" />
                     <span className="min-w-0 flex-1 truncate font-semibold text-ink-800" title={f.name}>
                       {f.name}
                     </span>
-                    <span className="num text-[10.5px] text-ink-400">{f.date.slice(5).replace('-', '.')}</span>
+                    <span className="num text-[11.5px] text-ink-600">{f.date.slice(5).replace('-', '.')}</span>
                     {f.ref ? (
                       <button
                         type="button"
                         onClick={() => void downloadAttach({ name: f.name, type: f.type ?? '', size: f.size ?? 0, dataUrl: f.ref ?? '', at: f.date })}
-                        className="grid h-6 w-6 place-items-center rounded text-ink-400 hover:bg-ink-100 hover:text-ink-700"
+                        className="grid h-6 w-6 place-items-center rounded text-ink-600 hover:bg-ink-100 hover:text-ink-700"
                         title="내려받기"
                       >
                         <Icon.download className="h-3.5 w-3.5" />
                       </button>
                     ) : null}
-                    <button type="button" onClick={() => removeFile(i)} className="grid h-6 w-6 place-items-center rounded text-ink-300 hover:bg-danger-50 hover:text-danger-600" title="목록에서 빼기">
+                    <button type="button" onClick={() => removeFile(i)} className="grid h-6 w-6 place-items-center rounded text-ink-500 hover:bg-danger-50 hover:text-danger-600" title="목록에서 빼기">
                       <Icon.close className="h-3 w-3" />
                     </button>
                   </li>
                 ))}
               </ul>
             ) : (
-              <p className="rounded-lg bg-ink-50 px-2.5 py-2 text-[11px] leading-relaxed text-ink-500">
+              <p className="rounded-lg bg-ink-50 px-2.5 py-2 text-[12px] leading-relaxed text-ink-700">
                 건강진단 결과통보서에는 결핵(흉부 X선) 검사 결과가 함께 있어야 합니다. 파일을 올린 뒤 아래 검진일·판정을 적고 [저장]을 누르면 5번에 반영됩니다.
               </p>
             )}
             <div className="grid gap-2 sm:grid-cols-2">
               <label className="block">
-                <span className="mb-1 block text-[11px] font-bold text-ink-500">검진일</span>
+                <span className="mb-1 block text-[12px] font-bold text-ink-700">검진일</span>
                 <Inp type="date" value={form.date} onChange={(v) => setForm({ ...form, date: v })} />
               </label>
               <label className="block">
-                <span className="mb-1 block text-[11px] font-bold text-ink-500">검진기관</span>
+                <span className="mb-1 block text-[12px] font-bold text-ink-700">검진기관</span>
                 <Inp value={form.agency} onChange={(v) => setForm({ ...form, agency: v })} placeholder="예: ○○병원 건강검진센터" />
               </label>
               <label className="block">
-                <span className="mb-1 block text-[11px] font-bold text-ink-500">검진 판정</span>
+                <span className="mb-1 block text-[12px] font-bold text-ink-700">검진 판정</span>
                 <Pick
                   value={form.result}
                   ariaLabel="검진 판정"
@@ -409,7 +409,7 @@ export function StaffHealthSelfPage() {
                 />
               </label>
               <label className="block">
-                <span className="mb-1 block text-[11px] font-bold text-ink-500">결핵 검사</span>
+                <span className="mb-1 block text-[12px] font-bold text-ink-700">결핵 검사</span>
                 <Pick
                   value={form.tb}
                   ariaLabel="결핵 검사"
@@ -431,15 +431,15 @@ export function StaffHealthSelfPage() {
               <Btn size="sm" onClick={() => setSigOpen(true)}>
                 <Icon.pen className="h-3.5 w-3.5" /> {sig ? '다시 서명' : '서명 등록'}
               </Btn>
-              <span className="text-[11px] text-ink-500">
+              <span className="text-[12px] text-ink-700">
                 {sigAt ? `서명 반영 ${sigAt}` : sig ? '등록된 서명이 저장하면 함께 남습니다' : '등록된 서명이 없으면 저장해도 서명란은 비어 있습니다'}
               </span>
             </div>
-            <div className="rounded-lg border border-ink-200 bg-ink-50/60 px-2.5 py-2 text-[10.5px] leading-relaxed text-ink-500">
+            <div className="rounded-lg border border-ink-200 bg-ink-50/60 px-2.5 py-2 text-[11.5px] leading-relaxed text-ink-700">
               근골격계 증상조사표(공단서식 49)는 <b className="text-ink-700">본인이 직접 작성·서명</b>해야 인정됩니다. 서명 일시·기기(모바일 터치)는 전자서명 증빙에
               함께 남습니다.
             </div>
-            <div className="rounded-lg bg-white px-2.5 py-1.5 text-[11px] text-ink-600 ring-1 ring-ink-200">
+            <div className="rounded-lg bg-white px-2.5 py-1.5 text-[12px] text-ink-800 ring-1 ring-ink-200">
               지금 작성한 조사표는 <b className={hasPain ? 'text-warn-700' : 'text-brand-700'}>{musculo}</b>
               {painText ? ` (${painText})` : ''} — [저장]을 누르면 5번에 반영됩니다.
             </div>
@@ -468,13 +468,13 @@ export function StaffHealthSelfPage() {
             const no = st === '미접종'
             return (
               <div key={v.k} className="flex flex-wrap items-center gap-x-3 gap-y-1.5 px-3 py-2" data-vac={v.k}>
-                <span className="w-[112px] shrink-0 text-[12.5px] font-bold text-ink-900">{v.label}</span>
+                <span className="w-[112px] shrink-0 text-[13.5px] font-bold text-ink-900">{v.label}</span>
                 <div className="flex shrink-0 items-center gap-1">
                   <button
                     type="button"
                     onClick={() => setVacField(v.k, '접종')}
                     aria-pressed={on}
-                    className={cn('h-7 rounded-lg border px-2 text-[11px] font-bold transition', on ? 'border-brand-400 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-500')}
+                    className={cn('h-7 rounded-lg border px-2 text-[12px] font-bold transition', on ? 'border-brand-400 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-700')}
                   >
                     {on ? '✓ 접종' : '접종'}
                   </button>
@@ -482,13 +482,13 @@ export function StaffHealthSelfPage() {
                     type="button"
                     onClick={() => setVacField(v.k, '미접종')}
                     aria-pressed={no}
-                    className={cn('h-7 rounded-lg border px-2 text-[11px] font-bold transition', no ? 'border-danger-400 bg-danger-50 text-danger-700' : 'border-ink-200 bg-white text-ink-500')}
+                    className={cn('h-7 rounded-lg border px-2 text-[12px] font-bold transition', no ? 'border-danger-400 bg-danger-50 text-danger-700' : 'border-ink-200 bg-white text-ink-700')}
                   >
                     미접종
                   </button>
                 </div>
                 {on ? (
-                  <label className="flex items-center gap-1 text-[10.5px] font-bold text-ink-400">
+                  <label className="flex items-center gap-1 text-[11.5px] font-bold text-ink-600">
                     접종일
                     <Inp type="date" value={date} onChange={(x) => setVacField(`${v.k}Date`, x)} className="w-[132px]" />
                   </label>
@@ -501,23 +501,23 @@ export function StaffHealthSelfPage() {
                     className="w-[190px]"
                   />
                 ) : null}
-                {no ? <span className="text-[10.5px] text-ink-500">미접종 — 사유는 아래 비고에 적습니다</span> : null}
+                {no ? <span className="text-[11.5px] text-ink-700">미접종 — 사유는 아래 비고에 적습니다</span> : null}
               </div>
             )
           })}
           <div className="px-3 py-2">
             <label className="block">
-              <span className="mb-1 block text-[11px] font-bold text-ink-500">접종 메모(미접종 사유·증빙)</span>
+              <span className="mb-1 block text-[12px] font-bold text-ink-700">접종 메모(미접종 사유·증빙)</span>
               <textarea
                 value={vac.memo}
                 onChange={(e) => setVac({ ...vac, memo: e.target.value })}
                 rows={2}
                 placeholder="예: 10.16 보건소 접종 완료 / 미접종 — 개인 사정으로 다음 주 접종 예정"
-                className="w-full rounded-lg border border-ink-200 px-2 py-1.5 text-[11.5px] leading-relaxed focus:border-brand-400 focus:outline-none"
+                className="w-full rounded-lg border border-ink-200 px-2 py-1.5 text-[12.5px] leading-relaxed focus:border-brand-400 focus:outline-none"
               />
             </label>
           </div>
-          <div className="flex flex-wrap items-center gap-2 bg-ink-50/60 px-3 py-2 text-[10.5px] text-ink-500">
+          <div className="flex flex-wrap items-center gap-2 bg-ink-50/60 px-3 py-2 text-[11.5px] text-ink-700">
             <span>36번 백신 접종률 — 직원 {state.staff.length}명 중 접종 인원을 이 기록으로 셉니다</span>
             <span className="ml-auto font-bold text-amber-700">아래 [저장]을 눌러야 반영됩니다</span>
           </div>
@@ -540,9 +540,9 @@ export function StaffHealthSelfPage() {
           />
           {bulkOpen ? (
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[680px] border-collapse text-[11.5px]">
+              <table className="w-full min-w-[680px] border-collapse text-[12.5px]">
                 <thead>
-                  <tr className="bg-ink-50 text-[10.5px] text-ink-500">
+                  <tr className="bg-ink-50 text-[11.5px] text-ink-700">
                     <th className="w-[136px] border border-ink-200 px-2 py-1.5 text-left font-bold">직원</th>
                     {VAC_ROWS.map((v) => (
                       <th key={v.k} className="border border-ink-200 px-2 py-1.5 text-left font-bold">
@@ -556,7 +556,7 @@ export function StaffHealthSelfPage() {
                     <tr key={st.id}>
                       <td className="border border-ink-200 px-2 py-1.5">
                         <div className="font-bold text-ink-900">{st.name}</div>
-                        <div className="text-[10px] text-ink-400">{rolesTextOf(st)}</div>
+                        <div className="text-[11px] text-ink-600">{rolesTextOf(st)}</div>
                       </td>
                       {VAC_ROWS.map((v) => {
                         const cur = staffVac(state, st.id, year, v.k as 'flu')
@@ -569,7 +569,7 @@ export function StaffHealthSelfPage() {
                                 type="button"
                                 onClick={() => bulkSet(st.id, v.k, '접종')}
                                 aria-pressed={on}
-                                className={cn('h-7 rounded-md border px-2 text-[10.5px] font-bold', on ? 'border-brand-400 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-500')}
+                                className={cn('h-7 rounded-md border px-2 text-[11.5px] font-bold', on ? 'border-brand-400 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-700')}
                               >
                                 {on ? '✓ 접종' : '접종'}
                               </button>
@@ -577,11 +577,11 @@ export function StaffHealthSelfPage() {
                                 type="button"
                                 onClick={() => bulkSet(st.id, v.k, '미접종')}
                                 aria-pressed={no}
-                                className={cn('h-7 rounded-md border px-2 text-[10.5px] font-bold', no ? 'border-danger-400 bg-danger-50 text-danger-700' : 'border-ink-200 bg-white text-ink-500')}
+                                className={cn('h-7 rounded-md border px-2 text-[11.5px] font-bold', no ? 'border-danger-400 bg-danger-50 text-danger-700' : 'border-ink-200 bg-white text-ink-700')}
                               >
                                 미접종
                               </button>
-                              {cur.date ? <span className="num text-[10px] text-ink-400">{cur.date.slice(5).replace('-', '.')}</span> : null}
+                              {cur.date ? <span className="num text-[11px] text-ink-600">{cur.date.slice(5).replace('-', '.')}</span> : null}
                             </div>
                           </td>
                         )

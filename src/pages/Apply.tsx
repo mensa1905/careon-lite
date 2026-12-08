@@ -175,32 +175,32 @@ export function ApplyPage() {
               <Icon.check className="h-6 w-6" />
             </span>
             <h1 className="mt-3 text-[18px] font-extrabold text-ink-900">가입 신청을 접수했습니다</h1>
-            <p className="mt-1 text-[12.5px] leading-relaxed text-ink-500">
+            <p className="mt-1 text-[13.5px] leading-relaxed text-ink-700">
               <b className="text-ink-800">{done.name}</b>의 신청이 운영사 본사에 전달되었습니다. 담당자가 사업자등록증과 장기요양기관 지정서를 확인한 뒤
               승인하면, 신청할 때 적은 대표자 휴대폰으로 안내드립니다.
             </p>
           </div>
           <div className="mt-3 rounded-xl border border-dashed border-ink-300 bg-ink-50 px-3 py-2.5">
-            <div className="text-[10.5px] font-bold text-ink-400">접수번호</div>
+            <div className="text-[11.5px] font-bold text-ink-600">접수번호</div>
             <div className="num text-[15px] font-extrabold tracking-wide text-ink-900">{done.id.toUpperCase()}</div>
           </div>
           <div className="mt-3 overflow-hidden rounded-xl border border-ink-200">
-            <div className="border-b border-ink-100 bg-ink-50/70 px-3 py-1.5 text-[11px] font-bold text-ink-600">
+            <div className="border-b border-ink-100 bg-ink-50/70 px-3 py-1.5 text-[12px] font-bold text-ink-800">
               등록한 사업체(기관기호) {done.units.length}개
             </div>
-            <table className="w-full text-[11.5px]">
+            <table className="w-full text-[12.5px]">
               <tbody>
                 {done.units.map((u, i) => (
                   <tr key={i} className="border-b border-ink-100 last:border-b-0">
                     <td className="px-3 py-1.5 font-semibold text-ink-800">{u.name}</td>
-                    <td className="px-2 py-1.5 text-ink-500">{FACILITY_TYPES.find((t) => t.value === u.type)?.label ?? u.type}</td>
+                    <td className="px-2 py-1.5 text-ink-700">{FACILITY_TYPES.find((t) => t.value === u.type)?.label ?? u.type}</td>
                     <td className="num px-3 py-1.5 text-right font-semibold text-ink-700">{orgCodeText(u.code)}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <p className="mt-3 text-[11px] leading-relaxed text-ink-500">
+          <p className="mt-3 text-[12px] leading-relaxed text-ink-700">
             승인 전에는 로그인 계정이 만들어지지 않습니다. 승인되면 대표 계정으로 로그인해 <b className="text-ink-700">5-1 직원 정보</b>에서 직원을
             초대하고, 사업체가 2개 이상이면 화면 위 <b className="text-ink-700">기관기호 전환</b> 버튼으로 사업체를 바꿔 가며 씁니다.
           </p>
@@ -226,15 +226,15 @@ export function ApplyPage() {
           <div className="leading-tight">
             <div className="flex items-center gap-1.5">
               <span className="text-[17px] font-extrabold tracking-tight text-ink-900">케어온</span>
-              <span className="rounded-md bg-brand-50 px-1.5 py-[1px] text-[10.5px] font-extrabold tracking-wide text-brand-700">CareOn</span>
+              <span className="rounded-md bg-brand-50 px-1.5 py-[1px] text-[11.5px] font-extrabold tracking-wide text-brand-700">CareOn</span>
             </div>
-            <div className="text-[11px] font-semibold text-hq-700">장기요양 통합 기록·평가 플랫폼 · 회원사 가입</div>
+            <div className="text-[12px] font-semibold text-hq-700">장기요양 통합 기록·평가 플랫폼 · 회원사 가입</div>
           </div>
         </div>
 
         <div className="rounded-2xl border border-ink-200 bg-white p-5 shadow-card">
           <h1 className="text-[18px] font-extrabold tracking-tight text-ink-900">우리 요양원도 함께 쓰기</h1>
-          <p className="mt-1 text-[12.5px] leading-relaxed text-ink-500">
+          <p className="mt-1 text-[13.5px] leading-relaxed text-ink-700">
             케어온의 기록·평가 ERP를 우리 기관에 맞춰 쓰는 신청입니다. 사업체(기관기호)를 여러 개 운영하면 사업체마다 따로 적어 주세요. 본사 확인 후
             승인하며, 승인 전에는 비용이 나가지 않습니다.
           </p>
@@ -242,8 +242,8 @@ export function ApplyPage() {
           {/* ① 업체(법인/기관) 정보 */}
           <div className="mt-4 rounded-xl border border-ink-200">
             <div className="flex items-center gap-1.5 border-b border-ink-100 bg-ink-50/60 px-3 py-1.5">
-              <span className="grid h-4 w-4 place-items-center rounded bg-brand-500 text-[9px] font-extrabold text-white">1</span>
-              <span className="text-[12px] font-bold text-ink-800">업체(법인·기관) 정보</span>
+              <span className="grid h-4 w-4 place-items-center rounded bg-brand-500 text-[10px] font-extrabold text-white">1</span>
+              <span className="text-[13px] font-bold text-ink-800">업체(법인·기관) 정보</span>
             </div>
             <div className="grid gap-3 p-3 sm:grid-cols-2">
               <Field label="대표 기관명" required className="sm:col-span-2" hint="여러 사업체를 운영하면 회사(법인) 이름을 적습니다">
@@ -264,8 +264,8 @@ export function ApplyPage() {
           {/* ② 대표자·관리자 정보 */}
           <div className="mt-3 rounded-xl border border-ink-200">
             <div className="flex items-center gap-1.5 border-b border-ink-100 bg-ink-50/60 px-3 py-1.5">
-              <span className="grid h-4 w-4 place-items-center rounded bg-brand-500 text-[9px] font-extrabold text-white">2</span>
-              <span className="text-[12px] font-bold text-ink-800">대표자 정보 · 관리자 로그인</span>
+              <span className="grid h-4 w-4 place-items-center rounded bg-brand-500 text-[10px] font-extrabold text-white">2</span>
+              <span className="text-[13px] font-bold text-ink-800">대표자 정보 · 관리자 로그인</span>
             </div>
             <div className="grid gap-3 p-3 sm:grid-cols-2">
               <Field label="대표자명" required>
@@ -297,21 +297,21 @@ export function ApplyPage() {
           {/* ③ 운영 사업체(기관기호) */}
           <div className="mt-3 rounded-xl border border-brand-200">
             <div className="flex flex-wrap items-center gap-1.5 border-b border-brand-200 bg-brand-50/60 px-3 py-1.5">
-              <span className="grid h-4 w-4 place-items-center rounded bg-brand-500 text-[9px] font-extrabold text-white">3</span>
-              <span className="text-[12px] font-bold text-brand-900">운영 사업체(기관기호)</span>
-              <span className="text-[10.5px] text-brand-800/80">사업체마다 기관명 · 기관유형 · 장기요양기관기호를 각각 적습니다</span>
+              <span className="grid h-4 w-4 place-items-center rounded bg-brand-500 text-[10px] font-extrabold text-white">3</span>
+              <span className="text-[13px] font-bold text-brand-900">운영 사업체(기관기호)</span>
+              <span className="text-[11.5px] text-brand-800/80">사업체마다 기관명 · 기관유형 · 장기요양기관기호를 각각 적습니다</span>
             </div>
             <div className="p-3">
               <div className="mb-2 flex flex-wrap items-center gap-1.5">
-                <span className="text-[11.5px] font-bold text-ink-600">몇 개의 사업(센터)을 운영하십니까?</span>
+                <span className="text-[12.5px] font-bold text-ink-800">몇 개의 사업(센터)을 운영하십니까?</span>
                 {[1, 2, 3, 4, 5].map((n) => (
                   <button
                     key={n}
                     type="button"
                     onClick={() => setUnitCount(n)}
                     className={cn(
-                      'min-w-[34px] rounded-lg border px-2 py-[3px] text-[11.5px] font-bold transition',
-                      units.length === n ? 'border-brand-500 bg-brand-500 text-white' : 'border-ink-200 bg-white text-ink-600 hover:border-brand-300',
+                      'min-w-[34px] rounded-lg border px-2 py-[3px] text-[12.5px] font-bold transition',
+                      units.length === n ? 'border-brand-500 bg-brand-500 text-white' : 'border-ink-200 bg-white text-ink-800 hover:border-brand-300',
                     )}
                   >
                     {n}개
@@ -320,7 +320,7 @@ export function ApplyPage() {
                 <button
                   type="button"
                   onClick={addUnit}
-                  className="ml-auto flex items-center gap-1 rounded-lg border border-dashed border-brand-400 px-2 py-[3px] text-[11.5px] font-bold text-brand-700 hover:bg-brand-50"
+                  className="ml-auto flex items-center gap-1 rounded-lg border border-dashed border-brand-400 px-2 py-[3px] text-[12.5px] font-bold text-brand-700 hover:bg-brand-50"
                 >
                   <Icon.plus className="h-3 w-3" /> 사업체 추가
                 </button>
@@ -332,13 +332,13 @@ export function ApplyPage() {
                   return (
                     <div key={i} className="rounded-xl border border-ink-200 bg-white p-2.5">
                       <div className="mb-1.5 flex items-center gap-1.5">
-                        <span className="num rounded bg-ink-100 px-1.5 py-[1px] text-[10px] font-extrabold text-ink-600">{i + 1}번째 사업체</span>
-                        {i === 0 ? <span className="rounded bg-brand-50 px-1.5 py-[1px] text-[9.5px] font-bold text-brand-700">대표 사업체</span> : null}
+                        <span className="num rounded bg-ink-100 px-1.5 py-[1px] text-[11px] font-extrabold text-ink-800">{i + 1}번째 사업체</span>
+                        {i === 0 ? <span className="rounded bg-brand-50 px-1.5 py-[1px] text-[10.5px] font-bold text-brand-700">대표 사업체</span> : null}
                         {units.length > 1 ? (
                           <button
                             type="button"
                             onClick={() => removeUnit(i)}
-                            className="ml-auto rounded px-1.5 py-[1px] text-[10.5px] font-bold text-ink-400 hover:bg-danger-50 hover:text-danger-600"
+                            className="ml-auto rounded px-1.5 py-[1px] text-[11.5px] font-bold text-ink-600 hover:bg-danger-50 hover:text-danger-600"
                           >
                             삭제
                           </button>
@@ -363,7 +363,7 @@ export function ApplyPage() {
                         <div className="space-y-1.5">
                           {(['시설급여', '재가급여'] as const).map((g) => (
                             <div key={g} className="flex flex-wrap items-center gap-1.5">
-                              <span className="w-[46px] shrink-0 text-[10px] font-bold text-ink-400">{g}</span>
+                              <span className="w-[46px] shrink-0 text-[11px] font-bold text-ink-600">{g}</span>
                               {FACILITY_TYPES.filter((t) => t.group === g).map((t) => {
                                 const on = u.type === t.value
                                 return (
@@ -372,8 +372,8 @@ export function ApplyPage() {
                                     type="button"
                                     onClick={() => patchUnit(i, { type: t.value })}
                                     className={cn(
-                                      'rounded-lg border px-2 py-[4px] text-[11px] font-semibold transition',
-                                      on ? 'border-brand-500 bg-brand-50 text-brand-800 ring-1 ring-brand-200' : 'border-ink-200 bg-white text-ink-500 hover:border-brand-300',
+                                      'rounded-lg border px-2 py-[4px] text-[12px] font-semibold transition',
+                                      on ? 'border-brand-500 bg-brand-50 text-brand-800 ring-1 ring-brand-200' : 'border-ink-200 bg-white text-ink-700 hover:border-brand-300',
                                     )}
                                   >
                                     {t.label}
@@ -384,7 +384,7 @@ export function ApplyPage() {
                           ))}
                         </div>
                       </Field>
-                      <div className="mt-1.5 rounded-lg bg-ink-50 px-2 py-1 text-[10.5px] text-ink-500">
+                      <div className="mt-1.5 rounded-lg bg-ink-50 px-2 py-1 text-[11.5px] text-ink-700">
                         적용 평가 세트 <b className="text-ink-700">{evalSetOf([u.type])}</b> · 기관기호{' '}
                         <span className="num">{u.code ? orgCodeText(u.code) : '미입력'}</span>
                       </div>
@@ -393,12 +393,12 @@ export function ApplyPage() {
                 })}
               </div>
 
-              <div className="mt-2 flex flex-wrap items-center gap-1.5 rounded-lg border border-brand-100 bg-brand-50/40 px-2.5 py-1.5 text-[11px] text-ink-600">
+              <div className="mt-2 flex flex-wrap items-center gap-1.5 rounded-lg border border-brand-100 bg-brand-50/40 px-2.5 py-1.5 text-[12px] text-ink-800">
                 <span className="font-bold text-brand-800">신청 요약</span>
                 <span>사업체 {units.length}개</span>
-                <span className="text-ink-300">|</span>
+                <span className="text-ink-500">|</span>
                 <span>{facilityText(types)}</span>
-                <span className="text-ink-300">|</span>
+                <span className="text-ink-500">|</span>
                 <span>{evalSetOf(types)}</span>
               </div>
             </div>
@@ -409,7 +409,7 @@ export function ApplyPage() {
           </Field>
 
           <div className="mt-3 rounded-xl border border-ink-200 bg-ink-50/60 px-3 py-2.5">
-            <label className="flex items-start gap-2 text-[11.5px] leading-relaxed text-ink-600">
+            <label className="flex items-start gap-2 text-[12.5px] leading-relaxed text-ink-800">
               <input
                 type="checkbox"
                 checked={form.agree}
@@ -432,15 +432,15 @@ export function ApplyPage() {
                 window.location.hash = ''
                 window.location.reload()
               }}
-              className="text-[12px] font-semibold text-ink-400 hover:text-ink-700"
+              className="text-[13px] font-semibold text-ink-600 hover:text-ink-700"
             >
               돌아가기
             </button>
-            <span className="ml-auto text-[10.5px] text-ink-400">본사 확인 후 1~2일 안에 연락드립니다</span>
+            <span className="ml-auto text-[11.5px] text-ink-600">본사 확인 후 1~2일 안에 연락드립니다</span>
           </div>
         </div>
 
-        <p className="mt-3 text-center text-[10.5px] text-ink-400">
+        <p className="mt-3 text-center text-[11.5px] text-ink-600">
           이미 가입한 기관은 대표 계정으로 로그인해 5-1 직원 정보에서 직원을 초대할 수 있습니다.
           {state.hq?.members?.length ? ` 현재 플랫폼 회원사 ${state.hq.members.length}곳.` : ''}
         </p>

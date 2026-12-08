@@ -76,7 +76,7 @@ export function SignRequestPage() {
             </button>
           ))}
         </div>
-        <span className="text-[11.5px] text-ink-500">
+        <span className="text-[12.5px] text-ink-700">
           {me?.name} · {rolesTextOf(me)}
         </span>
       </div>
@@ -166,9 +166,9 @@ function MyInbox({ mobile }: { mobile: boolean }) {
     return (
       <Card>
         <CardHead title="내 서명·제출함" sub="나에게 온 열람·서명 요청이 여기에 모입니다." icon={<Icon.pen />} right={<Badge tone="brand">요청 없음</Badge>} />
-        <div className="px-4 py-10 text-center text-[12.5px] text-ink-500">
+        <div className="px-4 py-10 text-center text-[13.5px] text-ink-700">
           지금은 서명할 요청이 없습니다.
-          <div className="mt-1 text-[11px] text-ink-400">시설장이 교육자료·공람문서·근골격계 조사표를 보내면 이 화면과 홈 배너에 표시됩니다.</div>
+          <div className="mt-1 text-[12px] text-ink-600">시설장이 교육자료·공람문서·근골격계 조사표를 보내면 이 화면과 홈 배너에 표시됩니다.</div>
         </div>
       </Card>
     )
@@ -183,13 +183,13 @@ function MyInbox({ mobile }: { mobile: boolean }) {
         return (
           <Card key={task.id} className={cn(done ? 'border-brand-200' : 'border-warn-200')} >
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1 px-3 py-2.5" data-mysign-task={task.id}>
-              <span className="num rounded bg-ink-100 px-1.5 py-[1px] text-[10.5px] font-extrabold text-ink-600">{task.no}</span>
+              <span className="num rounded bg-ink-100 px-1.5 py-[1px] text-[11.5px] font-extrabold text-ink-800">{task.no}</span>
               <span className="text-[13px] font-extrabold text-ink-900">{task.title}</span>
               <Badge tone={task.kind === 'write' ? 'violet' : 'blue'}>{SIGN_TASK_KIND_LABEL[task.kind]}</Badge>
               <Badge tone={done ? 'brand' : target.state === 'opened' ? 'blue' : 'warn'}>
                 {done ? `제출 완료 ${target.signedAt?.slice(5, 16).replace('T', ' ')}` : target.state === 'opened' ? '열람함 · 서명 전' : '미열람'}
               </Badge>
-              <span className="num text-[10.5px] text-ink-400">{task.createdBy} · {fmtKo(task.createdAt.slice(0, 10))}</span>
+              <span className="num text-[11.5px] text-ink-600">{task.createdBy} · {fmtKo(task.createdAt.slice(0, 10))}</span>
               <span className="ml-auto flex items-center gap-1">
                 {done ? (
                   <>
@@ -213,10 +213,10 @@ function MyInbox({ mobile }: { mobile: boolean }) {
               <div className="space-y-3 border-t border-ink-100 px-3 py-3">
                 {/* 문서 내용 */}
                 <div className="rounded-xl border border-ink-200 bg-ink-50/50 px-3 py-2.5">
-                  <div className="mb-1 flex items-center gap-1.5 text-[11px] font-bold text-ink-500">
+                  <div className="mb-1 flex items-center gap-1.5 text-[12px] font-bold text-ink-700">
                     <Icon.doc className="h-3.5 w-3.5" /> 문서 내용
                   </div>
-                  <div className="whitespace-pre-wrap text-[12.5px] leading-relaxed text-ink-700">{task.body || '—'}</div>
+                  <div className="whitespace-pre-wrap text-[13.5px] leading-relaxed text-ink-700">{task.body || '—'}</div>
                 </div>
 
                 {done ? (
@@ -228,7 +228,7 @@ function MyInbox({ mobile }: { mobile: boolean }) {
                         </div>
                       </div>
                     ) : null}
-                    <div className="flex flex-wrap items-center gap-2 rounded-xl border border-brand-200 bg-brand-50/50 px-3 py-2 text-[12px] text-brand-900">
+                    <div className="flex flex-wrap items-center gap-2 rounded-xl border border-brand-200 bg-brand-50/50 px-3 py-2 text-[13px] text-brand-900">
                       <Icon.check className="h-4 w-4" />
                       <b>{target.signedAt?.slice(0, 16).replace('T', ' ')}</b> 서명·제출 완료 · {target.device}
                       {target.data ? (
@@ -247,30 +247,30 @@ function MyInbox({ mobile }: { mobile: boolean }) {
                   <>
                     {task.kind === 'write' && draft ? (
                       <div data-mysign-form>
-                        <div className="mb-1.5 text-[12px] font-bold text-ink-700">근골격계 증상조사표 (공단서식 49) — 본인 작성</div>
+                        <div className="mb-1.5 text-[13px] font-bold text-ink-700">근골격계 증상조사표 (공단서식 49) — 본인 작성</div>
                         <MsdEditor value={draft} onChange={(v) => setDrafts((p) => ({ ...p, [task.id]: v }))} />
                       </div>
                     ) : null}
 
                     {/* 서명 */}
                     <div className="rounded-xl border border-ink-200 bg-white px-3 py-2.5" data-mysign-sign>
-                      <div className="mb-1.5 flex flex-wrap items-center gap-2 text-[11.5px] font-bold text-ink-600">
+                      <div className="mb-1.5 flex flex-wrap items-center gap-2 text-[12.5px] font-bold text-ink-800">
                         본인 서명
                         {regSig ? <Badge tone="brand">등록 서명 사용</Badge> : <Badge tone="warn">아직 등록 서명 없음</Badge>}
                       </div>
                       {regSig ? (
                         <div className="flex items-center gap-2">
                           <SigImage dataUrl={regSig.dataUrl} height={40} />
-                          <span className="text-[11px] text-ink-500">등록된 내 서명으로 날인합니다 · {regSig.signedAt.slice(0, 10)}</span>
+                          <span className="text-[12px] text-ink-700">등록된 내 서명으로 날인합니다 · {regSig.signedAt.slice(0, 10)}</span>
                         </div>
                       ) : mobile ? (
                         <>
                           <SignaturePad onChange={(v) => setPads((p) => ({ ...p, [task.id]: v }))} height={170} hint="손가락으로 여기에 서명해 주세요." />
-                          <div className="mt-1 text-[10.5px] text-ink-400">제출하면 이 서명이 내 등록 서명으로도 저장되어 다음부터는 한 번에 제출됩니다.</div>
+                          <div className="mt-1 text-[11.5px] text-ink-600">제출하면 이 서명이 내 등록 서명으로도 저장되어 다음부터는 한 번에 제출됩니다.</div>
                         </>
                       ) : (
                         <div className="flex flex-wrap items-center gap-2 rounded-lg border border-warn-200 bg-warn-50/60 px-2.5 py-2">
-                          <span className="text-[11.5px] text-warn-900">
+                          <span className="text-[12.5px] text-warn-900">
                             PC에서는 서명할 수 없습니다 — 휴대폰 카메라로 QR을 찍거나 [서명 등록]으로 본인 휴대폰에서 한 번 등록하세요.
                           </span>
                           <span className="ml-auto inline-flex items-center gap-1.5">
@@ -284,7 +284,7 @@ function MyInbox({ mobile }: { mobile: boolean }) {
                     </div>
 
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-[11px] text-ink-500">
+                      <span className="text-[12px] text-ink-700">
                         {me?.name} · {rolesTextOf(me)} · {fmtKo(todayISO())}
                       </span>
                       <span className="ml-auto flex items-center gap-1.5">

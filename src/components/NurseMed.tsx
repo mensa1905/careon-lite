@@ -74,9 +74,9 @@ export function NurseMedGrid({ resident, days, editing, authorName, onTouch }: {
         }
       />
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[720px] table-fixed border-collapse text-[11px]">
+        <table className="w-full min-w-[720px] table-fixed border-collapse text-[12px]">
           <thead>
-            <tr className="bg-ink-50 text-[10.5px] text-ink-500">
+            <tr className="bg-ink-50 text-[11.5px] text-ink-700">
               <th className="w-[76px] border border-ink-200 px-1 py-1 text-left font-semibold">투약시각</th>
               {days.map((d) => (
                 <th key={d} className="border border-ink-200 px-1 py-1 text-center font-semibold">
@@ -88,7 +88,7 @@ export function NurseMedGrid({ resident, days, editing, authorName, onTouch }: {
           <tbody>
             {MED_SLOTS.map((slot) => (
               <tr key={slot}>
-                <th className="border border-ink-200 bg-ink-50/60 px-1.5 py-1 text-left text-[11px] font-bold text-ink-700">{slot}</th>
+                <th className="border border-ink-200 bg-ink-50/60 px-1.5 py-1 text-left text-[12px] font-bold text-ink-700">{slot}</th>
                 {days.map((d) => {
                   const items = meds.filter((m) => active(m, d) && m.times.some((t) => slotOfTime(t) === slot))
                   return (
@@ -104,21 +104,21 @@ export function NurseMedGrid({ resident, days, editing, authorName, onTouch }: {
                                   onClick={() => (editing ? toggle(m, d, t) : onTouch())}
                                   title={`${m.drug} ${m.dose} · ${t} · 눌러서 ${on ? '체크 해제' : '제공 체크'}`}
                                   className={cn(
-                                    'flex items-center gap-0.5 rounded border px-1 py-[1px] text-[9.5px] font-semibold leading-[14px] transition',
-                                    on ? 'border-brand-300 bg-brand-50 text-brand-800' : 'border-ink-200 bg-white text-ink-500',
+                                    'flex items-center gap-0.5 rounded border px-1 py-[1px] text-[10.5px] font-semibold leading-[14px] transition',
+                                    on ? 'border-brand-300 bg-brand-50 text-brand-800' : 'border-ink-200 bg-white text-ink-700',
                                     editing ? 'hover:opacity-80' : 'cursor-pointer',
                                   )}
                                 >
-                                  <span className="text-[9px]">{on ? '☑' : '☐'}</span>
+                                  <span className="text-[10px]">{on ? '☑' : '☐'}</span>
                                   <span className="max-w-[80px] truncate">{m.drug}</span>
-                                  <span className="text-[8.5px] text-ink-400">{t}</span>
+                                  <span className="text-[8.5px] text-ink-600">{t}</span>
                                 </button>
                               )
                             }),
                           )}
                         </div>
                       ) : (
-                        <span className="block text-center text-[9.5px] text-ink-300">—</span>
+                        <span className="block text-center text-[10.5px] text-ink-500">—</span>
                       )}
                     </td>
                   )
@@ -126,9 +126,9 @@ export function NurseMedGrid({ resident, days, editing, authorName, onTouch }: {
               </tr>
             ))}
             <tr>
-              <th className="border border-ink-200 bg-ink-50/60 px-1.5 py-1 text-left text-[11px] font-bold text-ink-700">제공자</th>
+              <th className="border border-ink-200 bg-ink-50/60 px-1.5 py-1 text-left text-[12px] font-bold text-ink-700">제공자</th>
               {days.map((d) => (
-                <td key={d} className="border border-ink-200 px-1 py-1 text-center text-[10.5px] text-ink-600">
+                <td key={d} className="border border-ink-200 px-1 py-1 text-center text-[11.5px] text-ink-800">
                   {authorName || '—'}
                 </td>
               ))}
@@ -136,9 +136,9 @@ export function NurseMedGrid({ resident, days, editing, authorName, onTouch }: {
           </tbody>
         </table>
       </div>
-      <div className="flex flex-wrap items-center gap-2 border-t border-ink-100 px-3 py-1.5 text-[10.5px] text-ink-400">
+      <div className="flex flex-wrap items-center gap-2 border-t border-ink-100 px-3 py-1.5 text-[11.5px] text-ink-600">
         <span>☑ 제공 · ☐ 미제공</span>
-        <span className="text-ink-300">|</span>
+        <span className="text-ink-500">|</span>
         <span>처방 등록·수정은 [활력·투약] 탭에서 합니다.</span>
         <span className="ml-auto">기준일 {todayISO().replace(/-/g, '.')}</span>
       </div>
@@ -153,7 +153,7 @@ export function NurseMedPrint({ resident, days, authorName }: { resident: Reside
   const checked = (m: MedOrder, date: string, time: string) => (state.medChecks?.[`${m.id}|${date}`] ?? []).includes(time)
   return (
     <>
-      <div className="mt-1 text-[9px] font-bold">■ 투약기록</div>
+      <div className="mt-1 text-[10px] font-bold">■ 투약기록</div>
       <PrintTable
         head={['투약시각', ...days.map((d) => `${Number(d.slice(5, 7))}.${d.slice(8)}`)]}
         rows={MED_SLOTS.map((slot) => [

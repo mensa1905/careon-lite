@@ -89,7 +89,7 @@ export function MedicalService({
               <button
                 type="button"
                 onClick={() => setAttachOpen((v) => !v)}
-                className="inline-flex h-7 items-center gap-1 rounded-md bg-amber-600 px-2 text-[11px] font-bold text-white hover:bg-amber-700"
+                className="inline-flex h-7 items-center gap-1 rounded-md bg-amber-600 px-2 text-[12px] font-bold text-white hover:bg-amber-700"
                 title="협약서·진료기록부 스캔본·PDF를 보관함에 올립니다"
               >
                 <Icon.doc className="h-3 w-3" /> 파일 첨부 {files.length}
@@ -97,8 +97,8 @@ export function MedicalService({
             </>
           }
         >
-          <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg border border-ink-200 bg-ink-50/70 px-2 py-1 text-[10.5px] leading-relaxed text-ink-600">
-            <span className="rounded bg-white px-1.5 py-[1px] font-bold text-ink-600 ring-1 ring-ink-200">공단서식 10 협약서 · 65 진료기록부</span>
+          <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg border border-ink-200 bg-ink-50/70 px-2 py-1 text-[11.5px] leading-relaxed text-ink-800">
+            <span className="rounded bg-white px-1.5 py-[1px] font-bold text-ink-800 ring-1 ring-ink-200">공단서식 10 협약서 · 65 진료기록부</span>
             <span>작성·출력 버튼이 없는 이유 — 두 서류 모두 계약의사·병원이 작성해 기관에 주는 문서입니다. 기관은 받은 원본의 <b>보관</b>만 확인합니다.</span>
           </div>
           {attachOpen ? (
@@ -141,8 +141,8 @@ export function MedicalService({
             </>
           }
         >
-          <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 pl-1 text-[10.5px] text-ink-500">
-            <span className="rounded bg-ink-100 px-1.5 py-[1px] font-bold text-ink-600">월 2회 이상</span>
+          <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 pl-1 text-[11.5px] text-ink-700">
+            <span className="rounded bg-ink-100 px-1.5 py-[1px] font-bold text-ink-800">월 2회 이상</span>
             <span>계약의사(촉탁의) 방문진찰·투약·상처처치를 3-3·3-2 기록에 남기면 이 지표가 그대로 읽습니다.</span>
           </div>
         </ActRow>
@@ -182,9 +182,9 @@ export function MedicalService({
         >
           {ledgerDocs.length ? (
             <div className="mt-1 overflow-x-auto">
-              <table className="w-full min-w-[520px] border-collapse text-[10.5px]">
+              <table className="w-full min-w-[520px] border-collapse text-[11.5px]">
                 <thead>
-                  <tr className="bg-ink-50 text-[10px] text-ink-500">
+                  <tr className="bg-ink-50 text-[11px] text-ink-700">
                     {['제공일자', '수급자(등급)', '제공방법', '제공자명', '수령자명'].map((h) => (
                       <th key={h} className="border border-ink-200 px-1.5 py-1 text-left font-bold">
                         {h}
@@ -200,25 +200,25 @@ export function MedicalService({
                         {d.rid ?? '—'}
                         {d.values.grade ? ` (${d.values.grade})` : ''}
                       </td>
-                      <td className="border border-ink-200 px-1.5 py-1 text-ink-600">{d.values.method || '직접 전달'}</td>
-                      <td className="border border-ink-200 px-1.5 py-1 text-ink-600">{d.values.provider || d.author || '—'}</td>
-                      <td className="border border-ink-200 px-1.5 py-1 text-ink-600">{d.values.receiver || '—'}</td>
+                      <td className="border border-ink-200 px-1.5 py-1 text-ink-800">{d.values.method || '직접 전달'}</td>
+                      <td className="border border-ink-200 px-1.5 py-1 text-ink-800">{d.values.provider || d.author || '—'}</td>
+                      <td className="border border-ink-200 px-1.5 py-1 text-ink-800">{d.values.receiver || '—'}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
           ) : (
-            <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 pl-1 text-[10.5px] text-ink-500">
-              <span className="rounded bg-ink-100 px-1.5 py-[1px] font-bold text-ink-600">공단서식 94</span>
+            <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 pl-1 text-[11.5px] text-ink-700">
+              <span className="rounded bg-ink-100 px-1.5 py-[1px] font-bold text-ink-800">공단서식 94</span>
               <span>제공대장은 같은 장 아래에 이어서 적습니다 — 받은 사람(수령자명)까지 있어야 인정됩니다.</span>
             </div>
           )}
         </ActRow>
       </div>
-      <div className={cn('flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-manual-100 bg-manual-50/40 px-3 py-1.5 text-[10.5px] text-ink-500')}>
+      <div className={cn('flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-manual-100 bg-manual-50/40 px-3 py-1.5 text-[11.5px] text-ink-700')}>
         <span>34번 서류 목록 — 10·65(보관 확인) · 94(작성·출력) · 3-3 진료기록</span>
-        <span className="ml-auto text-ink-400">파일은 각 줄의 [파일 첨부]·[작성] 창에서 올립니다</span>
+        <span className="ml-auto text-ink-600">파일은 각 줄의 [파일 첨부]·[작성] 창에서 올립니다</span>
       </div>
     </div>
   )

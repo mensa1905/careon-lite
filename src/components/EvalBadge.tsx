@@ -56,7 +56,7 @@ export function EvalBadge({
     <span
       className={cn(
         'inline-flex items-center gap-1 rounded-full border font-bold',
-        size === 'sm' ? 'px-1.5 py-[1px] text-[10px]' : 'px-2 py-[2px] text-[11px]',
+        size === 'sm' ? 'px-1.5 py-[1px] text-[11px]' : 'px-2 py-[2px] text-[12px]',
         STATUS_STYLE[status.verdict],
         className,
       )}

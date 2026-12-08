@@ -72,7 +72,7 @@ export function NurseClinicPage() {
     const blankRows = Math.max(12, rows.length)
     printDoc(
       <PrintPage title="[평가지표-34] 간호 및 의료서비스 - 진료기록" sub={`${resident.name} · ${resident.grade} · ${resident.room}`} seal={['org']}>
-        <table className="w-full table-fixed border-collapse text-[9px]">
+        <table className="w-full table-fixed border-collapse text-[10px]">
           <thead>
             <tr>
               <th className="w-[22%] border border-neutral-500 bg-neutral-100 px-1 py-[3px] text-left font-bold">날  짜</th>
@@ -128,9 +128,9 @@ export function NurseClinicPage() {
           right={<Badge tone="gray">{rows.length}건</Badge>}
         />
         <div className="hidden overflow-x-auto md:block">
-          <table className="w-full min-w-[720px] table-fixed border-collapse text-[11.5px]">
+          <table className="w-full min-w-[720px] table-fixed border-collapse text-[12.5px]">
             <thead>
-              <tr className="bg-ink-50 text-ink-500">
+              <tr className="bg-ink-50 text-ink-700">
                 <th className="w-[104px] border border-ink-200 px-2 py-1.5 text-left font-bold">날짜</th>
                 <th className="w-[100px] border border-ink-200 px-2 py-1.5 text-left font-bold">진료구분</th>
                 <th className="w-[150px] border border-ink-200 px-2 py-1.5 text-left font-bold">병원명</th>
@@ -164,14 +164,14 @@ export function NurseClinicPage() {
                       <button
                         type="button"
                         onClick={() => setForm({ ...r })}
-                        className="rounded-md px-1.5 py-1 text-[10.5px] font-bold text-ink-500 hover:bg-ink-100 hover:text-ink-800"
+                        className="rounded-md px-1.5 py-1 text-[11.5px] font-bold text-ink-700 hover:bg-ink-100 hover:text-ink-800"
                       >
                         수정
                       </button>
                       <button
                         type="button"
                         onClick={() => remove(r.id)}
-                        className="rounded-md px-1.5 py-1 text-[10.5px] font-bold text-danger-600 hover:bg-danger-50"
+                        className="rounded-md px-1.5 py-1 text-[11.5px] font-bold text-danger-600 hover:bg-danger-50"
                       >
                         삭제
                       </button>
@@ -180,7 +180,7 @@ export function NurseClinicPage() {
                 ))
               ) : (
                 <tr>
-                  <td colSpan={6} className="border border-ink-200 px-2 py-8 text-center text-[12px] text-ink-400">
+                  <td colSpan={6} className="border border-ink-200 px-2 py-8 text-center text-[13px] text-ink-600">
                     등록된 진료 기록이 없습니다. [진료 추가]로 첫 기록을 남기세요.
                   </td>
                 </tr>
@@ -194,33 +194,33 @@ export function NurseClinicPage() {
             rows.map((r) => (
               <div key={`mc-${r.id}`} className="px-3 py-2.5">
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="num text-[12.5px] font-bold text-ink-900">{r.values.date ? fmtKo(r.values.date) : '날짜 없음'}</span>
+                  <span className="num text-[13.5px] font-bold text-ink-900">{r.values.date ? fmtKo(r.values.date) : '날짜 없음'}</span>
                   <Badge tone={r.values.kind === '입원' ? 'warn' : r.values.kind === '퇴원' ? 'brand' : 'blue'}>{r.values.kind || '-'}</Badge>
                   <span className="ml-auto flex gap-1">
                     <button
                       type="button"
                       onClick={() => setForm({ ...r })}
-                      className="rounded-md border border-ink-200 px-2 py-1 text-[10.5px] font-bold text-ink-600"
+                      className="rounded-md border border-ink-200 px-2 py-1 text-[11.5px] font-bold text-ink-800"
                     >
                       수정
                     </button>
                     <button
                       type="button"
                       onClick={() => remove(r.id)}
-                      className="rounded-md border border-danger-200 px-2 py-1 text-[10.5px] font-bold text-danger-600"
+                      className="rounded-md border border-danger-200 px-2 py-1 text-[11.5px] font-bold text-danger-600"
                     >
                       삭제
                     </button>
                   </span>
                 </div>
-                <div className="mt-1 text-[11.5px] text-ink-700">
-                  <span className="font-semibold text-ink-500">병원</span> {r.values.hospital || '—'}
+                <div className="mt-1 text-[12.5px] text-ink-700">
+                  <span className="font-semibold text-ink-700">병원</span> {r.values.hospital || '—'}
                 </div>
-                <div className="mt-0.5 whitespace-pre-wrap text-[11.5px] leading-relaxed text-ink-600">
-                  <span className="font-semibold text-ink-500">사유</span> {r.values.reason || '—'}
+                <div className="mt-0.5 whitespace-pre-wrap text-[12.5px] leading-relaxed text-ink-800">
+                  <span className="font-semibold text-ink-700">사유</span> {r.values.reason || '—'}
                 </div>
                 <div className="mt-1.5 flex items-center justify-between gap-2 rounded-lg bg-ink-50/60 px-2 py-1">
-                  <span className="text-[10px] font-bold text-ink-500">서명</span>
+                  <span className="text-[11px] font-bold text-ink-700">서명</span>
                   <RecordSign
                     screen={NEW_KEY}
                     docKey={NEW_KEY}
@@ -234,10 +234,10 @@ export function NurseClinicPage() {
               </div>
             ))
           ) : (
-            <div className="px-3 py-8 text-center text-[12px] text-ink-400">등록된 진료 기록이 없습니다. [진료 추가]로 첫 기록을 남기세요.</div>
+            <div className="px-3 py-8 text-center text-[13px] text-ink-600">등록된 진료 기록이 없습니다. [진료 추가]로 첫 기록을 남기세요.</div>
           )}
         </div>
-        <div className="border-t border-ink-100 px-3 py-2 text-[11px] leading-relaxed text-ink-400">
+        <div className="border-t border-ink-100 px-3 py-2 text-[12px] leading-relaxed text-ink-600">
           · 진료구분은 원본 표기 그대로 촉탁 · 가정간호 · 외래 · 입원 · 퇴원 다섯 가지입니다. 행마다 서명하면 10-12 전자서명 관리에 기록됩니다.
         </div>
       </Card>

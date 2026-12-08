@@ -48,8 +48,8 @@ export function EvalFormPaper({
   const loosePhotos = photos.filter((p) => !p.field)
 
   return (
-    <div className="print-page bg-white px-6 py-5 text-[11px] leading-[1.55] text-black" style={{ width: 794 }}>
-      <div className="flex items-start justify-between text-[9px] text-neutral-600">
+    <div className="print-page bg-white px-6 py-5 text-[12px] leading-[1.55] text-black" style={{ width: 794 }}>
+      <div className="flex items-start justify-between text-[10px] text-neutral-600">
         <span>{form.self ? '자체 서식' : `공단서식 ${form.no}`}</span>
         <span>{ctx.state.orgInfo?.name ?? '아름다운요양원'}</span>
       </div>
@@ -57,7 +57,7 @@ export function EvalFormPaper({
       <h1 className="mt-2 border-y-2 border-black py-2 text-center text-[16px] font-bold leading-snug">{orgFormTitle(form, ctx.state)}</h1>
 
       {resident ? (
-        <table className="mt-2 w-full border-collapse text-[10px]">
+        <table className="mt-2 w-full border-collapse text-[11px]">
           <tbody>
             <tr>
               <th className="w-[86px] border border-neutral-400 bg-neutral-100 px-1 py-[3px] font-semibold">수급자명</th>
@@ -79,7 +79,7 @@ export function EvalFormPaper({
         </table>
       ) : null}
 
-      <table className="mt-2 w-full table-fixed border-collapse text-[10.5px]">
+      <table className="mt-2 w-full table-fixed border-collapse text-[11.5px]">
         <colgroup>
           <col style={{ width: 118 }} />
           <col />
@@ -127,8 +127,8 @@ export function EvalFormPaper({
                 : 4
         return (
           <div key={ti} className="mt-3">
-            {t.title ? <div className="mb-1 text-[10px] font-semibold">{t.title}</div> : null}
-            <table className="w-full table-fixed border-collapse text-[9.5px]">
+            {t.title ? <div className="mb-1 text-[11px] font-semibold">{t.title}</div> : null}
+            <table className="w-full table-fixed border-collapse text-[10.5px]">
               <thead>
                 <tr>
                   {t.cols.map((c) => (
@@ -168,19 +168,19 @@ export function EvalFormPaper({
       {/* 원본 양식지의 점검표 — 고른 네모 칸만 채워진다 */}
       {form.checkTables?.length ? <CheckTablePaper tables={form.checkTables} values={values} /> : null}
 
-      {head ? <div className="mt-3 border-t border-neutral-400 pt-1 text-[9.5px] text-neutral-700">{head}</div> : null}
+      {head ? <div className="mt-3 border-t border-neutral-400 pt-1 text-[10.5px] text-neutral-700">{head}</div> : null}
 
       {/* 붙임 — 증빙 사진 (훈련·조치·교육·프로그램 현장 사진) */}
       {loosePhotos.length ? (
         <div className="mt-3 border-t border-neutral-400 pt-1.5" data-print-photos={loosePhotos.length}>
-          <div className="mb-1 text-[9.5px] font-bold">
+          <div className="mb-1 text-[10.5px] font-bold">
             붙임 — 증빙 사진 <span className="font-normal text-neutral-600">{loosePhotos.length}장</span>
           </div>
           <PhotoGrid items={loosePhotos} />
         </div>
       ) : form.hasPhotos ? (
         <div className="mt-3 border-t border-neutral-400 pt-1.5" data-print-photos="0">
-          <div className="mb-1 text-[9.5px] font-bold">붙임 — 증빙 사진</div>
+          <div className="mb-1 text-[10.5px] font-bold">붙임 — 증빙 사진</div>
           <div className="border border-dashed border-neutral-400 py-4 text-center text-[8.5px] text-neutral-500">
             사진 붙이는 곳 — 서류함 › 쓰기 창의 「증빙 사진」 칸에서 올리면 이 자리에 인쇄됩니다
           </div>
@@ -190,7 +190,7 @@ export function EvalFormPaper({
       {/* 공단서식 8 — 참석 위원 서명란: 운영위원 명부에 등록해 둔 서명이 자동으로 찍힌다 */}
       {form.no === 8 ? <AttendeeSignBlock ctx={ctx} /> : null}
 
-      <div className="mt-4 flex items-end justify-between text-[9px] text-neutral-500">
+      <div className="mt-4 flex items-end justify-between text-[10px] text-neutral-500">
         <span>
           {form.no}. {orgFormTitle(form, ctx.state)} · {ctx.state.orgInfo?.name ?? '아름다운요양원'} · 출력 {fmtKo(todayISO())} ·{' '}
           {issued ? '발급본' : '미리보기 · 발급본 아님'}
@@ -228,7 +228,7 @@ function AttendeeSignBlock({ ctx }: { ctx: FormCtx }) {
   const list = attendeesOf(ctx.state, ctx.period)
   return (
     <div className="mt-3 border border-neutral-500" data-sign-block="committee">
-      <div className="border-b border-neutral-400 bg-neutral-100 px-2 py-[3px] text-[9px] font-bold">
+      <div className="border-b border-neutral-400 bg-neutral-100 px-2 py-[3px] text-[10px] font-bold">
         참석 위원 서명 <span className="font-normal text-neutral-600">(직책·이름·서명 — 등록된 서명이 자동으로 찍힙니다)</span>
       </div>
       {list.length ? (
@@ -238,7 +238,7 @@ function AttendeeSignBlock({ ctx }: { ctx: FormCtx }) {
             return (
               <div key={m.id} className="border-r border-neutral-300 px-1 py-1 text-center last:border-r-0">
                 <div className="truncate text-[8px] text-neutral-600">{m.role}</div>
-                <div className="text-[9.5px] font-semibold">{m.name}</div>
+                <div className="text-[10.5px] font-semibold">{m.name}</div>
                 <div className="mt-0.5 flex h-[30px] items-end justify-center">
                   {ev ? (
                     <img src={ev.dataUrl} alt={`${m.name} 서명`} style={{ maxHeight: 28, maxWidth: '100%', objectFit: 'contain' }} />

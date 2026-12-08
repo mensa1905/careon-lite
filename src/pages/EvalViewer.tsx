@@ -130,14 +130,14 @@ export function EvalViewer({ onEnd }: { onEnd: () => void }) {
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-1.5">
               <b className="text-[15px] font-extrabold tracking-tight text-ink-900">{session.orgName}</b>
-              <span className="rounded-md bg-[#E8EEF6] px-1.5 py-[1px] text-[10.5px] font-extrabold text-[#1F3A5F]">
+              <span className="rounded-md bg-[#E8EEF6] px-1.5 py-[1px] text-[11.5px] font-extrabold text-[#1F3A5F]">
                 공단 평가자 열람
               </span>
             </div>
-            <div className="text-[11px] font-medium text-ink-500">
+            <div className="text-[12px] font-medium text-ink-700">
               장기요양기관 평가 자료 · 대상 기간 <b className="num text-ink-700">{termText(term)}</b>
             </div>
-            <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[10.5px] text-ink-500">
+            <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[11.5px] text-ink-700">
               <span className="font-semibold">일괄 보기 기간</span>
               <input
                 type="date"
@@ -145,7 +145,7 @@ export function EvalViewer({ onEnd }: { onEnd: () => void }) {
                 min={term.from}
                 max={term.to}
                 onChange={(e) => setRange((r) => ({ ...r, from: e.target.value }))}
-                className="num rounded border border-ink-200 px-1.5 py-0.5 text-[10.5px]"
+                className="num rounded border border-ink-200 px-1.5 py-0.5 text-[11.5px]"
               />
               <span>~</span>
               <input
@@ -154,14 +154,14 @@ export function EvalViewer({ onEnd }: { onEnd: () => void }) {
                 min={term.from}
                 max={term.to}
                 onChange={(e) => setRange((r) => ({ ...r, to: e.target.value }))}
-                className="num rounded border border-ink-200 px-1.5 py-0.5 text-[10.5px]"
+                className="num rounded border border-ink-200 px-1.5 py-0.5 text-[11.5px]"
               />
             </div>
           </div>
 
           <div className="ml-auto flex flex-wrap items-center gap-2">
-            <span className="hidden items-center gap-1.5 rounded-lg border border-ink-200 bg-ink-50 px-2.5 py-1.5 text-[11.5px] font-semibold text-ink-600 sm:flex">
-              <Icon.clock className="h-3.5 w-3.5 text-ink-400" />
+            <span className="hidden items-center gap-1.5 rounded-lg border border-ink-200 bg-ink-50 px-2.5 py-1.5 text-[12.5px] font-semibold text-ink-800 sm:flex">
+              <Icon.clock className="h-3.5 w-3.5 text-ink-600" />
               열람 가능 ~ {session.until.slice(11)} · {left}
             </span>
             <Btn onClick={() => { setPw(''); setErr(''); setExitOpen(true) }}>
@@ -169,7 +169,7 @@ export function EvalViewer({ onEnd }: { onEnd: () => void }) {
             </Btn>
           </div>
         </div>
-        <div className="border-t border-ink-100 bg-[#F8FAFC] px-4 py-1.5 text-[11px] text-ink-500 sm:px-6">
+        <div className="border-t border-ink-100 bg-[#F8FAFC] px-4 py-1.5 text-[12px] text-ink-700 sm:px-6">
           이 화면은 평가 대상 기간 안에 <b className="text-ink-700">확정·완료된 지표</b>와 그 증빙만 보여 줍니다. 자료를 수정하거나 다른 메뉴로 이동할 수 없습니다.
         </div>
       </header>
@@ -184,23 +184,23 @@ export function EvalViewer({ onEnd }: { onEnd: () => void }) {
 
         {confirmed.length === 0 ? (
           <div className="rounded-2xl border border-ink-200 bg-white px-6 py-16 text-center">
-            <Icon.doc className="mx-auto h-9 w-9 text-ink-300" />
+            <Icon.doc className="mx-auto h-9 w-9 text-ink-500" />
             <div className="mt-3 text-[14px] font-bold text-ink-700">이 기간에 확정된 지표가 없습니다.</div>
-            <p className="mt-1 text-[12px] text-ink-500">평가 대상 기간({termText(term)}) 안에 확정된 지표만 표시됩니다.</p>
+            <p className="mt-1 text-[13px] text-ink-700">평가 대상 기간({termText(term)}) 안에 확정된 지표만 표시됩니다.</p>
           </div>
         ) : (
           <div className="grid gap-3 lg:grid-cols-[308px_minmax(0,1fr)]">
             {/* 지표 목록 */}
             <aside className="max-h-[46vh] overflow-y-auto rounded-2xl border border-ink-200 bg-white lg:sticky lg:top-[108px] lg:max-h-[calc(100dvh-128px)]">
               <div className="flex items-center justify-between border-b border-ink-100 px-3.5 py-2.5">
-                <span className="text-[12px] font-bold text-ink-800">확정 지표 목록</span>
-                <span className="num rounded bg-ink-100 px-1.5 py-[1px] text-[10.5px] font-bold text-ink-600">{confirmed.length}</span>
+                <span className="text-[13px] font-bold text-ink-800">확정 지표 목록</span>
+                <span className="num rounded bg-ink-100 px-1.5 py-[1px] text-[11.5px] font-bold text-ink-800">{confirmed.length}</span>
               </div>
               {areas.map((g) => (
                 <div key={g.area} className="border-b border-ink-100 last:border-b-0">
                   <div className="flex items-center justify-between bg-[#F8FAFC] px-3.5 py-1.5">
-                    <span className="text-[11px] font-bold text-[#1F3A5F]">{g.area}</span>
-                    <span className="num text-[10px] font-semibold text-ink-400">{g.items.length}지표</span>
+                    <span className="text-[12px] font-bold text-[#1F3A5F]">{g.area}</span>
+                    <span className="num text-[11px] font-semibold text-ink-600">{g.items.length}지표</span>
                   </div>
                   <ul className="divide-y divide-ink-100">
                     {g.items.map((it) => {
@@ -227,15 +227,15 @@ export function EvalViewer({ onEnd }: { onEnd: () => void }) {
                           >
                             <span
                               className={cn(
-                                'num mt-[1px] grid h-5 min-w-[22px] shrink-0 place-items-center rounded px-1 text-[10.5px] font-extrabold',
-                                on ? 'bg-[#1F3A5F] text-white' : 'bg-ink-100 text-ink-600',
+                                'num mt-[1px] grid h-5 min-w-[22px] shrink-0 place-items-center rounded px-1 text-[11.5px] font-extrabold',
+                                on ? 'bg-[#1F3A5F] text-white' : 'bg-ink-100 text-ink-800',
                               )}
                             >
                               {it.no}
                             </span>
                             <span className="min-w-0 flex-1">
-                              <span className={cn('block text-[12px] leading-snug', on ? 'font-bold text-ink-900' : 'font-semibold text-ink-700')}>{it.title}</span>
-                              <span className="block text-[10.5px] text-ink-400">{it.point}점 · {it.cycle}</span>
+                              <span className={cn('block text-[13px] leading-snug', on ? 'font-bold text-ink-900' : 'font-semibold text-ink-700')}>{it.title}</span>
+                              <span className="block text-[11.5px] text-ink-600">{it.point}점 · {it.cycle}</span>
                             </span>
                             {on ? <Icon.chevron className="mt-1 h-3.5 w-3.5 shrink-0 text-[#1F3A5F]" /> : null}
                           </button>
@@ -255,43 +255,43 @@ export function EvalViewer({ onEnd }: { onEnd: () => void }) {
                     <span className="num grid h-8 min-w-[34px] place-items-center rounded-lg bg-[#1F3A5F] px-1.5 text-[13px] font-extrabold text-white">{active.no}</span>
                     <div className="min-w-0 flex-1">
                       <div className="text-[15px] font-extrabold text-ink-900">{active.title}</div>
-                      <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11.5px] text-ink-500">
+                      <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12.5px] text-ink-700">
                         <span>{active.area}</span>
-                        <span className="text-ink-300">·</span>
+                        <span className="text-ink-500">·</span>
                         <span>{active.sub}</span>
-                        <span className="text-ink-300">·</span>
+                        <span className="text-ink-500">·</span>
                         <span className="num font-bold text-ink-700">{active.point}점</span>
-                        <span className="text-ink-300">·</span>
+                        <span className="text-ink-500">·</span>
                         <span>{active.cycle}</span>
                       </div>
                     </div>
-                    <span className="inline-flex items-center gap-1 rounded-full bg-[#E9F5EE] px-2 py-[3px] text-[11px] font-bold text-[#157347]">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-[#E9F5EE] px-2 py-[3px] text-[12px] font-bold text-[#157347]">
                       <Icon.check className="h-3.5 w-3.5" /> 확정
                     </span>
                   </div>
 
                   <div className="grid min-w-0 gap-2.5 px-4 py-3 sm:grid-cols-2 sm:px-5">
                     <div className="min-w-0 rounded-xl border border-ink-200 bg-[#FBFCFD] px-3 py-2.5 sm:col-span-2">
-                      <div className="text-[10.5px] font-bold text-[#1F3A5F]">평가 기준</div>
-                      <div className="mt-1 text-[12.5px] leading-relaxed text-ink-800">{active.check}</div>
+                      <div className="text-[11.5px] font-bold text-[#1F3A5F]">평가 기준</div>
+                      <div className="mt-1 text-[13.5px] leading-relaxed text-ink-800">{active.check}</div>
                     </div>
                     <div className="min-w-0 rounded-xl border border-ink-200 bg-[#FBFCFD] px-3 py-2.5">
-                      <div className="text-[10.5px] font-bold text-[#1F3A5F]">확인 방법 · 배점</div>
-                      <div className="mt-1 text-[12px] leading-relaxed text-ink-800">
+                      <div className="text-[11.5px] font-bold text-[#1F3A5F]">확인 방법 · 배점</div>
+                      <div className="mt-1 text-[13px] leading-relaxed text-ink-800">
                         {active.how} · <b className="num">{active.point}점</b> · {active.cycle}
                       </div>
                     </div>
                     <div className="min-w-0 rounded-xl border border-ink-200 bg-[#FBFCFD] px-3 py-2.5">
-                      <div className="text-[10.5px] font-bold text-[#1F3A5F]">필수 증빙 서류</div>
-                      <div className="mt-1 text-[12px] leading-relaxed text-ink-800">{active.docs}</div>
+                      <div className="text-[11.5px] font-bold text-[#1F3A5F]">필수 증빙 서류</div>
+                      <div className="mt-1 text-[13px] leading-relaxed text-ink-800">{active.docs}</div>
                     </div>
 
                     <div className="min-w-0 overflow-hidden rounded-xl border border-ink-200 sm:col-span-2">
                       <div className="flex items-center justify-between border-b border-ink-100 px-3 py-2">
-                        <span className="text-[11.5px] font-bold text-ink-800">확정된 기록</span>
-                        <span className="text-[10.5px] text-ink-400">{active.how} · {active.cycle}</span>
+                        <span className="text-[12.5px] font-bold text-ink-800">확정된 기록</span>
+                        <span className="text-[11.5px] text-ink-600">{active.how} · {active.cycle}</span>
                       </div>
-                      <div className="px-3 pt-2 text-[10.5px] text-ink-400 lg:hidden">표를 옆으로 넘기면 나머지 항목을 볼 수 있습니다.</div>
+                      <div className="px-3 pt-2 text-[11.5px] text-ink-600 lg:hidden">표를 옆으로 넘기면 나머지 항목을 볼 수 있습니다.</div>
                       <div className="overflow-x-auto">
                         <RecordTable item={active} />
                       </div>
@@ -312,7 +312,7 @@ export function EvalViewer({ onEnd }: { onEnd: () => void }) {
                     >
                       <Icon.doc className="h-4 w-4" /> 기간 일괄 보기 ({confirmed.length}지표)
                     </Btn>
-                    <span className="ml-auto text-[10.5px] text-ink-400">
+                    <span className="ml-auto text-[11.5px] text-ink-600">
                       평가 대상 기간 {termText(term)} · {fmtDate(term.from)} 이후 확정 자료
                     </span>
                   </div>
@@ -348,15 +348,15 @@ export function EvalViewer({ onEnd }: { onEnd: () => void }) {
         }
       >
         <div className="space-y-2.5">
-          <div className="rounded-lg bg-ink-50 px-3 py-2 text-[11.5px] leading-relaxed text-ink-600">
+          <div className="rounded-lg bg-ink-50 px-3 py-2 text-[12.5px] leading-relaxed text-ink-800">
             종료하면 열람 화면이 바로 닫힙니다. 대표(원장) 계정의 <b className="text-ink-800">비밀번호</b>를 입력해 주세요.
           </div>
           <div>
-            <div className="mb-1 text-[11.5px] font-semibold text-ink-600">대표(원장) 비밀번호</div>
+            <div className="mb-1 text-[12.5px] font-semibold text-ink-800">대표(원장) 비밀번호</div>
             <Inp type="password" value={pw} onChange={setPw} placeholder="비밀번호" />
-            <div className="mt-1 text-[10.5px] text-ink-400">시제품 기본 비밀번호는 0000입니다.</div>
+            <div className="mt-1 text-[11.5px] text-ink-600">시제품 기본 비밀번호는 0000입니다.</div>
           </div>
-          {err ? <div className="rounded-lg bg-danger-50 px-3 py-2 text-[11.5px] font-semibold text-danger-700">{err}</div> : null}
+          {err ? <div className="rounded-lg bg-danger-50 px-3 py-2 text-[12.5px] font-semibold text-danger-700">{err}</div> : null}
         </div>
       </Modal>
     </div>
@@ -382,7 +382,7 @@ function RecordTable({ item }: { item: EvalPrepItem }) {
   return (
     <table className="w-full min-w-[520px] border-collapse text-left">
       <thead>
-        <tr className="border-b border-ink-200 bg-[#F8FAFC] text-[10.5px] text-ink-500">
+        <tr className="border-b border-ink-200 bg-[#F8FAFC] text-[11.5px] text-ink-700">
           {sheet.head.map((h) => (
             <th key={h} className="px-2.5 py-1.5 font-semibold">
               {h}
@@ -393,7 +393,7 @@ function RecordTable({ item }: { item: EvalPrepItem }) {
       <tbody>
         {sheet.rows.length ? (
           sheet.rows.map((r, i) => (
-            <tr key={i} className="border-b border-ink-100 text-[11.5px] text-ink-700">
+            <tr key={i} className="border-b border-ink-100 text-[12.5px] text-ink-700">
               {r.map((c, j) => (
                 <td key={j} className="px-2.5 py-1.5">
                   {c}
@@ -403,7 +403,7 @@ function RecordTable({ item }: { item: EvalPrepItem }) {
           ))
         ) : (
           <tr>
-            <td colSpan={sheet.head.length} className="px-2.5 py-6 text-center text-[11.5px] text-ink-400">
+            <td colSpan={sheet.head.length} className="px-2.5 py-6 text-center text-[12.5px] text-ink-600">
               기록 없음
             </td>
           </tr>
@@ -429,7 +429,7 @@ function NoSession({ onEnd }: { onEnd: () => void }) {
         <h2 className="mt-2 text-[16px] font-bold text-ink-900">
           {expired ? '열람 시간이 끝났습니다' : '이 기기에는 열람 세션이 없습니다'}
         </h2>
-        <p className="mt-1 text-[12.5px] leading-relaxed text-ink-500">
+        <p className="mt-1 text-[13.5px] leading-relaxed text-ink-700">
           {expired
             ? '평가자 열람은 시작한 날 18:00까지입니다. 대표(원장)가 다시 [평가 열람 모드 시작]을 눌러 주세요.'
             : '열람 모드는 대표(원장)가 시작한 브라우저에서만 이어집니다. 이 기기(브라우저)에는 저장된 평가 자료도 함께 있어야 합니다.'}
@@ -445,9 +445,9 @@ function NoSession({ onEnd }: { onEnd: () => void }) {
 function SummaryCard({ label, value, sub, className }: { label: string; value: string; sub?: string; className?: string }) {
   return (
     <div className={cn('rounded-xl border border-ink-200 bg-white px-3.5 py-2.5', className)}>
-      <div className="text-[10.5px] font-bold text-ink-400">{label}</div>
+      <div className="text-[11.5px] font-bold text-ink-600">{label}</div>
       <div className="num mt-0.5 text-[16px] font-extrabold text-ink-900">{value}</div>
-      {sub ? <div className="text-[10.5px] text-ink-400">{sub}</div> : null}
+      {sub ? <div className="text-[11.5px] text-ink-600">{sub}</div> : null}
     </div>
   )
 }

@@ -39,9 +39,9 @@ export function SealSlot({ kind, size = 58, label }: { kind: SealKind; size?: nu
         )}
         style={{ width: size + 14, height: size + 14 }}
       >
-        {seal ? <SealImg kind={kind} size={size} /> : <span className="text-[10px] text-ink-400">직인 미등록</span>}
+        {seal ? <SealImg kind={kind} size={size} /> : <span className="text-[11px] text-ink-600">직인 미등록</span>}
       </div>
-      <span className="text-[10.5px] font-semibold text-ink-500">{label ?? SEAL_LABEL[kind]}</span>
+      <span className="text-[11.5px] font-semibold text-ink-700">{label ?? SEAL_LABEL[kind]}</span>
     </div>
   )
 }

@@ -365,16 +365,16 @@ export function RecordSign({
       /* 직책 제한이 있는 칸에서는 그 직책(과 대표·시설장)만 목록에 올린다 */
       roleAllowed(s),
   )
-  const padBtn = compact ? 'text-[9.5px]' : 'text-[10.5px]'
+  const padBtn = compact ? 'text-[10.5px]' : 'text-[11.5px]'
   /* 서명은 한 줄에 한 명씩 위아래로 쌓는다(가로 나열하지 않는다).
    * 세로로 쌓이면 가로 폭에 여유가 생기므로 서명 이미지·이름을 한 단계 크게 쓴다. */
   const signH = narrow ? 14 : micro ? 29 : compact ? 36 : 48
   /* 칸이 좁으면 칸 폭 안에서만 줄어든다 — 서명이 잘리지 않게(min(설계폭, 100%)) */
   const signW = narrow ? 46 : micro ? 96 : compact ? 132 : 172
-  const signName = micro ? 'text-[8.5px]' : compact ? 'text-[10px]' : 'text-[11px]'
+  const signName = micro ? 'text-[8.5px]' : compact ? 'text-[11px]' : 'text-[12px]'
   /* 좁은 칸의 빈 서명 — 초록 버튼 대신 옅은 점선 글자로 둔다(표가 딱지처럼 덮이지 않게) */
   const narrowIdle =
-    'cursor-pointer rounded-[3px] border-b border-dotted border-ink-200 bg-transparent px-[2px] py-[1px] text-[7.5px] font-semibold leading-none text-ink-300 transition hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700'
+    'cursor-pointer rounded-[3px] border-b border-dotted border-ink-200 bg-transparent px-[2px] py-[1px] text-[7.5px] font-semibold leading-none text-ink-500 transition hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700'
 
   /** 서명이 있는 칸에서 지금 눌러야 할 동작 (그날 휴무인 일반 직원·직책이 맞지 않는 직원은 아무것도 띄우지 않는다) */
   const action = offDuty || roleBlocked ? null : signers.length ? (
@@ -392,7 +392,7 @@ export function RecordSign({
             title="이 기록을 함께 제공한 직원을 골라 서명합니다(2인·3인 공동 제공)"
             className={cn(
               narrow ? narrowIdle : 'cursor-pointer rounded-[5px] border border-dashed border-brand-400/70 bg-white text-center font-bold leading-none text-brand-700 transition hover:bg-brand-50',
-              !narrow && (micro ? 'px-1.5 py-[3px] text-[9px]' : cn('px-1.5 py-[3px]', padBtn)),
+              !narrow && (micro ? 'px-1.5 py-[3px] text-[10px]' : cn('px-1.5 py-[3px]', padBtn)),
             )}
           >
             {micro || narrow ? '+' : '+ 서명 추가'}
@@ -405,7 +405,7 @@ export function RecordSign({
             onKeyDown={(e) => {
               if (e.key === 'Enter' || e.key === ' ') setOpen(true)
             }}
-            className="cursor-pointer text-[9px] font-semibold leading-none text-ink-400 underline decoration-dotted hover:text-brand-700"
+            className="cursor-pointer text-[10px] font-semibold leading-none text-ink-600 underline decoration-dotted hover:text-brand-700"
             title="이 서명 칸을 다시 씁니다"
           >
             다시 쓰기
@@ -420,7 +420,7 @@ export function RecordSign({
             onKeyDown={(e) => {
               if (e.key === 'Enter' || e.key === ' ') setOpen(true)
             }}
-            className="cursor-pointer text-[9px] font-semibold leading-none text-ink-400 underline decoration-dotted hover:text-brand-700"
+            className="cursor-pointer text-[10px] font-semibold leading-none text-ink-600 underline decoration-dotted hover:text-brand-700"
             title="내 서명을 다시 씁니다"
           >
             다시 쓰기
@@ -439,7 +439,7 @@ export function RecordSign({
           title={mine?.dataUrl ? `${me?.name ?? ''} 님의 등록 서명으로 바로 날인합니다` : '처음 한 번은 본인 휴대폰에서 서명을 등록합니다'}
           className={cn(
             narrow ? narrowIdle : 'cursor-pointer rounded-[5px] border border-brand-400/70 bg-white text-center font-bold leading-none text-brand-700 shadow-[0_1px_0_rgba(3,199,90,0.15)] transition hover:bg-brand-50',
-            !narrow && (micro ? 'px-1.5 py-[3px] text-[8.5px]' : compact ? 'px-2 py-[4px] text-[10px]' : 'px-2.5 py-[6px] text-[11px]'),
+            !narrow && (micro ? 'px-1.5 py-[3px] text-[8.5px]' : compact ? 'px-2 py-[4px] text-[11px]' : 'px-2.5 py-[6px] text-[12px]'),
           )}
         >
           서명
@@ -464,13 +464,13 @@ export function RecordSign({
       }
       className={cn(
         narrow ? narrowIdle : 'cursor-pointer rounded-[5px] border border-brand-400/70 bg-white text-center font-bold leading-none text-brand-700 shadow-[0_1px_0_rgba(3,199,90,0.15)] transition hover:bg-brand-50',
-        !narrow && (micro ? 'px-1.5 py-[3px] text-[8.5px]' : compact ? 'px-2 py-[5px] text-[10px]' : 'px-2.5 py-[7px] text-[11px]'),
+        !narrow && (micro ? 'px-1.5 py-[3px] text-[8.5px]' : compact ? 'px-2 py-[5px] text-[11px]' : 'px-2.5 py-[7px] text-[12px]'),
       )}
     >
       {label ?? '서명하기'}
     </span>
   ) : (
-    <span className="text-[9px] text-ink-300">서명 전</span>
+    <span className="text-[10px] text-ink-500">서명 전</span>
   )
 
   return (
@@ -503,7 +503,7 @@ export function RecordSign({
               ) : null
             ) : (
               <span className={cn('mt-[1px] flex max-w-full items-center gap-[3px] leading-none', signName)}>
-              <span className="num truncate text-ink-500">
+              <span className="num truncate text-ink-700">
                 {s.name}
                 {micro ? '' : ` ${s.signedAt.slice(5, 10).replace('-', '.')}`}
                 {s.addedBy ? '*' : ''}
@@ -524,7 +524,7 @@ export function RecordSign({
         {action}
         {/* 직책이 맞지 않아 서명할 수 없는 칸 — 버튼 대신 조용한 라벨만 남긴다(이미 찍힌 서명은 위에 그대로 보인다) */}
         {roleBlocked && rolesOnlyLabel ? (
-          <span className="text-[8.5px] leading-none text-ink-300">{rolesOnlyLabel}</span>
+          <span className="text-[8.5px] leading-none text-ink-500">{rolesOnlyLabel}</span>
         ) : null}
       </div>
 
@@ -545,7 +545,7 @@ export function RecordSign({
                     <h3 className="text-[16px] font-bold text-ink-900">
                       {docNo} {docTitle} — {signers.length ? '제공자 서명 추가' : '서명할 사람 선택'}
                     </h3>
-                    <p className="mt-0.5 text-[12.5px] text-ink-500">
+                    <p className="mt-0.5 text-[13.5px] text-ink-700">
                       대표(원장)·시설장만 다른 직원을 골라 대신 서명할 수 있습니다. 이 기록을 둘·셋이 함께 제공했다면 제공자마다
                       서명을 남기고, 서명란에는 한 줄에 한 명씩 위아래로 찍힙니다.
                     </p>
@@ -554,7 +554,7 @@ export function RecordSign({
                     type="button"
                     onClick={() => setAddOpen(false)}
                     aria-label="닫기"
-                    className="rounded-lg p-1.5 text-ink-400 transition hover:bg-ink-50 hover:text-ink-700"
+                    className="rounded-lg p-1.5 text-ink-600 transition hover:bg-ink-50 hover:text-ink-700"
                   >
                     <Icon.close />
                   </button>
@@ -565,8 +565,8 @@ export function RecordSign({
             <div className="rounded-xl border border-brand-200 bg-brand-50/40 p-2.5">
               <div className="flex items-center gap-1.5">
                 <Badge tone="brand">나</Badge>
-                <b className="text-[12px] text-ink-800">{me?.name ?? ''}</b>
-                <span className="text-[10.5px] text-ink-400">{rolesTextOf(me)}</span>
+                <b className="text-[13px] text-ink-800">{me?.name ?? ''}</b>
+                <span className="text-[11.5px] text-ink-600">{rolesTextOf(me)}</span>
               </div>
               {mine?.dataUrl ? (
                 <button
@@ -575,7 +575,7 @@ export function RecordSign({
                     stamp()
                     setAddOpen(false)
                   }}
-                  className="mt-1.5 flex w-full items-center justify-center gap-1.5 rounded-lg border border-brand-400 bg-white px-2 py-1.5 text-[11.5px] font-bold text-brand-700 hover:bg-brand-50"
+                  className="mt-1.5 flex w-full items-center justify-center gap-1.5 rounded-lg border border-brand-400 bg-white px-2 py-1.5 text-[12.5px] font-bold text-brand-700 hover:bg-brand-50"
                 >
                   <Icon.pen className="h-3.5 w-3.5" /> 내 등록 서명으로 서명
                 </button>
@@ -586,7 +586,7 @@ export function RecordSign({
                     setAddOpen(false)
                     setOpen(true)
                   }}
-                  className="mt-1.5 flex w-full items-center justify-center gap-1.5 rounded-lg border border-brand-400 bg-white px-2 py-1.5 text-[11.5px] font-bold text-brand-700 hover:bg-brand-50"
+                  className="mt-1.5 flex w-full items-center justify-center gap-1.5 rounded-lg border border-brand-400 bg-white px-2 py-1.5 text-[12.5px] font-bold text-brand-700 hover:bg-brand-50"
                 >
                   <Icon.pen className="h-3.5 w-3.5" /> 내 휴대폰으로 서명
                 </button>
@@ -594,7 +594,7 @@ export function RecordSign({
             </div>
           ) : null}
 
-          <div className="text-[11px] font-bold text-ink-500">함께 제공한 직원의 등록 서명</div>
+          <div className="text-[12px] font-bold text-ink-700">함께 제공한 직원의 등록 서명</div>
           {others.length ? (
             <div className="grid gap-1.5">
               {others.map((s) => {
@@ -609,20 +609,20 @@ export function RecordSign({
                   >
                     <img src={sg.dataUrl} alt={`${s.name} 서명`} className="h-7 w-auto max-w-[76px] object-contain" />
                     <span className="min-w-0 flex-1">
-                      <b className="block text-[12px] text-ink-800">{s.name}</b>
-                      <span className="block text-[10px] text-ink-400">{rolesTextOf(s)}</span>
+                      <b className="block text-[13px] text-ink-800">{s.name}</b>
+                      <span className="block text-[11px] text-ink-600">{rolesTextOf(s)}</span>
                     </span>
-                    <span className="rounded-md bg-brand-50 px-1.5 py-[2px] text-[10px] font-bold text-brand-700">날인</span>
+                    <span className="rounded-md bg-brand-50 px-1.5 py-[2px] text-[11px] font-bold text-brand-700">날인</span>
                   </button>
                 )
               })}
             </div>
           ) : (
-            <div className="rounded-lg bg-ink-50 px-2.5 py-2 text-[11px] leading-relaxed text-ink-500">
+            <div className="rounded-lg bg-ink-50 px-2.5 py-2 text-[12px] leading-relaxed text-ink-700">
               함께 제공한 직원이 아직 5-1에 서명을 등록하지 않았습니다. 그 직원 휴대폰에서 10-12 [직원 서명]에 한 번 등록하면 여기서 바로 날인할 수 있습니다.
             </div>
           )}
-          <p className="rounded-lg bg-ink-50 px-2.5 py-1.5 text-[10.5px] leading-relaxed text-ink-400">
+          <p className="rounded-lg bg-ink-50 px-2.5 py-1.5 text-[11.5px] leading-relaxed text-ink-600">
             다른 직원의 서명은 그 사람이 등록해 둔 서명을 그대로 날인하며, 누가 대신 눌렀는지(내 이름)가 증빙에 함께 남습니다.
           </p>
         </div>

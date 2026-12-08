@@ -192,7 +192,7 @@ export function ResultPage({ embedded = false }: { embedded?: boolean } = {}) {
         <PrintSection title="총평">
           <p className="whitespace-pre-wrap">{r.opinion || '—'}</p>
         </PrintSection>
-        <div className="mt-3 flex items-end justify-between border-t border-black pt-2 text-[10px]">
+        <div className="mt-3 flex items-end justify-between border-t border-black pt-2 text-[11px]">
           <span className="inline-flex items-center gap-1">
             작성자 : {staffName(state, r.author)}
             {state.signatures[`staff:${r.author}`] ? <img src={state.signatures[`staff:${r.author}`].dataUrl} alt="작성자 서명" style={{ height: 26 }} /> : '(인)'}
@@ -200,7 +200,7 @@ export function ResultPage({ embedded = false }: { embedded?: boolean } = {}) {
           <span>총괄확인자 : {plan?.supervisor ? staffName(state, plan.supervisor) : '—'} (인)</span>
         </div>
         {state.signatures[`guardian:${rid}:result`] ? (
-          <div className="mt-1 flex items-center justify-end gap-2 text-[9px]">
+          <div className="mt-1 flex items-center justify-end gap-2 text-[10px]">
             <span>보호자 확인 서명</span>
             <img src={state.signatures[`guardian:${rid}:result`].dataUrl} alt="보호자 서명" style={{ height: 36 }} />
             <span className="text-neutral-500">
@@ -335,7 +335,7 @@ export function ResultPage({ embedded = false }: { embedded?: boolean } = {}) {
               <div className="overflow-x-auto p-3">
                 <table className="grid-table min-w-[860px]">
                   <thead>
-                    <tr className="border-b border-ink-200 text-left text-[11px] text-ink-500">
+                    <tr className="border-b border-ink-200 text-left text-[12px] text-ink-700">
                       <th className="w-[150px] px-2 py-2 font-semibold">필요영역</th>
                       <th className="w-[210px] px-2 py-2 font-semibold">계획(급여항목·필요내용)</th>
                       <th className="px-2 py-2 font-semibold">제공 결과</th>
@@ -350,17 +350,17 @@ export function ResultPage({ embedded = false }: { embedded?: boolean } = {}) {
                           {editing ? (
                             <InlinePick ariaLabel="필요영역" className="w-full" options={AREA_OPTS} value={row.area} onPick={(v) => setRow(i, { area: v })} />
                           ) : (
-                            <span className="text-[12px] font-semibold text-ink-800">{row.area}</span>
+                            <span className="text-[13px] font-semibold text-ink-800">{row.area}</span>
                           )}
                         </td>
                         <td className="px-1.5 py-1">
-                          {editing ? <CellInp value={row.plan} onChange={(v) => setRow(i, { plan: v })} /> : <span className="text-[12px] text-ink-700">{row.plan || '—'}</span>}
+                          {editing ? <CellInp value={row.plan} onChange={(v) => setRow(i, { plan: v })} /> : <span className="text-[13px] text-ink-700">{row.plan || '—'}</span>}
                         </td>
                         <td className="px-1.5 py-1">
                           {editing ? (
                             <CellInp value={row.result} onChange={(v) => setRow(i, { result: v })} placeholder="실제 제공 결과·상태 변화" />
                           ) : (
-                            <span className="text-[12px] leading-relaxed text-ink-700">{row.result || '—'}</span>
+                            <span className="text-[13px] leading-relaxed text-ink-700">{row.result || '—'}</span>
                           )}
                         </td>
                         <td className="px-1.5 py-1">
@@ -384,7 +384,7 @@ export function ResultPage({ embedded = false }: { embedded?: boolean } = {}) {
                         </td>
                         {editing ? (
                           <td className="px-1 py-1">
-                            <button onClick={() => dm.patch({ rows: r.rows.filter((_, j) => j !== i) })} className="rounded p-1 text-ink-300 hover:bg-danger-50 hover:text-danger-600">
+                            <button onClick={() => dm.patch({ rows: r.rows.filter((_, j) => j !== i) })} className="rounded p-1 text-ink-500 hover:bg-danger-50 hover:text-danger-600">
                               <Icon.close className="h-3.5 w-3.5" />
                             </button>
                           </td>
@@ -397,8 +397,8 @@ export function ResultPage({ embedded = false }: { embedded?: boolean } = {}) {
             ) : (
               <div className="p-4">
                 <div className="rounded-xl border border-dashed border-ink-200 bg-ink-50/50 px-4 py-5 text-center">
-                  <p className="text-[12.5px] font-semibold text-ink-600">평가 항목이 없습니다.</p>
-                  <p className="mt-1 text-[11.5px] text-ink-400">
+                  <p className="text-[13.5px] font-semibold text-ink-800">평가 항목이 없습니다.</p>
+                  <p className="mt-1 text-[12.5px] text-ink-600">
                     {editing ? '‘계획 불러오기’를 누르면 급여제공계획의 제공내역이 평가 항목으로 채워집니다.' : '[수정]을 누르면 계획서의 제공내역을 불러올 수 있습니다.'}
                   </p>
                   {editing ? (
@@ -415,12 +415,12 @@ export function ResultPage({ embedded = false }: { embedded?: boolean } = {}) {
             <CardHead title="급여제공결과평가 체크사항" sub="케어포 결과평가 체크 4문항" icon={<Icon.alert />} />
             <div className="space-y-3 p-4">
               <div>
-                <div className="mb-1.5 text-[12px] font-semibold text-ink-600">1. 수급자의 기능상태에 맞는 급여제공계획으로 진행된 급여 서비스 선택</div>
+                <div className="mb-1.5 text-[13px] font-semibold text-ink-800">1. 수급자의 기능상태에 맞는 급여제공계획으로 진행된 급여 서비스 선택</div>
                 {editing ? (
                   <div className="flex flex-wrap gap-1.5">
                     <button
                       onClick={() => dm.patch({ checks: { ...r.checks, services: r.checks.services.length === RESULT_SERVICE_OPTIONS.length ? [] : [...RESULT_SERVICE_OPTIONS] } })}
-                      className="rounded-lg border border-ink-200 bg-ink-50 px-2 py-1 text-[11.5px] font-semibold text-ink-600"
+                      className="rounded-lg border border-ink-200 bg-ink-50 px-2 py-1 text-[12.5px] font-semibold text-ink-800"
                     >
                       전체선택
                     </button>
@@ -435,8 +435,8 @@ export function ResultPage({ embedded = false }: { embedded?: boolean } = {}) {
                             })
                           }
                           className={cn(
-                            'rounded-lg border px-2 py-1 text-[11.5px] font-semibold transition',
-                            on ? 'border-brand-500 bg-brand-50 text-brand-800' : 'border-ink-200 bg-white text-ink-500 hover:text-ink-800',
+                            'rounded-lg border px-2 py-1 text-[12.5px] font-semibold transition',
+                            on ? 'border-brand-500 bg-brand-50 text-brand-800' : 'border-ink-200 bg-white text-ink-700 hover:text-ink-800',
                           )}
                         >
                           {o}
@@ -460,7 +460,7 @@ export function ResultPage({ embedded = false }: { embedded?: boolean } = {}) {
                 { id: 'rewrite' as const, no: 4, label: '4. 평가결과에 따라 급여제공계획서 재작성 필요 여부', opts: ['30일 이내 재작성', '필요없음 (급여계획 유지)'] },
               ].map((q) => (
                 <div key={q.id}>
-                  <div className="mb-1.5 text-[12px] font-semibold text-ink-600">{q.label}</div>
+                  <div className="mb-1.5 text-[13px] font-semibold text-ink-800">{q.label}</div>
                   {editing ? (
                     <RadiosRow options={q.opts} value={r.checks[q.id]} onChange={(v) => dm.patch({ checks: { ...r.checks, [q.id]: v } })} />
                   ) : (
@@ -482,8 +482,8 @@ export function ResultPage({ embedded = false }: { embedded?: boolean } = {}) {
                   placeholder={'현재 제공 중인 신체활동, 정서지원, 건강관리, 기능회복훈련 급여는 어르신의 상태에 알맞게 제공되고 있으며, 전반적인 기능 또한 안정적으로 유지되고 있습니다. 따라서 급여제공계획서를 새로 작성할 필요는 없으며, 기존 계획을 토대로 돌봄을 지속할 예정입니다.'}
                 />
               ) : (
-                <p className="whitespace-pre-wrap text-[12.5px] leading-relaxed text-ink-800">
-                  {r.opinion.trim() || <span className="text-ink-300">총평 미작성 — [수정]에서 작성할 수 있습니다.</span>}
+                <p className="whitespace-pre-wrap text-[13.5px] leading-relaxed text-ink-800">
+                  {r.opinion.trim() || <span className="text-ink-500">총평 미작성 — [수정]에서 작성할 수 있습니다.</span>}
                 </p>
               )}
             </div>
@@ -493,7 +493,7 @@ export function ResultPage({ embedded = false }: { embedded?: boolean } = {}) {
         <div className="space-y-2">
           <Card>
             <CardHead title="계획 반영" icon={<Icon.history />} />
-            <div className="space-y-2 p-4 text-[11.5px] leading-relaxed text-ink-500">
+            <div className="space-y-2 p-4 text-[12.5px] leading-relaxed text-ink-700">
               <div className="flex items-center justify-between">
                 <span>반영 여부</span>
                 {r.reflected ? <Badge tone="brand">반영 완료 {r.reflectedDate}</Badge> : <Badge tone="warn">미반영</Badge>}
@@ -515,7 +515,7 @@ export function ResultPage({ embedded = false }: { embedded?: boolean } = {}) {
 
           <Card>
             <CardHead title="미달성 항목" icon={<Icon.alert />} />
-            <div className="space-y-1.5 p-4 text-[11.5px] leading-relaxed text-ink-500">
+            <div className="space-y-1.5 p-4 text-[12.5px] leading-relaxed text-ink-700">
               {r.rows.filter((x) => x.verdict === '부분달성' || x.verdict === '미달성').length ? (
                 r.rows
                   .filter((x) => x.verdict === '부분달성' || x.verdict === '미달성')
@@ -537,16 +537,16 @@ export function ResultPage({ embedded = false }: { embedded?: boolean } = {}) {
               <button
                 onClick={() => editing && dm.patch({ confirmed: !r.confirmed })}
                 className={cn(
-                  'flex w-full items-center gap-2 rounded-xl border px-3 py-2 text-[12.5px] font-semibold transition',
-                  r.confirmed ? 'border-brand-300 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-500',
+                  'flex w-full items-center gap-2 rounded-xl border px-3 py-2 text-[13.5px] font-semibold transition',
+                  r.confirmed ? 'border-brand-300 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-700',
                   !editing && 'cursor-default',
                 )}
               >
-                <span className={cn('grid h-4 w-4 place-items-center rounded border text-[10px]', r.confirmed ? 'border-brand-500 bg-brand-500 text-white' : 'border-ink-300 text-transparent')}>✓</span>
+                <span className={cn('grid h-4 w-4 place-items-center rounded border text-[11px]', r.confirmed ? 'border-brand-500 bg-brand-500 text-white' : 'border-ink-300 text-transparent')}>✓</span>
                 보호자 통보 · 확인 완료
               </button>
               <div className="mt-3 rounded-xl border border-ink-100 p-3">
-                <div className="mb-1.5 text-[11.5px] font-bold text-ink-500">보호자 확인 서명</div>
+                <div className="mb-1.5 text-[12.5px] font-bold text-ink-700">보호자 확인 서명</div>
                 <div className="flex flex-wrap items-center gap-2">
                   <SigImage dataUrl={state.signatures[`guardian:${rid}:result`]?.dataUrl} height={38} label="보호자 서명" />
                   <GuardianSignButton
@@ -564,7 +564,7 @@ export function ResultPage({ embedded = false }: { embedded?: boolean } = {}) {
 
       {editing ? (
         <div className="sticky bottom-3 z-10 mt-3 flex items-center justify-between gap-3 rounded-xl border border-brand-300 bg-white/95 px-4 py-2.5 shadow-lift backdrop-blur">
-          <span className="text-[12px] font-semibold text-ink-600">
+          <span className="text-[13px] font-semibold text-ink-800">
             수정 중 · 평가항목 {r.rows.length}건
             {dm.dirty ? <span className="ml-2 text-warn-700">저장하지 않은 변경이 있습니다.</span> : null}
           </span>
@@ -602,8 +602,8 @@ function RadiosRow({ options, value, onChange }: { options: string[]; value: str
             key={o}
             onClick={() => onChange(on ? '' : o)}
             className={cn(
-              'rounded-lg border px-2.5 py-1 text-[11.5px] font-semibold transition',
-              on ? 'border-brand-500 bg-brand-500 text-white' : 'border-ink-200 bg-white text-ink-500 hover:border-brand-300 hover:text-brand-700',
+              'rounded-lg border px-2.5 py-1 text-[12.5px] font-semibold transition',
+              on ? 'border-brand-500 bg-brand-500 text-white' : 'border-ink-200 bg-white text-ink-700 hover:border-brand-300 hover:text-brand-700',
             )}
           >
             {o}

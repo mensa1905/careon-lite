@@ -82,7 +82,7 @@ export function CalcPage() {
   const print = () =>
     printDoc(
       <PrintPage title="본인부담금 산출 내역서" sub={`${state.orgInfo.name} · ${fmtKoFull(today)}`}>
-        <table className="w-full border-collapse text-[9.5px]">
+        <table className="w-full border-collapse text-[10.5px]">
           <tbody>
             <tr>
               <th className="w-[96px] border border-neutral-500 bg-neutral-100 px-2 py-1.5 text-left">대상</th>
@@ -193,8 +193,8 @@ export function CalcPage() {
                   <button
                     key={p.value}
                     onClick={() => setRate(p.value)}
-                    className={`rounded-lg border px-2.5 py-1 text-[12px] font-semibold transition ${
-                      rate === p.value ? 'border-brand-500 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-500 hover:border-brand-300'
+                    className={`rounded-lg border px-2.5 py-1 text-[13px] font-semibold transition ${
+                      rate === p.value ? 'border-brand-500 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-700 hover:border-brand-300'
                     }`}
                   >
                     {p.caption} {p.label}
@@ -202,12 +202,12 @@ export function CalcPage() {
                 ))}
                 <span className="ml-1 flex items-center gap-1">
                   <Inp value={rate} onChange={(v) => setRate(v.replace(/[^\d]/g, '').slice(0, 2))} className="w-[52px] text-center" />
-                  <span className="text-[11.5px] font-semibold text-ink-400">%</span>
+                  <span className="text-[12.5px] font-semibold text-ink-600">%</span>
                 </span>
               </div>
             </Field>
 
-            <div className="sm:col-span-2 mt-1 rounded-lg bg-ink-50 px-3 py-1.5 text-[11px] font-semibold text-ink-500">
+            <div className="sm:col-span-2 mt-1 rounded-lg bg-ink-50 px-3 py-1.5 text-[12px] font-semibold text-ink-700">
               비급여 — 장기요양급여비용 명세서(별지 제24호서식) 항목
             </div>
             <Field label="④ 식사재료비" hint={`1일 단가 × ${days}일`}>
@@ -222,8 +222,8 @@ export function CalcPage() {
                   <button
                     key={p.value}
                     onClick={() => setExtra({ ...extra, roomType: p.value, roomFee: String(p.monthly), roomUnit: '월' })}
-                    className={`rounded-lg border px-2 py-[3px] text-[11.5px] font-semibold transition ${
-                      extra.roomType === p.value ? 'border-brand-500 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-500 hover:border-brand-300'
+                    className={`rounded-lg border px-2 py-[3px] text-[12.5px] font-semibold transition ${
+                      extra.roomType === p.value ? 'border-brand-500 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-700 hover:border-brand-300'
                     }`}
                   >
                     {p.label}
@@ -236,7 +236,7 @@ export function CalcPage() {
             <Field label="⑥ 이·미용비" hint="월 정액">
               <div className="flex items-center gap-1.5">
                 <Inp value={extra.beautyFee} onChange={(v) => setExtra({ ...extra, beautyFee: v.replace(/[^\d]/g, '') })} className="w-[92px] text-right" />
-                <span className="text-[11.5px] text-ink-400">원</span>
+                <span className="text-[12.5px] text-ink-600">원</span>
               </div>
             </Field>
             <Field label="⑦ 간식비" hint={`1일 단가 × ${days}일`}>
@@ -254,16 +254,16 @@ export function CalcPage() {
             <Field label="기납부액">
               <Inp value={paid} onChange={(v) => setPaid(v.replace(/[^\d]/g, ''))} />
             </Field>
-            <div className="sm:col-span-2 rounded-xl bg-ink-50 px-3 py-2 text-[11.5px] leading-relaxed text-ink-500">
+            <div className="sm:col-span-2 rounded-xl bg-ink-50 px-3 py-2 text-[12.5px] leading-relaxed text-ink-700">
               실제 계약서 금액은 1-1 입소 계약서의 일일 수가·본인부담률·비급여 칸과 같아야 합니다. 6번 본인부담금 관리의 청구액도 같은 계약서 값을 씁니다.
             </div>
           </div>
 
           <CardHead title="등급별 비교" sub="30일 · 본인부담 20% 기준" icon={<Icon.history />} />
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[520px] border-collapse text-[12.5px]">
+            <table className="w-full min-w-[520px] border-collapse text-[13.5px]">
               <thead>
-                <tr className="border-b border-ink-200 bg-ink-50/70 text-left text-[11.5px] text-ink-500">
+                <tr className="border-b border-ink-200 bg-ink-50/70 text-left text-[12.5px] text-ink-700">
                   <th className="px-3 py-2 font-semibold">등급</th>
                   <th className="px-3 py-2 font-semibold">일당 수가</th>
                   <th className="px-3 py-2 font-semibold">월 급여비용</th>
@@ -280,7 +280,7 @@ export function CalcPage() {
                       <td className="num px-3 py-1.5 text-ink-700">{won(g.daily)}</td>
                       <td className="num px-3 py-1.5 text-ink-700">{won(c.total)}</td>
                       <td className="num px-3 py-1.5 font-bold text-warn-700">{won(c.copay)}</td>
-                      <td className="num px-3 py-1.5 text-ink-500">{won(c.copay / 30)}</td>
+                      <td className="num px-3 py-1.5 text-ink-700">{won(c.copay / 30)}</td>
                     </tr>
                   )
                 })}
@@ -296,20 +296,20 @@ export function CalcPage() {
               {calc.lines.map((l) => (
                 <div key={l.label} className="flex items-start justify-between gap-2 border-b border-dashed border-ink-100 pb-1.5 last:border-0">
                   <div className="min-w-0">
-                    <div className="text-[12px] font-semibold text-ink-600">{l.label}</div>
-                    <div className="text-[10.5px] text-ink-400">{l.hint}</div>
+                    <div className="text-[13px] font-semibold text-ink-800">{l.label}</div>
+                    <div className="text-[11.5px] text-ink-600">{l.hint}</div>
                   </div>
                   <div className="num shrink-0 text-[13px] font-bold text-ink-800">{won(l.amount)}</div>
                 </div>
               ))}
               {ex.lines.filter((l) => l.amount > 0).length ? (
                 <div className="rounded-lg bg-ink-50 px-3 py-2">
-                  <div className="mb-1 text-[11px] font-bold text-ink-500">비급여 내역 (④~⑦)</div>
+                  <div className="mb-1 text-[12px] font-bold text-ink-700">비급여 내역 (④~⑦)</div>
                   {ex.lines
                     .filter((l) => l.amount > 0)
                     .map((l) => (
-                      <div key={`${l.no}-${l.key}`} className="flex items-baseline justify-between gap-2 text-[11.5px]">
-                        <span className="min-w-0 truncate text-ink-500">
+                      <div key={`${l.no}-${l.key}`} className="flex items-baseline justify-between gap-2 text-[12.5px]">
+                        <span className="min-w-0 truncate text-ink-700">
                           {l.no} {l.label}
                         </span>
                         <span className="num shrink-0 text-ink-700">{won(l.amount)}</span>
@@ -318,9 +318,9 @@ export function CalcPage() {
                 </div>
               ) : null}
               <div className="rounded-xl bg-brand-50 px-3 py-3">
-                <div className="text-[11.5px] font-semibold text-brand-800">⑩ 본인부담총액 (①+⑧)</div>
+                <div className="text-[12.5px] font-semibold text-brand-800">⑩ 본인부담총액 (①+⑧)</div>
                 <div className="num mt-0.5 text-[22px] font-extrabold text-brand-700">{won(calc.copay + calc.extra)}</div>
-                <div className="mt-0.5 text-[10.5px] text-brand-800/70">일평균 {won(perDay)} · 잔액 {won(Math.max(0, due))}</div>
+                <div className="mt-0.5 text-[11.5px] text-brand-800/70">일평균 {won(perDay)} · 잔액 {won(Math.max(0, due))}</div>
               </div>
               <div className="grid grid-cols-2 gap-2 pt-1">
                 <Btn size="sm" onClick={print}>
@@ -330,7 +330,7 @@ export function CalcPage() {
                   <Icon.doc className="h-3.5 w-3.5" /> 청구·수납
                 </Btn>
               </div>
-              <p className="text-[10.5px] leading-relaxed text-ink-400">
+              <p className="text-[11.5px] leading-relaxed text-ink-600">
                 산출 내역서에는 7-1에서 등록한 기관 직인이 자동 날인됩니다. 감경(0·8·12%)은 소득·재산 기준에 따라 공단 결정을 따릅니다.
               </p>
             </div>
@@ -354,8 +354,8 @@ function UnitPick({ value, onPick }: { value: FeeUnit; onPick: (u: FeeUnit) => v
         <button
           key={u}
           onClick={() => onPick(u)}
-          className={`rounded-md border px-1.5 py-[2px] text-[10.5px] font-semibold transition ${
-            value === u ? 'border-brand-500 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-400 hover:border-brand-300'
+          className={`rounded-md border px-1.5 py-[2px] text-[11.5px] font-semibold transition ${
+            value === u ? 'border-brand-500 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-600 hover:border-brand-300'
           }`}
         >
           {u === '일' ? '1일' : '월'}

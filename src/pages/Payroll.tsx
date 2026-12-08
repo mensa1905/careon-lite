@@ -49,7 +49,7 @@ function PayTabs({ screen }: { screen: PayScreen }) {
     <div className="mb-3 flex flex-wrap items-center gap-1 rounded-xl bg-ink-100 p-1">
       {TABS.filter((t) => access(state, t.key).canView).map((t) => (
         <button key={t.key} onClick={() => go(t.key)} className={cn('tab', screen === t.key && 'tab-active')}>
-          <span className="num mr-1 text-[10px] opacity-60">{t.no}</span>
+          <span className="num mr-1 text-[11px] opacity-60">{t.no}</span>
           {t.label}
         </button>
       ))}
@@ -66,7 +66,7 @@ function MonthNav({ ym, setYm, note }: { ym: { y: number; m: number }; setYm: (f
       <div className="flex items-center gap-1">
         <button
           onClick={() => setYm((p) => (p.m === 1 ? { y: p.y - 1, m: 12 } : { y: p.y, m: p.m - 1 }))}
-          className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-500 hover:bg-ink-50"
+          className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-700 hover:bg-ink-50"
           aria-label="이전 달"
         >
           <Icon.chevron className="h-3.5 w-3.5 rotate-180" />
@@ -74,14 +74,14 @@ function MonthNav({ ym, setYm, note }: { ym: { y: number; m: number }; setYm: (f
         <span className="num px-1 text-[13px] font-bold text-ink-900">{monthLabel(ym)}</span>
         <button
           onClick={() => setYm((p) => (p.m === 12 ? { y: p.y + 1, m: 1 } : { y: p.y, m: p.m + 1 }))}
-          className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-500 hover:bg-ink-50"
+          className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-700 hover:bg-ink-50"
           aria-label="다음 달"
         >
           <Icon.chevron className="h-3.5 w-3.5" />
         </button>
       </div>
-      <span className="text-[11.5px] text-ink-400">{note ?? '5-2 근무일정표 · 5-3 출퇴근 기록 · 11-3 급여계약 기준'}</span>
-      <span className="ml-auto text-[11.5px] text-ink-400">지급일 25일 · 4대보험·소득세는 참고 계산</span>
+      <span className="text-[12.5px] text-ink-600">{note ?? '5-2 근무일정표 · 5-3 출퇴근 기록 · 11-3 급여계약 기준'}</span>
+      <span className="ml-auto text-[12.5px] text-ink-600">지급일 25일 · 4대보험·소득세는 참고 계산</span>
     </div>
   )
 }
@@ -93,7 +93,7 @@ function Money({ value, onChange, placeholder = '0' }: { value: number | undefin
       value={value ? String(value) : ''}
       onChange={(v) => onChange(Number(v.replace(/[^\d-]/g, '')) || 0)}
       placeholder={placeholder}
-      className="w-[104px] px-1.5 py-1 text-right text-[11.5px]"
+      className="w-[104px] px-1.5 py-1 text-right text-[12.5px]"
     />
   )
 }
@@ -293,9 +293,9 @@ function LedgerPage() {
           }
         />
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[900px] border-collapse text-[12px]">
+          <table className="w-full min-w-[900px] border-collapse text-[13px]">
             <thead>
-              <tr className="border-b border-ink-200 bg-ink-50/70 text-left text-[11px] text-ink-500">
+              <tr className="border-b border-ink-200 bg-ink-50/70 text-left text-[12px] text-ink-700">
                 <th className="w-[112px] px-2 py-2 font-semibold">직원</th>
                 <th className="w-[86px] px-2 py-2 font-semibold">근무</th>
                 <th className="px-2 py-2 text-right font-semibold">기본급</th>
@@ -320,29 +320,29 @@ function LedgerPage() {
                 >
                   <td className="px-2 py-2">
                     <div className="flex items-center gap-1.5">
-                      <span className="text-[12.5px] font-bold text-ink-800">{r.staff.name}</span>
-                      {r.contract.inclusive ? <span className="rounded bg-ink-100 px-1 py-[1px] text-[9px] font-bold text-ink-500">포괄</span> : null}
+                      <span className="text-[13.5px] font-bold text-ink-800">{r.staff.name}</span>
+                      {r.contract.inclusive ? <span className="rounded bg-ink-100 px-1 py-[1px] text-[10px] font-bold text-ink-700">포괄</span> : null}
                     </div>
-                    <div className="text-[10.5px] text-ink-400">{rolesTextOf(r.staff)}</div>
+                    <div className="text-[11.5px] text-ink-600">{rolesTextOf(r.staff)}</div>
                   </td>
-                  <td className="num px-2 py-2 text-[11.5px] text-ink-600">
+                  <td className="num px-2 py-2 text-[12.5px] text-ink-800">
                     {r.work.workedDays}일 · {r.work.workedHours}h
-                    {r.work.absent ? <div className="text-[10px] text-danger-600">결근 {r.work.absent}일</div> : null}
+                    {r.work.absent ? <div className="text-[11px] text-danger-600">결근 {r.work.absent}일</div> : null}
                   </td>
                   <td className="num px-2 py-2 text-right text-ink-700">{num(r.basePay)}</td>
-                  <td className={cn('num px-2 py-2 text-right', r.contract.inclusive ? 'text-ink-400' : r.nightPay ? 'text-ink-700' : 'text-ink-300')}>
+                  <td className={cn('num px-2 py-2 text-right', r.contract.inclusive ? 'text-ink-600' : r.nightPay ? 'text-ink-700' : 'text-ink-500')}>
                     {num(r.nightPay)}
-                    {r.contract.inclusive && r.nightPay ? <span className="ml-1 text-[9px] font-normal text-ink-400">포함</span> : null}
+                    {r.contract.inclusive && r.nightPay ? <span className="ml-1 text-[10px] font-normal text-ink-600">포함</span> : null}
                   </td>
-                  <td className={cn('num px-2 py-2 text-right', r.contract.inclusive ? 'text-ink-400' : r.overtimePay + r.holidayPay ? 'text-ink-700' : 'text-ink-300')}>
+                  <td className={cn('num px-2 py-2 text-right', r.contract.inclusive ? 'text-ink-600' : r.overtimePay + r.holidayPay ? 'text-ink-700' : 'text-ink-500')}>
                     {num(r.overtimePay + r.holidayPay)}
-                    {r.contract.inclusive && (r.overtimePay || r.holidayPay) ? <span className="ml-1 text-[9px] font-normal text-ink-400">포함</span> : null}
-                    {r.holidayPay ? <div className="text-[9.5px] font-normal text-ink-400">휴일 {r.work.holidayHours}h</div> : null}
+                    {r.contract.inclusive && (r.overtimePay || r.holidayPay) ? <span className="ml-1 text-[10px] font-normal text-ink-600">포함</span> : null}
+                    {r.holidayPay ? <div className="text-[10.5px] font-normal text-ink-600">휴일 {r.work.holidayHours}h</div> : null}
                   </td>
                   <td className="num px-2 py-2 text-right text-ink-700">{num(r.duty + r.meal + r.other)}</td>
                   <td className="num px-2 py-2 text-right font-bold text-ink-800">{num(r.gross)}</td>
-                  <td className="num px-2 py-2 text-right text-ink-600">{num(r.pension + r.health + r.ltc + r.employ)}</td>
-                  <td className="num px-2 py-2 text-right text-ink-600">{num(r.incomeTax + r.localTax)}</td>
+                  <td className="num px-2 py-2 text-right text-ink-800">{num(r.pension + r.health + r.ltc + r.employ)}</td>
+                  <td className="num px-2 py-2 text-right text-ink-800">{num(r.incomeTax + r.localTax)}</td>
                   <td className="num px-2 py-2 text-right font-extrabold text-brand-700">{num(r.net)}</td>
                   <td className="px-2 py-2 text-center" onClick={(e) => e.stopPropagation()}>
                     {r.adjust.paid ? (
@@ -350,7 +350,7 @@ function LedgerPage() {
                         type="button"
                         onClick={() => setPaid(r.staff.id, false)}
                         title={`${r.adjust.paidAt ?? ''} 지급 완료 — 눌러서 해제`}
-                        className="rounded border border-brand-300 bg-brand-50 px-1.5 py-[2px] text-[10px] font-bold text-brand-700"
+                        className="rounded border border-brand-300 bg-brand-50 px-1.5 py-[2px] text-[11px] font-bold text-brand-700"
                       >
                         완료 {r.adjust.paidAt ? r.adjust.paidAt.slice(5) : ''}
                       </button>
@@ -358,12 +358,12 @@ function LedgerPage() {
                       <button
                         type="button"
                         onClick={() => setPaid(r.staff.id, true)}
-                        className="rounded border border-ink-200 bg-white px-1.5 py-[2px] text-[10px] font-bold text-ink-500 hover:border-brand-400 hover:text-brand-700"
+                        className="rounded border border-ink-200 bg-white px-1.5 py-[2px] text-[11px] font-bold text-ink-700 hover:border-brand-400 hover:text-brand-700"
                       >
                         지급
                       </button>
                     ) : (
-                      <span className="text-[10px] text-ink-300">미지급</span>
+                      <span className="text-[11px] text-ink-500">미지급</span>
                     )}
                   </td>
                 </tr>
@@ -399,13 +399,13 @@ function LedgerPage() {
                 {sel.lines.map((l) => (
                   <div key={l.key} className="flex items-start justify-between gap-2 border-b border-dashed border-ink-100 py-1 last:border-0">
                     <div className="min-w-0">
-                      <div className={cn('text-[12px] font-semibold', l.kind === 'included' ? 'text-ink-400' : 'text-ink-700')}>
+                      <div className={cn('text-[13px] font-semibold', l.kind === 'included' ? 'text-ink-600' : 'text-ink-700')}>
                         {l.label}
-                        {l.kind === 'included' ? <span className="ml-1 text-[10px] text-ink-400">(포함)</span> : null}
+                        {l.kind === 'included' ? <span className="ml-1 text-[11px] text-ink-600">(포함)</span> : null}
                       </div>
-                      {l.hint ? <div className="text-[10.5px] text-ink-400">{l.hint}</div> : null}
+                      {l.hint ? <div className="text-[11.5px] text-ink-600">{l.hint}</div> : null}
                     </div>
-                    <div className={cn('num shrink-0 text-[12.5px] font-bold', l.kind === 'deduct' ? 'text-danger-600' : l.kind === 'included' ? 'text-ink-400' : 'text-ink-800')}>
+                    <div className={cn('num shrink-0 text-[13.5px] font-bold', l.kind === 'deduct' ? 'text-danger-600' : l.kind === 'included' ? 'text-ink-600' : 'text-ink-800')}>
                       {l.kind === 'deduct' ? '−' : ''}
                       {num(l.amount)}
                     </div>
@@ -414,7 +414,7 @@ function LedgerPage() {
               </div>
             </div>
             <FormGate editing={gate.editing} className="rounded-xl border border-ink-200 bg-ink-50/40 p-3">
-              <div className="mb-1.5 text-[12px] font-bold text-ink-700">지급·공제 조정</div>
+              <div className="mb-1.5 text-[13px] font-bold text-ink-700">지급·공제 조정</div>
               <div className="grid gap-2 sm:grid-cols-2">
                 <Field label="지급 조정(+)">
                   <Money value={cur.pay} onChange={(v) => patch({ pay: v })} />
@@ -423,7 +423,7 @@ function LedgerPage() {
                   <Money value={cur.deduct} onChange={(v) => patch({ deduct: v })} />
                 </Field>
                 <Field label="사유" className="sm:col-span-2">
-                  <Inp value={cur.memo ?? ''} onChange={(v) => patch({ memo: v })} placeholder="예) 11월 휴일근무 가산, 학자금 상환" className="py-1 text-[11.5px]" />
+                  <Inp value={cur.memo ?? ''} onChange={(v) => patch({ memo: v })} placeholder="예) 11월 휴일근무 가산, 학자금 상환" className="py-1 text-[12.5px]" />
                 </Field>
               </div>
               <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-ink-200 pt-2">
@@ -431,8 +431,8 @@ function LedgerPage() {
                   type="button"
                   onClick={() => patch({ paid: !cur.paid, paidAt: !cur.paid ? fmtKoFull(new Date().toISOString().slice(0, 10)) : '' })}
                   className={cn(
-                    'inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11.5px] font-semibold transition',
-                    cur.paid ? 'border-brand-400 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-500',
+                    'inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[12.5px] font-semibold transition',
+                    cur.paid ? 'border-brand-400 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-700',
                   )}
                 >
                   <span className={cn('grid h-3.5 w-3.5 place-items-center rounded border', cur.paid ? 'border-brand-500 bg-brand-500 text-white' : 'border-ink-300')}>
@@ -441,11 +441,11 @@ function LedgerPage() {
                   지급 완료
                 </button>
                 <div className="text-right">
-                  <div className="text-[10.5px] text-ink-400">실지급액</div>
+                  <div className="text-[11.5px] text-ink-600">실지급액</div>
                   <div className="num text-[18px] font-extrabold text-brand-700">{won(sel.net)}</div>
                 </div>
               </div>
-              <p className="mt-1.5 text-[10.5px] leading-relaxed text-ink-400">
+              <p className="mt-1.5 text-[11.5px] leading-relaxed text-ink-600">
                 조정은 계산값을 덮지 않고 더합니다. 저장하면 위 대장과 인쇄본에 함께 반영됩니다.
               </p>
             </FormGate>
@@ -595,9 +595,9 @@ function RetirePage() {
       <Card>
         <CardHead title="퇴직적립금" sub={`${monthLabel(ym)} 말일 기준 · 1년 미만은 대상 아님`} icon={<Icon.history />} />
         <FormGate editing={gate.editing} className="overflow-x-auto">
-          <table className="w-full min-w-[880px] border-collapse text-[12px]">
+          <table className="w-full min-w-[880px] border-collapse text-[13px]">
             <thead>
-              <tr className="border-b border-ink-200 bg-ink-50/70 text-left text-[11px] text-ink-500">
+              <tr className="border-b border-ink-200 bg-ink-50/70 text-left text-[12px] text-ink-700">
                 <th className="w-[130px] px-2 py-2 font-semibold">직원</th>
                 <th className="w-[94px] px-2 py-2 font-semibold">입사일</th>
                 <th className="w-[96px] px-2 py-2 font-semibold">근속</th>
@@ -613,20 +613,20 @@ function RetirePage() {
               {rows.map((r) => (
                 <tr key={r.staff.id} className="border-b border-ink-100">
                   <td className="px-2 py-2">
-                    <div className="text-[12.5px] font-bold text-ink-800">{r.staff.name}</div>
-                    <div className="text-[10.5px] text-ink-400">{rolesTextOf(r.staff)}</div>
+                    <div className="text-[13.5px] font-bold text-ink-800">{r.staff.name}</div>
+                    <div className="text-[11.5px] text-ink-600">{rolesTextOf(r.staff)}</div>
                   </td>
-                  <td className="num px-2 py-2 text-[11.5px] text-ink-600">{r.staff.hireDate}</td>
-                  <td className="num px-2 py-2 text-[11.5px] text-ink-600">
+                  <td className="num px-2 py-2 text-[12.5px] text-ink-800">{r.staff.hireDate}</td>
+                  <td className="num px-2 py-2 text-[12.5px] text-ink-800">
                     {Math.floor(r.months / 12)}년 {r.months % 12}개월
                   </td>
                   <td className="num px-2 py-2 text-right text-ink-700">{num(r.monthly)}</td>
                   <td className="px-2 py-1 text-right">
-                    {gate.editing ? <Money value={r.fund.opening} onChange={(v) => patch(r.staff.id, { opening: v })} /> : <span className="num text-[11.5px] text-ink-600">{num(r.opening)}</span>}
+                    {gate.editing ? <Money value={r.fund.opening} onChange={(v) => patch(r.staff.id, { opening: v })} /> : <span className="num text-[12.5px] text-ink-800">{num(r.opening)}</span>}
                   </td>
                   <td className="num px-2 py-2 text-right font-semibold text-ink-800">{num(r.accrued)}</td>
                   <td className="px-2 py-1 text-right">
-                    {gate.editing ? <Money value={r.fund.paid} onChange={(v) => patch(r.staff.id, { paid: v })} /> : <span className="num text-[11.5px] text-warn-700">{num(r.paid)}</span>}
+                    {gate.editing ? <Money value={r.fund.paid} onChange={(v) => patch(r.staff.id, { paid: v })} /> : <span className="num text-[12.5px] text-warn-700">{num(r.paid)}</span>}
                   </td>
                   <td className="num px-2 py-2 text-right font-extrabold text-brand-700">{num(r.balance)}</td>
                   <td className="px-2 py-2 text-center">{r.eligible ? <Badge tone="brand">대상</Badge> : <Badge tone="gray">1년 미만</Badge>}</td>
@@ -635,7 +635,7 @@ function RetirePage() {
             </tbody>
           </table>
         </FormGate>
-        <div className="border-t border-ink-100 px-3 py-2 text-[11px] leading-relaxed text-ink-400">
+        <div className="border-t border-ink-100 px-3 py-2 text-[12px] leading-relaxed text-ink-600">
           월 적립액은 그 달 지급총액의 1/12입니다. 퇴직연금(DC)으로 운용하면 적립금 운용수익이 더해지므로 이 표는 참고 대장입니다.
         </div>
       </Card>
@@ -684,7 +684,7 @@ function ContractPage() {
   const print = () =>
     printDoc(
       <PrintPage title="직원 급여계약 확인서" sub={`${state.orgInfo.name} · ${fmtKoFull(new Date().toISOString().slice(0, 10))}`} wide seal={['org', 'rep']}>
-        <table className="w-full border-collapse text-[9px]">
+        <table className="w-full border-collapse text-[10px]">
           <thead>
             <tr>
               {['성명', '직책', '근무형태', '급여형태', '월급/시급', '직책수당', '식대', '기타', '지급일', '적용시작', '포괄'].map((h) => (
@@ -745,9 +745,9 @@ function ContractPage() {
       <Card>
         <CardHead title="급여계약" sub="[수정]에서 값을 바꾸면 8-2·8-5 계산에 바로 반영됩니다" icon={<Icon.doc />} />
         <FormGate editing={gate.editing} className="overflow-x-auto">
-          <table className="w-full min-w-[980px] border-collapse text-[12px]">
+          <table className="w-full min-w-[980px] border-collapse text-[13px]">
             <thead>
-              <tr className="border-b border-ink-200 bg-ink-50/70 text-left text-[11px] text-ink-500">
+              <tr className="border-b border-ink-200 bg-ink-50/70 text-left text-[12px] text-ink-700">
                 <th className="w-[130px] px-2 py-2 font-semibold">직원</th>
                 <th className="w-[122px] px-2 py-2 font-semibold">급여형태</th>
                 <th className="w-[122px] px-2 py-2 text-right font-semibold">월급/시급</th>
@@ -766,11 +766,11 @@ function ContractPage() {
                 return (
                   <tr key={c.staffId} className="border-b border-ink-100">
                     <td className="px-2 py-2">
-                      <div className="text-[12.5px] font-bold text-ink-800">{s?.name}</div>
-                      <div className="text-[10.5px] text-ink-400">
+                      <div className="text-[13.5px] font-bold text-ink-800">{s?.name}</div>
+                      <div className="text-[11.5px] text-ink-600">
                         {rolesTextOf(s)} · {s?.workType}
                       </div>
-                      <div className="text-[10px] text-ink-400">
+                      <div className="text-[11px] text-ink-600">
                         {s?.contract === '근로계약 완료' ? '계약 완료' : '계약 미작성'} · {s?.insurance === '4대보험 가입' ? '4대보험' : '보험 미가입'}
                       </div>
                     </td>
@@ -792,29 +792,29 @@ function ContractPage() {
                       )}
                     </td>
                     <td className="px-2 py-1 text-right">
-                      {gate.editing ? <Money value={c.wage} onChange={(v) => patch(c.staffId, { wage: v })} /> : <span className="num text-[12px] font-semibold text-ink-800">{num(c.wage)}</span>}
+                      {gate.editing ? <Money value={c.wage} onChange={(v) => patch(c.staffId, { wage: v })} /> : <span className="num text-[13px] font-semibold text-ink-800">{num(c.wage)}</span>}
                     </td>
                     <td className="px-2 py-1 text-right">
-                      {gate.editing ? <Money value={c.duty} onChange={(v) => patch(c.staffId, { duty: v })} /> : <span className="num text-[11.5px] text-ink-700">{num(c.duty)}</span>}
+                      {gate.editing ? <Money value={c.duty} onChange={(v) => patch(c.staffId, { duty: v })} /> : <span className="num text-[12.5px] text-ink-700">{num(c.duty)}</span>}
                     </td>
                     <td className="px-2 py-1 text-right">
-                      {gate.editing ? <Money value={c.meal} onChange={(v) => patch(c.staffId, { meal: v })} /> : <span className="num text-[11.5px] text-ink-700">{num(c.meal)}</span>}
+                      {gate.editing ? <Money value={c.meal} onChange={(v) => patch(c.staffId, { meal: v })} /> : <span className="num text-[12.5px] text-ink-700">{num(c.meal)}</span>}
                     </td>
                     <td className="px-2 py-1 text-right">
-                      {gate.editing ? <Money value={c.other} onChange={(v) => patch(c.staffId, { other: v })} /> : <span className="num text-[11.5px] text-ink-700">{num(c.other)}</span>}
+                      {gate.editing ? <Money value={c.other} onChange={(v) => patch(c.staffId, { other: v })} /> : <span className="num text-[12.5px] text-ink-700">{num(c.other)}</span>}
                     </td>
                     <td className="px-2 py-1 text-center">
                       {gate.editing ? (
-                        <Inp value={c.payDay} onChange={(v) => patch(c.staffId, { payDay: v.replace(/[^\d]/g, '') })} className="w-[48px] px-1 py-0.5 text-center text-[11px]" />
+                        <Inp value={c.payDay} onChange={(v) => patch(c.staffId, { payDay: v.replace(/[^\d]/g, '') })} className="w-[48px] px-1 py-0.5 text-center text-[12px]" />
                       ) : (
-                        <span className="num text-[11.5px] text-ink-600">{c.payDay}일</span>
+                        <span className="num text-[12.5px] text-ink-800">{c.payDay}일</span>
                       )}
                     </td>
                     <td className="px-2 py-1">
                       {gate.editing ? (
-                        <Inp type="date" value={c.start} onChange={(v) => patch(c.staffId, { start: v })} className="px-1 py-0.5 text-[10.5px]" />
+                        <Inp type="date" value={c.start} onChange={(v) => patch(c.staffId, { start: v })} className="px-1 py-0.5 text-[11.5px]" />
                       ) : (
-                        <span className="num text-[11px] text-ink-600">{c.start}</span>
+                        <span className="num text-[12px] text-ink-800">{c.start}</span>
                       )}
                     </td>
                     <td className="px-2 py-1 text-center">
@@ -823,8 +823,8 @@ function ContractPage() {
                         disabled={!gate.editing}
                         onClick={() => patch(c.staffId, { inclusive: !c.inclusive })}
                         className={cn(
-                          'rounded-lg border px-2 py-1 text-[10.5px] font-bold transition',
-                          c.inclusive ? 'border-warn-300 bg-warn-50 text-warn-800' : 'border-ink-200 bg-white text-ink-500',
+                          'rounded-lg border px-2 py-1 text-[11.5px] font-bold transition',
+                          c.inclusive ? 'border-warn-300 bg-warn-50 text-warn-800' : 'border-ink-200 bg-white text-ink-700',
                           !gate.editing && 'cursor-default',
                         )}
                       >
@@ -833,9 +833,9 @@ function ContractPage() {
                     </td>
                     <td className="px-2 py-1">
                       {gate.editing ? (
-                        <Inp value={c.memo} onChange={(v) => patch(c.staffId, { memo: v })} placeholder="계약 비고" className="px-1 py-0.5 text-[10.5px]" />
+                        <Inp value={c.memo} onChange={(v) => patch(c.staffId, { memo: v })} placeholder="계약 비고" className="px-1 py-0.5 text-[11.5px]" />
                       ) : (
-                        <span className="text-[11px] text-ink-500">{c.memo || '—'}</span>
+                        <span className="text-[12px] text-ink-700">{c.memo || '—'}</span>
                       )}
                     </td>
                   </tr>
@@ -844,7 +844,7 @@ function ContractPage() {
             </tbody>
           </table>
         </FormGate>
-        <div className="border-t border-ink-100 px-3 py-2 text-[11px] leading-relaxed text-ink-400">
+        <div className="border-t border-ink-100 px-3 py-2 text-[12px] leading-relaxed text-ink-600">
           월급제는 월 소정근로 209시간으로 시급을 환산합니다. 포괄임금은 월급액에 야간·연장·휴일 가산이 포함된 계약(퐁당당 24시간 근무)으로,
           급여대장에서 가산액을 참고로만 보여 주고 지급계에 더하지 않습니다.
         </div>
@@ -923,9 +923,9 @@ function RatesPage() {
         <Card>
           <CardHead title="요율" sub="근로자 부담과 사업주 부담을 구분합니다" icon={<Icon.grid />} />
           <FormGate editing={gate.editing}>
-            <table className="w-full border-collapse text-[12px]">
+            <table className="w-full border-collapse text-[13px]">
               <thead>
-                <tr className="border-b border-ink-200 bg-ink-50/70 text-left text-[11px] text-ink-500">
+                <tr className="border-b border-ink-200 bg-ink-50/70 text-left text-[12px] text-ink-700">
                   <th className="px-3 py-2 font-semibold">구분</th>
                   <th className="px-3 py-2 font-semibold">항목</th>
                   <th className="w-[110px] px-3 py-2 text-right font-semibold">값</th>
@@ -944,16 +944,16 @@ function RatesPage() {
                         <Inp
                           value={String(rates[d.key] ?? '')}
                           onChange={(v) => setDraft({ ...rates, [d.key]: Number(v.replace(/[^\d.]/g, '')) || 0 })}
-                          className="w-[76px] px-1.5 py-1 text-right text-[11.5px]"
+                          className="w-[76px] px-1.5 py-1 text-right text-[12.5px]"
                         />
                       ) : (
-                        <span className="num text-[12.5px] font-bold text-ink-800">
+                        <span className="num text-[13.5px] font-bold text-ink-800">
                           {rates[d.key]}
-                          <span className="ml-0.5 text-[10.5px] font-normal text-ink-400">{d.unit}</span>
+                          <span className="ml-0.5 text-[11.5px] font-normal text-ink-600">{d.unit}</span>
                         </span>
                       )}
                     </td>
-                    <td className="px-3 py-2 text-[11px] leading-relaxed text-ink-400">{d.note}</td>
+                    <td className="px-3 py-2 text-[12px] leading-relaxed text-ink-600">{d.note}</td>
                   </tr>
                 ))}
               </tbody>
@@ -964,7 +964,7 @@ function RatesPage() {
         <div className="space-y-3">
           <Card>
             <CardHead title="계산 예시" sub={`${sample.staff.name} · 이번 달 기준`} icon={<Icon.check />} />
-            <div className="space-y-1.5 p-4 text-[12px]">
+            <div className="space-y-1.5 p-4 text-[13px]">
               {[
                 ['과세소득', sample.taxable],
                 ['국민연금', sample.pension],
@@ -975,23 +975,23 @@ function RatesPage() {
                 ['지방소득세', sample.localTax],
               ].map(([label, v]) => (
                 <div key={String(label)} className="flex items-center justify-between border-b border-dashed border-ink-100 pb-1 last:border-0">
-                  <span className="text-ink-600">{label}</span>
+                  <span className="text-ink-800">{label}</span>
                   <span className="num font-semibold text-ink-800">{num(Number(v))}원</span>
                 </div>
               ))}
               <div className="mt-1 rounded-lg bg-brand-50 px-3 py-2">
-                <div className="text-[11px] font-semibold text-brand-800">공제 합계</div>
+                <div className="text-[12px] font-semibold text-brand-800">공제 합계</div>
                 <div className="num text-[18px] font-extrabold text-brand-700">{won(sample.deductTotal)}</div>
               </div>
             </div>
           </Card>
           <Card>
             <CardHead title="근무시간 기준" icon={<Icon.clock />} />
-            <div className="space-y-1 p-4 text-[11.5px] leading-relaxed text-ink-600">
+            <div className="space-y-1 p-4 text-[12.5px] leading-relaxed text-ink-800">
               <div>· 주간 09:00~18:00 · 휴게 1h → 인정 8h</div>
               <div>· 조리원 07:00~16:00 · 휴게 1h → 인정 8h</div>
               <div>· 퐁당당 09:00~익일 09:00 · 휴게 7h(주간 6h·야간 1h) → 인정 17h</div>
-              <div className="pt-1 text-ink-400">야간 인정은 22:00~06:00에서 야간 휴게 1h를 뺀 7시간입니다.</div>
+              <div className="pt-1 text-ink-600">야간 인정은 22:00~06:00에서 야간 휴게 1h를 뺀 7시간입니다.</div>
             </div>
           </Card>
         </div>
@@ -1037,7 +1037,7 @@ function RatioPage() {
   const print = () =>
     printDoc(
       <PrintPage title={`${ym.y}년 인건비 지출비율 참고자료`} sub={`${state.orgInfo.name} · ${monthLabel(ym)} 기준`} wide seal={['org']}>
-        <table className="mb-2 w-full border-collapse text-[9px]">
+        <table className="mb-2 w-full border-collapse text-[10px]">
           <tbody>
             <tr>
               <th className="w-[120px] border border-neutral-500 bg-neutral-100 px-2 py-1 text-left">총수입(월)</th>
@@ -1053,7 +1053,7 @@ function RatioPage() {
             </tr>
           </tbody>
         </table>
-        <table className="w-full border-collapse text-[9px]">
+        <table className="w-full border-collapse text-[10px]">
           <thead>
             <tr>
               {['월', '지급 총액', '인건비(사업주 포함)', '비율'].map((h) => (
@@ -1113,7 +1113,7 @@ function RatioPage() {
               const pct = revenue.total ? Math.round((m.cost / revenue.total) * 100) : 0
               return (
                 <div key={m.m} className="flex items-center gap-2">
-                  <span className="num w-[34px] shrink-0 text-[11.5px] font-semibold text-ink-500">{m.m}월</span>
+                  <span className="num w-[34px] shrink-0 text-[12.5px] font-semibold text-ink-700">{m.m}월</span>
                   <div className="relative h-3 min-w-0 flex-1 overflow-hidden rounded-full bg-ink-100">
                     <div
                       className={cn('h-full rounded-full', pct > 100 ? 'bg-danger-400' : pct > 80 ? 'bg-warn-400' : 'bg-brand-400')}
@@ -1122,16 +1122,16 @@ function RatioPage() {
                     {/* 100% 기준선 — 막대 눈금은 150%까지 */}
                     <span className="absolute inset-y-0 left-[66.7%] w-px bg-ink-400/60" />
                   </div>
-                  <span className="num w-[74px] shrink-0 text-right text-[11px] text-ink-600">{num(m.cost)}</span>
-                  <span className={cn('num w-[40px] shrink-0 text-right text-[11px] font-bold', pct > 100 ? 'text-danger-600' : pct > 80 ? 'text-warn-700' : 'text-brand-700')}>{pct}%</span>
+                  <span className="num w-[74px] shrink-0 text-right text-[12px] text-ink-800">{num(m.cost)}</span>
+                  <span className={cn('num w-[40px] shrink-0 text-right text-[12px] font-bold', pct > 100 ? 'text-danger-600' : pct > 80 ? 'text-warn-700' : 'text-brand-700')}>{pct}%</span>
                 </div>
               )
             })}
           </div>
           <div className="overflow-x-auto border-t border-ink-100">
-            <table className="w-full min-w-[520px] border-collapse text-[11.5px]">
+            <table className="w-full min-w-[520px] border-collapse text-[12.5px]">
               <thead>
-                <tr className="bg-ink-50 text-ink-500">
+                <tr className="bg-ink-50 text-ink-700">
                   {['월', '급여수입', '비급여', '지급 총액', '사업주 부담', '인건비', '비율', '전월 대비'].map((h) => (
                     <th key={h} className="border-b border-ink-200 px-2 py-1.5 text-right font-semibold first:text-left">
                       {h}
@@ -1146,13 +1146,13 @@ function RatioPage() {
                   return (
                     <tr key={m.m} className={cn('border-b border-ink-100 last:border-0', m.m === ym.m && 'bg-brand-50/50')}>
                       <td className="num px-2 py-1 font-semibold text-ink-700">{m.m}월</td>
-                      <td className="num px-2 py-1 text-right text-ink-600">{num(revenue.benefit)}</td>
-                      <td className="num px-2 py-1 text-right text-ink-600">{num(revenue.extra)}</td>
-                      <td className="num px-2 py-1 text-right text-ink-600">{num(m.gross)}</td>
-                      <td className="num px-2 py-1 text-right text-ink-600">{num(m.cost - m.gross)}</td>
+                      <td className="num px-2 py-1 text-right text-ink-800">{num(revenue.benefit)}</td>
+                      <td className="num px-2 py-1 text-right text-ink-800">{num(revenue.extra)}</td>
+                      <td className="num px-2 py-1 text-right text-ink-800">{num(m.gross)}</td>
+                      <td className="num px-2 py-1 text-right text-ink-800">{num(m.cost - m.gross)}</td>
                       <td className="num px-2 py-1 text-right font-semibold text-ink-800">{num(m.cost)}</td>
                       <td className={cn('num px-2 py-1 text-right font-bold', pct > 100 ? 'text-danger-600' : pct > 80 ? 'text-warn-700' : 'text-brand-700')}>{pct}%</td>
-                      <td className={cn('num px-2 py-1 text-right', prev > 0 ? 'text-danger-600' : prev < 0 ? 'text-brand-700' : 'text-ink-300')}>
+                      <td className={cn('num px-2 py-1 text-right', prev > 0 ? 'text-danger-600' : prev < 0 ? 'text-brand-700' : 'text-ink-500')}>
                         {i === 0 ? '—' : prev === 0 ? '0' : `${prev > 0 ? '+' : '−'}${num(Math.abs(prev))}`}
                       </td>
                     </tr>
@@ -1166,7 +1166,7 @@ function RatioPage() {
         <div className="space-y-3">
           <Card>
             <CardHead title="이번 달" sub={monthLabel(ym)} icon={<Icon.check />} />
-            <div className="space-y-1.5 p-4 text-[12px]">
+            <div className="space-y-1.5 p-4 text-[13px]">
               {[
                 ['급여수입', revenue.benefit],
                 ['비급여', revenue.extra],
@@ -1174,7 +1174,7 @@ function RatioPage() {
                 ['사업주 부담', total.cost - total.gross],
               ].map(([label, v]) => (
                 <div key={String(label)} className="flex items-center justify-between border-b border-dashed border-ink-100 pb-1 last:border-0">
-                  <span className="text-ink-600">{label}</span>
+                  <span className="text-ink-800">{label}</span>
                   <span className="num font-semibold text-ink-800">{won(Number(v))}</span>
                 </div>
               ))}
@@ -1207,20 +1207,20 @@ function RatioPage() {
                       ))}
                     </div>
                     {parts.map((p) => (
-                      <div key={p.k} className="flex items-center justify-between gap-2 text-[11.5px]">
-                        <span className="flex items-center gap-1.5 text-ink-600">
+                      <div key={p.k} className="flex items-center justify-between gap-2 text-[12.5px]">
+                        <span className="flex items-center gap-1.5 text-ink-800">
                           <span className={cn('h-2 w-2 rounded-sm', p.c)} />
                           {p.k}
                         </span>
                         <span className="num font-semibold text-ink-800">
-                          {won(p.v)} <span className="text-[10px] font-normal text-ink-400">{Math.round((p.v / sum) * 100)}%</span>
+                          {won(p.v)} <span className="text-[11px] font-normal text-ink-600">{Math.round((p.v / sum) * 100)}%</span>
                         </span>
                       </div>
                     ))}
                   </>
                 )
               })()}
-              <p className="rounded-lg bg-ink-50 px-2.5 py-2 text-[10.5px] leading-relaxed text-ink-400">
+              <p className="rounded-lg bg-ink-50 px-2.5 py-2 text-[11.5px] leading-relaxed text-ink-600">
                 인건비는 급여대장의 지급 총액과 사업주 부담 4대보험을 더한 값입니다. 퇴직적립금은 8-3에서 따로 관리합니다.
               </p>
             </div>
@@ -1273,7 +1273,7 @@ function SlipPage() {
   const slipPrint = (r: PayResult) =>
     printDoc(
       <PrintPage title="급여명세서" sub={`${state.orgInfo.name} · ${r.month.slice(0, 4)}년 ${Number(r.month.slice(5))}월분`} seal={['org']}>
-        <table className="mb-2 w-full border-collapse text-[9.5px]">
+        <table className="mb-2 w-full border-collapse text-[10.5px]">
           <tbody>
             <tr>
               <th className="w-[74px] border border-neutral-500 bg-neutral-100 px-2 py-1 text-left">성명</th>
@@ -1296,7 +1296,7 @@ function SlipPage() {
           </tbody>
         </table>
         <div className="flex gap-2">
-          <table className="w-1/2 border-collapse text-[9px]">
+          <table className="w-1/2 border-collapse text-[10px]">
             <thead>
               <tr>
                 <th className="border border-neutral-500 bg-neutral-100 px-1 py-1 text-left font-bold" colSpan={2}>
@@ -1319,7 +1319,7 @@ function SlipPage() {
               </tr>
             </tbody>
           </table>
-          <table className="w-1/2 border-collapse text-[9px]">
+          <table className="w-1/2 border-collapse text-[10px]">
             <thead>
               <tr>
                 <th className="border border-neutral-500 bg-neutral-100 px-1 py-1 text-left font-bold" colSpan={2}>
@@ -1343,7 +1343,7 @@ function SlipPage() {
             </tbody>
           </table>
         </div>
-        <table className="mt-2 w-full border-collapse text-[11px]">
+        <table className="mt-2 w-full border-collapse text-[12px]">
           <tbody>
             <tr>
               <th className="w-[120px] border border-neutral-600 bg-neutral-100 px-2 py-2 text-left">실지급액</th>
@@ -1444,7 +1444,7 @@ function SlipPage() {
 
       {canAll ? (
         <div className="mb-3 flex flex-wrap items-center gap-2 rounded-xl border border-ink-200 bg-white px-3 py-2">
-          <span className="text-[11.5px] font-semibold text-ink-500">직원</span>
+          <span className="text-[12.5px] font-semibold text-ink-700">직원</span>
           <Pick
             value={sel?.staff.id ?? ''}
             onPick={setSelId}
@@ -1452,7 +1452,7 @@ function SlipPage() {
             size="sm"
             options={rows.map((r) => ({ value: r.staff.id, label: r.staff.name }))}
           />
-          <span className="ml-auto flex items-center gap-1.5 text-[11px] text-ink-400">
+          <span className="ml-auto flex items-center gap-1.5 text-[12px] text-ink-600">
             명세서 교부
             <Badge tone={issuedCount >= all.length ? 'brand' : 'warn'}>
               {issuedCount}/{all.length}명
@@ -1479,30 +1479,30 @@ function SlipPage() {
               </div>
               <div className="grid gap-3 sm:grid-cols-2">
                 <div className="rounded-xl border border-ink-200">
-                  <div className="border-b border-ink-100 bg-ink-50/70 px-3 py-2 text-[12px] font-bold text-ink-700">지급 내역</div>
+                  <div className="border-b border-ink-100 bg-ink-50/70 px-3 py-2 text-[13px] font-bold text-ink-700">지급 내역</div>
                   <div className="space-y-1 p-3">
                     {sel.lines.filter((l) => l.kind !== 'deduct').map((l) => (
-                      <div key={l.key} className="flex items-center justify-between gap-2 text-[12px]">
-                        <span className={cn('min-w-0', l.kind === 'included' ? 'text-ink-400' : 'text-ink-600')}>{l.label}</span>
-                        <span className={cn('num shrink-0 font-semibold', l.kind === 'included' ? 'text-ink-400' : 'text-ink-800')}>{num(l.amount)}</span>
+                      <div key={l.key} className="flex items-center justify-between gap-2 text-[13px]">
+                        <span className={cn('min-w-0', l.kind === 'included' ? 'text-ink-600' : 'text-ink-800')}>{l.label}</span>
+                        <span className={cn('num shrink-0 font-semibold', l.kind === 'included' ? 'text-ink-600' : 'text-ink-800')}>{num(l.amount)}</span>
                       </div>
                     ))}
-                    <div className="flex items-center justify-between border-t border-ink-200 pt-1.5 text-[12.5px] font-bold">
+                    <div className="flex items-center justify-between border-t border-ink-200 pt-1.5 text-[13.5px] font-bold">
                       <span>지급계</span>
                       <span className="num text-brand-700">{num(sel.gross)}</span>
                     </div>
                   </div>
                 </div>
                 <div className="rounded-xl border border-ink-200">
-                  <div className="border-b border-ink-100 bg-ink-50/70 px-3 py-2 text-[12px] font-bold text-ink-700">공제 내역</div>
+                  <div className="border-b border-ink-100 bg-ink-50/70 px-3 py-2 text-[13px] font-bold text-ink-700">공제 내역</div>
                   <div className="space-y-1 p-3">
                     {sel.lines.filter((l) => l.kind === 'deduct').map((l) => (
-                      <div key={l.key} className="flex items-center justify-between gap-2 text-[12px]">
-                        <span className="min-w-0 text-ink-600">{l.label}</span>
+                      <div key={l.key} className="flex items-center justify-between gap-2 text-[13px]">
+                        <span className="min-w-0 text-ink-800">{l.label}</span>
                         <span className="num shrink-0 font-semibold text-danger-600">{num(l.amount)}</span>
                       </div>
                     ))}
-                    <div className="flex items-center justify-between border-t border-ink-200 pt-1.5 text-[12.5px] font-bold">
+                    <div className="flex items-center justify-between border-t border-ink-200 pt-1.5 text-[13.5px] font-bold">
                       <span>공제계</span>
                       <span className="num text-danger-600">{num(sel.deductTotal)}</span>
                     </div>
@@ -1510,9 +1510,9 @@ function SlipPage() {
                 </div>
               </div>
               <div className="mt-3 rounded-xl bg-brand-50 px-4 py-3">
-                <div className="text-[11.5px] font-semibold text-brand-800">실지급액</div>
+                <div className="text-[12.5px] font-semibold text-brand-800">실지급액</div>
                 <div className="num mt-0.5 text-[24px] font-extrabold text-brand-700">{won(sel.net)}</div>
-                <div className="mt-0.5 text-[10.5px] text-brand-800/70">지급 {won(sel.gross)} − 공제 {won(sel.deductTotal)}</div>
+                <div className="mt-0.5 text-[11.5px] text-brand-800/70">지급 {won(sel.gross)} − 공제 {won(sel.deductTotal)}</div>
               </div>
             </div>
           </Card>
@@ -1520,7 +1520,7 @@ function SlipPage() {
           <div className="space-y-3">
             <Card>
               <CardHead title="산출 근거" icon={<Icon.check />} />
-              <div className="space-y-1.5 p-4 text-[11.5px] leading-relaxed text-ink-600">
+              <div className="space-y-1.5 p-4 text-[12.5px] leading-relaxed text-ink-800">
                 <div>· 계약: {sel.contract.kind} {num(sel.contract.wage)}원</div>
                 <div>· 시급 환산: {num(sel.hourly)}원</div>
                 <div>· 야간수당: {sel.work.nightHours}h × 시급 × 0.5</div>
@@ -1546,8 +1546,8 @@ function SlipPage() {
                   const it = issueOf(r.staff.id, r.month)
                   return (
                     <div key={r.staff.id} className={cn('flex items-center gap-2 px-3 py-1.5', r.staff.id === sel.staff.id && 'bg-brand-50/40')}>
-                      <span className="w-[64px] shrink-0 truncate text-[11.5px] font-semibold text-ink-800">{r.staff.name}</span>
-                      <span className={cn('num min-w-0 flex-1 truncate text-[10.5px]', it ? 'text-ink-500' : 'text-ink-300')}>
+                      <span className="w-[64px] shrink-0 truncate text-[12.5px] font-semibold text-ink-800">{r.staff.name}</span>
+                      <span className={cn('num min-w-0 flex-1 truncate text-[11.5px]', it ? 'text-ink-700' : 'text-ink-500')}>
                         {it ? `${it.values.date} 교부 · ${state.staff.find((s) => s.id === it.values.by)?.name ?? ''}` : '미교부'}
                       </span>
                       {it ? (
@@ -1563,7 +1563,7 @@ function SlipPage() {
                   )
                 })}
               </div>
-              <div className="border-t border-ink-100 px-3 py-2 text-[10.5px] leading-relaxed text-ink-400">
+              <div className="border-t border-ink-100 px-3 py-2 text-[11.5px] leading-relaxed text-ink-600">
                 급여명세서는 직원에게 교부하고 수령 확인을 받아야 합니다(근로기준법 제48조). 교부 확인은 인쇄물의 수령 서명란과 함께 남깁니다.
               </div>
             </Card>

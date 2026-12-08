@@ -96,7 +96,7 @@ export function AnnualPlanPage() {
   const printDocPlan = () =>
     printDoc(
       <PrintPage title={`${year}년 연간 일정계획표`} sub={`${state.orgInfo.name} · 월별 중점 계획과 실적`} seal={['org']} wide>
-        <div className="mb-2 rounded border border-neutral-400 px-2 py-1.5 text-[9.5px] leading-relaxed">
+        <div className="mb-2 rounded border border-neutral-400 px-2 py-1.5 text-[10.5px] leading-relaxed">
           <b>연간 운영 목표</b> {plan.goal || '—'}
         </div>
         <PrintTable
@@ -112,10 +112,10 @@ export function AnnualPlanPage() {
             stats[m].counsel,
           ]).concat([['합계', '', total.edu, total.meet, total.check, total.prog, total.counsel]])}
         />
-        <div className="mt-2 text-[9px] leading-relaxed">
+        <div className="mt-2 text-[10px] leading-relaxed">
           교육·회의·점검·프로그램·상담 수치는 이 시제품에 저장된 기록에서 자동으로 집계한 값입니다. 월별 중점 계획은 5-3에서 직접 적습니다.
         </div>
-        <div className="mt-2 text-[10px] font-bold">평가 점검 일정</div>
+        <div className="mt-2 text-[11px] font-bold">평가 점검 일정</div>
         <PrintTable
           head={['날짜', '시간', '구분', '일정']}
           widths={['14%', '12%', '14%', '60%']}
@@ -130,7 +130,7 @@ export function AnnualPlanPage() {
       hint: '월별 중점 계획과 자동 집계 실적을 한 장에 정리합니다.',
       node: (
         <PrintPage title={`${year}년 연간 일정계획표`} sub={`${state.orgInfo.name} · 월별 중점 계획과 실적`} seal={['org']} wide>
-          <div className="mb-2 rounded border border-neutral-400 px-2 py-1.5 text-[9.5px] leading-relaxed">
+          <div className="mb-2 rounded border border-neutral-400 px-2 py-1.5 text-[10.5px] leading-relaxed">
             <b>연간 운영 목표</b> {plan.goal || '—'}
           </div>
           <PrintTable
@@ -207,7 +207,7 @@ export function AnnualPlanPage() {
           icon={<Icon.doc />}
           right={
             <div className="flex items-center gap-1.5">
-              <input type="number" value={year} onChange={(e) => setYear(e.target.value.slice(0, 4))} className="w-[86px] rounded-lg border border-ink-200 px-2 py-1 text-[12px]" />
+              <input type="number" value={year} onChange={(e) => setYear(e.target.value.slice(0, 4))} className="w-[86px] rounded-lg border border-ink-200 px-2 py-1 text-[13px]" />
               {editing ? <AIBtn label="AI 다듬기" onClick={() => setAi(true)} /> : <Badge tone={plan.goal ? 'brand' : 'warn'}>{plan.goal ? '작성됨' : '미작성'}</Badge>}
             </div>
           }
@@ -241,9 +241,9 @@ export function AnnualPlanPage() {
                 {editing ? (
                   <Area value={text} onChange={(v) => setDraft({ ...draft, months: { ...draft.months, [m]: v } })} rows={3} placeholder="이달의 중점 계획" />
                 ) : (
-                  <p className={has ? 'whitespace-pre-line text-[12px] leading-relaxed text-ink-700' : 'text-[12px] text-ink-300'}>{text || '계획 없음'}</p>
+                  <p className={has ? 'whitespace-pre-line text-[13px] leading-relaxed text-ink-700' : 'text-[13px] text-ink-500'}>{text || '계획 없음'}</p>
                 )}
-                <div className="mt-1.5 flex flex-wrap gap-2 text-[10.5px] text-ink-400">
+                <div className="mt-1.5 flex flex-wrap gap-2 text-[11.5px] text-ink-600">
                   <span>프로그램 {s.prog}회</span>
                   <span>· 상담 {s.counsel}건</span>
                 </div>
@@ -266,8 +266,8 @@ export function AnnualPlanPage() {
                   type="button"
                   onClick={() => setEvYear(y)}
                   className={cn(
-                    'num rounded-lg border px-2 py-[3px] text-[11px] font-bold transition',
-                    evYear === y ? 'border-ink-700 bg-ink-700 text-white' : 'border-ink-200 bg-white text-ink-600 hover:border-ink-400',
+                    'num rounded-lg border px-2 py-[3px] text-[12px] font-bold transition',
+                    evYear === y ? 'border-ink-700 bg-ink-700 text-white' : 'border-ink-200 bg-white text-ink-800 hover:border-ink-400',
                   )}
                 >
                   {y}
@@ -277,7 +277,7 @@ export function AnnualPlanPage() {
           }
         />
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[640px] border-collapse text-[11.5px]">
+          <table className="w-full min-w-[640px] border-collapse text-[12.5px]">
             <thead>
               <tr className="bg-ink-50">
                 <th className="w-[96px] border border-ink-200 px-2 py-1.5 text-left">날짜</th>
@@ -290,14 +290,14 @@ export function AnnualPlanPage() {
               {shownEvents.map((e) => (
                 <tr key={e.id}>
                   <td className="num border border-ink-200 px-2 py-1 whitespace-nowrap">{e.date}</td>
-                  <td className="num border border-ink-200 px-2 py-1 whitespace-nowrap text-ink-500">{e.start ? `${e.start}~${e.end ?? ''}` : '종일'}</td>
+                  <td className="num border border-ink-200 px-2 py-1 whitespace-nowrap text-ink-700">{e.start ? `${e.start}~${e.end ?? ''}` : '종일'}</td>
                   <td className="border border-ink-200 px-2 py-1"><Badge tone={e.kind === '안전점검' ? 'warn' : e.kind === '교육' ? 'violet' : e.kind === '월간 점검' ? 'blue' : 'brand'}>{e.kind}</Badge></td>
                   <td className="border border-ink-200 px-2 py-1">
                     <div className="font-semibold text-ink-800">{e.title}</div>
                     {e.detail ? (
                       <details className="mt-0.5">
-                        <summary className="cursor-pointer text-[10.5px] text-ink-400">지표별 확인 내용</summary>
-                        <div className="mt-1 whitespace-pre-line rounded bg-ink-50 px-2 py-1 text-[10.5px] leading-relaxed text-ink-600">{e.detail}</div>
+                        <summary className="cursor-pointer text-[11.5px] text-ink-600">지표별 확인 내용</summary>
+                        <div className="mt-1 whitespace-pre-line rounded bg-ink-50 px-2 py-1 text-[11.5px] leading-relaxed text-ink-800">{e.detail}</div>
                       </details>
                     ) : null}
                   </td>

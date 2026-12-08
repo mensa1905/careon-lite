@@ -197,27 +197,27 @@ export function ApprovalPage() {
             >
               <div className="flex items-center gap-1.5">
                 <Badge tone={approvalStateTone(d.state)}>{STATE_LABEL[d.state]}</Badge>
-                <span className="num text-[10.5px] text-ink-400">{d.no}</span>
-                <span className="ml-auto text-[10.5px] text-ink-400">
+                <span className="num text-[11.5px] text-ink-600">{d.no}</span>
+                <span className="ml-auto text-[11.5px] text-ink-600">
                   {staffName(state, d.author)} · {d.at.slice(5, 10).replace('-', '.')}
                 </span>
               </div>
               <button onClick={() => setOpenId(d.id)} className="mt-1 block w-full text-left text-[13px] font-bold leading-snug text-ink-900">
                 {d.title}
               </button>
-              <div className="mt-0.5 text-[11px] text-ink-500">
+              <div className="mt-0.5 text-[12px] text-ink-700">
                 {d.kind}
                 {d.rid ? ` · ${residentName(state, d.rid)}` : ''}
               </div>
-              {d.state === '반려' && d.rejectReason ? <div className="mt-0.5 text-[11px] text-danger-700">반려 사유 — {d.rejectReason}</div> : null}
+              {d.state === '반려' && d.rejectReason ? <div className="mt-0.5 text-[12px] text-danger-700">반려 사유 — {d.rejectReason}</div> : null}
               <div className="mt-1.5 flex flex-wrap items-center gap-1">{rowActions(d)}</div>
             </div>
           ))}
         </div>
         <div className="hidden overflow-x-auto md:block">
-          <table className="w-full min-w-[840px] border-collapse text-[12.5px]">
+          <table className="w-full min-w-[840px] border-collapse text-[13.5px]">
           <thead>
-            <tr className="border-b border-ink-200 bg-ink-50/70 text-left text-[11.5px] text-ink-500">
+            <tr className="border-b border-ink-200 bg-ink-50/70 text-left text-[12.5px] text-ink-700">
               <th className="w-[132px] px-3 py-2 font-semibold">문서번호</th>
               <th className="px-2 py-2 font-semibold">제목</th>
               <th className="w-[96px] px-2 py-2 font-semibold">종류</th>
@@ -231,17 +231,17 @@ export function ApprovalPage() {
           <tbody>
             {rows.map((d) => (
               <tr key={d.id} data-approval-row={d.id} className={cn('border-b border-ink-100 align-middle', d.state === '반려' && 'bg-danger-50/30')}>
-                <td className="num px-3 py-2 text-[11.5px] text-ink-600">{d.no}</td>
+                <td className="num px-3 py-2 text-[12.5px] text-ink-800">{d.no}</td>
                 <td className="px-2 py-2">
                   <button onClick={() => setOpenId(d.id)} className="text-left font-semibold text-ink-900 hover:text-brand-700">
                     {d.title}
                   </button>
-                  {d.state === '반려' && d.rejectReason ? <div className="mt-0.5 text-[11px] text-danger-700">반려 사유 — {d.rejectReason}</div> : null}
+                  {d.state === '반려' && d.rejectReason ? <div className="mt-0.5 text-[12px] text-danger-700">반려 사유 — {d.rejectReason}</div> : null}
                 </td>
-                <td className="px-2 py-2 text-[11.5px] text-ink-600">{d.kind}</td>
-                <td className="px-2 py-2 text-[11.5px] text-ink-700">{d.rid ? residentName(state, d.rid) : '—'}</td>
-                <td className="px-2 py-2 text-[11.5px] text-ink-700">{staffName(state, d.author)}</td>
-                <td className="num px-2 py-2 text-[11px] text-ink-500">{d.at.slice(5, 10)}</td>
+                <td className="px-2 py-2 text-[12.5px] text-ink-800">{d.kind}</td>
+                <td className="px-2 py-2 text-[12.5px] text-ink-700">{d.rid ? residentName(state, d.rid) : '—'}</td>
+                <td className="px-2 py-2 text-[12.5px] text-ink-700">{staffName(state, d.author)}</td>
+                <td className="num px-2 py-2 text-[12px] text-ink-700">{d.at.slice(5, 10)}</td>
                 <td className="px-2 py-2">
                   <Badge tone={approvalStateTone(d.state)}>{STATE_LABEL[d.state]}</Badge>
                 </td>
@@ -293,7 +293,7 @@ export function ApprovalPage() {
             {label}
           </button>
         ))}
-        <span className="ml-auto pr-1 text-[11.5px] text-ink-400">
+        <span className="ml-auto pr-1 text-[12.5px] text-ink-600">
           결재선 — 검토 {line.reviewRoles.length ? rolesText(line.reviewRoles) : '없음(바로 승인)'} → 승인 {rolesText(line.approveRoles)}
         </span>
       </div>
@@ -302,7 +302,7 @@ export function ApprovalPage() {
         <Card>
           <div className="border-b border-ink-100 px-4 py-2.5">
             <b className="text-[13.5px] font-bold text-ink-900">내가 검토·승인할 서류</b>
-            <span className="ml-2 text-[11.5px] text-ink-500">
+            <span className="ml-2 text-[12.5px] text-ink-700">
               검토 {review.length}건 · 승인 {approve.length}건 — 작성자는 자기 서류를 검토·승인할 수 없습니다.
             </span>
           </div>
@@ -314,7 +314,7 @@ export function ApprovalPage() {
         <Card>
           <div className="border-b border-ink-100 px-4 py-2.5">
             <b className="text-[13.5px] font-bold text-ink-900">내가 쓴 서류</b>
-            <span className="ml-2 text-[11.5px] text-ink-500">임시저장·검토 대기·승인·반려를 한 목록에서 봅니다.</span>
+            <span className="ml-2 text-[12.5px] text-ink-700">임시저장·검토 대기·승인·반려를 한 목록에서 봅니다.</span>
           </div>
           {list(mine, '내가 쓴 서류가 없습니다. [새 기안 작성]으로 올려 보세요.')}
         </Card>
@@ -324,13 +324,13 @@ export function ApprovalPage() {
         <Card>
           <div className="border-b border-ink-100 px-4 py-2.5">
             <b className="text-[13.5px] font-bold text-ink-900">결재선</b>
-            <span className="ml-2 text-[11.5px] text-ink-500">검토 직책을 비우면 검토 단계 없이 바로 승인으로 갑니다.</span>
+            <span className="ml-2 text-[12.5px] text-ink-700">검토 직책을 비우면 검토 단계 없이 바로 승인으로 갑니다.</span>
           </div>
           <div className="space-y-4 p-4">
             <div>
               <div className="mb-1.5 flex items-center gap-2">
-                <b className="text-[12.5px] font-bold text-ink-800">1. 검토 직책</b>
-                <span className="text-[11px] text-ink-400">작성자를 뺀 그 직책 사람이 검토합니다.</span>
+                <b className="text-[13.5px] font-bold text-ink-800">1. 검토 직책</b>
+                <span className="text-[12px] text-ink-600">작성자를 뺀 그 직책 사람이 검토합니다.</span>
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {ROLES.map((r) => {
@@ -341,8 +341,8 @@ export function ApprovalPage() {
                       disabled={!canLine}
                       onClick={() => saveLine({ reviewRoles: on ? line.reviewRoles.filter((x) => x !== r) : [...line.reviewRoles, r] })}
                       className={cn(
-                        'rounded-lg border px-2.5 py-1 text-[12px] font-semibold transition disabled:opacity-50',
-                        on ? 'border-brand-400 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-500 hover:bg-ink-50',
+                        'rounded-lg border px-2.5 py-1 text-[13px] font-semibold transition disabled:opacity-50',
+                        on ? 'border-brand-400 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-700 hover:bg-ink-50',
                       )}
                     >
                       {on ? '✓ ' : ''}
@@ -354,8 +354,8 @@ export function ApprovalPage() {
             </div>
             <div>
               <div className="mb-1.5 flex items-center gap-2">
-                <b className="text-[12.5px] font-bold text-ink-800">2. 승인 직책</b>
-                <span className="text-[11px] text-ink-400">검토가 끝난 서류를 승인·반려합니다.</span>
+                <b className="text-[13.5px] font-bold text-ink-800">2. 승인 직책</b>
+                <span className="text-[12px] text-ink-600">검토가 끝난 서류를 승인·반려합니다.</span>
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {ROLES.map((r) => {
@@ -366,8 +366,8 @@ export function ApprovalPage() {
                       disabled={!canLine}
                       onClick={() => saveLine({ approveRoles: on ? line.approveRoles.filter((x) => x !== r) : [...line.approveRoles, r] })}
                       className={cn(
-                        'rounded-lg border px-2.5 py-1 text-[12px] font-semibold transition disabled:opacity-50',
-                        on ? 'border-brand-400 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-500 hover:bg-ink-50',
+                        'rounded-lg border px-2.5 py-1 text-[13px] font-semibold transition disabled:opacity-50',
+                        on ? 'border-brand-400 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-700 hover:bg-ink-50',
                       )}
                     >
                       {on ? '✓ ' : ''}
@@ -377,13 +377,13 @@ export function ApprovalPage() {
                 })}
               </div>
             </div>
-            <div className="rounded-xl border border-ink-200 bg-ink-50 px-3 py-2.5 text-[12px] leading-relaxed text-ink-600">
+            <div className="rounded-xl border border-ink-200 bg-ink-50 px-3 py-2.5 text-[13px] leading-relaxed text-ink-800">
               지금 결재선 — <b className="text-ink-800">작성 → {line.reviewRoles.length ? `${rolesText(line.reviewRoles)} 검토 → ` : ''}{rolesText(line.approveRoles)} 승인</b>
               <br />
               승인 직책 사람: {managersOf(state).map((s) => `${s.name}(${rolesTextOf(s)})`).join(' · ') || '없음 — 7-9에서 승인 직책을 골라 주세요.'}
               {managersOf(state).length === 1 ? ' · 관리자가 한 명뿐이라 자기 승인을 허용하고 「자기 승인」으로 표시합니다.' : ''}
             </div>
-            {!canLine ? <p className="text-[11.5px] text-ink-400">결재선은 대표(원장)·시설장만 바꿀 수 있습니다.</p> : null}
+            {!canLine ? <p className="text-[12.5px] text-ink-600">결재선은 대표(원장)·시설장만 바꿀 수 있습니다.</p> : null}
           </div>
         </Card>
       ) : null}
@@ -451,41 +451,41 @@ export function ApprovalPage() {
                   <span key={label} className="flex items-center gap-1">
                     <span
                       className={cn(
-                        'rounded-lg px-2.5 py-1 text-[11.5px] font-bold',
-                        reached ? 'bg-brand-500 text-white' : 'bg-ink-100 text-ink-500',
+                        'rounded-lg px-2.5 py-1 text-[12.5px] font-bold',
+                        reached ? 'bg-brand-500 text-white' : 'bg-ink-100 text-ink-700',
                       )}
                     >
                       {i + 1}. {label}
                       {reached ? ' ✓' : ''}
                     </span>
-                    {i < 2 ? <span className="text-ink-300">→</span> : null}
+                    {i < 2 ? <span className="text-ink-500">→</span> : null}
                   </span>
                 )
               })}
-              {open.state === '반려' ? <span className="rounded-lg bg-danger-600 px-2.5 py-1 text-[11.5px] font-bold text-white">반려 ✕</span> : null}
+              {open.state === '반려' ? <span className="rounded-lg bg-danger-600 px-2.5 py-1 text-[12.5px] font-bold text-white">반려 ✕</span> : null}
               <Badge tone={approvalStateTone(open.state)} className="ml-2">
                 {STATE_LABEL[open.state]}
               </Badge>
             </div>
 
-            <div className="rounded-xl border border-ink-200 bg-ink-50 px-3 py-2.5 text-[12.5px] leading-relaxed text-ink-700">{open.summary}</div>
+            <div className="rounded-xl border border-ink-200 bg-ink-50 px-3 py-2.5 text-[13.5px] leading-relaxed text-ink-700">{open.summary}</div>
             {open.state === '반려' && open.rejectReason ? (
-              <div className="rounded-xl border border-danger-200 bg-danger-50 px-3 py-2.5 text-[12.5px] text-danger-800">
+              <div className="rounded-xl border border-danger-200 bg-danger-50 px-3 py-2.5 text-[13.5px] text-danger-800">
                 <b>반려 사유</b> — {open.rejectReason}
               </div>
             ) : null}
 
             <div>
-              <b className="text-[12px] font-bold text-ink-700">결재 이력</b>
+              <b className="text-[13px] font-bold text-ink-700">결재 이력</b>
               <ul className="mt-1.5 space-y-1">
                 {open.history.map((h, i) => (
                   <li key={i} className="flex items-start gap-2 rounded-lg bg-white px-2 py-1.5 ring-1 ring-ink-100">
                     <span className="mt-[3px] h-1.5 w-1.5 shrink-0 rounded-full bg-brand-400" />
-                    <span className="min-w-0 flex-1 text-[12px] text-ink-700">
+                    <span className="min-w-0 flex-1 text-[13px] text-ink-700">
                       <b className="text-ink-900">{h.action}</b> · {staffName(state, h.by)}
-                      {h.note ? <span className="text-ink-500"> — {h.note}</span> : null}
+                      {h.note ? <span className="text-ink-700"> — {h.note}</span> : null}
                     </span>
-                    <span className="num shrink-0 text-[10.5px] text-ink-400">{h.at.slice(5, 16).replace('T', ' ')}</span>
+                    <span className="num shrink-0 text-[11.5px] text-ink-600">{h.at.slice(5, 16).replace('T', ' ')}</span>
                   </li>
                 ))}
               </ul>

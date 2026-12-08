@@ -124,7 +124,7 @@ export function BoardPage() {
   const print = () =>
     printDoc(
       <PrintPage title="기관 게시대장" sub={`${state.orgInfo.name} · ${fmtKo(todayISO())} 기준`} wide sign={false}>
-        <div className="mb-2 text-[9px] font-bold">평가 게시 4종</div>
+        <div className="mb-2 text-[10px] font-bold">평가 게시 4종</div>
         <PrintTable
           head={['게시 항목', '게시 여부', '게시일', '게시 제목']}
           rows={REQUIRED.map((r) => {
@@ -132,12 +132,12 @@ export function BoardPage() {
             return [r.label, m ? '게시됨' : '미게시', m?.values.date ?? '-', m?.values.title ?? '-']
           })}
         />
-        <div className="mb-2 mt-3 text-[9px] font-bold">공지사항</div>
+        <div className="mb-2 mt-3 text-[10px] font-bold">공지사항</div>
         <PrintTable
           head={['게시일', '제목', '대상', '게시기간', '작성자']}
           rows={notices.map((r) => [r.values.date ?? '', r.values.title ?? '', r.values.target ?? '전체', r.values.until || '계속', r.values.author ?? '']) }
         />
-        <div className="mb-2 mt-3 text-[9px] font-bold">자료실</div>
+        <div className="mb-2 mt-3 text-[10px] font-bold">자료실</div>
         <PrintTable
           head={['등록일', '자료명', '파일', '버전']}
           rows={files.length ? files.map((r) => [r.values.date ?? '', r.values.title ?? '', r.values.file ?? '-', r.values.version ?? '-']) : [['-', '등록된 자료 없음', '-', '-']]}
@@ -186,12 +186,12 @@ export function BoardPage() {
             return (
               <div key={req.key} className={cn('rounded-xl border p-3', m ? 'border-brand-200 bg-brand-50/30' : 'border-warn-300 bg-warn-50/40')}>
                 <div className="flex items-center gap-1.5">
-                  <span className={cn('grid h-5 w-5 place-items-center rounded-full text-[10px] font-bold text-white', m ? 'bg-brand-500' : 'bg-warn-500')}>
+                  <span className={cn('grid h-5 w-5 place-items-center rounded-full text-[11px] font-bold text-white', m ? 'bg-brand-500' : 'bg-warn-500')}>
                     {m ? '✓' : '!'}
                   </span>
-                  <b className="min-w-0 flex-1 truncate text-[12.5px] text-ink-900">{req.label}</b>
+                  <b className="min-w-0 flex-1 truncate text-[13.5px] text-ink-900">{req.label}</b>
                 </div>
-                <div className="mt-1 line-clamp-2 break-keep text-[10.5px] leading-snug text-ink-500" title={m ? `${m.values.date} · ${m.values.title}` : req.hint}>{m ? `${m.values.date} · ${m.values.title}` : req.hint}</div>
+                <div className="mt-1 line-clamp-2 break-keep text-[11.5px] leading-snug text-ink-700" title={m ? `${m.values.date} · ${m.values.title}` : req.hint}>{m ? `${m.values.date} · ${m.values.title}` : req.hint}</div>
                 <div className="mt-1.5 flex flex-wrap gap-1">
                   {m ? (
                     <Btn size="xs" onClick={() => setRead(m)}>
@@ -215,19 +215,19 @@ export function BoardPage() {
       <div className="mb-3 flex flex-wrap items-center gap-1 rounded-xl bg-ink-100 p-1">
         <button onClick={() => setTab('notice')} className={cn('tab flex items-center gap-1.5', tab === 'notice' && 'tab-active')}>
           공지사항
-          <span className="num rounded bg-white/70 px-1.5 py-[1px] text-[10.5px] font-extrabold text-ink-600">{notices.length}</span>
+          <span className="num rounded bg-white/70 px-1.5 py-[1px] text-[11.5px] font-extrabold text-ink-800">{notices.length}</span>
         </button>
         <button onClick={() => setTab('file')} className={cn('tab flex items-center gap-1.5', tab === 'file' && 'tab-active')}>
           자료실
-          <span className="num rounded bg-white/70 px-1.5 py-[1px] text-[10.5px] font-extrabold text-ink-600">{files.length}</span>
+          <span className="num rounded bg-white/70 px-1.5 py-[1px] text-[11.5px] font-extrabold text-ink-800">{files.length}</span>
         </button>
         <div className="relative ml-auto">
-          <Icon.search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink-400" />
+          <Icon.search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink-600" />
           <input
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="제목·내용 조회"
-            className="w-[168px] rounded-lg border border-ink-200 bg-white py-1.5 pl-8 pr-2 text-[12px] focus:border-brand-400 focus:outline-none"
+            className="w-[168px] rounded-lg border border-ink-200 bg-white py-1.5 pl-8 pr-2 text-[13px] focus:border-brand-400 focus:outline-none"
           />
         </div>
       </div>
@@ -242,36 +242,36 @@ export function BoardPage() {
         <div className="divide-y divide-ink-100">
           {visible.map((r) => (
             <div key={r.id} className="flex items-start gap-2 px-3.5 py-2.5">
-              <span className="num mt-0.5 w-[76px] shrink-0 text-[10.5px] text-ink-500">{r.values.date}</span>
+              <span className="num mt-0.5 w-[76px] shrink-0 text-[11.5px] text-ink-700">{r.values.date}</span>
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-1.5">
                   {r.values.pinned ? <Badge tone="warn">고정</Badge> : null}
-                  <button onClick={() => setRead(r)} className="min-w-0 truncate text-left text-[12.5px] font-bold text-ink-900 hover:text-brand-700">
+                  <button onClick={() => setRead(r)} className="min-w-0 truncate text-left text-[13.5px] font-bold text-ink-900 hover:text-brand-700">
                     {r.values.title}
                   </button>
                   <Badge tone="gray">{r.values.target ?? '전체'}</Badge>
-                  {r.values.kind === '자료실' && r.values.file ? <span className="truncate text-[10px] text-ink-400">{r.values.file}</span> : null}
+                  {r.values.kind === '자료실' && r.values.file ? <span className="truncate text-[11px] text-ink-600">{r.values.file}</span> : null}
                 </div>
-                <div className="mt-0.5 line-clamp-1 text-[11.5px] text-ink-500">{r.values.content}</div>
-                <div className="mt-0.5 text-[10px] text-ink-400">
+                <div className="mt-0.5 line-clamp-1 text-[12.5px] text-ink-700">{r.values.content}</div>
+                <div className="mt-0.5 text-[11px] text-ink-600">
                   {r.values.until ? `${r.values.until}까지` : '계속 게시'} · 작성 {state.staff.find((s) => s.id === r.values.author)?.name ?? r.values.author ?? '—'}
                 </div>
               </div>
               <div className="flex shrink-0 flex-col items-end gap-1">
-                <button onClick={() => setForm({ ...r })} className="rounded p-1 text-ink-400 hover:bg-ink-50 hover:text-ink-700" title="수정">
+                <button onClick={() => setForm({ ...r })} className="rounded p-1 text-ink-600 hover:bg-ink-50 hover:text-ink-700" title="수정">
                   <Icon.pen className="h-3.5 w-3.5" />
                 </button>
-                <button onClick={() => togglePin(r)} className="rounded px-1 text-[10px] font-semibold text-ink-400 hover:text-warn-700">
+                <button onClick={() => togglePin(r)} className="rounded px-1 text-[11px] font-semibold text-ink-600 hover:text-warn-700">
                   {r.values.pinned ? '고정해제' : '고정'}
                 </button>
-                <button onClick={() => remove(r)} className="rounded px-1 text-[10px] font-semibold text-ink-300 hover:text-danger-600">
+                <button onClick={() => remove(r)} className="rounded px-1 text-[11px] font-semibold text-ink-500 hover:text-danger-600">
                   삭제
                 </button>
               </div>
             </div>
           ))}
           {!visible.length ? (
-            <div className="px-3 py-10 text-center text-[12px] text-ink-400">
+            <div className="px-3 py-10 text-center text-[13px] text-ink-600">
               {tab === 'notice' ? '등록된 공지사항이 없습니다.' : '등록된 자료가 없습니다.'}
             </div>
           ) : null}
@@ -309,7 +309,7 @@ export function BoardPage() {
         {read ? (
           <>
             <div className="whitespace-pre-line text-[13px] leading-[1.8] text-ink-700">{read.values.content || '내용이 없습니다.'}</div>
-            <div className="mt-3 border-t border-ink-100 pt-2 text-[10.5px] text-ink-400">
+            <div className="mt-3 border-t border-ink-100 pt-2 text-[11.5px] text-ink-600">
               게시기간 {read.values.until ? `${read.values.until}까지` : '계속'} · 작성 {state.staff.find((s) => s.id === read.values.author)?.name ?? read.values.author ?? '—'}
               {read.values.version ? ` · 버전 ${read.values.version}` : ''}
             </div>

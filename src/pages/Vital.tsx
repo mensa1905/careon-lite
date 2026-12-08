@@ -155,7 +155,7 @@ export function VitalPage({
             )}
           </tbody>
         </table>
-        <div className="mt-2 border border-neutral-400 px-2 py-1.5 text-[9px] leading-relaxed">
+        <div className="mt-2 border border-neutral-400 px-2 py-1.5 text-[10px] leading-relaxed">
           <b>주간 특이사항</b> {week.special || '특이사항 없음'}
         </div>
         <div className="mt-1 text-[8.5px] text-neutral-600">측정자 {staffName(state, week.author)} · 이상 수치(수축기 140 이상 또는 90 이하, 체온 37.3℃ 이상, 혈당 180 이상 또는 70 이하)는 굵게 표시.</div>
@@ -167,7 +167,7 @@ export function VitalPage({
       {embedded ? (
         <div className="mb-3 flex flex-wrap items-center gap-1.5 rounded-xl border border-brand-200 bg-brand-50/50 px-3 py-2">
           <Badge tone="brand">{resident.name} · {resident.grade}</Badge>
-          <span className="text-[11.5px] text-ink-500">
+          <span className="text-[12.5px] text-ink-700">
             예전 2-1-2 메뉴를 3-1로 합쳤습니다 — 바이탈·투약·진료 기록은 여기서 한 번만 적습니다.
           </span>
           <span className="ml-auto flex items-center gap-1.5">
@@ -209,7 +209,7 @@ export function VitalPage({
             {label}
           </button>
         ))}
-        <span className="ml-auto flex items-center gap-2 pr-1 text-[11.5px] text-ink-400">
+        <span className="ml-auto flex items-center gap-2 pr-1 text-[12.5px] text-ink-600">
           <Badge tone="blue">{resident.name} · {resident.grade}</Badge>
           {editing ? <Badge tone="warn">수정 중</Badge> : <Badge tone="gray">조회 모드</Badge>}
         </span>
@@ -227,13 +227,13 @@ export function VitalPage({
           <Card>
             <div className="flex flex-wrap items-center gap-2 border-b border-ink-100 px-4 py-2.5">
               <div className="flex items-center gap-1">
-                <button onClick={() => setWeekStart(addDays(weekStart, -7))} className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-500 hover:bg-ink-50">
+                <button onClick={() => setWeekStart(addDays(weekStart, -7))} className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-700 hover:bg-ink-50">
                   <Icon.chevron className="h-3.5 w-3.5 rotate-180" />
                 </button>
                 <span className="num px-1 text-[13px] font-bold text-ink-900">
                   {days[0].replace(/-/g, '.')} ~ {days[6].replace(/-/g, '.')}
                 </span>
-                <button onClick={() => setWeekStart(addDays(weekStart, 7))} className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-500 hover:bg-ink-50">
+                <button onClick={() => setWeekStart(addDays(weekStart, 7))} className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-700 hover:bg-ink-50">
                   <Icon.chevron className="h-3.5 w-3.5" />
                 </button>
               </div>
@@ -243,7 +243,7 @@ export function VitalPage({
             <div className="overflow-x-auto">
               <table className="w-full min-w-[820px] table-fixed border-collapse">
                 <thead>
-                  <tr className="border-b border-ink-200 text-[11px] text-ink-500">
+                  <tr className="border-b border-ink-200 text-[12px] text-ink-700">
                     <th className="w-[84px] px-2 py-2 text-left font-semibold">일자</th>
                     <th className="w-[48px] px-1 py-2 text-left font-semibold">구분</th>
                     <th className="w-[62px] px-1 py-2 text-left font-semibold">시간</th>
@@ -266,44 +266,44 @@ export function VitalPage({
                       return (
                         <tr key={`${date}-${slot.key}`} className={cn('border-b border-ink-100', si === 0 && 'border-t border-t-ink-200', bad && 'bg-danger-50/40')}>
                           {si === 0 ? (
-                            <td className="px-2 py-1 text-[12px] font-semibold text-ink-800" rowSpan={2}>
-                              {DOW[di]} <span className="num text-[11px] font-normal text-ink-400">{date.slice(5).replace('-', '.')}</span>
+                            <td className="px-2 py-1 text-[13px] font-semibold text-ink-800" rowSpan={2}>
+                              {DOW[di]} <span className="num text-[12px] font-normal text-ink-600">{date.slice(5).replace('-', '.')}</span>
                             </td>
                           ) : null}
-                          <td className="px-1 py-1 text-[11.5px] text-ink-500">{slot.label}</td>
+                          <td className="px-1 py-1 text-[12.5px] text-ink-700">{slot.label}</td>
                           {editing ? (
                             <>
                               <td className="px-1 py-1">
-                                <Inp value={v.time} onChange={(x) => setVital(date, slot.key, 'time', x)} className="field-sm px-1.5 py-1 text-[11.5px]" />
+                                <Inp value={v.time} onChange={(x) => setVital(date, slot.key, 'time', x)} className="field-sm px-1.5 py-1 text-[12.5px]" />
                               </td>
                               <td className="px-1 py-1">
-                                <Inp value={v.bp} onChange={(x) => setVital(date, slot.key, 'bp', x)} className={cn('field-sm px-1.5 py-1 text-[11.5px]', bad && v.bp && 'border-danger-400 bg-danger-50')} placeholder={prevPlaceholder(prev, 'bp', '120/80')} />
+                                <Inp value={v.bp} onChange={(x) => setVital(date, slot.key, 'bp', x)} className={cn('field-sm px-1.5 py-1 text-[12.5px]', bad && v.bp && 'border-danger-400 bg-danger-50')} placeholder={prevPlaceholder(prev, 'bp', '120/80')} />
                               </td>
                               <td className="px-1 py-1">
-                                <Inp value={v.pulse} onChange={(x) => setVital(date, slot.key, 'pulse', x)} className={cn('field-sm px-1.5 py-1 text-[11.5px]', bad && v.pulse && 'border-danger-400 bg-danger-50')} placeholder={prevPlaceholder(prev, 'pulse', '맥박')} />
+                                <Inp value={v.pulse} onChange={(x) => setVital(date, slot.key, 'pulse', x)} className={cn('field-sm px-1.5 py-1 text-[12.5px]', bad && v.pulse && 'border-danger-400 bg-danger-50')} placeholder={prevPlaceholder(prev, 'pulse', '맥박')} />
                               </td>
                               <td className="px-1 py-1">
-                                <Inp value={v.temp} onChange={(x) => setVital(date, slot.key, 'temp', x)} className={cn('field-sm px-1.5 py-1 text-[11.5px]', bad && v.temp && 'border-danger-400 bg-danger-50')} placeholder={prevPlaceholder(prev, 'temp', '체온')} />
+                                <Inp value={v.temp} onChange={(x) => setVital(date, slot.key, 'temp', x)} className={cn('field-sm px-1.5 py-1 text-[12.5px]', bad && v.temp && 'border-danger-400 bg-danger-50')} placeholder={prevPlaceholder(prev, 'temp', '체온')} />
                               </td>
                               <td className="px-1 py-1">
-                                <Inp value={v.breath} onChange={(x) => setVital(date, slot.key, 'breath', x)} className="field-sm px-1.5 py-1 text-[11.5px]" placeholder={prevPlaceholder(prev, 'breath', '호흡')} />
+                                <Inp value={v.breath} onChange={(x) => setVital(date, slot.key, 'breath', x)} className="field-sm px-1.5 py-1 text-[12.5px]" placeholder={prevPlaceholder(prev, 'breath', '호흡')} />
                               </td>
                               <td className="px-1 py-1">
-                                <Inp value={v.sugar} onChange={(x) => setVital(date, slot.key, 'sugar', x)} className={cn('field-sm px-1.5 py-1 text-[11.5px]', bad && v.sugar && 'border-danger-400 bg-danger-50')} placeholder={prevPlaceholder(prev, 'sugar', '혈당')} />
+                                <Inp value={v.sugar} onChange={(x) => setVital(date, slot.key, 'sugar', x)} className={cn('field-sm px-1.5 py-1 text-[12.5px]', bad && v.sugar && 'border-danger-400 bg-danger-50')} placeholder={prevPlaceholder(prev, 'sugar', '혈당')} />
                               </td>
                               <td className="px-1 py-1">
-                                <Inp value={v.weight} onChange={(x) => setVital(date, slot.key, 'weight', x)} className="field-sm px-1.5 py-1 text-[11.5px]" placeholder={prevPlaceholder(prev, 'weight', '체중')} />
+                                <Inp value={v.weight} onChange={(x) => setVital(date, slot.key, 'weight', x)} className="field-sm px-1.5 py-1 text-[12.5px]" placeholder={prevPlaceholder(prev, 'weight', '체중')} />
                               </td>
                             </>
                           ) : (
                             <>
-                              <td className="num px-1 py-1 text-[12px] font-semibold text-ink-800">{v.time || slot.time}</td>
-                              <td className={cn('num px-1 py-1 text-[12px]', bad && v.bp ? 'font-bold text-danger-600' : 'text-ink-700')}>{v.bp || '—'}</td>
-                              <td className="num px-1 py-1 text-[12px] text-ink-700">{v.pulse || '—'}</td>
-                              <td className={cn('num px-1 py-1 text-[12px]', bad && v.temp ? 'font-bold text-danger-600' : 'text-ink-700')}>{v.temp || '—'}</td>
-                              <td className="num px-1 py-1 text-[12px] text-ink-700">{v.breath || '—'}</td>
-                              <td className={cn('num px-1 py-1 text-[12px]', bad && v.sugar ? 'font-bold text-danger-600' : 'text-ink-700')}>{v.sugar || '—'}</td>
-                              <td className="num px-1 py-1 text-[12px] text-ink-700">{v.weight || '—'}</td>
+                              <td className="num px-1 py-1 text-[13px] font-semibold text-ink-800">{v.time || slot.time}</td>
+                              <td className={cn('num px-1 py-1 text-[13px]', bad && v.bp ? 'font-bold text-danger-600' : 'text-ink-700')}>{v.bp || '—'}</td>
+                              <td className="num px-1 py-1 text-[13px] text-ink-700">{v.pulse || '—'}</td>
+                              <td className={cn('num px-1 py-1 text-[13px]', bad && v.temp ? 'font-bold text-danger-600' : 'text-ink-700')}>{v.temp || '—'}</td>
+                              <td className="num px-1 py-1 text-[13px] text-ink-700">{v.breath || '—'}</td>
+                              <td className={cn('num px-1 py-1 text-[13px]', bad && v.sugar ? 'font-bold text-danger-600' : 'text-ink-700')}>{v.sugar || '—'}</td>
+                              <td className="num px-1 py-1 text-[13px] text-ink-700">{v.weight || '—'}</td>
                             </>
                           )}
                           <td className="px-1 py-1 text-center">
@@ -311,7 +311,7 @@ export function VitalPage({
                               <span
                                 data-vital-warn
                                 title={warn}
-                                className="inline-flex max-w-[104px] flex-col items-center rounded-md bg-danger-600 px-1 py-[2px] text-[9.5px] font-extrabold leading-tight text-white"
+                                className="inline-flex max-w-[104px] flex-col items-center rounded-md bg-danger-600 px-1 py-[2px] text-[10.5px] font-extrabold leading-tight text-white"
                               >
                                 정상범위 밖
                                 <span className="font-bold text-danger-100">확인 필요</span>
@@ -328,7 +328,7 @@ export function VitalPage({
 
             <div className="border-t border-ink-200 p-4">
               <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
-                <span className="text-[12px] font-bold text-ink-600">주간 특이사항 및 조치</span>
+                <span className="text-[13px] font-bold text-ink-800">주간 특이사항 및 조치</span>
                 {editing ? (
                   <span className="flex gap-1.5">
                     <AIBtn label="기록으로 작성" kind="nurse" onClick={generateSpecial} />
@@ -339,9 +339,9 @@ export function VitalPage({
               {editing ? (
                 <Area value={week.special} onChange={setWeekSpecial} rows={3} placeholder="이상 수치·통증·투약 부작용·진료 연계 내용을 기록합니다." />
               ) : (
-                <p className="whitespace-pre-line rounded-xl bg-ink-50 px-3 py-2.5 text-[12.5px] leading-relaxed text-ink-700">{week.special || '기록된 특이사항이 없습니다.'}</p>
+                <p className="whitespace-pre-line rounded-xl bg-ink-50 px-3 py-2.5 text-[13.5px] leading-relaxed text-ink-700">{week.special || '기록된 특이사항이 없습니다.'}</p>
               )}
-              <div className="mt-2 flex items-center justify-between text-[11.5px] text-ink-400">
+              <div className="mt-2 flex items-center justify-between text-[12.5px] text-ink-600">
                 <span>측정자 {staffName(state, week.author)} · 3-1 건강관리 기록지와 같은 값을 씁니다.</span>
                 {editing ? (
                   <Btn
@@ -357,8 +357,8 @@ export function VitalPage({
                   </Btn>
                 ) : null}
               </div>
-              <p className="mt-1 text-[11px] leading-relaxed text-ink-400">
-                입력칸의 흐린 글씨는 <b className="text-ink-600">지난번에 잰 값(직전 값)</b>입니다. 정상범위를 벗어나면 저장 전부터 붉게
+              <p className="mt-1 text-[12px] leading-relaxed text-ink-600">
+                입력칸의 흐린 글씨는 <b className="text-ink-800">지난번에 잰 값(직전 값)</b>입니다. 정상범위를 벗어나면 저장 전부터 붉게
                 표시되고 「정상범위 밖 — 확인 필요」 배지가 붙습니다 (수축기 90~139 · 이완기 50~89 · 체온 35.0~37.2℃ · 맥박 56~99 · 혈당 71~179).
               </p>
             </div>
@@ -542,9 +542,9 @@ export function MedPanel({ rid }: { rid: string }) {
           }
         />
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[760px] border-collapse text-[12.5px]">
+          <table className="w-full min-w-[760px] border-collapse text-[13.5px]">
             <thead>
-              <tr className="border-b border-ink-200 bg-ink-50/70 text-left text-[11.5px] text-ink-500">
+              <tr className="border-b border-ink-200 bg-ink-50/70 text-left text-[12.5px] text-ink-700">
                 <th className="px-2 py-2 font-semibold">약품</th>
                 <th className="w-[80px] px-2 py-2 font-semibold">용량</th>
                 <th className="w-[64px] px-2 py-2 font-semibold">경로</th>
@@ -559,20 +559,20 @@ export function MedPanel({ rid }: { rid: string }) {
                 <tr key={m.id} className="row-hover border-b border-ink-100">
                   <td className="px-2 py-1.5">
                     <div className="font-semibold text-ink-800">{m.drug}</div>
-                    <div className="text-[10.5px] text-ink-400">{m.note}</div>
+                    <div className="text-[11.5px] text-ink-600">{m.note}</div>
                   </td>
                   <td className="px-2 py-1.5 text-ink-700">{m.dose}</td>
                   <td className="px-2 py-1.5">
                     <Badge tone="blue">{m.route}</Badge>
                   </td>
                   <td className="px-2 py-1.5 text-ink-700">{m.times.join(', ')}</td>
-                  <td className="num px-2 py-1.5 text-[11.5px] text-ink-600">{m.from} ~ {m.to}</td>
-                  <td className="px-2 py-1.5 text-[11.5px] text-ink-600">{m.hospital}</td>
+                  <td className="num px-2 py-1.5 text-[12.5px] text-ink-800">{m.from} ~ {m.to}</td>
+                  <td className="px-2 py-1.5 text-[12.5px] text-ink-800">{m.hospital}</td>
                   <td className="px-2 py-1.5 text-center">
                     <div className="flex justify-center gap-1">
                       <button
                         onClick={() => { setEditing(true); setForm(m) }}
-                        className="rounded-md border border-ink-200 px-1.5 py-0.5 text-[11px] font-semibold text-ink-600 hover:bg-ink-50"
+                        className="rounded-md border border-ink-200 px-1.5 py-0.5 text-[12px] font-semibold text-ink-800 hover:bg-ink-50"
                       >
                         수정
                       </button>
@@ -600,7 +600,7 @@ export function MedPanel({ rid }: { rid: string }) {
                             },
                           })
                         }}
-                        className="rounded-md border border-danger-200 px-1.5 py-0.5 text-[11px] font-semibold text-danger-600 hover:bg-danger-50"
+                        className="rounded-md border border-danger-200 px-1.5 py-0.5 text-[12px] font-semibold text-danger-600 hover:bg-danger-50"
                       >
                         삭제
                       </button>
@@ -610,7 +610,7 @@ export function MedPanel({ rid }: { rid: string }) {
               ))}
               {!meds.length ? (
                 <tr>
-                  <td colSpan={7} className="px-3 py-8 text-center text-[12px] text-ink-400">등록된 투약 처방이 없습니다.</td>
+                  <td colSpan={7} className="px-3 py-8 text-center text-[13px] text-ink-600">등록된 투약 처방이 없습니다.</td>
                 </tr>
               ) : null}
             </tbody>
@@ -621,9 +621,9 @@ export function MedPanel({ rid }: { rid: string }) {
       <Card className="mt-3">
         <CardHead title="이번 주 투약 체크" sub="투약 후 칸을 눌러 체크합니다" icon={<Icon.check />} right={<Badge tone={rate >= 90 ? 'brand' : 'warn'}>이행률 {rate}%</Badge>} />
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[820px] border-collapse text-[12px]">
+          <table className="w-full min-w-[820px] border-collapse text-[13px]">
             <thead>
-              <tr className="border-b border-ink-200 bg-ink-50/70 text-[11px] text-ink-500">
+              <tr className="border-b border-ink-200 bg-ink-50/70 text-[12px] text-ink-700">
                 <th className="px-2 py-2 text-left font-semibold">약품 / 시각</th>
                 {days.map((d) => (
                   <th key={d} className={cn('px-1 py-2 text-center font-semibold', d === todayISO() && 'bg-brand-50/60 text-brand-700')}>
@@ -637,8 +637,8 @@ export function MedPanel({ rid }: { rid: string }) {
                 m.times.map((t) => (
                   <tr key={`${m.id}-${t}`} className="border-b border-ink-100">
                     <td className="px-2 py-1">
-                      <span className="text-[11.5px] font-semibold text-ink-800">{m.drug}</span>
-                      <span className="num ml-1 text-[11px] text-ink-400">{t}</span>
+                      <span className="text-[12.5px] font-semibold text-ink-800">{m.drug}</span>
+                      <span className="num ml-1 text-[12px] text-ink-600">{t}</span>
                     </td>
                     {days.map((d) => {
                       const on = (state.medChecks[`${m.id}|${d}`] ?? []).includes(t)
@@ -663,7 +663,7 @@ export function MedPanel({ rid }: { rid: string }) {
               )}
               {!meds.length ? (
                 <tr>
-                  <td colSpan={8} className="px-3 py-8 text-center text-[12px] text-ink-400">처방을 먼저 등록해 주세요.</td>
+                  <td colSpan={8} className="px-3 py-8 text-center text-[13px] text-ink-600">처방을 먼저 등록해 주세요.</td>
                 </tr>
               ) : null}
             </tbody>
@@ -768,8 +768,8 @@ function VisitPanel({ rid }: { rid: string }) {
   const print = () =>
     printDoc(
       <PrintPage title="진료·응급 이송 기록" sub={`${resident?.name ?? rid} · ${state.orgInfo.name}`}>
-        <div className="mb-2 text-[10px] font-bold">1. 병의원 진료 내역</div>
-        <table className="w-full border-collapse text-[9px]">
+        <div className="mb-2 text-[11px] font-bold">1. 병의원 진료 내역</div>
+        <table className="w-full border-collapse text-[10px]">
           <thead>
             <tr>
               <th className="border border-neutral-500 bg-neutral-100 px-1 py-0.5" style={{ width: '70px' }}>진료일</th>
@@ -792,8 +792,8 @@ function VisitPanel({ rid }: { rid: string }) {
             {!visits.length ? <tr><td colSpan={5} className="border border-neutral-500 px-1 py-2 text-center">기록 없음</td></tr> : null}
           </tbody>
         </table>
-        <div className="mb-2 mt-3 text-[10px] font-bold">2. 응급상황 발생·이송 기록</div>
-        <table className="w-full border-collapse text-[9px]">
+        <div className="mb-2 mt-3 text-[11px] font-bold">2. 응급상황 발생·이송 기록</div>
+        <table className="w-full border-collapse text-[10px]">
           <thead>
             <tr>
               <th className="border border-neutral-500 bg-neutral-100 px-1 py-0.5" style={{ width: '70px' }}>발생일</th>
@@ -825,7 +825,7 @@ function VisitPanel({ rid }: { rid: string }) {
             <button onClick={() => setKind('visit')} className={cn('tab', kind === 'visit' && 'tab-active')}>병의원 진료</button>
             <button onClick={() => setKind('emergency')} className={cn('tab', kind === 'emergency' && 'tab-active')}>응급 이송</button>
           </div>
-          <span className="text-[11.5px] text-ink-400">{kind === 'visit' ? '3-3 진료내역' : '3-1-4 응급상황'}과 같은 기록을 씁니다.</span>
+          <span className="text-[12.5px] text-ink-600">{kind === 'visit' ? '3-3 진료내역' : '3-1-4 응급상황'}과 같은 기록을 씁니다.</span>
           <div className="ml-auto flex gap-1.5">
             <Btn size="sm" onClick={print}>
               <Icon.print className="h-3.5 w-3.5" /> 출력
@@ -847,15 +847,15 @@ function VisitPanel({ rid }: { rid: string }) {
         <div className="divide-y divide-ink-100">
           {(kind === 'visit' ? visits : emergencies).map((r) => (
             <div key={r.id} className="flex flex-wrap items-start gap-3 px-4 py-2.5">
-              <span className="num w-[86px] shrink-0 text-[12px] font-semibold text-ink-700">{r.values.date}</span>
+              <span className="num w-[86px] shrink-0 text-[13px] font-semibold text-ink-700">{r.values.date}</span>
               <span className="shrink-0">
                 <Badge tone={kind === 'visit' ? 'blue' : 'danger'}>{kind === 'visit' ? r.values.kind : '응급'}</Badge>
               </span>
               <div className="min-w-0 flex-1">
-                <div className="text-[12.5px] font-semibold text-ink-800">{kind === 'visit' ? r.values.hospital : r.values.situation}</div>
-                <div className="mt-0.5 text-[11.5px] leading-snug text-ink-500">{kind === 'visit' ? r.values.reason : `${r.values.action} ${r.values.transport ?? ''}`}</div>
+                <div className="text-[13.5px] font-semibold text-ink-800">{kind === 'visit' ? r.values.hospital : r.values.situation}</div>
+                <div className="mt-0.5 text-[12.5px] leading-snug text-ink-700">{kind === 'visit' ? r.values.reason : `${r.values.action} ${r.values.transport ?? ''}`}</div>
               </div>
-              <span className="text-[11px] text-ink-400">{r.values.author}</span>
+              <span className="text-[12px] text-ink-600">{r.values.author}</span>
               <button
                 onClick={() => {
                   if (!confirm('이 기록을 삭제할까요?')) return
@@ -865,14 +865,14 @@ function VisitPanel({ rid }: { rid: string }) {
                   })
                   setFlash('삭제했습니다.')
                 }}
-                className="rounded-md border border-danger-200 px-1.5 py-0.5 text-[11px] font-semibold text-danger-600 hover:bg-danger-50"
+                className="rounded-md border border-danger-200 px-1.5 py-0.5 text-[12px] font-semibold text-danger-600 hover:bg-danger-50"
               >
                 삭제
               </button>
             </div>
           ))}
           {!(kind === 'visit' ? visits : emergencies).length ? (
-            <div className="px-4 py-10 text-center text-[12px] text-ink-400">기록이 없습니다.</div>
+            <div className="px-4 py-10 text-center text-[13px] text-ink-600">기록이 없습니다.</div>
           ) : null}
         </div>
       </Card>

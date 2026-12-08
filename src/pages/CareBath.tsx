@@ -262,10 +262,10 @@ export function CareBathPage() {
           <Badge tone={signedCount ? 'blue' : 'gray'}>
             서명 {signedCount}/{bathDates.length}
           </Badge>
-          <span className="text-[11.5px] font-semibold text-ink-500">목욕 요일 {resident.bathDay}</span>
+          <span className="text-[12.5px] font-semibold text-ink-700">목욕 요일 {resident.bathDay}</span>
         </WeekBar>
 
-        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 border-b border-brand-100 bg-brand-50/40 px-3 py-1.5 text-[11px] font-semibold text-brand-800 sm:px-4">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 border-b border-brand-100 bg-brand-50/40 px-3 py-1.5 text-[12px] font-semibold text-brand-800 sm:px-4">
           <Icon.pen className="h-3 w-3" />
           <span>
             날짜·제공 여부는 2-1 주간 표의 「목욕」 칸과 같은 값입니다 — 한쪽에서 바꾸면 다른 쪽도 즉시 같아집니다.
@@ -273,7 +273,7 @@ export function CareBathPage() {
           <button
             type="button"
             onClick={() => go('care')}
-            className="ml-auto rounded-md border border-brand-300 bg-white px-2 py-[2px] text-[10.5px] font-bold text-brand-700 hover:bg-brand-50"
+            className="ml-auto rounded-md border border-brand-300 bg-white px-2 py-[2px] text-[11.5px] font-bold text-brand-700 hover:bg-brand-50"
           >
             2-1 주간 표에서 보기 →
           </button>
@@ -283,9 +283,9 @@ export function CareBathPage() {
           <FormGate editing={editing} hint={false}>
             {/* PC·태블릿 — 원본과 같은 표 */}
             <div className="freeze-tbl hidden overflow-x-auto md:block">
-              <table className="w-full min-w-[880px] border-collapse text-[11.5px]">
+              <table className="w-full min-w-[880px] border-collapse text-[12.5px]">
                 <thead>
-                  <tr className="bg-ink-50 text-ink-500">
+                  <tr className="bg-ink-50 text-ink-700">
                     <th rowSpan={2} className="w-[98px] border border-ink-200 px-2 py-1 text-center font-bold">
                       날짜(요일)
                     </th>
@@ -296,7 +296,7 @@ export function CareBathPage() {
                       제공자 서명
                     </th>
                   </tr>
-                  <tr className="bg-ink-50 text-ink-500">
+                  <tr className="bg-ink-50 text-ink-700">
                     <th className="w-[56px] border border-ink-200 px-1 py-1 text-center font-bold">구분</th>
                     {BATH_OBS.map((o) => (
                       <th key={`bath-h-${o.key}`} className="border border-ink-200 px-1 py-1 text-center font-bold">
@@ -317,7 +317,7 @@ export function CareBathPage() {
                               {Number(d.slice(5, 7))}.{d.slice(8)} ({DOW[dowIdx(d)]})
                             </div>
                             {planned ? (
-                              <span className="mt-0.5 inline-block rounded bg-brand-100 px-1 text-[9.5px] font-bold text-brand-700">목욕일</span>
+                              <span className="mt-0.5 inline-block rounded bg-brand-100 px-1 text-[10.5px] font-bold text-brand-700">목욕일</span>
                             ) : null}
                             <div className="mt-1 flex justify-center">
                               <InlinePick
@@ -332,7 +332,7 @@ export function CareBathPage() {
                               />
                             </div>
                           </td>
-                          <th className="border border-ink-200 bg-ink-50/60 px-1 py-1 text-center font-semibold text-ink-600">목욕 전</th>
+                          <th className="border border-ink-200 bg-ink-50/60 px-1 py-1 text-center font-semibold text-ink-800">목욕 전</th>
                           {BATH_OBS.map((o) => (
                             <td key={`pre-${d}-${o.key}`} className="border border-ink-200 px-1 py-1 align-middle">
                               <BathObsCell
@@ -361,7 +361,7 @@ export function CareBathPage() {
                           </td>
                         </tr>
                         <tr className={cn(planned && 'bg-brand-50/40')}>
-                          <th className="border border-ink-200 bg-ink-50/60 px-1 py-1 text-center font-semibold text-ink-600">목욕 후</th>
+                          <th className="border border-ink-200 bg-ink-50/60 px-1 py-1 text-center font-semibold text-ink-800">목욕 후</th>
                           {BATH_OBS.map((o) => (
                             <td key={`post-${d}-${o.key}`} className="border border-ink-200 px-1 py-1 align-middle">
                               <BathObsCell
@@ -376,7 +376,7 @@ export function CareBathPage() {
                           ))}
                         </tr>
                         <tr className={cn(planned && 'bg-brand-50/40')}>
-                          <th className="border border-ink-200 bg-ink-50/60 px-1 py-1 text-center text-[10.5px] font-semibold leading-tight text-ink-600">
+                          <th className="border border-ink-200 bg-ink-50/60 px-1 py-1 text-center text-[11.5px] font-semibold leading-tight text-ink-800">
                             특이사항
                             <br />
                             (목욕 불가 사유)
@@ -388,7 +388,7 @@ export function CareBathPage() {
                               onChange={(e) => setText(d, 'bathNote', e.target.value)}
                               placeholder="예) 목욕 중 어지럼 호소 — 30분 휴식 후 안정 / 목욕 거부"
                               aria-label={`${d} 목욕 특이사항 (목욕 불가 사유)`}
-                              className="h-[30px] w-full rounded-[6px] border border-ink-200 bg-white px-2 text-[11px] text-ink-800 placeholder:text-ink-300 focus:border-brand-400 focus:outline-none"
+                              className="h-[30px] w-full rounded-[6px] border border-ink-200 bg-white px-2 text-[12px] text-ink-800 placeholder:text-ink-400 focus:border-brand-400 focus:outline-none"
                             />
                           </td>
                         </tr>
@@ -410,7 +410,7 @@ export function CareBathPage() {
                       <b className="num text-[13px] text-ink-800">
                         {Number(d.slice(5, 7))}.{d.slice(8)} ({DOW[dowIdx(d)]})
                       </b>
-                      {planned ? <span className="rounded bg-brand-100 px-1 text-[9.5px] font-bold text-brand-700">목욕일</span> : null}
+                      {planned ? <span className="rounded bg-brand-100 px-1 text-[10.5px] font-bold text-brand-700">목욕일</span> : null}
                       <span className="ml-auto">
                         <InlinePick
                           ariaLabel={`${d} 목욕 여부`}
@@ -427,11 +427,11 @@ export function CareBathPage() {
                     <div className="mt-2 space-y-1.5">
                       {BATH_PHASES.map((ph) => (
                         <div key={`${d}-${ph.key}`} className="rounded-lg bg-ink-50/70 p-1.5">
-                          <div className="text-[10.5px] font-bold text-ink-600">{ph.label}</div>
+                          <div className="text-[11.5px] font-bold text-ink-800">{ph.label}</div>
                           <div className="mt-1 grid grid-cols-2 gap-x-1.5 gap-y-1">
                             {BATH_OBS.map((o) => (
                               <div key={`${ph.key}-${o.key}`} className={cn('min-w-0', o.kind === 'pick' && 'col-span-2')}>
-                                <div className="mb-[2px] text-[9.5px] font-semibold text-ink-400">{o.label}</div>
+                                <div className="mb-[2px] text-[10.5px] font-semibold text-ink-600">{o.label}</div>
                                 <BathObsCell
                                   phase={ph.key}
                                   obs={o}
@@ -447,18 +447,18 @@ export function CareBathPage() {
                       ))}
                     </div>
                     <div className="mt-1.5">
-                      <div className="mb-[2px] text-[9.5px] font-semibold text-ink-400">특이사항 (목욕 불가 사유)</div>
+                      <div className="mb-[2px] text-[10.5px] font-semibold text-ink-600">특이사항 (목욕 불가 사유)</div>
                       <input
                         value={day.texts.bathNote ?? ''}
                         readOnly={!editing}
                         onChange={(e) => setText(d, 'bathNote', e.target.value)}
                         placeholder="예) 목욕 중 어지럼 호소 — 30분 휴식 후 안정"
                         aria-label={`${d} 목욕 특이사항 (목욕 불가 사유)`}
-                        className="h-[32px] w-full rounded-[6px] border border-ink-200 bg-white px-2 text-[11.5px] text-ink-800 placeholder:text-ink-300 focus:border-brand-400 focus:outline-none"
+                        className="h-[32px] w-full rounded-[6px] border border-ink-200 bg-white px-2 text-[12.5px] text-ink-800 placeholder:text-ink-400 focus:border-brand-400 focus:outline-none"
                       />
                     </div>
                     <div className="mt-1.5 flex items-center justify-between gap-2 rounded-lg border border-ink-200 bg-white px-2 py-1.5">
-                      <span className="text-[10.5px] font-bold text-ink-600">제공자 서명</span>
+                      <span className="text-[11.5px] font-bold text-ink-800">제공자 서명</span>
                       <RecordSign
                         screen="care-bath"
                         docKey="care-bath"
@@ -478,7 +478,7 @@ export function CareBathPage() {
             </div>
           </FormGate>
         ) : (
-          <div className="px-4 py-8 text-center text-[12px] text-ink-400">
+          <div className="px-4 py-8 text-center text-[13px] text-ink-600">
             이번 주에 목욕 기록이 없습니다. 아래 「다른 날 목욕 기록」에서 목욕한 날을 골라 주세요.
           </div>
         )}
@@ -487,14 +487,14 @@ export function CareBathPage() {
 
         {otherDays.length ? (
           <div className="flex flex-wrap items-center gap-1.5 border-t border-ink-100 px-3 py-2">
-            <span className="text-[11px] font-semibold text-ink-500">다른 날 목욕 기록</span>
+            <span className="text-[12px] font-semibold text-ink-700">다른 날 목욕 기록</span>
             {otherDays.map((d) => (
               <button
                 key={`bath-add-${d}`}
                 type="button"
                 onClick={() => pickBath(d, '✓')}
                 title="이 날 목욕 제공(✓)으로 기록하고 2-1 주간 표와 함께 맞춥니다"
-                className="rounded-lg border border-ink-200 bg-white px-2 py-1 text-[11px] font-bold text-ink-600 transition hover:border-brand-300 hover:bg-brand-50/60 hover:text-brand-700"
+                className="rounded-lg border border-ink-200 bg-white px-2 py-1 text-[12px] font-bold text-ink-800 transition hover:border-brand-300 hover:bg-brand-50/60 hover:text-brand-700"
               >
                 {Number(d.slice(5, 7))}.{d.slice(8)}({DOW[dowIdx(d)]}) +
               </button>
@@ -502,7 +502,7 @@ export function CareBathPage() {
           </div>
         ) : null}
 
-        <div className="border-t border-ink-100 px-3 py-2 text-[11px] leading-relaxed text-ink-400">
+        <div className="border-t border-ink-100 px-3 py-2 text-[12px] leading-relaxed text-ink-600">
           · 상태관찰은 목욕 전·후로 나누어 혈압·체온은 직접 적고, 얼굴·입술·손톱색깔·피부손상·인지상태는 눌러서 고릅니다.
           <br />· 제공자 서명은 5-1에 등록한 서명으로 한 번에 날인되고(미등록 시 휴대폰 서명·PC QR), 10-12 전자서명 관리에 기록됩니다.
         </div>
@@ -557,7 +557,7 @@ function BathObsCell({
       placeholder={obs.key === 'Bp' ? '120/80' : obs.key === 'Temp' ? '36.5' : ''}
       inputMode={obs.key === 'Bp' ? 'text' : 'decimal'}
       aria-label={label}
-      className="num h-[30px] w-full min-w-[56px] rounded-[6px] border border-ink-200 bg-white px-1 text-center text-[11px] text-ink-800 placeholder:text-ink-300 read-only:border-transparent read-only:bg-transparent focus:border-brand-400 focus:outline-none"
+      className="num h-[30px] w-full min-w-[56px] rounded-[6px] border border-ink-200 bg-white px-1 text-center text-[12px] text-ink-800 placeholder:text-ink-400 read-only:border-transparent read-only:bg-transparent focus:border-brand-400 focus:outline-none"
     />
   )
 }

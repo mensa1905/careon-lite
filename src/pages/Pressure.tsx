@@ -171,11 +171,11 @@ export function PressurePage() {
           mismatch ? 'border-danger-200 bg-danger-50/50' : 'border-ink-200 bg-white',
         )}
       >
-        <span className="flex items-center gap-1.5 text-[12px] font-extrabold text-ink-800">
+        <span className="flex items-center gap-1.5 text-[13px] font-extrabold text-ink-800">
           <Icon.doc className="h-3.5 w-3.5 text-brand-600" /> 3-1 간호기록지 연동
-          <span className="rounded bg-white px-1.5 py-[1px] text-[9.5px] font-bold text-ink-500 ring-1 ring-ink-200">3-2 ↔ 3-1</span>
+          <span className="rounded bg-white px-1.5 py-[1px] text-[10.5px] font-bold text-ink-700 ring-1 ring-ink-200">3-2 ↔ 3-1</span>
         </span>
-        <span className="text-[11.5px] text-ink-500">
+        <span className="text-[12.5px] text-ink-700">
           욕창 여부{' '}
           {wound31.length ? (
             <b className="text-danger-700">유 ({wound31.map((d) => `${Number(d.slice(5, 7))}.${d.slice(8)}`).join('·')})</b>
@@ -183,18 +183,18 @@ export function PressurePage() {
             <b className="text-ink-700">무</b>
           )}
         </span>
-        <span className="text-[11.5px] text-ink-500">
+        <span className="text-[12.5px] text-ink-700">
           체위변경 <b className="text-ink-700">변경 확인 {pos31.length}일</b>
-          {none31.length ? <span className="text-ink-400"> · 해당 없음 {none31.length}일</span> : null}
+          {none31.length ? <span className="text-ink-600"> · 해당 없음 {none31.length}일</span> : null}
         </span>
         {mismatch ? (
-          <span className="rounded-md bg-danger-600 px-1.5 py-[2px] text-[10.5px] font-bold text-white">
+          <span className="rounded-md bg-danger-600 px-1.5 py-[2px] text-[11.5px] font-bold text-white">
             {noStage ? "간호기록지에 욕창 '유' — 아래에서 부위·단계를 등록하세요" : `간호기록지 욕창 '무' — 단계 ${p.stage}와 서로 다릅니다`}
           </span>
         ) : null}
         <button
           onClick={() => go('nurse')}
-          className="ml-auto flex items-center gap-0.5 rounded-lg border border-ink-200 bg-white px-2 py-1 text-[10.5px] font-bold text-ink-600 transition hover:border-brand-300 hover:text-brand-700"
+          className="ml-auto flex items-center gap-0.5 rounded-lg border border-ink-200 bg-white px-2 py-1 text-[11.5px] font-bold text-ink-800 transition hover:border-brand-300 hover:text-brand-700"
         >
           3-1 간호기록지 <Icon.chevron className="h-3 w-3" />
         </button>
@@ -210,26 +210,26 @@ export function PressurePage() {
       <Card>
         <div className="flex flex-wrap items-center gap-2 border-b border-ink-100 px-4 py-2.5">
           <div className="flex items-center gap-1">
-            <button onClick={() => setWeekStart(addDays(weekStart, -7))} className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-500 hover:bg-ink-50">
+            <button onClick={() => setWeekStart(addDays(weekStart, -7))} className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-700 hover:bg-ink-50">
               <Icon.chevron className="h-3.5 w-3.5 rotate-180" />
             </button>
             <span className="num px-1 text-[13px] font-bold text-ink-900">{days[0].replace(/-/g, '.')} ~ {days[6].replace(/-/g, '.')}</span>
-            <button onClick={() => setWeekStart(addDays(weekStart, 7))} className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-500 hover:bg-ink-50">
+            <button onClick={() => setWeekStart(addDays(weekStart, 7))} className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-700 hover:bg-ink-50">
               <Icon.chevron className="h-3.5 w-3.5" />
             </button>
           </div>
           <Badge tone={editing ? 'warn' : 'gray'}>{editing ? '체크하려면 칸을 누르세요' : '조회 모드'}</Badge>
-          <span className="ml-auto text-[11.5px] text-ink-400">목표 {goal}회 · 08~22시 2시간 간격</span>
+          <span className="ml-auto text-[12.5px] text-ink-600">목표 {goal}회 · 08~22시 2시간 간격</span>
         </div>
 
         <div className="overflow-x-auto">
           <table className="w-full min-w-[760px] border-collapse">
             <thead>
               <tr>
-                <th className="w-[118px] border-b border-r border-ink-200 bg-white px-2 py-2 text-left text-[11px] font-semibold text-ink-500">시간</th>
+                <th className="w-[118px] border-b border-r border-ink-200 bg-white px-2 py-2 text-left text-[12px] font-semibold text-ink-700">시간</th>
                 {days.map((d) => (
-                  <th key={d} className={cn('border-b border-l border-ink-100 py-1.5 text-center text-[11px] font-bold', d === todayISO() ? 'bg-brand-50 text-brand-700' : 'text-ink-500')}>
-                    {DOW[dowIdx(d)]} <span className="num text-[10px] font-normal text-ink-400">{d.slice(5).replace('-', '.')}</span>
+                  <th key={d} className={cn('border-b border-l border-ink-100 py-1.5 text-center text-[12px] font-bold', d === todayISO() ? 'bg-brand-50 text-brand-700' : 'text-ink-700')}>
+                    {DOW[dowIdx(d)]} <span className="num text-[11px] font-normal text-ink-600">{d.slice(5).replace('-', '.')}</span>
                   </th>
                 ))}
               </tr>
@@ -237,7 +237,7 @@ export function PressurePage() {
             <tbody>
               {TIMES.map((t) => (
                 <tr key={t}>
-                  <th className="border-b border-r border-ink-100 bg-white px-2 py-1 text-left text-[12px] font-semibold text-ink-700">{t}:00</th>
+                  <th className="border-b border-r border-ink-100 bg-white px-2 py-1 text-left text-[13px] font-semibold text-ink-700">{t}:00</th>
                   {days.map((d) => {
                     const on = !!cell(d, t)
                     return (
@@ -260,7 +260,7 @@ export function PressurePage() {
 
         <div className="grid gap-3 border-t border-ink-200 p-4 sm:grid-cols-4">
           <Field label="욕창 부위">
-            {editing ? <Inp value={p.site} onChange={(v) => setPressure({ site: v })} placeholder="천골부, 우 둔부 등" /> : <span className="text-[12.5px] font-semibold text-ink-800">{p.site || '없음'}</span>}
+            {editing ? <Inp value={p.site} onChange={(v) => setPressure({ site: v })} placeholder="천골부, 우 둔부 등" /> : <span className="text-[13.5px] font-semibold text-ink-800">{p.site || '없음'}</span>}
           </Field>
           <Field label="단계">
             {editing ? (
@@ -273,17 +273,17 @@ export function PressurePage() {
             {editing ? (
               <Pick value={p.tool} ariaLabel="예방 도구" size="sm" onPick={(v) => setPressure({ tool: v })} options={TOOL_OPTS} />
             ) : (
-              <span className="text-[12.5px] font-semibold text-ink-800">{p.tool}</span>
+              <span className="text-[13.5px] font-semibold text-ink-800">{p.tool}</span>
             )}
           </Field>
           <Field label="담당자">
-            <span className="text-[12.5px] font-semibold text-ink-800">{state.staff.find((s) => s.id === week.author)?.name ?? week.author}</span>
+            <span className="text-[13.5px] font-semibold text-ink-800">{state.staff.find((s) => s.id === week.author)?.name ?? week.author}</span>
           </Field>
           <Field label="관찰·조치" className="sm:col-span-4">
             {editing ? (
               <Inp value={p.note} onChange={(v) => setPressure({ note: v })} placeholder="발적 여부, 드레싱 교체, 피부 상태 변화 등" />
             ) : (
-              <p className="whitespace-pre-line rounded-lg bg-ink-50 px-3 py-2 text-[12px] leading-relaxed text-ink-700">{p.note || '기록 없음'}</p>
+              <p className="whitespace-pre-line rounded-lg bg-ink-50 px-3 py-2 text-[13px] leading-relaxed text-ink-700">{p.note || '기록 없음'}</p>
             )}
           </Field>
         </div>

@@ -71,7 +71,7 @@ export function TabletButton() {
         title="공용 태블릿 — 이름·PIN으로 직원을 바꿔 기록합니다"
         className={cn(
           /* 공용 태블릿은 생활실 태블릿 기능 — 휴대폰 폭에서는 숨겨 상단바가 화면 밖으로 밀리지 않게 한다 */
-          'hidden h-8 shrink-0 items-center gap-1.5 rounded-lg border px-2.5 text-[12px] font-semibold transition sm:flex',
+          'hidden h-8 shrink-0 items-center gap-1.5 rounded-lg border px-2.5 text-[13px] font-semibold transition sm:flex',
           on ? 'border-brand-400 bg-brand-400/20 text-white' : 'border-white/15 bg-transparent text-hq-100 hover:bg-white/10 hover:text-white',
         )}
       >
@@ -100,7 +100,7 @@ export function TabletButton() {
             </span>
             <span className="min-w-0 flex-1">
               <b className="block text-[13px] text-ink-900">{on ? '공용 태블릿 모드가 켜져 있습니다' : '공용 태블릿 모드'}</b>
-              <span className="block text-[11.5px] text-ink-500">
+              <span className="block text-[12.5px] text-ink-700">
                 {on
                   ? '이름·PIN으로 직원을 바꿔 기록합니다. 다 쓰면 꼭 [잠그기]를 눌러 주세요. 5분 동안 조작이 없으면 저절로 잠깁니다.'
                   : '켜면 잠금 화면이 열리고, 이름 → PIN으로 그 직원의 기록을 남길 수 있습니다.'}
@@ -129,18 +129,18 @@ export function TabletButton() {
 
           <div className="rounded-xl border border-ink-200 bg-white p-3">
             <div className="flex items-center justify-between gap-2">
-              <b className="text-[12.5px] font-bold text-ink-800">내 공용 태블릿 PIN 만들기 · 바꾸기</b>
-              <span className="rounded bg-ink-100 px-1.5 py-[1px] text-[10.5px] font-bold text-ink-600">
+              <b className="text-[13.5px] font-bold text-ink-800">내 공용 태블릿 PIN 만들기 · 바꾸기</b>
+              <span className="rounded bg-ink-100 px-1.5 py-[1px] text-[11.5px] font-bold text-ink-800">
                 {me ? `${me.name} · ${me.pin ? 'PIN 있음' : 'PIN 없음'}` : '로그인 직원 없음'}
               </span>
             </div>
-            <p className="mt-1 text-[11.5px] leading-relaxed text-ink-500">
+            <p className="mt-1 text-[12.5px] leading-relaxed text-ink-700">
               숫자 4~6자리. 다른 사람에게 알려 주지 마세요. 시연용 기본 PIN은 <b className="text-ink-700">1234</b>이고, 조리원1은
               「PIN 없음」 상태입니다(여기서 만들면 바로 쓸 수 있습니다).
             </p>
             <div className="mt-2 grid gap-2 sm:grid-cols-2">
               <label className="block">
-                <span className="mb-1 block text-[11.5px] font-semibold text-ink-600">새 PIN</span>
+                <span className="mb-1 block text-[12.5px] font-semibold text-ink-800">새 PIN</span>
                 <input
                   value={pin1}
                   onChange={(e) => {
@@ -153,7 +153,7 @@ export function TabletButton() {
                 />
               </label>
               <label className="block">
-                <span className="mb-1 block text-[11.5px] font-semibold text-ink-600">한 번 더</span>
+                <span className="mb-1 block text-[12.5px] font-semibold text-ink-800">한 번 더</span>
                 <input
                   value={pin2}
                   onChange={(e) => {
@@ -167,7 +167,7 @@ export function TabletButton() {
               </label>
             </div>
             <div className="mt-2 flex items-center justify-between gap-2">
-              <span className={cn('text-[11.5px]', err ? 'font-semibold text-danger-600' : 'text-ink-400')}>
+              <span className={cn('text-[12.5px]', err ? 'font-semibold text-danger-600' : 'text-ink-600')}>
                 {err || 'PIN을 잊어버렸다면 여기서 새로 만들면 됩니다.'}
               </span>
               <Btn size="sm" variant="primary" onClick={savePin} disabled={!me}>
@@ -227,7 +227,7 @@ export function TabletLock() {
         </span>
         <div className="min-w-0">
           <b className="block text-[13.5px] font-bold text-ink-900">{state.orgInfo?.name ?? '아름다운요양원'} 공용 태블릿</b>
-          <span className="block text-[11px] text-ink-400">기록할 사람의 이름을 누르고 PIN을 넣으세요 · {today}</span>
+          <span className="block text-[12px] text-ink-600">기록할 사람의 이름을 누르고 PIN을 넣으세요 · {today}</span>
         </div>
         <button
           onClick={() => {
@@ -235,7 +235,7 @@ export function TabletLock() {
               d.tablet = { on: false }
             })
           }}
-          className="ml-auto rounded-lg border border-ink-200 bg-white px-2.5 py-1.5 text-[11.5px] font-semibold text-ink-500 hover:bg-ink-50"
+          className="ml-auto rounded-lg border border-ink-200 bg-white px-2.5 py-1.5 text-[12.5px] font-semibold text-ink-700 hover:bg-ink-50"
         >
           태블릿 모드 끝내기
         </button>
@@ -244,7 +244,7 @@ export function TabletLock() {
       <div className="mx-auto grid w-full max-w-[980px] flex-1 gap-4 overflow-y-auto p-4 md:grid-cols-[1fr_320px]">
         <div>
           <h2 className="text-[19px] font-extrabold tracking-tight text-ink-900">기록할 사람의 이름을 누르세요</h2>
-          <p className="mt-1 text-[12px] text-ink-500">PIN이 없는 직원은 흐리게 「PIN 없음」으로 보입니다. PIN은 내 휴대폰에서 만듭니다.</p>
+          <p className="mt-1 text-[13px] text-ink-700">PIN이 없는 직원은 흐리게 「PIN 없음」으로 보입니다. PIN은 내 휴대폰에서 만듭니다.</p>
           <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
             {staff.map((s) => (
               <button
@@ -262,8 +262,8 @@ export function TabletLock() {
                 )}
               >
                 <span className="block text-[14px] font-bold text-ink-900">{s.name}</span>
-                <span className="mt-0.5 block truncate text-[11px] text-ink-500">{rolesTextOf(s)}</span>
-                <span className={cn('mt-1.5 inline-block rounded px-1.5 py-[1px] text-[10px] font-bold', s.pin ? 'bg-brand-50 text-brand-700' : 'bg-ink-100 text-ink-500')}>
+                <span className="mt-0.5 block truncate text-[12px] text-ink-700">{rolesTextOf(s)}</span>
+                <span className={cn('mt-1.5 inline-block rounded px-1.5 py-[1px] text-[11px] font-bold', s.pin ? 'bg-brand-50 text-brand-700' : 'bg-ink-100 text-ink-700')}>
                   {s.pin ? 'PIN 있음' : 'PIN 없음'}
                 </span>
               </button>
@@ -275,7 +275,7 @@ export function TabletLock() {
           <div className="flex items-center justify-between">
             <b className="text-[13px] font-bold text-ink-800">{sel ? `${sel.name} · PIN` : '이름을 먼저 눌러 주세요'}</b>
             {sel ? (
-              <button onClick={setPickStateReset} className="text-[11px] font-semibold text-ink-400 hover:text-ink-700">
+              <button onClick={setPickStateReset} className="text-[12px] font-semibold text-ink-600 hover:text-ink-700">
                 다른 사람 고르기
               </button>
             ) : null}
@@ -304,7 +304,7 @@ export function TabletLock() {
                 setPin('')
                 setErr('')
               }}
-              className="h-11 rounded-xl border border-ink-200 bg-white text-[12px] font-bold text-ink-500 hover:bg-ink-50 disabled:opacity-40"
+              className="h-11 rounded-xl border border-ink-200 bg-white text-[13px] font-bold text-ink-700 hover:bg-ink-50 disabled:opacity-40"
             >
               지우기
             </button>
@@ -320,7 +320,7 @@ export function TabletLock() {
               data-pin-key="back"
               disabled={!sel}
               onClick={() => setPin((p) => p.slice(0, -1))}
-              className="h-11 rounded-xl border border-ink-200 bg-white text-[15px] font-bold text-ink-500 hover:bg-ink-50 disabled:opacity-40"
+              className="h-11 rounded-xl border border-ink-200 bg-white text-[15px] font-bold text-ink-700 hover:bg-ink-50 disabled:opacity-40"
             >
               ⌫
             </button>
@@ -328,11 +328,11 @@ export function TabletLock() {
           <Btn variant="primary" className="mt-2 w-full justify-center" onClick={submit} disabled={!sel || pin.length < 4}>
             <Icon.check className="h-4 w-4" /> PIN 확인 · 열기
           </Btn>
-          <p className={cn('mt-1.5 min-h-[32px] text-[11.5px] leading-snug', err ? 'font-semibold text-danger-600' : 'text-ink-400')}>
+          <p className={cn('mt-1.5 min-h-[32px] text-[12.5px] leading-snug', err ? 'font-semibold text-danger-600' : 'text-ink-600')}>
             {err || (sel ? (sel.pin ? 'PIN을 넣고 [PIN 확인]을 누르세요.' : '이 직원은 아직 PIN이 없습니다.') : '이름을 누르면 숫자판이 열립니다.')}
           </p>
-          <p className="mt-1 rounded-lg bg-ink-50 px-2 py-1.5 text-[10.5px] leading-relaxed text-ink-400">
-            시연 안내 — 기본 PIN은 <b className="text-ink-600">1234</b>입니다. 조리원1은 PIN이 없어 열리지 않습니다.
+          <p className="mt-1 rounded-lg bg-ink-50 px-2 py-1.5 text-[11.5px] leading-relaxed text-ink-600">
+            시연 안내 — 기본 PIN은 <b className="text-ink-800">1234</b>입니다. 조리원1은 PIN이 없어 열리지 않습니다.
           </p>
         </div>
       </div>
@@ -380,7 +380,7 @@ export function TabletBand() {
   const ss = Math.floor((left % 60000) / 1000)
 
   return (
-    <div data-tablet-band className="z-40 flex flex-wrap items-center gap-x-2 gap-y-1 border-b border-brand-200 bg-brand-50 px-3 py-1.5 text-[11.5px] text-brand-900 sm:px-4">
+    <div data-tablet-band className="z-40 flex flex-wrap items-center gap-x-2 gap-y-1 border-b border-brand-200 bg-brand-50 px-3 py-1.5 text-[12.5px] text-brand-900 sm:px-4">
       <span className="flex items-center gap-1.5 font-bold">
         <Icon.grid className="h-3.5 w-3.5" /> 공용 태블릿
       </span>

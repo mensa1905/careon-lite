@@ -18,7 +18,7 @@ export function EvalTabs() {
           {t.label}
         </button>
       ))}
-      <span className="ml-auto mr-1 text-[10.5px] text-ink-400">1-1-4 · 1-1-5 · 1-1-6 한 흐름 — 사정 → 계획 → 결과평가</span>
+      <span className="ml-auto mr-1 text-[11.5px] text-ink-600">1-1-4 · 1-1-5 · 1-1-6 한 흐름 — 사정 → 계획 → 결과평가</span>
     </div>
   )
 }

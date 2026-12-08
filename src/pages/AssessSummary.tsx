@@ -161,7 +161,7 @@ export function AssessSummaryPage() {
       />
 
       <Card className="mb-3">
-        <div className="flex flex-wrap items-center gap-2 px-4 py-2.5 text-[12px]">
+        <div className="flex flex-wrap items-center gap-2 px-4 py-2.5 text-[13px]">
           <Pick
             value={status}
             onPick={setStatus}
@@ -177,12 +177,12 @@ export function AssessSummaryPage() {
             options={['전체', ...rooms].map((v) => ({ value: v, label: v === '전체' ? '생활실 전체' : v }))}
           />
           <div className="relative">
-            <Icon.search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink-400" />
+            <Icon.search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink-600" />
             <input
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder="이름 조회"
-              className="w-[150px] rounded-lg border border-ink-200 bg-white py-1.5 pl-8 pr-2 text-[12px] focus:border-brand-400 focus:outline-none"
+              className="w-[150px] rounded-lg border border-ink-200 bg-white py-1.5 pl-8 pr-2 text-[13px] focus:border-brand-400 focus:outline-none"
             />
           </div>
           <div className="ml-auto flex flex-wrap items-center gap-1.5">
@@ -230,41 +230,41 @@ export function AssessSummaryPage() {
             </thead>
             <tbody>
               <tr className="bg-manual-50/60">
-                <td colSpan={4} className="text-left text-[11px] font-bold text-ink-500">
+                <td colSpan={4} className="text-left text-[12px] font-bold text-ink-700">
                   * 작성건수 / 대상자수
                 </td>
-                <td className="text-center text-[11.5px] font-bold text-ink-700 num">{counts.fall} / {counts.n}</td>
-                <td className="text-center text-[11.5px] font-bold text-ink-700 num">{counts.press} / {counts.n}</td>
-                <td className="text-center text-[11.5px] font-bold text-ink-700 num">{counts.cog} / {counts.n}</td>
-                <td className="text-center text-[11.5px] font-bold text-ink-700 num">{counts.needs} / {counts.n}</td>
-                <td className="text-center text-[11px] text-ink-400">—</td>
-                <td className="text-center text-[11.5px] font-bold text-ink-700 num">{counts.program} / {counts.n}</td>
-                <td colSpan={2} className="text-center text-[11.5px] font-bold text-ink-700 num">
+                <td className="text-center text-[12.5px] font-bold text-ink-700 num">{counts.fall} / {counts.n}</td>
+                <td className="text-center text-[12.5px] font-bold text-ink-700 num">{counts.press} / {counts.n}</td>
+                <td className="text-center text-[12.5px] font-bold text-ink-700 num">{counts.cog} / {counts.n}</td>
+                <td className="text-center text-[12.5px] font-bold text-ink-700 num">{counts.needs} / {counts.n}</td>
+                <td className="text-center text-[12px] text-ink-600">—</td>
+                <td className="text-center text-[12.5px] font-bold text-ink-700 num">{counts.program} / {counts.n}</td>
+                <td colSpan={2} className="text-center text-[12.5px] font-bold text-ink-700 num">
                   {counts.plan} / {counts.n}
                 </td>
-                <td colSpan={2} className="text-center text-[11.5px] font-bold text-ink-700 num">
+                <td colSpan={2} className="text-center text-[12.5px] font-bold text-ink-700 num">
                   {counts.result} / {counts.n}
                 </td>
-                <td className="text-center text-[11.5px] font-bold text-ink-700 num">{counts.change} / {counts.n}</td>
+                <td className="text-center text-[12.5px] font-bold text-ink-700 num">{counts.change} / {counts.n}</td>
               </tr>
               {views.map((v, i) => {
                 const planHalf = v.plan && v.plan.date.slice(0, 4) === String(year) ? halfOf(v.plan.date) : ''
                 const resHalf = v.result && v.result.date.slice(0, 4) === String(year) ? halfOf(v.result.from || v.result.date) : ''
                 return (
                   <tr key={v.r.id}>
-                    <td className="num text-center text-[11.5px] text-ink-500">{i + 1}</td>
-                    <td className="text-center text-[11.5px]">
-                      <span className={cn('rounded px-1 py-[1px] text-[10.5px] font-bold', v.r.status === '입소중' ? 'bg-brand-50 text-brand-700' : v.r.status === '외출중' ? 'bg-warn-50 text-warn-700' : 'bg-ink-100 text-ink-500')}>
+                    <td className="num text-center text-[12.5px] text-ink-700">{i + 1}</td>
+                    <td className="text-center text-[12.5px]">
+                      <span className={cn('rounded px-1 py-[1px] text-[11.5px] font-bold', v.r.status === '입소중' ? 'bg-brand-50 text-brand-700' : v.r.status === '외출중' ? 'bg-warn-50 text-warn-700' : 'bg-ink-100 text-ink-700')}>
                         {v.r.status}
                       </span>
                     </td>
-                    <td className="text-[12px]">
+                    <td className="text-[13px]">
                       <button onClick={() => setOpen({ rid: v.r.id, kind: 'history' })} className="text-left font-bold text-ink-800 hover:text-brand-700" title="평가 이력 보기">
                         {v.r.name}
                       </button>
-                      <span className="ml-1 text-[10.5px] text-ink-400">({v.r.birth})</span>
+                      <span className="ml-1 text-[11.5px] text-ink-600">({v.r.birth})</span>
                     </td>
-                    <td className="num text-[11.5px] text-ink-600">{v.r.admitDate.replace(/-/g, '.')}</td>
+                    <td className="num text-[12.5px] text-ink-800">{v.r.admitDate.replace(/-/g, '.')}</td>
 
                     <ScoreCell v={v} kind="fall" tone={v.cur ? fallLevelOf(v.fall).tone : 'gray'} label={v.cur ? fallLevelOf(v.fall).label : ''} score={v.fall} onOpen={() => setOpen({ rid: v.r.id, kind: 'fall' })} />
                     <ScoreCell v={v} kind="pressure" tone={v.cur ? pressLevelOf(v.press).tone : 'gray'} label={v.cur ? pressLevelOf(v.press).label : ''} score={v.press} onOpen={() => setOpen({ rid: v.r.id, kind: 'pressure' })} />
@@ -274,20 +274,20 @@ export function AssessSummaryPage() {
                       <button onClick={() => setOpen({ rid: v.r.id, kind: 'needs' })} className="w-full" title="욕구사정 11영역 보기">
                         {v.cur ? (
                           <>
-                            <span className={cn('text-[12px] font-bold', v.needsDone === 11 ? 'text-brand-800' : v.needsDone >= 4 ? 'text-warn-700' : 'text-danger-600')}>
+                            <span className={cn('text-[13px] font-bold', v.needsDone === 11 ? 'text-brand-800' : v.needsDone >= 4 ? 'text-warn-700' : 'text-danger-600')}>
                               {v.needsDone === 11 ? '작성완료' : v.needsDone >= 4 ? '작성중' : '미작성'}
                             </span>
-                            <span className="block num text-[10.5px] text-ink-500">({v.needsDone}/11)</span>
-                            <span className="block text-[10px] text-ink-400">{v.cur.author} ({v.cur.date.slice(5).replace('-', '.')})</span>
+                            <span className="block num text-[11.5px] text-ink-700">({v.needsDone}/11)</span>
+                            <span className="block text-[11px] text-ink-600">{v.cur.author} ({v.cur.date.slice(5).replace('-', '.')})</span>
                           </>
                         ) : (
-                          <span className="text-[11px] text-ink-300">미작성</span>
+                          <span className="text-[12px] text-ink-500">미작성</span>
                         )}
                       </button>
                     </td>
 
                     <td className="text-center">
-                      <button onClick={() => setOpen({ rid: v.r.id, kind: 'history' })} className="rounded-md border border-ink-200 px-1.5 py-0.5 text-[11px] font-semibold text-ink-600 hover:bg-ink-50" title={`${v.rounds.length}회 평가 이력`}>
+                      <button onClick={() => setOpen({ rid: v.r.id, kind: 'history' })} className="rounded-md border border-ink-200 px-1.5 py-0.5 text-[12px] font-semibold text-ink-800 hover:bg-ink-50" title={`${v.rounds.length}회 평가 이력`}>
                         {v.rounds.length}회
                       </button>
                     </td>
@@ -295,9 +295,9 @@ export function AssessSummaryPage() {
                     <td className={cn('text-center', v.programCount > 0 && 'bg-brand-50/60')}>
                       <button onClick={() => setOpen({ rid: v.r.id, kind: 'program' })} className="w-full">
                         {v.programCount ? (
-                          <span className="text-[11.5px] font-bold text-ink-700">참여 {v.programCount}회</span>
+                          <span className="text-[12.5px] font-bold text-ink-700">참여 {v.programCount}회</span>
                         ) : (
-                          <span className="text-[11px] text-ink-300">미참여</span>
+                          <span className="text-[12px] text-ink-500">미참여</span>
                         )}
                       </button>
                     </td>
@@ -311,11 +311,11 @@ export function AssessSummaryPage() {
                       <button onClick={() => setOpen({ rid: v.r.id, kind: 'change' })} className="w-full">
                         {v.changeCount ? (
                           <>
-                            <span className="text-[11.5px] font-bold text-ink-700">변경 {v.changeCount}건</span>
-                            <span className="block num text-[10px] text-ink-400">{v.changeLast?.slice(5).replace('-', '.')}</span>
+                            <span className="text-[12.5px] font-bold text-ink-700">변경 {v.changeCount}건</span>
+                            <span className="block num text-[11px] text-ink-600">{v.changeLast?.slice(5).replace('-', '.')}</span>
                           </>
                         ) : (
-                          <span className="text-[11px] text-ink-300">—</span>
+                          <span className="text-[12px] text-ink-500">—</span>
                         )}
                       </button>
                     </td>
@@ -324,7 +324,7 @@ export function AssessSummaryPage() {
               })}
               {!views.length ? (
                 <tr>
-                  <td colSpan={15} className="py-10 text-center text-[12px] text-ink-400">
+                  <td colSpan={15} className="py-10 text-center text-[13px] text-ink-600">
                     조건에 맞는 수급자가 없습니다.
                   </td>
                 </tr>
@@ -344,9 +344,9 @@ export function AssessSummaryPage() {
                   <button onClick={() => setOpen({ rid: v.r.id, kind: 'history' })} className="text-[13px] font-bold text-ink-900">
                     {v.r.name}
                   </button>
-                  <span className="text-[11px] text-ink-400">{v.r.grade} · {v.r.room}</span>
-                  <span className="rounded bg-brand-50 px-1 py-[1px] text-[10px] font-bold text-brand-700">{v.r.status}</span>
-                  <span className="ml-auto text-[10.5px] text-ink-400">{v.rounds.length}회</span>
+                  <span className="text-[12px] text-ink-600">{v.r.grade} · {v.r.room}</span>
+                  <span className="rounded bg-brand-50 px-1 py-[1px] text-[11px] font-bold text-brand-700">{v.r.status}</span>
+                  <span className="ml-auto text-[11.5px] text-ink-600">{v.rounds.length}회</span>
                 </div>
                 <div className="mt-1.5 grid grid-cols-2 gap-1.5">
                   {([
@@ -360,21 +360,21 @@ export function AssessSummaryPage() {
                       onClick={() => setOpen({ rid: v.r.id, kind })}
                       className={cn('rounded-lg border px-2 py-1 text-left', has ? 'border-brand-200 bg-brand-50/60' : 'border-dashed border-ink-200')}
                     >
-                      <span className="block text-[10.5px] font-semibold text-ink-400">{label}</span>
-                      <span className={cn('block text-[11.5px] font-bold', has ? 'text-ink-800' : 'text-ink-300')}>{value}</span>
+                      <span className="block text-[11.5px] font-semibold text-ink-600">{label}</span>
+                      <span className={cn('block text-[12.5px] font-bold', has ? 'text-ink-800' : 'text-ink-500')}>{value}</span>
                     </button>
                   ))}
                 </div>
                 <div className="mt-1.5 flex gap-1.5">
                   <button
                     onClick={() => setOpen({ rid: v.r.id, kind: 'plan' })}
-                    className={cn('flex-1 rounded-lg border px-2 py-1 text-[11px] font-semibold', planHalf && per24[v.r.id] ? 'border-brand-200 bg-brand-50 text-brand-800' : 'border-dashed border-ink-200 text-ink-400')}
+                    className={cn('flex-1 rounded-lg border px-2 py-1 text-[12px] font-semibold', planHalf && per24[v.r.id] ? 'border-brand-200 bg-brand-50 text-brand-800' : 'border-dashed border-ink-200 text-ink-600')}
                   >
                     계획 {planHalf && per24[v.r.id] ? '작성완료' : '미작성'}
                   </button>
                   <button
                     onClick={() => setOpen({ rid: v.r.id, kind: 'result' })}
-                    className={cn('flex-1 rounded-lg border px-2 py-1 text-[11px] font-semibold', resHalf && per33[v.r.id] ? 'border-brand-200 bg-brand-50 text-brand-800' : 'border-dashed border-ink-200 text-ink-400')}
+                    className={cn('flex-1 rounded-lg border px-2 py-1 text-[12px] font-semibold', resHalf && per33[v.r.id] ? 'border-brand-200 bg-brand-50 text-brand-800' : 'border-dashed border-ink-200 text-ink-600')}
                   >
                     결과평가 {resHalf && per33[v.r.id] ? '작성완료' : '미작성'}
                   </button>
@@ -382,18 +382,18 @@ export function AssessSummaryPage() {
               </div>
             )
           })}
-          {!views.length ? <div className="py-8 text-center text-[12px] text-ink-400">조건에 맞는 수급자가 없습니다.</div> : null}
+          {!views.length ? <div className="py-8 text-center text-[13px] text-ink-600">조건에 맞는 수급자가 없습니다.</div> : null}
         </div>
 
-        <div className="border-t border-ink-200 bg-ink-50/60 px-3 py-2 text-[11.5px] leading-relaxed text-ink-500">
+        <div className="border-t border-ink-200 bg-ink-50/60 px-3 py-2 text-[12.5px] leading-relaxed text-ink-700">
           ※ 수급자별로 평가를 추가하거나 이전 평가를 확인하려면{' '}
           <button onClick={() => go('assess')} className="font-bold text-brand-700 underline decoration-brand-300 underline-offset-2">
             1-1-4. 기초평가 관리
           </button>
           를 이용하세요.
         </div>
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-ink-100 px-3 py-2 text-[11px] text-ink-400">
-          <span className="font-semibold text-ink-500">10-11 평가 서류과 같은 저장본·같은 판정</span>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-ink-100 px-3 py-2 text-[12px] text-ink-600">
+          <span className="font-semibold text-ink-700">10-11 평가 서류과 같은 저장본·같은 판정</span>
           <button onClick={() => go('evalPrep')} className="hover:text-brand-700">
             23 통합적사정 <b className="num text-ink-700">{counts.needs}/{counts.n}</b>
           </button>
@@ -403,7 +403,7 @@ export function AssessSummaryPage() {
           <button onClick={() => go('evalPrep')} className="hover:text-brand-700">
             33 급여제공결과평가 <b className="num text-ink-700">{counts.result}/{counts.n}</b>
           </button>
-          <span className="text-ink-300">·</span>
+          <span className="text-ink-500">·</span>
           <span>욕구사정은 4영역 이상이면 지표 충족, 11영역을 모두 쓰면 ‘작성완료’로 표시합니다.</span>
         </div>
       </Card>
@@ -442,19 +442,19 @@ function ScoreCell({
   onOpen: () => void
 }) {
   const { state } = useStore()
-  const badge = { brand: 'bg-brand-50 text-brand-700', warn: 'bg-warn-50 text-warn-700', danger: 'bg-danger-50 text-danger-700', gray: 'bg-ink-100 text-ink-400' }[tone]
+  const badge = { brand: 'bg-brand-50 text-brand-700', warn: 'bg-warn-50 text-warn-700', danger: 'bg-danger-50 text-danger-700', gray: 'bg-ink-100 text-ink-600' }[tone]
   const a = v.cur
   return (
     <td className={cn('text-center align-middle', a && score > 0 && 'bg-brand-50/60')}>
       <button onClick={onOpen} className="w-full" title={a ? `${label} · ${staffName(state, a.author)} ${a.date}` : '미작성 — 눌러서 작성'}>
         {a && score > 0 ? (
           <>
-            <span className="num text-[12.5px] font-bold text-ink-800">{score}점</span>
-            <span className={cn('ml-1 rounded px-1 py-[1px] text-[10px] font-bold', badge)}>{label}</span>
-            <span className="block num text-[10px] text-ink-400">{staffName(state, a.author)} ({a.date.slice(5).replace('-', '.')})</span>
+            <span className="num text-[13.5px] font-bold text-ink-800">{score}점</span>
+            <span className={cn('ml-1 rounded px-1 py-[1px] text-[11px] font-bold', badge)}>{label}</span>
+            <span className="block num text-[11px] text-ink-600">{staffName(state, a.author)} ({a.date.slice(5).replace('-', '.')})</span>
           </>
         ) : (
-          <span className="text-[11px] text-ink-300">미작성</span>
+          <span className="text-[12px] text-ink-500">미작성</span>
         )}
       </button>
     </td>
@@ -469,16 +469,16 @@ function HalfCell({ v, on, plan, complete, onOpen }: { v: View; on: boolean; pla
       <button onClick={onOpen} className="w-full" title={filled ? `${staffName(state, plan?.author)} ${plan?.date} · ${plan?.from}~${plan?.to}` : '작성 기록 없음'}>
         {filled ? (
           <>
-            <span className="text-[11.5px] font-bold text-brand-800">작성완료</span>
-            <span className="block num text-[10px] text-ink-500">
+            <span className="text-[12.5px] font-bold text-brand-800">작성완료</span>
+            <span className="block num text-[11px] text-ink-700">
               {plan?.from.slice(2).replace(/-/g, '.')}~{plan?.to.slice(2).replace(/-/g, '.')}
             </span>
-            <span className="block text-[10px] text-ink-400">{staffName(state, plan?.author)} ({plan?.date.slice(5).replace('-', '.')})</span>
+            <span className="block text-[11px] text-ink-600">{staffName(state, plan?.author)} ({plan?.date.slice(5).replace('-', '.')})</span>
           </>
         ) : on ? (
-          <span className="text-[11px] font-semibold text-danger-500">미작성</span>
+          <span className="text-[12px] font-semibold text-danger-500">미작성</span>
         ) : (
-          <span className="text-[11px] text-ink-300">—</span>
+          <span className="text-[12px] text-ink-500">—</span>
         )}
       </button>
     </td>
@@ -495,14 +495,14 @@ function ResultHalfCell({ v, on, complete, onOpen }: { v: View; on: boolean; com
       <button onClick={onOpen} className="w-full" title={filled ? `${res?.author} ${res?.date} · ${res?.from}~${res?.to}` : '평가 기록 없음'}>
         {filled ? (
           <>
-            <span className="text-[11.5px] font-bold text-brand-800">작성완료</span>
-            <span className="block num text-[10px] text-ink-500">달성 {doneN}/{judged}</span>
-            <span className="block text-[10px] text-ink-400">{res?.author} ({res?.date.slice(5).replace('-', '.')})</span>
+            <span className="text-[12.5px] font-bold text-brand-800">작성완료</span>
+            <span className="block num text-[11px] text-ink-700">달성 {doneN}/{judged}</span>
+            <span className="block text-[11px] text-ink-600">{res?.author} ({res?.date.slice(5).replace('-', '.')})</span>
           </>
         ) : on ? (
-          <span className="text-[11px] font-semibold text-danger-500">미작성</span>
+          <span className="text-[12px] font-semibold text-danger-500">미작성</span>
         ) : (
-          <span className="text-[11px] text-ink-300">—</span>
+          <span className="text-[12px] text-ink-500">—</span>
         )}
       </button>
     </td>
@@ -546,7 +546,7 @@ function DetailModal({
                     : '기초평가 이력'
 
   const info = (
-    <div className="grid grid-cols-2 gap-0 overflow-hidden rounded-xl border border-ink-200 text-[12px] sm:grid-cols-4 [&>div]:border-b [&>div]:border-r [&>div]:border-ink-100 [&>div]:px-2.5 [&>div]:py-1.5">
+    <div className="grid grid-cols-2 gap-0 overflow-hidden rounded-xl border border-ink-200 text-[13px] sm:grid-cols-4 [&>div]:border-b [&>div]:border-r [&>div]:border-ink-100 [&>div]:px-2.5 [&>div]:py-1.5">
       <div><span className="label">수급자명</span><b>{r.name}</b></div>
       <div><span className="label">성별/생년월일</span>{r.gender} / {r.birth}</div>
       <div><span className="label">입소일</span><span className="num">{r.admitDate}</span></div>
@@ -578,15 +578,15 @@ function DetailModal({
       <>
         {info}
         <div className="mt-3 flex items-center gap-2">
-          <span className="text-[12px] font-bold text-ink-700">합계</span>
+          <span className="text-[13px] font-bold text-ink-700">합계</span>
           <span className="num text-[15px] font-extrabold text-ink-900">{total}점</span>
           <Badge tone={level.tone}>{level.label}</Badge>
-          <span className="ml-auto text-[11px] text-ink-400">
+          <span className="ml-auto text-[12px] text-ink-600">
             {kind === 'fall' ? '허헌식 7항목 · 5점 이상 주의' : kind === 'pressure' ? 'Braden 6항목 · 18점 이하 체위변경' : 'CIST 8항목 · 30점 만점'}
           </span>
         </div>
         <div className="mt-2 overflow-hidden rounded-xl border border-ink-200">
-          <table className="grid-table text-[12px]">
+          <table className="grid-table text-[13px]">
             <thead>
               <tr>
                 <th>항목</th>
@@ -598,7 +598,7 @@ function DetailModal({
               {scaleRows(items, map).map(([label, choice, score]) => (
                 <tr key={label}>
                   <td className="font-semibold text-ink-700">{label}</td>
-                  <td className="text-ink-600">{choice}</td>
+                  <td className="text-ink-800">{choice}</td>
                   <td className="num text-center font-bold">{score}점</td>
                 </tr>
               ))}
@@ -606,7 +606,7 @@ function DetailModal({
           </table>
         </div>
         {a.form?.basis?.summary ? (
-          <p className="mt-2 whitespace-pre-line rounded-lg bg-ink-50 px-3 py-2 text-[11.5px] leading-relaxed text-ink-600">{a.form.basis.summary}</p>
+          <p className="mt-2 whitespace-pre-line rounded-lg bg-ink-50 px-3 py-2 text-[12.5px] leading-relaxed text-ink-800">{a.form.basis.summary}</p>
         ) : null}
       </>
     ) : (
@@ -617,7 +617,7 @@ function DetailModal({
       <>
         {info}
         <div className="mt-3 flex items-center gap-2">
-          <span className="text-[12px] font-bold text-ink-700">작성 영역</span>
+          <span className="text-[13px] font-bold text-ink-700">작성 영역</span>
           <span className="num text-[15px] font-extrabold text-ink-900">{v.needsDone}/11</span>
           <Badge tone={v.needsDone === 11 ? 'brand' : v.needsDone >= 4 ? 'warn' : 'danger'}>
             {v.needsDone === 11 ? '작성완료' : v.needsDone >= 4 ? '작성중(지표 충족)' : '미작성'}
@@ -627,15 +627,15 @@ function DetailModal({
           {ASSESS_SECTIONS.map((s) => {
             const ok = sectionFilled(a.form, s.id)
             return (
-              <div key={s.id} className={cn('flex items-center gap-2 rounded-lg border px-2 py-1.5 text-[11.5px]', ok ? 'border-brand-200 bg-brand-50/60 text-ink-700' : 'border-ink-100 text-ink-400')}>
-                <span className={cn('num grid h-4 w-4 place-items-center rounded-full text-[9px] font-bold', ok ? 'bg-brand-600 text-white' : 'bg-ink-100 text-ink-400')}>{ok ? '✓' : s.no}</span>
+              <div key={s.id} className={cn('flex items-center gap-2 rounded-lg border px-2 py-1.5 text-[12.5px]', ok ? 'border-brand-200 bg-brand-50/60 text-ink-700' : 'border-ink-100 text-ink-600')}>
+                <span className={cn('num grid h-4 w-4 place-items-center rounded-full text-[10px] font-bold', ok ? 'bg-brand-600 text-white' : 'bg-ink-100 text-ink-600')}>{ok ? '✓' : s.no}</span>
                 <span className="min-w-0 flex-1 truncate">{s.label}</span>
               </div>
             )
           })}
         </div>
         {a.form?.basis?.summary ? (
-          <p className="mt-2 whitespace-pre-line rounded-lg bg-ink-50 px-3 py-2 text-[11.5px] leading-relaxed text-ink-600">{a.form.basis.summary}</p>
+          <p className="mt-2 whitespace-pre-line rounded-lg bg-ink-50 px-3 py-2 text-[12.5px] leading-relaxed text-ink-800">{a.form.basis.summary}</p>
         ) : null}
       </>
     ) : (
@@ -646,17 +646,17 @@ function DetailModal({
     body = p ? (
       <>
         {info}
-        <div className="mt-3 grid grid-cols-2 gap-0 overflow-hidden rounded-xl border border-ink-200 text-[12px] sm:grid-cols-4 [&>div]:border-b [&>div]:border-r [&>div]:border-ink-100 [&>div]:px-2.5 [&>div]:py-1.5">
+        <div className="mt-3 grid grid-cols-2 gap-0 overflow-hidden rounded-xl border border-ink-200 text-[13px] sm:grid-cols-4 [&>div]:border-b [&>div]:border-r [&>div]:border-ink-100 [&>div]:px-2.5 [&>div]:py-1.5">
           <div><span className="label">적용기간</span><span className="num">{p.from} ~ {p.to}</span></div>
           <div><span className="label">작성일</span><span className="num">{p.date}</span></div>
           <div><span className="label">동의일</span><span className="num">{p.agreeDate || '미동의'}</span></div>
           <div><span className="label">작성자</span>{staffName(state, p.author)}</div>
         </div>
-        <div className="mt-3 text-[12px]">
+        <div className="mt-3 text-[13px]">
           <div className="label">목표</div>
           <p className="mt-0.5 rounded-lg bg-ink-50 px-3 py-2 leading-relaxed text-ink-700">{p.goal || '—'}</p>
         </div>
-        <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[11.5px]">
+        <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[12.5px]">
           <Badge tone="brand">필요영역 {new Set(p.items.map((i) => i.area)).size}개</Badge>
           <Badge tone="gray">제공항목 {p.items.length}개</Badge>
           {p.agreeDate ? <Badge tone="blue">보호자 동의 완료</Badge> : <Badge tone="warn">보호자 동의 전</Badge>}
@@ -674,19 +674,19 @@ function DetailModal({
     body = res ? (
       <>
         {info}
-        <div className="mt-3 grid grid-cols-2 gap-0 overflow-hidden rounded-xl border border-ink-200 text-[12px] sm:grid-cols-4 [&>div]:border-b [&>div]:border-r [&>div]:border-ink-100 [&>div]:px-2.5 [&>div]:py-1.5">
+        <div className="mt-3 grid grid-cols-2 gap-0 overflow-hidden rounded-xl border border-ink-200 text-[13px] sm:grid-cols-4 [&>div]:border-b [&>div]:border-r [&>div]:border-ink-100 [&>div]:px-2.5 [&>div]:py-1.5">
           <div><span className="label">평가 기간</span><span className="num">{res.from} ~ {res.to}</span></div>
           <div><span className="label">평가일</span><span className="num">{res.date}</span></div>
           <div><span className="label">작성자</span>{staffName(state, res.author)}</div>
           <div><span className="label">계획 수립일</span><span className="num">{res.planDate || '—'}</span></div>
         </div>
-        <div className="mt-3 flex flex-wrap items-center gap-1.5 text-[11.5px]">
+        <div className="mt-3 flex flex-wrap items-center gap-1.5 text-[12.5px]">
           <Badge tone="brand">달성 {doneN}</Badge>
           <Badge tone="warn">부분달성 {partN}</Badge>
           <Badge tone="gray">평가 {judged}/{res.rows.length}</Badge>
           <Badge tone={res.reflected ? 'blue' : 'gray'}>{res.reflected ? `계획 반영 ${res.reflectedDate}` : '계획 반영 전'}</Badge>
         </div>
-        {res.opinion ? <p className="mt-2 whitespace-pre-line rounded-lg bg-ink-50 px-3 py-2 text-[11.5px] leading-relaxed text-ink-600">{res.opinion}</p> : null}
+        {res.opinion ? <p className="mt-2 whitespace-pre-line rounded-lg bg-ink-50 px-3 py-2 text-[12.5px] leading-relaxed text-ink-800">{res.opinion}</p> : null}
       </>
     ) : (
       <EmptyDoc text="급여제공결과평가가 아직 없습니다. [작성]으로 1-1-6에서 평가할 수 있습니다." />
@@ -704,7 +704,7 @@ function DetailModal({
       .slice(0, 8)
     body = logs.length ? (
       <div className="overflow-hidden rounded-xl border border-ink-200">
-        <table className="grid-table text-[12px]">
+        <table className="grid-table text-[13px]">
           <thead>
             <tr>
               <th className="w-[92px]">일자</th>
@@ -730,7 +730,7 @@ function DetailModal({
     const changes = v.plan?.changes ?? []
     body = changes.length ? (
       <div className="overflow-hidden rounded-xl border border-ink-200">
-        <table className="grid-table text-[12px]">
+        <table className="grid-table text-[13px]">
           <thead>
             <tr>
               <th className="w-[92px]">변경일</th>
@@ -764,17 +764,17 @@ function DetailModal({
           const n = assessDone(x.form)
           return (
             <div key={x.year} className="flex flex-wrap items-center gap-2 rounded-xl border border-ink-200 px-3 py-2">
-              <span className="num rounded-md bg-ink-100 px-1.5 py-[1px] text-[11px] font-bold text-ink-600">{x.year}년</span>
-              <span className="num text-[11.5px] text-ink-500">{x.date}</span>
-              <span className="text-[11.5px] text-ink-500">{staffName(state, x.author)} · {x.reason}</span>
-              <span className="text-[11.5px] text-ink-700">낙상 {f}점 · 욕창 {p}점 · 인지 {c}점 · 욕구 {n}/11</span>
+              <span className="num rounded-md bg-ink-100 px-1.5 py-[1px] text-[12px] font-bold text-ink-800">{x.year}년</span>
+              <span className="num text-[12.5px] text-ink-700">{x.date}</span>
+              <span className="text-[12.5px] text-ink-700">{staffName(state, x.author)} · {x.reason}</span>
+              <span className="text-[12.5px] text-ink-700">낙상 {f}점 · 욕창 {p}점 · 인지 {c}점 · 욕구 {n}/11</span>
               <Btn size="sm" className="ml-auto" onClick={() => onMove(v.r.id, 'assess', 'scale')}>
                 열기
               </Btn>
             </div>
           )
         })}
-        <p className="text-[11px] text-ink-400">새 회차를 작성하려면 1-1-4에서 연도를 고른 뒤 [수정]을 눌러 작성합니다.</p>
+        <p className="text-[12px] text-ink-600">새 회차를 작성하려면 1-1-4에서 연도를 고른 뒤 [수정]을 눌러 작성합니다.</p>
       </div>
     ) : (
       <EmptyDoc text="기초평가 기록이 없습니다." />
@@ -812,7 +812,7 @@ function DetailModal({
 
 function EmptyDoc({ text }: { text: string }) {
   return (
-    <div className="rounded-xl border border-dashed border-ink-300 px-4 py-8 text-center text-[12px] leading-relaxed text-ink-400">
+    <div className="rounded-xl border border-dashed border-ink-300 px-4 py-8 text-center text-[13px] leading-relaxed text-ink-600">
       <Icon.alert className="mx-auto mb-1 h-5 w-5 text-warn-500" />
       {text}
     </div>

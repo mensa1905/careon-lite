@@ -164,8 +164,8 @@ export function RecordsPage({ screen }: { screen: string }) {
 
       {/* 공통 필터 */}
       <Card className="mb-3">
-        <div className="flex flex-wrap items-center gap-2 px-4 py-2.5 text-[12px]">
-          <span className="text-[11.5px] font-semibold text-ink-400">2026년</span>
+        <div className="flex flex-wrap items-center gap-2 px-4 py-2.5 text-[13px]">
+          <span className="text-[12.5px] font-semibold text-ink-600">2026년</span>
           {item.resident ? (
           <>
           <Pick
@@ -192,15 +192,15 @@ export function RecordsPage({ screen }: { screen: string }) {
           </>
           ) : null}
           <div className="relative">
-            <Icon.search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink-400" />
+            <Icon.search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink-600" />
             <input
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder={item.resident ? '이름 조회' : '내용 조회'}
-              className="w-[150px] rounded-lg border border-ink-200 bg-white py-1.5 pl-8 pr-2 text-[12px] focus:border-brand-400 focus:outline-none"
+              className="w-[150px] rounded-lg border border-ink-200 bg-white py-1.5 pl-8 pr-2 text-[13px] focus:border-brand-400 focus:outline-none"
             />
           </div>
-          <span className="ml-auto text-[11.5px] text-ink-400">
+          <span className="ml-auto text-[12.5px] text-ink-600">
             {item.resident ? `수급자 ${residents.length}명` : `기록 ${visible.length}건`}
           </span>
         </div>
@@ -220,20 +220,20 @@ export function RecordsPage({ screen }: { screen: string }) {
                     r.id === rid ? 'border-brand-300 bg-brand-50/70' : 'border-transparent hover:bg-ink-50',
                   )}
                 >
-                  <span className="num w-4 text-[10.5px] text-ink-400">{i + 1}</span>
+                  <span className="num w-4 text-[11.5px] text-ink-600">{i + 1}</span>
                   <span className="min-w-0 flex-1">
-                    <span className="block text-[12.5px] font-bold text-ink-800">
+                    <span className="block text-[13.5px] font-bold text-ink-800">
                       {r.name}
-                      <span className="ml-1 text-[10.5px] font-semibold text-ink-400">{r.grade}</span>
+                      <span className="ml-1 text-[11.5px] font-semibold text-ink-600">{r.grade}</span>
                     </span>
-                    <span className="block text-[10.5px] text-ink-400">
+                    <span className="block text-[11.5px] text-ink-600">
                       {r.status} · {r.room}
                     </span>
                   </span>
                 </button>
               ))}
             </div>
-            <div className="border-t border-ink-100 px-3 py-2 text-[11px] text-ink-500">
+            <div className="border-t border-ink-100 px-3 py-2 text-[12px] text-ink-700">
               전체 {state.residents.length}명 · 남 {state.residents.filter((r) => r.gender === '남').length}명 · 여{' '}
               {state.residents.filter((r) => r.gender === '여').length}명
             </div>
@@ -253,9 +253,9 @@ export function RecordsPage({ screen }: { screen: string }) {
             }
           />
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[720px] border-collapse text-[12.5px]">
+            <table className="w-full min-w-[720px] border-collapse text-[13.5px]">
               <thead>
-                <tr className="border-b border-ink-200 bg-ink-50/70 text-[11.5px] text-ink-500">
+                <tr className="border-b border-ink-200 bg-ink-50/70 text-[12.5px] text-ink-700">
                   <th className="w-[46px] px-2 py-2 text-center font-semibold">연번</th>
                   {spec.columns.map((c) => (
                     <th key={c.key} className="px-2 py-2 text-left font-semibold" style={c.width ? { width: c.width } : undefined}>
@@ -268,10 +268,10 @@ export function RecordsPage({ screen }: { screen: string }) {
               <tbody>
                 {visible.map((r, i) => (
                   <tr key={r.id} className="row-hover border-b border-ink-100">
-                    <td className="num px-2 py-1.5 text-center text-[11.5px] text-ink-400">{visible.length - i}</td>
+                    <td className="num px-2 py-1.5 text-center text-[12.5px] text-ink-600">{visible.length - i}</td>
                     {spec.columns.map((c) => (
                       <td key={c.key} className="px-2 py-1.5 text-ink-700">
-                        {(c.key === 'author' ? staffName(state, r.values[c.key]) : r.values[c.key]) || <span className="text-ink-300">-</span>}
+                        {(c.key === 'author' ? staffName(state, r.values[c.key]) : r.values[c.key]) || <span className="text-ink-500">-</span>}
                       </td>
                     ))}
                     {!spec.readOnly ? (
@@ -282,7 +282,7 @@ export function RecordsPage({ screen }: { screen: string }) {
                               setEditing(true)
                               setModal(r)
                             }}
-                            className="rounded-md border border-ink-200 px-1.5 py-0.5 text-[11px] font-semibold text-ink-600 hover:bg-ink-50"
+                            className="rounded-md border border-ink-200 px-1.5 py-0.5 text-[12px] font-semibold text-ink-800 hover:bg-ink-50"
                             title={`${staffName(state, r.values.author)} 기록 — 눌러서 수정`}
                           >
                             수정
@@ -291,7 +291,7 @@ export function RecordsPage({ screen }: { screen: string }) {
                             disabled={!rowCanDelete(r)}
                             title={!rowCanDelete(r) ? `삭제 권한이 없습니다 — 작성자 ${staffName(state, r.values.author)} (현재 ${acc.roleText}).` : undefined}
                             onClick={() => remove(r.id)}
-                            className="rounded-md border border-danger-200 px-1.5 py-0.5 text-[11px] font-semibold text-danger-600 hover:bg-danger-50 disabled:opacity-40"
+                            className="rounded-md border border-danger-200 px-1.5 py-0.5 text-[12px] font-semibold text-danger-600 hover:bg-danger-50 disabled:opacity-40"
                           >
                             삭제
                           </button>
@@ -302,7 +302,7 @@ export function RecordsPage({ screen }: { screen: string }) {
                 ))}
                 {!visible.length ? (
                   <tr>
-                    <td colSpan={spec.columns.length + (spec.readOnly ? 1 : 2)} className="px-3 py-10 text-center text-[12px] text-ink-400">
+                    <td colSpan={spec.columns.length + (spec.readOnly ? 1 : 2)} className="px-3 py-10 text-center text-[13px] text-ink-600">
                       등록된 기록이 없습니다.{spec.readOnly ? '' : ' [작성]으로 첫 기록을 남겨 보세요.'}
                     </td>
                   </tr>
@@ -386,7 +386,7 @@ function FieldInput({
   onChange: (v: string) => void
   readOnly?: boolean
 }) {
-  if (readOnly) return <p className="whitespace-pre-line rounded-lg bg-ink-50 px-3 py-2 text-[12.5px] leading-relaxed text-ink-700">{value || '—'}</p>
+  if (readOnly) return <p className="whitespace-pre-line rounded-lg bg-ink-50 px-3 py-2 text-[13.5px] leading-relaxed text-ink-700">{value || '—'}</p>
   if (field.type === 'area') return <Area value={value} onChange={onChange} rows={3} />
   /* 선택 항목은 드롭다운 대신 옆으로 나열된 버튼 — 한 번에 보고 한 번에 찍는다 */
   if (field.type === 'select')

@@ -118,13 +118,13 @@ export function ProgRecPage() {
       <Card>
         <div className="flex flex-wrap items-center gap-2 border-b border-ink-100 px-4 py-3">
           <div className="flex items-center gap-1">
-            <button onClick={() => setWeekStart(addDays(weekStart, -7))} className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-500 hover:bg-ink-50">
+            <button onClick={() => setWeekStart(addDays(weekStart, -7))} className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-700 hover:bg-ink-50">
               <Icon.chevron className="h-3.5 w-3.5 rotate-180" />
             </button>
             <span className="num px-1 text-[13px] font-bold text-ink-900">
               {days[0].replace(/-/g, '.')} ~ {days[6].replace(/-/g, '.')}
             </span>
-            <button onClick={() => setWeekStart(addDays(weekStart, 7))} className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-500 hover:bg-ink-50">
+            <button onClick={() => setWeekStart(addDays(weekStart, 7))} className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-700 hover:bg-ink-50">
               <Icon.chevron className="h-3.5 w-3.5" />
             </button>
           </div>
@@ -135,7 +135,7 @@ export function ProgRecPage() {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[860px] border-collapse">
               <thead>
-                <tr className="border-b border-ink-200 text-left text-[11.5px] text-ink-500">
+                <tr className="border-b border-ink-200 text-left text-[12.5px] text-ink-700">
                   <th className="w-[92px] px-3 py-2 font-semibold">제공일</th>
                   <th className="w-[60px] px-2 py-2 font-semibold">시간</th>
                   <th className="w-[68px] px-2 py-2 font-semibold">유형</th>
@@ -155,19 +155,19 @@ export function ProgRecPage() {
                   const isToday = r.date === todayISO()
                   return (
                     <tr key={`${r.schedId}-${r.date}`} className={cn('border-b border-ink-100 hover:bg-ink-50/40', isToday && 'bg-brand-50/40')}>
-                      <td className="px-3 py-2 text-[12.5px] font-semibold text-ink-800">
+                      <td className="px-3 py-2 text-[13.5px] font-semibold text-ink-800">
                         {fmtKo(r.date)}
-                        {isToday ? <span className="ml-1 text-[10px] text-brand-600">오늘</span> : null}
+                        {isToday ? <span className="ml-1 text-[11px] text-brand-600">오늘</span> : null}
                       </td>
-                      <td className="num px-2 py-2 text-[12.5px] text-ink-600">{r.time}</td>
+                      <td className="num px-2 py-2 text-[13.5px] text-ink-800">{r.time}</td>
                       <td className="px-2 py-2">
                         <Badge tone="blue">{p?.type}</Badge>
                       </td>
-                      <td className="px-2 py-2 text-[12.5px] font-medium text-ink-800">{p?.name}</td>
-                      <td className="px-2 py-2 text-[12px] text-ink-600">{r.group}</td>
-                      <td className="px-2 py-2 text-[12px] text-ink-500">{r.place}</td>
-                      <td className="px-2 py-2 text-[12px] text-ink-600">{r.lead}</td>
-                      <td className="px-2 py-2 text-[12px] text-ink-600">{l ? `${l.participants.length}명` : '-'}</td>
+                      <td className="px-2 py-2 text-[13.5px] font-medium text-ink-800">{p?.name}</td>
+                      <td className="px-2 py-2 text-[13px] text-ink-800">{r.group}</td>
+                      <td className="px-2 py-2 text-[13px] text-ink-700">{r.place}</td>
+                      <td className="px-2 py-2 text-[13px] text-ink-800">{r.lead}</td>
+                      <td className="px-2 py-2 text-[13px] text-ink-800">{l ? `${l.participants.length}명` : '-'}</td>
                       <td className="px-2 py-2">
                         <Badge tone={l?.done ? 'brand' : 'warn'}>{l?.done ? '작성' : '미작성'}</Badge>
                       </td>
@@ -243,7 +243,7 @@ export function ProgRecPage() {
               <Inp value={log.author} onChange={(v) => setLog({ ...log, author: v })} />
             </Field>
             <div className="flex flex-wrap items-center gap-1.5 rounded-lg border border-ink-200 bg-ink-50/60 px-3 py-2">
-              <span className="text-[11.5px] font-semibold text-ink-500">이전 회차 불러오기</span>
+              <span className="text-[12.5px] font-semibold text-ink-700">이전 회차 불러오기</span>
               <button
                 type="button"
                 onClick={() => {
@@ -259,7 +259,7 @@ export function ProgRecPage() {
                   setLog({ ...log, content: lastEntry.content, special: lastEntry.special })
                   setFlash('직전 회차 일지 내용을 불러왔습니다. 오늘 내용으로 고쳐 주세요.')
                 }}
-                className="rounded-md border border-ink-200 bg-white px-2 py-[3px] text-[11px] font-semibold text-ink-600 hover:border-brand-300 hover:text-brand-700"
+                className="rounded-md border border-ink-200 bg-white px-2 py-[3px] text-[12px] font-semibold text-ink-800 hover:border-brand-300 hover:text-brand-700"
               >
                 직전 회차 내용·특이사항
               </button>
@@ -362,12 +362,12 @@ function programDocs(state: AppState, days: string[]): PreviewDoc[] {
             ) : null}
           </tbody>
         </table>
-        <div className="mt-2 text-[9px] leading-relaxed">
+        <div className="mt-2 text-[10px] leading-relaxed">
           <b>운영 방침</b> 수급자의 신체·인지·정서 기능 유지와 사회적 교류를 위해 유형별 프로그램을 주 5회 이상 제공하며, 참여 태도와 건강 변화를 회차별 일지에 기록한다.
           <br />
           <b>안전 관리</b> 이동이 어려운 수급자는 진행자와 보조 인력이 함께 이동을 돕고, 프로그램 전후 건강 상태를 확인한다.
         </div>
-        <div className="mt-5 flex justify-end gap-8 pr-4 text-[9.5px]">
+        <div className="mt-5 flex justify-end gap-8 pr-4 text-[10.5px]">
           <div>담당자 {state.staff.find((s) => hasRole(s, '사회복지사'))?.name ?? '김병조'}</div>
           <div>시설장 {state.orgInfo.director}</div>
         </div>
@@ -380,7 +380,7 @@ function programDocs(state: AppState, days: string[]): PreviewDoc[] {
     hint: '회차별 일지·참여자·특이사항을 모아 수행일지로 만듭니다. 미실시 회차는 사유를 적을 수 있습니다.',
     node: (
       <PrintPage title="프로그램 수행일지" sub={`${range} · ${state.orgInfo.name}`} seal={['org']} wide>
-        <div className="mb-1.5 text-[9px]">
+        <div className="mb-1.5 text-[10px]">
           계획 {rows.length}회차 · 실시 {done.length}회차 · 이행률 {rate}% · 참여 수급자 {participants.length}명
         </div>
         <table className="w-full border-collapse text-[8.4px]">
@@ -418,10 +418,10 @@ function programDocs(state: AppState, days: string[]): PreviewDoc[] {
             ) : null}
           </tbody>
         </table>
-        <div className="mt-2 text-[9px] leading-relaxed">
+        <div className="mt-2 text-[10px] leading-relaxed">
           작성 요령: 실시하지 못한 회차는 사유(인력·건강·날씨)를 특이사항에 적고, 참여하지 않은 수급자는 개별 격려 내용을 남깁니다.
         </div>
-        <div className="mt-5 flex justify-end gap-8 pr-4 text-[9.5px]">
+        <div className="mt-5 flex justify-end gap-8 pr-4 text-[10.5px]">
           <div>작성자 ______________</div>
           <div>시설장 ______________</div>
         </div>
@@ -434,12 +434,12 @@ function programDocs(state: AppState, days: string[]): PreviewDoc[] {
     hint: '이행률·참여율을 자동 계산하고 종합평가 문구를 만들어 넣습니다. 저장된 내용을 확인한 뒤 인쇄하세요.',
     node: (
       <PrintPage title="프로그램 결과평가서" sub={`${range} · ${state.orgInfo.name}`} seal={['org', 'rep']}>
-        <div className="mb-2 rounded border border-neutral-400 px-2 py-1.5 text-[9px] leading-relaxed">
+        <div className="mb-2 rounded border border-neutral-400 px-2 py-1.5 text-[10px] leading-relaxed">
           <b>1. 운영 개요</b> 이번 주 프로그램 계획 {rows.length}회차 중 {done.length}회차를 실시하여 이행률 {rate}%를 기록하였다.
           참여 수급자는 총 {participants.length}명이며, 회차별 참여 인원과 일지 내용은 수행일지에 기록되어 있다.
         </div>
-        <div className="mb-1 text-[9.5px] font-bold">2. 유형별 이행률</div>
-        <table className="w-full border-collapse text-[9px]">
+        <div className="mb-1 text-[10.5px] font-bold">2. 유형별 이행률</div>
+        <table className="w-full border-collapse text-[10px]">
           <thead>
             <tr>
               <th className={th}>유형</th>
@@ -466,8 +466,8 @@ function programDocs(state: AppState, days: string[]): PreviewDoc[] {
           </tbody>
         </table>
 
-        <div className="mb-1 mt-3 text-[9.5px] font-bold">3. 수급자별 참여</div>
-        <table className="w-full border-collapse text-[9px]">
+        <div className="mb-1 mt-3 text-[10.5px] font-bold">3. 수급자별 참여</div>
+        <table className="w-full border-collapse text-[10px]">
           <thead>
             <tr>
               <th className={th}>수급자</th>
@@ -494,7 +494,7 @@ function programDocs(state: AppState, days: string[]): PreviewDoc[] {
           </tbody>
         </table>
 
-        <div className="mt-3 space-y-1 border border-neutral-400 px-2 py-1.5 text-[9px] leading-relaxed">
+        <div className="mt-3 space-y-1 border border-neutral-400 px-2 py-1.5 text-[10px] leading-relaxed">
           <p>
             <b>4. 평가</b>{' '}
             {rate >= 90
@@ -509,7 +509,7 @@ function programDocs(state: AppState, days: string[]): PreviewDoc[] {
             프로그램 전후 건강 상태 확인을 강화한다.
           </p>
         </div>
-        <div className="mt-5 flex items-end justify-between text-[9.5px]">
+        <div className="mt-5 flex items-end justify-between text-[10.5px]">
           <div>평가일 {todayKo}</div>
           <div className="text-center">
             <div className="mb-1">작성자 {state.staff.find((s) => hasRole(s, '사회복지사'))?.name ?? '김병조'} (서명)</div>

@@ -30,15 +30,15 @@ export function proofLine(ev?: SignatureEvidence) {
 /** 화면용 증빙 한 줄 */
 export function SignProof({ ev, className, showDevice = false }: { ev?: SignatureEvidence; className?: string; showDevice?: boolean }) {
   if (!ev) {
-    return <span className={cn('text-[11px] text-ink-300', className)}>서명 전</span>
+    return <span className={cn('text-[12px] text-ink-500', className)}>서명 전</span>
   }
   return (
-    <span className={cn('inline-flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] text-ink-500', className)}>
+    <span className={cn('inline-flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[12px] text-ink-700', className)}>
       <Badge tone="brand">서명</Badge>
       <b className="font-semibold text-ink-700">{ev.signerName}</b>
-      {ev.relation ? <span className="text-ink-400">({ev.relation})</span> : null}
+      {ev.relation ? <span className="text-ink-600">({ev.relation})</span> : null}
       <span className="num">{stampKo(ev.signedAt)}</span>
-      {showDevice ? <span className="text-ink-400">{ev.device}</span> : null}
+      {showDevice ? <span className="text-ink-600">{ev.device}</span> : null}
     </span>
   )
 }

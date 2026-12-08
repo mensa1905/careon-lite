@@ -217,7 +217,7 @@ function TierDocsView({
   const headTable = (t: TierKey) => {
     const h = head(t)
     return (
-      <table className="w-full border-collapse text-[9.5px]">
+      <table className="w-full border-collapse text-[10.5px]">
         <tbody>
           <tr>
             <th className="w-[54px] border border-neutral-500 bg-neutral-100 px-1.5 py-1 text-left">문서번호</th>
@@ -260,7 +260,7 @@ function TierDocsView({
         approvalNode={approvalFor(t)}
       >
         {headTable(t)}
-        <div className="mt-3 whitespace-pre-wrap border-t border-neutral-400 pt-2 text-[9.5px] leading-[1.75]">{doc[h.bodyKey] || '—'}</div>
+        <div className="mt-3 whitespace-pre-wrap border-t border-neutral-400 pt-2 text-[10.5px] leading-[1.75]">{doc[h.bodyKey] || '—'}</div>
         {rows?.length ? (
           <table className="mt-2 w-full border-collapse text-[8.5px]">
             <thead>
@@ -285,7 +285,7 @@ function TierDocsView({
             </tbody>
           </table>
         ) : null}
-        <div className="mt-8 text-center text-[10px]">
+        <div className="mt-8 text-center text-[11px]">
           <div className="font-bold">{state.orgInfo.name}장</div>
         </div>
       </PrintPage>,
@@ -309,7 +309,7 @@ function TierDocsView({
               approvalNode={approvalFor(t.k)}
             >
               {headTable(t.k)}
-              <div className="mt-3 whitespace-pre-wrap border-t border-neutral-400 pt-2 text-[9.5px] leading-[1.75]">{doc[h.bodyKey] || '—'}</div>
+              <div className="mt-3 whitespace-pre-wrap border-t border-neutral-400 pt-2 text-[10.5px] leading-[1.75]">{doc[h.bodyKey] || '—'}</div>
               {rows?.length ? (
                 <table className="mt-2 w-full border-collapse text-[8.5px]">
                   <tbody>
@@ -325,7 +325,7 @@ function TierDocsView({
                   </tbody>
                 </table>
               ) : null}
-              <div className="mt-8 text-center text-[10px] font-bold">{state.orgInfo.name}장</div>
+              <div className="mt-8 text-center text-[11px] font-bold">{state.orgInfo.name}장</div>
             </PrintPage>
           )
         })}
@@ -340,12 +340,12 @@ function TierDocsView({
     <Card className="mb-3">
       <div className="flex flex-wrap items-center gap-2 border-b border-ink-100 px-4 py-2.5">
         <span className="text-[13px] font-bold text-ink-900">{label ?? '내부결재 3단'}</span>
-        <span className="rounded bg-brand-50 px-1.5 py-[1px] text-[10px] font-bold text-brand-700">내부결재</span>
-        <span className="hidden text-[11px] text-ink-400 sm:inline">계획 기안문 → 실행(현장 기록) → 결과 보고 기안문 · 결재란은 인쇄물 상단 우측</span>
+        <span className="rounded bg-brand-50 px-1.5 py-[1px] text-[11px] font-bold text-brand-700">내부결재</span>
+        <span className="hidden text-[12px] text-ink-600 sm:inline">계획 기안문 → 실행(현장 기록) → 결과 보고 기안문 · 결재란은 인쇄물 상단 우측</span>
         {monthly && onMonth ? (
           <label className="flex items-center gap-1">
-            <span className="text-[11px] font-bold text-ink-500">귀속 월</span>
-            <Inp type="month" value={month ?? currentMonth()} onChange={onMonth} className="h-7 w-[130px] py-0 text-[11.5px]" />
+            <span className="text-[12px] font-bold text-ink-700">귀속 월</span>
+            <Inp type="month" value={month ?? currentMonth()} onChange={onMonth} className="h-7 w-[130px] py-0 text-[12.5px]" />
           </label>
         ) : null}
         <span className="ml-auto flex flex-wrap items-center gap-1.5">
@@ -391,8 +391,8 @@ function TierDocsView({
             <Icon.pen className="h-3.5 w-3.5" /> 결재·서명
             <span
               className={cn(
-                'num rounded px-1 text-[10px] font-extrabold',
-                signFor(tab, 'staff') || signFor(tab, 'head') ? 'bg-brand-600 text-white' : 'bg-ink-100 text-ink-500',
+                'num rounded px-1 text-[11px] font-extrabold',
+                signFor(tab, 'staff') || signFor(tab, 'head') ? 'bg-brand-600 text-white' : 'bg-ink-100 text-ink-700',
               )}
             >
               {(signFor(tab, 'staff') ? 1 : 0) + (signFor(tab, 'head') ? 1 : 0)}/2
@@ -402,9 +402,9 @@ function TierDocsView({
       </div>
 
       {/* 결재 흐름 — 이 장이 7-9 전자결재에서 어디까지 갔는지 */}
-      <div className="mx-3 mt-2 flex flex-wrap items-center gap-1.5 rounded-xl border border-ink-200 bg-ink-50/60 px-3 py-2 text-[11.5px]">
+      <div className="mx-3 mt-2 flex flex-wrap items-center gap-1.5 rounded-xl border border-ink-200 bg-ink-50/60 px-3 py-2 text-[12.5px]">
         <span className="font-bold text-ink-700">결재 흐름</span>
-        <span className="text-ink-400">계획 기안 → 검토 → 승인 → 실행 → 결과 보고</span>
+        <span className="text-ink-600">계획 기안 → 검토 → 승인 → 실행 → 결과 보고</span>
         {ap ? (
           <Badge tone={ST_TONE[ap.state]} className="ml-1">
             {ST_LABEL[ap.state]}
@@ -433,23 +433,23 @@ function TierDocsView({
       <div className="p-3">
         <div className={cn('grid gap-2', !open && 'sm:grid-cols-2')}>
           <label className="grid gap-1">
-            <span className="text-[11px] font-bold text-ink-500">문서번호</span>
+            <span className="text-[12px] font-bold text-ink-700">문서번호</span>
             <Inp value={doc[h.noKey]} onChange={(v) => editing && set(h.noKey, v)} disabled={!editing} />
           </label>
           <label className="grid gap-1">
-            <span className="text-[11px] font-bold text-ink-500">공람·시행 대상</span>
+            <span className="text-[12px] font-bold text-ink-700">공람·시행 대상</span>
             <Inp value={doc.recipient} onChange={(v) => editing && set('recipient', v)} disabled={!editing} />
           </label>
           <label className="grid gap-1 sm:col-span-2">
-            <span className="text-[11px] font-bold text-ink-500">제목</span>
+            <span className="text-[12px] font-bold text-ink-700">제목</span>
             <Inp value={doc[h.titleKey]} onChange={(v) => editing && set(h.titleKey, v)} disabled={!editing} />
           </label>
           <label className="grid gap-1 sm:col-span-2">
-            <span className="text-[11px] font-bold text-ink-500">본문</span>
+            <span className="text-[12px] font-bold text-ink-700">본문</span>
             {editing ? (
               <Area value={doc[h.bodyKey]} onChange={(v) => set(h.bodyKey, v)} rows={open ? 12 : 5} />
             ) : (
-              <div className={cn('whitespace-pre-wrap rounded-lg border border-ink-200 bg-ink-50/40 px-3 py-2 text-[12px] leading-relaxed text-ink-700', !open && 'max-h-[120px] overflow-y-auto')}>
+              <div className={cn('whitespace-pre-wrap rounded-lg border border-ink-200 bg-ink-50/40 px-3 py-2 text-[13px] leading-relaxed text-ink-700', !open && 'max-h-[120px] overflow-y-auto')}>
                 {doc[h.bodyKey]}
               </div>
             )}
@@ -457,9 +457,9 @@ function TierDocsView({
         </div>
         {tab === 'report' && resultRows?.length ? (
           <div className="mt-2 overflow-x-auto rounded-lg border border-ink-200">
-            <table className="w-full min-w-[520px] border-collapse text-[11.5px]">
+            <table className="w-full min-w-[520px] border-collapse text-[12.5px]">
               <thead>
-                <tr className="bg-ink-50 text-ink-500">
+                <tr className="bg-ink-50 text-ink-700">
                   {ROW_HEAD.map((x) => (
                     <th key={x} className="border-b border-ink-200 px-2 py-1 text-left font-semibold">
                       {x}
@@ -482,10 +482,10 @@ function TierDocsView({
           </div>
         ) : null}
         <div className="mt-2 flex items-center justify-between gap-2">
-          <span className="text-[11px] leading-relaxed text-ink-400">
+          <span className="text-[12px] leading-relaxed text-ink-600">
             결재란은 웹 화면에 띄우지 않고, 출력물 상단 우측(담당 | 원장/시설장)에 서명과 함께 인쇄됩니다.
             {signFor(tab, 'staff') || signFor(tab, 'head') ? (
-              <b className="ml-1 text-ink-600">
+              <b className="ml-1 text-ink-800">
                 {[signFor(tab, 'staff') && `${CELL_NAMES.staff} ${signFor(tab, 'staff')!.name}`, signFor(tab, 'head') && `${CELL_NAMES.head} ${signFor(tab, 'head')!.name}`]
                   .filter(Boolean)
                   .join(' · ')}
@@ -518,7 +518,7 @@ function TierDocsView({
             />
           </div>
         ) : null}
-        <p className="mt-2 text-[11.5px] leading-relaxed text-ink-500">
+        <p className="mt-2 text-[12.5px] leading-relaxed text-ink-700">
           등록된 서명이 있으면 [서명하기]를 누르는 순간 로그인한 본인 서명으로 바로 날인됩니다. 인쇄물의 결재란(담당자 |
           원장/시설장)에 서명 이미지·성명·서명일이 함께 찍힙니다.
         </p>
@@ -568,17 +568,17 @@ export function TierDocsForScreen({
       <button
         type="button"
         onClick={() => setFolded((v) => !v)}
-        className="mb-1.5 flex w-full flex-wrap items-center gap-1.5 rounded-lg border border-ink-200 bg-white px-2.5 py-1.5 text-left text-[12px] text-ink-500 hover:bg-ink-50"
+        className="mb-1.5 flex w-full flex-wrap items-center gap-1.5 rounded-lg border border-ink-200 bg-white px-2.5 py-1.5 text-left text-[13px] text-ink-700 hover:bg-ink-50"
       >
         <Icon.doc className="h-3.5 w-3.5 text-brand-600" />
         <b className="text-ink-700">이 화면의 계획·결과 내부결재 {defs.length}종</b>
-        <span className="text-[11px]">계획 기안문 → 실행 → 결과 보고 기안문</span>
-        <span className="ml-auto text-[11px] font-semibold text-ink-400">{folded ? '펼치기 ▾' : '접기 ▴'}</span>
+        <span className="text-[12px]">계획 기안문 → 실행 → 결과 보고 기안문</span>
+        <span className="ml-auto text-[12px] font-semibold text-ink-600">{folded ? '펼치기 ▾' : '접기 ▴'}</span>
       </button>
       {!folded ? (
         <>
           {headings && defs.length > 1 ? (
-            <div className="mb-1.5 px-1 text-[11px] text-ink-400">이 화면은 계획·결과 기안이 필요한 문서입니다 — 장마다 결재를 올려 7-9 전자결재로 보냅니다.</div>
+            <div className="mb-1.5 px-1 text-[12px] text-ink-600">이 화면은 계획·결과 기안이 필요한 문서입니다 — 장마다 결재를 올려 7-9 전자결재로 보냅니다.</div>
           ) : null}
           {defs.map((d) => (
             <SpecCard key={d.key} spec={d} state={state} month={months[d.key] ?? currentMonth()} onMonth={(v) => setMonths((x) => ({ ...x, [d.key]: v }))} />

@@ -50,7 +50,7 @@ export function viewerDocOf(state: AppState, item: EvalPrepItem, term: EvalTerm)
       seal={['org']}
       sign={false}
     >
-      <table className="w-full border-collapse text-[9.5px]">
+      <table className="w-full border-collapse text-[10.5px]">
         <tbody>
           <tr>
             <th className="w-[74px] border border-neutral-500 bg-neutral-100 px-1.5 py-1 text-left">지표 번호</th>
@@ -87,7 +87,7 @@ export function viewerDocOf(state: AppState, item: EvalPrepItem, term: EvalTerm)
         </tbody>
       </table>
 
-      <div className="mt-3 text-[10px] font-bold">{item.title} — 연동 기록</div>
+      <div className="mt-3 text-[11px] font-bold">{item.title} — 연동 기록</div>
       <div className="mt-1">
         <PrintTable head={sheet.head} rows={sheet.rows.length ? sheet.rows : [['기록 없음']]} />
       </div>

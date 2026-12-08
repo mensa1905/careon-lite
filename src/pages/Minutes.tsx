@@ -162,7 +162,7 @@ ${list[0].decision || '—'}
       </div>
 
       <Card className="mb-3">
-        <div className="flex flex-wrap items-center gap-2 px-4 py-2.5 text-[12px]">
+        <div className="flex flex-wrap items-center gap-2 px-4 py-2.5 text-[13px]">
           <Pick
             value={kind}
             onPick={setKind}
@@ -178,7 +178,7 @@ ${list[0].decision || '—'}
             options={['전체', '2026', '2027'].map((v) => ({ value: v, label: v === '전체' ? '연도 전체' : `${v}년` }))}
           />
           <Badge tone="gray">운영위원 5인 이상 참석 확인</Badge>
-          <span className="ml-auto text-[11.5px] text-ink-400">{list.length}건</span>
+          <span className="ml-auto text-[12.5px] text-ink-600">{list.length}건</span>
         </div>
       </Card>
 
@@ -197,11 +197,11 @@ ${list[0].decision || '—'}
               }
             />
             <div className="space-y-2 p-4">
-              <div className="line-clamp-2 text-[12px] leading-relaxed text-ink-600">
-                <b className="text-ink-500">안건</b> {m.agenda || '—'}
+              <div className="line-clamp-2 text-[13px] leading-relaxed text-ink-800">
+                <b className="text-ink-700">안건</b> {m.agenda || '—'}
               </div>
-              <div className="rounded-lg bg-ink-50 px-2.5 py-2 text-[11.5px] leading-relaxed text-ink-500">
-                <span className="font-bold text-ink-600">결정</span> {m.decision ? m.decision.slice(0, 90) + (m.decision.length > 90 ? '…' : '') : '—'}
+              <div className="rounded-lg bg-ink-50 px-2.5 py-2 text-[12.5px] leading-relaxed text-ink-700">
+                <span className="font-bold text-ink-800">결정</span> {m.decision ? m.decision.slice(0, 90) + (m.decision.length > 90 ? '…' : '') : '—'}
               </div>
               <div className="flex flex-wrap items-center gap-1.5">
                 <Btn size="sm" onClick={() => { setView(m); setEditing(false) }}>
@@ -221,7 +221,7 @@ ${list[0].decision || '—'}
                 >
                   수정
                 </Btn>
-                <span className="ml-auto text-[10.5px] text-ink-400">
+                <span className="ml-auto text-[11.5px] text-ink-600">
                   위원장 {attendeeName(m.chair)} · 작성 {attendeeName(m.author)}
                 </span>
               </div>
@@ -230,7 +230,7 @@ ${list[0].decision || '—'}
         ))}
         {!list.length ? (
           <Card className="lg:col-span-2">
-            <div className="px-4 py-12 text-center text-[12.5px] text-ink-400">
+            <div className="px-4 py-12 text-center text-[13.5px] text-ink-600">
               조건에 맞는 회의록이 없습니다. [회의록 작성]으로 운영위원회 기록을 남겨 주세요.
             </div>
           </Card>
@@ -266,7 +266,7 @@ ${list[0].decision || '—'}
         {form ? (
           <div className="grid gap-3">
             <div className="flex flex-wrap items-center gap-1.5 rounded-lg border border-ink-200 bg-ink-50/60 px-3 py-2">
-              <span className="text-[11.5px] font-semibold text-ink-500">이전 기록 불러오기</span>
+              <span className="text-[12.5px] font-semibold text-ink-700">이전 기록 불러오기</span>
               {state.minutes
                 .filter((x) => x.kind === form.kind && x.id !== form.id)
                 .slice(0, 2)
@@ -287,15 +287,15 @@ ${list[0].decision || '—'}
                         place: x.place,
                       })
                     }
-                    className="rounded-md border border-ink-200 bg-white px-2 py-[3px] text-[11px] font-semibold text-ink-600 hover:border-brand-300 hover:text-brand-700"
+                    className="rounded-md border border-ink-200 bg-white px-2 py-[3px] text-[12px] font-semibold text-ink-800 hover:border-brand-300 hover:text-brand-700"
                   >
                     {x.date.slice(5)} {x.round}
                   </button>
                 ))}
               {!state.minutes.filter((x) => x.kind === form.kind && x.id !== form.id).length ? (
-                <span className="text-[11px] text-ink-400">같은 구분의 이전 회의록이 없습니다.</span>
+                <span className="text-[12px] text-ink-600">같은 구분의 이전 회의록이 없습니다.</span>
               ) : null}
-              <span className="ml-auto text-[10.5px] text-ink-400">참석자·안건·기승전결을 그대로 불러오고 날짜만 새로 적습니다.</span>
+              <span className="ml-auto text-[11.5px] text-ink-600">참석자·안건·기승전결을 그대로 불러오고 날짜만 새로 적습니다.</span>
             </div>
             <div className="grid gap-3 sm:grid-cols-3">
               <Field label="회의 구분">
@@ -372,7 +372,7 @@ ${list[0].decision || '—'}
                   options={state.staff.map((s) => ({ value: s.id, label: `${s.name} (${rolesTextOf(s)})` }))}
                 />
               </Field>
-              <div className="rounded-xl bg-ink-50 px-3 py-2 text-[11.5px] leading-relaxed text-ink-500">
+              <div className="rounded-xl bg-ink-50 px-3 py-2 text-[12.5px] leading-relaxed text-ink-700">
                 저장 후 [3단 내부결재]를 누르면 계획 기안문·회의록·결과 보고 기안문이 각각 A4 한 장으로 출력됩니다.
               </div>
             </div>
@@ -423,22 +423,22 @@ ${list[0].decision || '—'}
             <div className="flex flex-wrap items-center gap-1.5">
               <Badge tone="blue">{view.kind}</Badge>
               <Badge tone={view.attendees.length >= 5 ? 'brand' : 'warn'}>참석 {view.attendees.length}명</Badge>
-              <span className="text-[11.5px] text-ink-400">위원장 {attendeeName(view.chair)} · 작성 {attendeeName(view.author)}</span>
+              <span className="text-[12.5px] text-ink-600">위원장 {attendeeName(view.chair)} · 작성 {attendeeName(view.author)}</span>
             </div>
-            <div className="rounded-xl border border-ink-200 p-3 text-[12px] leading-relaxed">
-              <b className="text-ink-500">참석</b> {view.attendees.map(attendeeName).join(', ')}
-              {view.absent ? <span className="ml-2 text-ink-400">/ {view.absent}</span> : null}
+            <div className="rounded-xl border border-ink-200 p-3 text-[13px] leading-relaxed">
+              <b className="text-ink-700">참석</b> {view.attendees.map(attendeeName).join(', ')}
+              {view.absent ? <span className="ml-2 text-ink-600">/ {view.absent}</span> : null}
             </div>
-            <div className="rounded-xl border border-ink-200 p-3 text-[12px] leading-relaxed">
-              <b className="text-ink-500">안건</b> {view.agenda || '—'}
+            <div className="rounded-xl border border-ink-200 p-3 text-[13px] leading-relaxed">
+              <b className="text-ink-700">안건</b> {view.agenda || '—'}
             </div>
             <div className="rounded-xl border border-ink-200 p-3">
               <div className="mb-1.5 flex flex-wrap items-center gap-2">
-                <b className="text-[12.5px] text-ink-800">참석자 서명</b>
+                <b className="text-[13.5px] text-ink-800">참석자 서명</b>
                 <Badge tone={view.attendees.filter((id) => state.signatures[`staff:${id}`]).length >= view.attendees.length ? 'brand' : 'warn'}>
                   전자서명 {view.attendees.filter((id) => state.signatures[`staff:${id}`]).length}/{view.attendees.length}
                 </Badge>
-                <span className="text-[11px] text-ink-400">10-12 전자서명과 같은 서명이 회의록 출력물에 그대로 들어갑니다.</span>
+                <span className="text-[12px] text-ink-600">10-12 전자서명과 같은 서명이 회의록 출력물에 그대로 들어갑니다.</span>
               </div>
               <div className="grid gap-1.5 sm:grid-cols-2">
                 {view.attendees.map((id) => {
@@ -446,9 +446,9 @@ ${list[0].decision || '—'}
                   const isStaff = state.staff.some((s) => s.id === id)
                   return (
                     <div key={id} className="flex items-center justify-between gap-2 rounded-lg border border-ink-100 px-2 py-1.5">
-                      <span className="text-[12px] font-semibold text-ink-700">
+                      <span className="text-[13px] font-semibold text-ink-700">
                         {attendeeName(id)}
-                        {id === view.chair ? <span className="ml-1 text-[10.5px] font-normal text-brand-700">위원장</span> : null}
+                        {id === view.chair ? <span className="ml-1 text-[11.5px] font-normal text-brand-700">위원장</span> : null}
                       </span>
                       {ev ? (
                         <SignProof ev={ev} />
@@ -464,11 +464,11 @@ ${list[0].decision || '—'}
             </div>
             {FIELDS.map((f) => (
               <div key={f.key}>
-                <div className="mb-1 text-[12px] font-bold text-brand-700">{f.label}</div>
-                <p className="whitespace-pre-line rounded-xl bg-ink-50 px-3 py-2.5 text-[12.5px] leading-relaxed text-ink-800">{String(view[f.key] ?? '') || '—'}</p>
+                <div className="mb-1 text-[13px] font-bold text-brand-700">{f.label}</div>
+                <p className="whitespace-pre-line rounded-xl bg-ink-50 px-3 py-2.5 text-[13.5px] leading-relaxed text-ink-800">{String(view[f.key] ?? '') || '—'}</p>
               </div>
             ))}
-            {view.nextDate ? <div className="text-[11.5px] text-ink-500">차기 회의: {view.nextDate}</div> : null}
+            {view.nextDate ? <div className="text-[12.5px] text-ink-700">차기 회의: {view.nextDate}</div> : null}
           </div>
         ) : null}
       </Modal>
@@ -511,7 +511,7 @@ function MinuteDocs({ m, part = 'all' }: { m: MeetingMinute; part?: 'all' | 'not
     <>
       {/* ① 소집 통보 */}
       {part === 'all' || part === 'notice' ? <PrintPage title="회의 계획 기안문" sub={`${round} ${m.kind}`} seal={['org', 'rep']}>
-        <div className="text-[9.5px] leading-relaxed">
+        <div className="text-[10.5px] leading-relaxed">
           <div className="flex justify-between">
             <div>
               <div>기안: {staffName(m.author)} (시설장 결재)</div>
@@ -527,7 +527,7 @@ function MinuteDocs({ m, part = 'all' }: { m: MeetingMinute; part?: 'all' | 'not
           <div className="mt-2 border-t border-neutral-400 pt-2">
             1. {m.kind === '운영위원회' ? '노인복지법 제10조 및 시설 운영규정' : '급여제공 및 보호자 소통 지침'}에 따라 아래와 같이 {round} {m.kind}를 소집합니다.
           </div>
-          <table className="mt-2 w-full border-collapse text-[9px]">
+          <table className="mt-2 w-full border-collapse text-[10px]">
             <tbody>
               <tr>
                 <th className="w-[90px] border border-neutral-400 bg-neutral-100 px-2 py-1 text-left">일시</th>
@@ -550,7 +550,7 @@ function MinuteDocs({ m, part = 'all' }: { m: MeetingMinute; part?: 'all' | 'not
           <p className="mt-2">2. 위 회의에 참석하여 주시기 바라며, 참석이 어려운 경우 사전에 알려 주시기 바랍니다. 끝.</p>
           <div className="mt-8 text-center">
             <div>{dateKo}</div>
-            <div className="mt-1 text-[11px] font-bold">{state.orgInfo.name}장</div>
+            <div className="mt-1 text-[12px] font-bold">{state.orgInfo.name}장</div>
             <div className="mt-1 flex justify-center"><SealImg kind="org" size={44} /></div>
           </div>
         </div>
@@ -558,7 +558,7 @@ function MinuteDocs({ m, part = 'all' }: { m: MeetingMinute; part?: 'all' | 'not
 
       {/* ② 회의록 */}
       {part === 'all' || part === 'minutes' ? <PrintPage title={`${round} ${m.kind} 결과보고서(회의록)`} sub={`${fmtKoFull(m.date)} ${m.time} · ${m.place}`} seal={false}>
-        <table className="w-full border-collapse text-[9px]">
+        <table className="w-full border-collapse text-[10px]">
           <tbody>
             <tr>
               <th className="w-[72px] border border-neutral-500 bg-neutral-100 px-1.5 py-1 text-left">회의명</th>
@@ -622,7 +622,7 @@ function MinuteDocs({ m, part = 'all' }: { m: MeetingMinute; part?: 'all' | 'not
           </table>
         </div>
 
-        <div className="mt-3 flex items-end justify-between text-[9px]">
+        <div className="mt-3 flex items-end justify-between text-[10px]">
           <span>{dateKo} 작성자 {staffName(m.author)}</span>
           <div className="flex items-end gap-6">
             <div className="text-center">
@@ -640,7 +640,7 @@ function MinuteDocs({ m, part = 'all' }: { m: MeetingMinute; part?: 'all' | 'not
 
       {/* ③ 결과 보고 */}
       {part === 'all' || part === 'report' ? <PrintPage title="회의 결과 보고 기안문" sub={`${round} ${m.kind}`} seal={['org', 'rep']}>
-        <div className="text-[9.5px] leading-relaxed">
+        <div className="text-[10.5px] leading-relaxed">
           <div className="flex justify-between">
             <div>
               <div>수신: 내부결재(대표자)</div>
@@ -657,7 +657,7 @@ function MinuteDocs({ m, part = 'all' }: { m: MeetingMinute; part?: 'all' | 'not
             <br />
             2. 위 호와 관련하여 {fmtKoFull(m.date)} 개최한 {round} {m.kind} 결과를 아래와 같이 보고합니다.
           </div>
-          <table className="mt-2 w-full border-collapse text-[9px]">
+          <table className="mt-2 w-full border-collapse text-[10px]">
             <tbody>
               <tr>
                 <th className="w-[92px] border border-neutral-400 bg-neutral-100 px-2 py-1 text-left">참석</th>
@@ -701,7 +701,7 @@ function MinuteDocs({ m, part = 'all' }: { m: MeetingMinute; part?: 'all' | 'not
           </table>
           <div className="mt-6 text-center">
             <div>{dateKo}</div>
-            <div className="mt-1 text-[11px] font-bold">{state.orgInfo.name}장</div>
+            <div className="mt-1 text-[12px] font-bold">{state.orgInfo.name}장</div>
             <div className="mt-1 flex justify-center gap-3">
               <SealImg kind="org" size={42} />
               <SealImg kind="rep" size={42} />

@@ -102,7 +102,7 @@ export function JoinForm({ code: initialCode, onDone }: { code?: string; onDone?
           <Icon.check className="h-6 w-6" />
         </span>
         <h2 className="mt-2 text-[16px] font-extrabold text-ink-900">가입 신청을 접수했습니다</h2>
-        <p className="mt-1 text-[13px] leading-relaxed text-ink-600">
+        <p className="mt-1 text-[13px] leading-relaxed text-ink-800">
           {done.name} 님 · {done.roles.map(roleLabel).join('·')} · 아이디 <b className="text-[14px] text-ink-900">{done.loginId}</b>
           <br />
           대표(원장)가 <b>승인</b>하면 <b>아이디({done.loginId})</b>와 비밀번호로 로그인하실 수 있습니다. 승인 전에는 “승인 대기 중”으로 안내됩니다.
@@ -126,7 +126,7 @@ export function JoinForm({ code: initialCode, onDone }: { code?: string; onDone?
       </Field>
       {inv && !usable ? <Banner tone="warn">이 코드는 {invStatus} 상태입니다. 대표(원장)에게 새 초대 코드를 요청하세요.</Banner> : null}
       {usable ? (
-        <div className="rounded-lg border border-brand-200 bg-brand-50/50 px-2.5 py-2 text-[11.5px] leading-relaxed text-brand-800">
+        <div className="rounded-lg border border-brand-200 bg-brand-50/50 px-2.5 py-2 text-[12.5px] leading-relaxed text-brand-800">
           이 코드로 가입하면 <b>{inv!.roles.map(roleLabel).join('·')}</b> · {inv!.workType}로 등록됩니다. 직책은 대표가 정한 값이라 신청자가 바꿀 수 없습니다.
         </div>
       ) : null}
@@ -149,8 +149,8 @@ export function JoinForm({ code: initialCode, onDone }: { code?: string; onDone?
           </div>
           <div
             className={cn(
-              'mt-1.5 rounded-lg px-2.5 py-1.5 text-[12px] font-semibold leading-relaxed',
-              idSame ? 'bg-brand-50 text-brand-800' : 'bg-ink-50 text-ink-500',
+              'mt-1.5 rounded-lg px-2.5 py-1.5 text-[13px] font-semibold leading-relaxed',
+              idSame ? 'bg-brand-50 text-brand-800' : 'bg-ink-50 text-ink-700',
             )}
           >
             {idSame
@@ -181,7 +181,7 @@ export function JoinForm({ code: initialCode, onDone }: { code?: string; onDone?
       <Btn variant="primary" onClick={submit} className={cn('w-full justify-center', !usable && 'opacity-95')}>
         <Icon.check className="h-4 w-4" /> 가입 신청 보내기
       </Btn>
-      <p className="text-[11px] leading-relaxed text-ink-400">
+      <p className="text-[12px] leading-relaxed text-ink-600">
         신청 내용은 이 브라우저에 저장됩니다(시제품). 실제 개인정보를 넣지 말고 가상 성함·번호로 시험하세요.
         이미 신청했다면 대표 승인 여부를 로그인 화면에서 확인할 수 있습니다.
       </p>
@@ -201,13 +201,13 @@ export function JoinPage({ code }: { code: string }) {
           <CareOnTile size={44} />
           <div className="leading-tight">
             <div className="text-[17px] font-extrabold tracking-tight text-ink-900">아름다운요양원</div>
-            <div className="text-[11px] font-semibold text-brand-700">CARE · 직원 가입 신청</div>
+            <div className="text-[12px] font-semibold text-brand-700">CARE · 직원 가입 신청</div>
           </div>
         </div>
 
         <div className="rounded-2xl border border-ink-200 bg-white p-5 shadow-card">
           <h1 className="text-[15px] font-bold text-ink-900">초대 코드로 가입 신청</h1>
-          <p className="mb-3 mt-1 text-[12px] leading-relaxed text-ink-500">
+          <p className="mb-3 mt-1 text-[13px] leading-relaxed text-ink-700">
             {inv && inviteState(inv) === '사용 가능'
               ? `대표(원장)가 보낸 초대입니다 — ${inv.roles.map(roleLabel).join('·')} · ${inv.workType}.`
               : pendingName
@@ -217,7 +217,7 @@ export function JoinPage({ code }: { code: string }) {
           <JoinForm code={code} />
         </div>
 
-        <p className="mt-3 text-center text-[10.5px] text-ink-400">
+        <p className="mt-3 text-center text-[11.5px] text-ink-600">
           승인되면 첫 화면에서 아이디·비밀번호로 로그인합니다. 데이터는 이 브라우저에만 저장됩니다.
         </p>
       </div>

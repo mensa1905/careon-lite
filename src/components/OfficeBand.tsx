@@ -34,7 +34,7 @@ export function MissingRequestBand() {
   return (
     <div
       data-missing-band
-      className="z-40 flex flex-wrap items-center gap-x-2 gap-y-1 border-b border-warn-300 bg-warn-50 px-3 py-1.5 text-[11.5px] text-warn-900 sm:px-4"
+      className="z-40 flex flex-wrap items-center gap-x-2 gap-y-1 border-b border-warn-300 bg-warn-50 px-3 py-1.5 text-[12.5px] text-warn-900 sm:px-4"
     >
       <span className="flex shrink-0 items-center gap-1.5 font-extrabold">
         <Icon.alert className="h-3.5 w-3.5 text-warn-700" />
@@ -81,11 +81,11 @@ export function MissingRequestBand() {
           {list.map((r) => (
             <li key={r.id} className="flex flex-wrap items-center gap-2 py-2.5">
               <Badge tone="warn">{resName(r.rid)}</Badge>
-              <span className="num text-[12px] font-semibold text-ink-700">{r.date}</span>
-              <span className="min-w-0 flex-1 text-[12px] text-ink-700">
+              <span className="num text-[13px] font-semibold text-ink-700">{r.date}</span>
+              <span className="min-w-0 flex-1 text-[13px] text-ink-700">
                 {r.items.join(' · ')}
-                {r.memo ? <span className="block text-[11px] text-ink-400">{r.memo}</span> : null}
-                <span className="block text-[10.5px] text-ink-400">{staffName(state, r.fromId)} 요청 · {r.at.slice(5, 16).replace('T', ' ')}</span>
+                {r.memo ? <span className="block text-[12px] text-ink-600">{r.memo}</span> : null}
+                <span className="block text-[11.5px] text-ink-600">{staffName(state, r.fromId)} 요청 · {r.at.slice(5, 16).replace('T', ' ')}</span>
               </span>
               <Btn
                 size="sm"

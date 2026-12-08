@@ -175,7 +175,7 @@ export function evidenceDocsFor(state: AppState, item: EvalPrepItem) {
 
   const page = (
     <PrintPage title={`평가 증빙 — ${item.no}. ${item.title}`} sub={`${item.area} · ${item.sub} · ${item.point}점 · ${item.cycle}`}>
-      <table className="w-full border-collapse text-[9px]">
+      <table className="w-full border-collapse text-[10px]">
         <tbody>
           <tr>
             <th className="w-[64px] border border-neutral-500 bg-neutral-100 px-1.5 py-1 text-left">확인 방법</th>
@@ -208,7 +208,7 @@ export function evidenceDocsFor(state: AppState, item: EvalPrepItem) {
         </tbody>
       </table>
 
-      <div className="mt-2 text-[9px] font-bold">연동 기록</div>
+      <div className="mt-2 text-[10px] font-bold">연동 기록</div>
       <div className="mt-1">
         <PrintTable head={sheet.head} rows={sheet.rows.length ? sheet.rows : [['기록 없음']]} />
       </div>

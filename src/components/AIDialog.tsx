@@ -45,22 +45,22 @@ export function AIDialog({
     >
       <div className="grid gap-3 sm:grid-cols-2">
         <div>
-          <div className="mb-1.5 flex items-center gap-1.5 text-[12px] font-bold text-ink-500">
-            <span className="rounded bg-ink-100 px-1.5 py-0.5 text-[10.5px]">기존 내용</span>
+          <div className="mb-1.5 flex items-center gap-1.5 text-[13px] font-bold text-ink-700">
+            <span className="rounded bg-ink-100 px-1.5 py-0.5 text-[11.5px]">기존 내용</span>
           </div>
-          <div className="min-h-[180px] whitespace-pre-wrap rounded-xl border border-ink-200 bg-ink-50/60 p-3 text-[12.5px] leading-relaxed text-ink-600">
-            {before.trim() || <span className="text-ink-400">입력된 내용이 없습니다.</span>}
+          <div className="min-h-[180px] whitespace-pre-wrap rounded-xl border border-ink-200 bg-ink-50/60 p-3 text-[13.5px] leading-relaxed text-ink-800">
+            {before.trim() || <span className="text-ink-600">입력된 내용이 없습니다.</span>}
           </div>
         </div>
         <div>
-          <div className="mb-1.5 flex items-center gap-1.5 text-[12px] font-bold text-violet-700">
-            <span className="rounded bg-violet-100 px-1.5 py-0.5 text-[10.5px]">{label}</span>
-            <span className="text-[11px] font-medium text-ink-400">수정 가능</span>
+          <div className="mb-1.5 flex items-center gap-1.5 text-[13px] font-bold text-violet-700">
+            <span className="rounded bg-violet-100 px-1.5 py-0.5 text-[11.5px]">{label}</span>
+            <span className="text-[12px] font-medium text-ink-600">수정 가능</span>
           </div>
           <textarea
             value={value}
             onChange={(e) => setValue(e.target.value)}
-            className="min-h-[180px] w-full resize-y rounded-xl border border-violet-200 bg-violet-50/40 p-3 text-[12.5px] leading-relaxed text-ink-800 focus:border-violet-400 focus:outline-none focus:ring-4 focus:ring-violet-100"
+            className="min-h-[180px] w-full resize-y rounded-xl border border-violet-200 bg-violet-50/40 p-3 text-[13.5px] leading-relaxed text-ink-800 focus:border-violet-400 focus:outline-none focus:ring-4 focus:ring-violet-100"
           />
         </div>
       </div>

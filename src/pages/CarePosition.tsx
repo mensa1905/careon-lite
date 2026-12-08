@@ -216,7 +216,7 @@ export function CarePositionPage() {
           <PositionLinkBanner target={status} />
         </div>
       ) : since ? (
-        <div className="mb-3 rounded-xl border border-brand-200/70 bg-brand-50/50 px-3.5 py-2 text-[12px] text-brand-800">
+        <div className="mb-3 rounded-xl border border-brand-200/70 bg-brand-50/50 px-3.5 py-2 text-[13px] text-brand-800">
           <b className="font-bold">간호기록지 연동</b> — {since.since}부터 체위변경 대상자입니다. 오늘 회차 {status?.done.length ?? 0}/{status?.due.length ?? 0}회 기록됨
           {status && status.missing.length ? ` · 남은 회차 ${status.missing.map((h) => `${h}시`).join(', ')}` : ' · 오늘 회차 완료'}
         </div>
@@ -256,7 +256,7 @@ export function CarePositionPage() {
               type="button"
               onClick={() => setYm((v) => (v.m === 1 ? { y: v.y - 1, m: 12 } : { ...v, m: v.m - 1 }))}
               aria-label="이전 달"
-              className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-500 transition hover:bg-ink-50"
+              className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-700 transition hover:bg-ink-50"
             >
               <Icon.chevron className="h-3.5 w-3.5 rotate-180" />
             </button>
@@ -267,7 +267,7 @@ export function CarePositionPage() {
               type="button"
               onClick={() => setYm((v) => (v.m === 12 ? { y: v.y + 1, m: 1 } : { ...v, m: v.m + 1 }))}
               aria-label="다음 달"
-              className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-500 transition hover:bg-ink-50"
+              className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-700 transition hover:bg-ink-50"
             >
               <Icon.chevron className="h-3.5 w-3.5" />
             </button>
@@ -289,8 +289,8 @@ export function CarePositionPage() {
                 type="button"
                 onClick={() => setHalf(h)}
                 className={cn(
-                  'rounded-md px-2.5 py-1 text-[11.5px] font-bold transition',
-                  half === h ? 'bg-white text-brand-700 shadow-sm' : 'text-ink-500 hover:text-ink-800',
+                  'rounded-md px-2.5 py-1 text-[12.5px] font-bold transition',
+                  half === h ? 'bg-white text-brand-700 shadow-sm' : 'text-ink-700 hover:text-ink-800',
                 )}
               >
                 {h === 1 ? '1~15일' : '16~31일'}
@@ -304,13 +304,13 @@ export function CarePositionPage() {
               오늘 {status.done.length}/{status.due.length}회
             </Badge>
           ) : null}
-          <span className="ml-auto text-[11px] font-semibold text-ink-500">
+          <span className="ml-auto text-[12px] font-semibold text-ink-700">
             {since ? `대상 ${since.since}부터 · ${since.source}` : '체위변경 대상 아님'}
           </span>
         </div>
 
         {/* 수급자 정보 + 자세 범례 */}
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-ink-100 bg-ink-50/50 px-3 py-2 text-[11.5px] text-ink-700 sm:px-4">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-ink-100 bg-ink-50/50 px-3 py-2 text-[12.5px] text-ink-700 sm:px-4">
           <span><b className="font-bold text-ink-900">수급자</b> {resident.name}</span>
           <span><b className="font-bold text-ink-900">성별</b> {resident.gender}</span>
           <span><b className="font-bold text-ink-900">나이</b> {ageOf(resident.birth)}세</span>
@@ -318,7 +318,7 @@ export function CarePositionPage() {
           <span><b className="font-bold text-ink-900">체위구분</b> {since ? '체위변경 대상(간호기록지 연동)' : '대상 아님'}</span>
           <span><b className="font-bold text-ink-900">욕창위치</b> {pressureSite || '없음'}</span>
         </div>
-        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 border-b border-ink-100 px-3 py-1.5 text-[11px] text-ink-500 sm:px-4">
+        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 border-b border-ink-100 px-3 py-1.5 text-[12px] text-ink-700 sm:px-4">
           {POS_CODES.map((p) => (
             <span key={`lg-${p.code}`} className="whitespace-nowrap">
               <b className="text-ink-800">{p.short}</b> {p.label}
@@ -328,7 +328,7 @@ export function CarePositionPage() {
 
         {/* 찍을 자세 고르기 — 한 번 고르고 칸을 눌러 찍는다 */}
         <div className="flex flex-wrap items-center gap-1.5 border-b border-brand-100 bg-brand-50/40 px-3 py-2 sm:px-4">
-          <span className="text-[11.5px] font-bold text-brand-800">찍을 자세</span>
+          <span className="text-[12.5px] font-bold text-brand-800">찍을 자세</span>
           {POS_CODES.map((p) => (
             <button
               key={`pick-${p.code}`}
@@ -337,25 +337,25 @@ export function CarePositionPage() {
               aria-pressed={pick === p.code}
               title={p.label}
               className={cn(
-                'inline-flex min-h-[30px] items-center gap-1 rounded-lg border px-2 text-[11px] font-bold transition',
+                'inline-flex min-h-[30px] items-center gap-1 rounded-lg border px-2 text-[12px] font-bold transition',
                 pick === p.code
                   ? 'border-brand-500 bg-white text-brand-800 shadow-[inset_0_0_0_1px_rgba(3,199,90,.35)]'
-                  : 'border-ink-200 bg-white text-ink-500 hover:border-brand-300 hover:text-brand-700',
+                  : 'border-ink-200 bg-white text-ink-700 hover:border-brand-300 hover:text-brand-700',
               )}
             >
-              <span className="text-[12px]">{p.short}</span>
+              <span className="text-[13px]">{p.short}</span>
               {p.label.replace(/\(.*\)/, '')}
             </button>
           ))}
-          <span className="ml-auto text-[10.5px] text-ink-400">칸을 누르면 고른 자세가 찍히고, 같은 자세를 다시 누르면 지워집니다.</span>
+          <span className="ml-auto text-[11.5px] text-ink-600">칸을 누르면 고른 자세가 찍히고, 같은 자세를 다시 누르면 지워집니다.</span>
         </div>
 
         <FormGate editing={editing} hint={false}>
           {/* PC·태블릿 — 원본과 같은 24시간 × 일자 표 */}
           <div className="freeze-tbl hidden overflow-x-auto md:block">
-            <table className="w-full min-w-[900px] table-fixed border-collapse text-[10.5px]">
+            <table className="w-full min-w-[900px] table-fixed border-collapse text-[11.5px]">
               <thead>
-                <tr className="bg-ink-50 text-ink-500">
+                <tr className="bg-ink-50 text-ink-700">
                   <th rowSpan={2} className="w-[40px] border border-ink-200 px-1 py-1 text-center font-bold">시간</th>
                   {days.map((d) => (
                     <th
@@ -364,15 +364,15 @@ export function CarePositionPage() {
                       className={cn(
                         'border border-ink-200 px-0 py-1 text-center font-bold',
                         d === today && 'bg-brand-50 text-brand-700',
-                        dowIdx(d) >= 5 && d !== today && 'text-ink-500',
+                        dowIdx(d) >= 5 && d !== today && 'text-ink-700',
                       )}
                     >
-                      <span className="num text-[11px]">{Number(d.slice(8))}</span>
-                      <span className="ml-[1px] text-[9px] font-medium">{DOW[dowIdx(d)]}</span>
+                      <span className="num text-[12px]">{Number(d.slice(8))}</span>
+                      <span className="ml-[1px] text-[10px] font-medium">{DOW[dowIdx(d)]}</span>
                     </th>
                   ))}
                 </tr>
-                <tr className="bg-ink-50 text-[9px] text-ink-500">
+                <tr className="bg-ink-50 text-[10px] text-ink-700">
                   {days.map((d) => (
                     <Fragment key={`sub-${d}`}>
                       <th className="w-[20px] whitespace-nowrap border border-ink-200 px-0 py-[1px] text-center text-[8px] font-semibold">체위</th>
@@ -384,7 +384,7 @@ export function CarePositionPage() {
               <tbody>
                 {ALL_HOURS.map((hh) => (
                   <tr key={`r-${hh}`}>
-                    <th className="border border-ink-200 bg-ink-50/60 px-0 py-0 text-center text-[9.5px] font-semibold text-ink-500">{hh}시</th>
+                    <th className="border border-ink-200 bg-ink-50/60 px-0 py-0 text-center text-[10.5px] font-semibold text-ink-700">{hh}시</th>
                     {days.map((d) => {
                       const sh = sheetOf(d)
                       const code = sh[`h${hh}`] ?? ''
@@ -397,8 +397,8 @@ export function CarePositionPage() {
                               title={`${Number(d.slice(8))}일 ${hh}시 — ${code ? posLabel(code) : '미기록'}`}
                               aria-label={`${Number(d.slice(8))}일 ${hh}시 체위`}
                               className={cn(
-                                'grid h-[26px] w-full place-items-center text-[11px] font-bold transition',
-                                code ? 'text-ink-900' : 'text-ink-300 hover:bg-brand-50',
+                                'grid h-[26px] w-full place-items-center text-[12px] font-bold transition',
+                                code ? 'text-ink-900' : 'text-ink-500 hover:bg-brand-50',
                               )}
                             >
                               {posShort(code) || '·'}
@@ -438,8 +438,8 @@ export function CarePositionPage() {
                   type="button"
                   onClick={() => setMDay(d)}
                   className={cn(
-                    'num shrink-0 rounded-lg border px-2 py-1 text-[11px] font-bold',
-                    d === mDay ? 'border-brand-500 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-600',
+                    'num shrink-0 rounded-lg border px-2 py-1 text-[12px] font-bold',
+                    d === mDay ? 'border-brand-500 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-800',
                   )}
                 >
                   {Number(d.slice(8))}({DOW[dowIdx(d)]})
@@ -466,12 +466,12 @@ export function CarePositionPage() {
                       aria-label={`${Number(d.slice(8))}일 ${hh}시 체위`}
                       className="flex min-h-[30px] w-full items-center gap-1.5 text-left"
                     >
-                      <span className="num w-[26px] text-[10.5px] font-bold text-ink-500">{hh}시</span>
+                      <span className="num w-[26px] text-[11.5px] font-bold text-ink-700">{hh}시</span>
                       <span className="text-[15px] font-bold text-ink-900">{posShort(code) || '·'}</span>
-                      <span className="min-w-0 flex-1 truncate text-[9.5px] text-ink-400">{code ? posLabel(code) : '미기록'}</span>
+                      <span className="min-w-0 flex-1 truncate text-[10.5px] text-ink-600">{code ? posLabel(code) : '미기록'}</span>
                     </button>
                     <div className="mt-1 flex items-center justify-between gap-1 border-t border-ink-100 pt-1">
-                      <span className="text-[9px] font-semibold text-ink-400">서명</span>
+                      <span className="text-[10px] font-semibold text-ink-600">서명</span>
                       <RecordSign
                         screen="care-position"
                         docKey="care-position"
@@ -500,7 +500,7 @@ export function CarePositionPage() {
           <Stat label="회차 기록" value={`${stat.filled}/${stat.slots}`} unit="회" tone={stat.rate >= 90 ? 'brand' : 'warn'} />
           <Stat label="부족한 날" value={stat.gapDays} unit="일" tone={stat.gapDays ? 'warn' : 'gray'} />
         </div>
-        <div className="border-t border-ink-100 px-3 py-2 text-[11px] leading-relaxed text-ink-400">
+        <div className="border-t border-ink-100 px-3 py-2 text-[12px] leading-relaxed text-ink-600">
           · 2시간 간격({POS_HOURS.map((h) => `${h}시`).join('·')}) 회차를 기준으로 오늘 빠진 회차를 셉니다. 체위를 찍으면 알람이 바로 해소됩니다.
           <br />· 서명 칸은 시간(01~24시)마다 따로입니다 — 그 시간의 서명 칸을 눌러 서명하면 그 칸에만 실서명이 찍히고, 다시 눌러 취소할 수 있습니다(5-1 등록 서명은 한 번에 날인, 미등록 시 휴대폰 서명·PC QR·10-12 전자서명 관리에 기록).
         </div>

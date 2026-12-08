@@ -187,7 +187,7 @@ export function RestraintRecord({ rid }: { rid: string }) {
           />
         </PrintSection>
         <PrintSection title="신체제재 사유">
-          <ol className="space-y-0.5 text-[9px] leading-relaxed">
+          <ol className="space-y-0.5 text-[10px] leading-relaxed">
             {RESTRAINT_REASONS.map((t, i) => (
               <li key={t}>
                 {CIRCLE[i]} {t}
@@ -196,7 +196,7 @@ export function RestraintRecord({ rid }: { rid: string }) {
           </ol>
         </PrintSection>
         <PrintSection title="신체제재 방법">
-          <ol className="space-y-0.5 text-[9px] leading-relaxed">
+          <ol className="space-y-0.5 text-[10px] leading-relaxed">
             {RESTRAINT_METHODS.map((t, i) => (
               <li key={t}>
                 {CIRCLE[i]} {t}
@@ -212,7 +212,7 @@ export function RestraintRecord({ rid }: { rid: string }) {
             rows={rows.length ? rows.map((x) => recRow(normRecord(x.values))) : [['기록 없음', '', '', '', '', '', '']]}
           />
         </PrintSection>
-        <p className="mt-2 text-[9px] leading-relaxed text-neutral-600">
+        <p className="mt-2 text-[10px] leading-relaxed text-neutral-600">
           ※ 신체제재는 절박성·비대체성·일시성 요건에 해당할 때 최소한으로 실시하며, 실시 전·후 보호자에게 알리고 동의를 받습니다.
         </p>
       </PrintPage>,
@@ -221,10 +221,10 @@ export function RestraintRecord({ rid }: { rid: string }) {
   return (
     <div data-restraint-log="" className="overflow-hidden rounded-xl border border-ink-200 bg-white">
       <div className="flex flex-wrap items-center gap-2 border-b border-ink-100 bg-ink-50/60 px-3 py-2.5">
-        <Icon.doc className={cn('h-4 w-4 shrink-0', rows.length ? 'text-brand-600' : 'text-ink-400')} />
+        <Icon.doc className={cn('h-4 w-4 shrink-0', rows.length ? 'text-brand-600' : 'text-ink-600')} />
         <span className="min-w-0 flex-1">
-          <span className="block text-[12.5px] font-bold text-ink-900">수급자 제재 기록</span>
-          <span className="block text-[11px] text-ink-400">신체제재 사유·방법·통지 내역 · 표(대장)로 계속 쌓는 서식</span>
+          <span className="block text-[13.5px] font-bold text-ink-900">수급자 제재 기록</span>
+          <span className="block text-[12px] text-ink-600">신체제재 사유·방법·통지 내역 · 표(대장)로 계속 쌓는 서식</span>
         </span>
         <Badge tone={rows.length ? 'brand' : 'gray'}>{rows.length}건</Badge>
         <Btn size="xs" variant="primary" onClick={openNew}>
@@ -237,7 +237,7 @@ export function RestraintRecord({ rid }: { rid: string }) {
 
       <div className="space-y-3 px-3 py-3">
         {/* 수급자 — 선택한 어르신 자동 연동 */}
-        <div className="grid grid-cols-2 gap-x-4 gap-y-1 rounded-lg border border-ink-200 bg-ink-50/40 px-3 py-2 text-[11.5px] sm:grid-cols-4">
+        <div className="grid grid-cols-2 gap-x-4 gap-y-1 rounded-lg border border-ink-200 bg-ink-50/40 px-3 py-2 text-[12.5px] sm:grid-cols-4">
           {[
             ['수급자 명', r?.name ?? '—'],
             ['성별', r?.gender ?? '—'],
@@ -245,7 +245,7 @@ export function RestraintRecord({ rid }: { rid: string }) {
             ['등급', r?.grade ?? '—'],
           ].map(([k, v]) => (
             <div key={k} className="flex items-baseline gap-1.5">
-              <span className="shrink-0 text-[10.5px] font-bold text-ink-400">{k}</span>
+              <span className="shrink-0 text-[11.5px] font-bold text-ink-600">{k}</span>
               <span className="truncate font-bold text-ink-800">{v}</span>
             </div>
           ))}
@@ -254,27 +254,27 @@ export function RestraintRecord({ rid }: { rid: string }) {
         {/* 사유 ①~⑦ · 방법 ①~⑧ — 원본 서식의 선택 항목 */}
         <div className="grid gap-2 lg:grid-cols-2">
           <div className="rounded-lg border border-ink-200 px-2.5 py-2">
-            <div className="mb-1 text-[10.5px] font-extrabold tracking-tight text-ink-500">신체제재 사유</div>
-            <ul className="space-y-[2px] text-[11px] leading-[1.45] text-ink-700">
+            <div className="mb-1 text-[11.5px] font-extrabold tracking-tight text-ink-700">신체제재 사유</div>
+            <ul className="space-y-[2px] text-[12px] leading-[1.45] text-ink-700">
               {RESTRAINT_REASONS.map((t, i) => (
                 <li key={t} className="flex gap-1">
-                  <span className="shrink-0 font-bold text-ink-500">{CIRCLE[i]}</span>
+                  <span className="shrink-0 font-bold text-ink-700">{CIRCLE[i]}</span>
                   <span>{t}</span>
                 </li>
               ))}
             </ul>
           </div>
           <div className="rounded-lg border border-ink-200 px-2.5 py-2">
-            <div className="mb-1 text-[10.5px] font-extrabold tracking-tight text-ink-500">신체제재 방법</div>
-            <ul className="space-y-[2px] text-[11px] leading-[1.45] text-ink-700">
+            <div className="mb-1 text-[11.5px] font-extrabold tracking-tight text-ink-700">신체제재 방법</div>
+            <ul className="space-y-[2px] text-[12px] leading-[1.45] text-ink-700">
               {RESTRAINT_METHODS.map((t, i) => (
                 <li key={t} className="flex gap-1">
-                  <span className="shrink-0 font-bold text-ink-500">{CIRCLE[i]}</span>
+                  <span className="shrink-0 font-bold text-ink-700">{CIRCLE[i]}</span>
                   <span>{t}</span>
                 </li>
               ))}
               <li className="flex gap-1">
-                <span className="shrink-0 font-bold text-ink-500">⑧</span>
+                <span className="shrink-0 font-bold text-ink-700">⑧</span>
                 <span>기타( 직접 입력 )</span>
               </li>
             </ul>
@@ -283,9 +283,9 @@ export function RestraintRecord({ rid }: { rid: string }) {
 
         {/* 기록 표 */}
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[820px] border-collapse text-[11px]">
+          <table className="w-full min-w-[820px] border-collapse text-[12px]">
             <thead>
-              <tr className="bg-ink-50 text-[10.5px] text-ink-600">
+              <tr className="bg-ink-50 text-[11.5px] text-ink-800">
                 {['일시', '제재사유', '제재방법', '제재자', '통지대상자', '통지일시', '통지방법', ''].map((h) => (
                   <th key={h} className="border border-ink-200 px-1.5 py-1 text-left font-bold">
                     {h}
@@ -313,13 +313,13 @@ export function RestraintRecord({ rid }: { rid: string }) {
                     <td className="whitespace-nowrap border border-ink-200 px-1 py-1 text-right">
                       <button
                         onClick={() => setDraft(toDraft(x))}
-                        className="rounded px-1 py-0.5 text-[10.5px] font-bold text-brand-700 hover:bg-brand-50"
+                        className="rounded px-1 py-0.5 text-[11.5px] font-bold text-brand-700 hover:bg-brand-50"
                       >
                         수정
                       </button>
                       <button
                         onClick={() => remove(x.id)}
-                        className="rounded px-1 py-0.5 text-[10.5px] font-bold text-danger-600 hover:bg-danger-50"
+                        className="rounded px-1 py-0.5 text-[11.5px] font-bold text-danger-600 hover:bg-danger-50"
                       >
                         삭제
                       </button>
@@ -329,7 +329,7 @@ export function RestraintRecord({ rid }: { rid: string }) {
                 })
               ) : (
                 <tr>
-                  <td colSpan={8} className="border border-ink-200 px-2 py-4 text-center text-[11px] text-ink-400">
+                  <td colSpan={8} className="border border-ink-200 px-2 py-4 text-center text-[12px] text-ink-600">
                     제재 기록이 없습니다. 실제 제재를 실시한 경우에만 [기록 추가]로 남깁니다.
                   </td>
                 </tr>
@@ -342,8 +342,8 @@ export function RestraintRecord({ rid }: { rid: string }) {
         {draft ? (
           <div className="rounded-xl border border-brand-200 bg-brand-50/30 p-2.5">
             <div className="mb-2 flex items-center gap-2">
-              <span className="text-[12px] font-extrabold text-brand-800">{editing ? '제재 기록 수정' : '제재 기록 추가'}</span>
-              <span className="text-[10.5px] text-ink-400">사유·방법은 원본 서식의 번호를 눌러 고릅니다(여러 개 선택 가능).</span>
+              <span className="text-[13px] font-extrabold text-brand-800">{editing ? '제재 기록 수정' : '제재 기록 추가'}</span>
+              <span className="text-[11.5px] text-ink-600">사유·방법은 원본 서식의 번호를 눌러 고릅니다(여러 개 선택 가능).</span>
             </div>
             <div className="grid gap-2 sm:grid-cols-4">
               <Field label="일시">
@@ -383,8 +383,8 @@ export function RestraintRecord({ rid }: { rid: string }) {
                         onClick={() => toggle('reasonCodes', c)}
                         title={t}
                         className={cn(
-                          'flex items-center gap-1 rounded-lg border px-1.5 py-[3px] text-[10.5px] font-bold transition',
-                          on ? 'border-brand-500 bg-brand-500 text-white' : 'border-ink-200 bg-white text-ink-600 hover:border-brand-300',
+                          'flex items-center gap-1 rounded-lg border px-1.5 py-[3px] text-[11.5px] font-bold transition',
+                          on ? 'border-brand-500 bg-brand-500 text-white' : 'border-ink-200 bg-white text-ink-800 hover:border-brand-300',
                         )}
                       >
                         <span className="num">{c}</span>
@@ -405,8 +405,8 @@ export function RestraintRecord({ rid }: { rid: string }) {
                         onClick={() => toggle('methodCodes', c)}
                         title={t}
                         className={cn(
-                          'flex items-center gap-1 rounded-lg border px-1.5 py-[3px] text-[10.5px] font-bold transition',
-                          on ? 'border-brand-500 bg-brand-500 text-white' : 'border-ink-200 bg-white text-ink-600 hover:border-brand-300',
+                          'flex items-center gap-1 rounded-lg border px-1.5 py-[3px] text-[11.5px] font-bold transition',
+                          on ? 'border-brand-500 bg-brand-500 text-white' : 'border-ink-200 bg-white text-ink-800 hover:border-brand-300',
                         )}
                       >
                         <span className="num">{c}</span>
@@ -417,8 +417,8 @@ export function RestraintRecord({ rid }: { rid: string }) {
                   <button
                     onClick={() => toggle('methodCodes', '⑧')}
                     className={cn(
-                      'flex items-center gap-1 rounded-lg border px-1.5 py-[3px] text-[10.5px] font-bold transition',
-                      draft.methodCodes.includes('⑧') ? 'border-brand-500 bg-brand-500 text-white' : 'border-ink-200 bg-white text-ink-600 hover:border-brand-300',
+                      'flex items-center gap-1 rounded-lg border px-1.5 py-[3px] text-[11.5px] font-bold transition',
+                      draft.methodCodes.includes('⑧') ? 'border-brand-500 bg-brand-500 text-white' : 'border-ink-200 bg-white text-ink-800 hover:border-brand-300',
                     )}
                   >
                     ⑧ 기타
@@ -443,14 +443,14 @@ export function RestraintRecord({ rid }: { rid: string }) {
               <Btn size="sm" onClick={() => setDraft(null)}>
                 취소
               </Btn>
-              <span className="ml-auto text-[10.5px] text-ink-400">
+              <span className="ml-auto text-[11.5px] text-ink-600">
                 저장된 내용은 이 수급자의 개인 편철 1-1-3과 인쇄에 바로 반영됩니다.
               </span>
             </div>
           </div>
         ) : null}
 
-        <p className="text-[10.5px] leading-relaxed text-ink-400">
+        <p className="text-[11.5px] leading-relaxed text-ink-600">
           ※ 신체제재는 절박성·비대체성·일시성 요건에 해당할 때 최소한으로 실시하고, 실시 전·후 보호자에게 알립니다. 표의 사유·방법 번호는 위 선택 항목과 같습니다.
         </p>
       </div>
@@ -466,7 +466,7 @@ export function RestraintPrintSection({ rid }: { rid: string }) {
   if (!rows.length) return null
   return (
     <PrintSection title="수급자 제재 기록">
-      <div className="mb-1 text-[9px]">
+      <div className="mb-1 text-[10px]">
         {r?.name ?? ''} · {r?.gender ?? ''} · {r?.birth ?? ''} · {r?.grade ?? ''}
       </div>
       <PrintTable

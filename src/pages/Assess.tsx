@@ -243,7 +243,7 @@ export function AssessPage({ embedded = false }: { embedded?: boolean } = {}) {
               )}
             />
             {sec.basis ? (
-              <p className="mt-1 whitespace-pre-wrap text-[10px] leading-relaxed">
+              <p className="mt-1 whitespace-pre-wrap text-[11px] leading-relaxed">
                 <b>판단근거(작성자 의견):</b> {basisText(sec.id) || '—'}
               </p>
             ) : null}
@@ -259,7 +259,7 @@ export function AssessPage({ embedded = false }: { embedded?: boolean } = {}) {
             ]}
           />
         </PrintSection>
-        <div className="mt-3 flex items-end justify-between border-t border-black pt-2 text-[10px]">
+        <div className="mt-3 flex items-end justify-between border-t border-black pt-2 text-[11px]">
           <span className="inline-flex items-center gap-1">
             작성자 : {state.staff.find((s) => s.id === a.author)?.name ?? a.author}
             {state.signatures[`staff:${a.author}`] ? <img src={state.signatures[`staff:${a.author}`].dataUrl} alt="작성자 서명" style={{ height: 28 }} /> : '(인)'}
@@ -349,12 +349,12 @@ export function AssessPage({ embedded = false }: { embedded?: boolean } = {}) {
                 <button
                   key={s.id}
                   onClick={() => jump(s.id)}
-                  className="mb-0.5 flex w-full items-center gap-1.5 rounded-lg px-2 py-1.5 text-left text-[12px] text-ink-600 transition hover:bg-brand-50 hover:text-brand-800"
+                  className="mb-0.5 flex w-full items-center gap-1.5 rounded-lg px-2 py-1.5 text-left text-[13px] text-ink-800 transition hover:bg-brand-50 hover:text-brand-800"
                 >
                   <span
                     className={cn(
-                      'num grid h-4 w-4 shrink-0 place-items-center rounded-full text-[9px] font-bold',
-                      ok ? 'bg-brand-600 text-white' : 'bg-ink-100 text-ink-400',
+                      'num grid h-4 w-4 shrink-0 place-items-center rounded-full text-[10px] font-bold',
+                      ok ? 'bg-brand-600 text-white' : 'bg-ink-100 text-ink-600',
                     )}
                   >
                     {ok ? '✓' : s.no}
@@ -365,7 +365,7 @@ export function AssessPage({ embedded = false }: { embedded?: boolean } = {}) {
             })}
           </div>
           <div className="border-t border-ink-100 p-2">
-            <div className="text-[11px] leading-relaxed text-ink-400">
+            <div className="text-[12px] leading-relaxed text-ink-600">
               판단근거(작성자 의견)는 11영역 모두 필수입니다. 저장 시 급여제공계획의 ‘수급자 기초평가 정보’에 자동으로 표시됩니다.
             </div>
           </div>
@@ -379,13 +379,13 @@ export function AssessPage({ embedded = false }: { embedded?: boolean } = {}) {
                 <div className="label">수급자</div>
                 <div className="text-[13px] font-bold text-ink-900">
                   {resident.name}{' '}
-                  <span className="num text-[11.5px] font-normal text-ink-500">
+                  <span className="num text-[12.5px] font-normal text-ink-700">
                     ({resident.gender}, {resident.birth}, {resident.grade}, {resident.certNo})
                   </span>
                 </div>
               </div>
               <div>
-                <div className="label">작성일 <span className="font-normal text-ink-400">(기본: 입소일)</span></div>
+                <div className="label">작성일 <span className="font-normal text-ink-600">(기본: 입소일)</span></div>
                 {editing ? (
                   <Inp type="date" value={a.date} onChange={(v) => dm.patch({ date: v })} />
                 ) : (
@@ -423,7 +423,7 @@ export function AssessPage({ embedded = false }: { embedded?: boolean } = {}) {
                 <div key={label}>
                   <div className="label">{label}</div>
                   <div className="num text-[13px] font-semibold text-ink-800">
-                    {value} <span className="text-[11px] font-normal text-ink-400">{unit}</span>
+                    {value} <span className="text-[12px] font-normal text-ink-600">{unit}</span>
                   </div>
                 </div>
               ))}
@@ -438,7 +438,7 @@ export function AssessPage({ embedded = false }: { embedded?: boolean } = {}) {
                 <CardHead
                   title={
                     <span className="flex items-center gap-2">
-                      <span className={cn('num grid h-5 w-5 place-items-center rounded-md text-[11px] font-extrabold', ok ? 'bg-brand-600 text-white' : 'bg-ink-100 text-ink-500')}>
+                      <span className={cn('num grid h-5 w-5 place-items-center rounded-md text-[12px] font-extrabold', ok ? 'bg-brand-600 text-white' : 'bg-ink-100 text-ink-700')}>
                         {sec.no}
                       </span>
                       {sec.label}
@@ -465,14 +465,14 @@ export function AssessPage({ embedded = false }: { embedded?: boolean } = {}) {
                                   editing ? (
                                     <Area value={a.form?.vals[f.id] ?? ''} onChange={(v) => setVal(f.id, v)} rows={4} placeholder={f.placeholder} />
                                   ) : (
-                                    <p className="whitespace-pre-wrap text-[12.5px] leading-relaxed text-ink-800">
-                                      {(a.form?.vals[f.id] ?? '').trim() || <span className="text-ink-300">—</span>}
+                                    <p className="whitespace-pre-wrap text-[13.5px] leading-relaxed text-ink-800">
+                                      {(a.form?.vals[f.id] ?? '').trim() || <span className="text-ink-500">—</span>}
                                     </p>
                                   )
                                 ) : (
                                   <>
                                     {row.fields.length > 1 ? (
-                                      <span className="w-[128px] shrink-0 pt-[3px] text-[11.5px] font-semibold text-ink-600">{f.label}</span>
+                                      <span className="w-[128px] shrink-0 pt-[3px] text-[12.5px] font-semibold text-ink-800">{f.label}</span>
                                     ) : null}
                                     {f.kind === 'multi' ? (
                                       <Checks options={f.options ?? []} values={a.form?.lists[f.id] ?? []} onToggle={(v) => toggleList(f.id, v)} ro={!editing} />
@@ -481,7 +481,7 @@ export function AssessPage({ embedded = false }: { embedded?: boolean } = {}) {
                                     ) : editing ? (
                                       <div className="flex items-center gap-1">
                                         <Inp value={a.form?.vals[f.id] ?? ''} onChange={(v) => setVal(f.id, v)} placeholder={f.placeholder} className="max-w-[220px]" />
-                                        {f.unit ? <span className="text-[11.5px] text-ink-400">{f.unit}</span> : null}
+                                        {f.unit ? <span className="text-[12.5px] text-ink-600">{f.unit}</span> : null}
                                       </div>
                                     ) : (
                                       <Ro value={a.form?.vals[f.id]} unit={f.unit} />
@@ -503,8 +503,8 @@ export function AssessPage({ embedded = false }: { embedded?: boolean } = {}) {
                               placeholder="관찰·면담 내용을 근거로 이 영역의 판단 이유를 구체적으로 작성하세요."
                             />
                           ) : (
-                            <p className="whitespace-pre-wrap text-[12.5px] leading-relaxed text-ink-700">
-                              {basisText(sec.id).trim() || <span className="text-ink-300">미작성 — [수정]을 눌러 작성하세요.</span>}
+                            <p className="whitespace-pre-wrap text-[13.5px] leading-relaxed text-ink-700">
+                              {basisText(sec.id).trim() || <span className="text-ink-500">미작성 — [수정]을 눌러 작성하세요.</span>}
                             </p>
                           )}
                         </FormRow>
@@ -541,7 +541,7 @@ export function AssessPage({ embedded = false }: { embedded?: boolean } = {}) {
       </div>
       {editing ? (
             <div className="sticky bottom-2 z-20 mt-2 flex items-center justify-between gap-3 rounded-lg border border-brand-400 bg-white/95 px-3 py-2 shadow-lift backdrop-blur">
-              <span className="text-[12px] font-semibold text-ink-600">
+              <span className="text-[13px] font-semibold text-ink-800">
                 수정 중 · 욕구사정 {done}/11 영역
                 {dm.dirty ? <span className="ml-2 text-warn-700">저장하지 않은 변경이 있습니다.</span> : null}
               </span>
@@ -601,8 +601,8 @@ function CaseStatus({
 
   const cell = (label: string, value: React.ReactNode, done: boolean) => (
     <div className="min-w-0">
-      <div className="mb-0.5 text-[10.5px] font-semibold text-ink-400">{label}</div>
-      {done ? <div className="text-[12px] font-bold text-ink-800">{value}</div> : <div className="text-[11.5px] text-ink-300">미작성</div>}
+      <div className="mb-0.5 text-[11.5px] font-semibold text-ink-600">{label}</div>
+      {done ? <div className="text-[13px] font-bold text-ink-800">{value}</div> : <div className="text-[12.5px] text-ink-500">미작성</div>}
     </div>
   )
 
@@ -619,13 +619,13 @@ function CaseStatus({
           </>
         }
       />
-      <div className="grid gap-x-4 gap-y-1 border-b border-ink-300 bg-ink-100/60 px-3 py-1.5 text-[11.5px] sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-x-4 gap-y-1 border-b border-ink-300 bg-ink-100/60 px-3 py-1.5 text-[12.5px] sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <span className="text-ink-400">주요질환 </span>
+          <span className="text-ink-600">주요질환 </span>
           <span className="font-semibold text-ink-700">{resident.disease}</span>
         </div>
         <div>
-          <span className="text-ink-400">신체기능 </span>
+          <span className="text-ink-600">신체기능 </span>
           <span className="font-semibold text-ink-700">
             {resident.posture}
             {resident.foley ? ' · 유치도뇨' : ''}
@@ -633,13 +633,13 @@ function CaseStatus({
           </span>
         </div>
         <div>
-          <span className="text-ink-400">식사 </span>
+          <span className="text-ink-600">식사 </span>
           <span className="font-semibold text-ink-700">
             {resident.mealForm} / {resident.dietKind}
           </span>
         </div>
         <div>
-          <span className="text-ink-400">보호자 </span>
+          <span className="text-ink-600">보호자 </span>
           <span className="font-semibold text-ink-700">
             {resident.guardian.name} ({resident.guardian.relation})
           </span>
@@ -648,7 +648,7 @@ function CaseStatus({
       <div className="overflow-x-auto">
         <table className="grid-table min-w-[900px]">
           <thead>
-            <tr className="border-b border-ink-200 bg-white text-[11px] text-ink-500">
+            <tr className="border-b border-ink-200 bg-white text-[12px] text-ink-700">
               <th className="w-[54px] px-2 py-2 font-semibold">회차</th>
               <th className="px-2 py-2 font-semibold">낙상위험도</th>
               <th className="px-2 py-2 font-semibold">욕창위험도</th>
@@ -661,7 +661,7 @@ function CaseStatus({
           </thead>
           <tbody>
             <tr className="border-b border-ink-100 align-top">
-              <td className="px-2 py-2.5 num text-[12px] font-bold text-ink-600">{yearRounds.length || 1}</td>
+              <td className="px-2 py-2.5 num text-[13px] font-bold text-ink-800">{yearRounds.length || 1}</td>
               <td className="px-2 py-2.5">
                 {cell(
                   cur ? `${cur.date} · ${state.staff.find((s) => s.id === cur.author)?.name ?? cur.author}` : '',
@@ -702,53 +702,53 @@ function CaseStatus({
                 )}
               </td>
               <td className="px-2 py-2.5">
-                <div className="mb-0.5 text-[10.5px] font-semibold text-ink-400">연 1회</div>
+                <div className="mb-0.5 text-[11.5px] font-semibold text-ink-600">연 1회</div>
                 {plan ? (
-                  <button onClick={onOpenPlan} className="text-left text-[12px] font-bold text-brand-800 underline decoration-brand-300 underline-offset-2">
+                  <button onClick={onOpenPlan} className="text-left text-[13px] font-bold text-brand-800 underline decoration-brand-300 underline-offset-2">
                     {plan.from.replaceAll('-', '.')}~{plan.to.replaceAll('-', '.')}
-                    <span className="block text-[10.5px] font-normal text-ink-400">
+                    <span className="block text-[11.5px] font-normal text-ink-600">
                       {plan.date} · {state.staff.find((s) => s.id === plan.author)?.name ?? plan.author} · {plan.items.length}개 항목
                     </span>
                   </button>
                 ) : (
-                  <button onClick={onOpenPlan} className="rounded-md border border-brand-300 bg-brand-50 px-2 py-1 text-[11px] font-bold text-brand-700">
+                  <button onClick={onOpenPlan} className="rounded-md border border-brand-300 bg-brand-50 px-2 py-1 text-[12px] font-bold text-brand-700">
                     + 작성
                   </button>
                 )}
               </td>
               <td className="px-2 py-2.5">
-                <div className="mb-0.5 text-[10.5px] font-semibold text-ink-400">반기 1회</div>
+                <div className="mb-0.5 text-[11.5px] font-semibold text-ink-600">반기 1회</div>
                 {result ? (
-                  <button onClick={onOpenResult} className="text-left text-[12px] font-bold text-brand-800 underline decoration-brand-300 underline-offset-2">
+                  <button onClick={onOpenResult} className="text-left text-[13px] font-bold text-brand-800 underline decoration-brand-300 underline-offset-2">
                     {result.date} 작성완료
-                    <span className="block text-[10.5px] font-normal text-ink-400">
+                    <span className="block text-[11.5px] font-normal text-ink-600">
                       {state.staff.find((s) => s.id === result.author)?.name ?? result.author} · {result.rows.filter((r) => r.verdict === '달성').length}/{result.rows.length} 달성
                     </span>
                   </button>
                 ) : (
-                  <button onClick={onOpenResult} className="rounded-md border border-brand-300 bg-brand-50 px-2 py-1 text-[11px] font-bold text-brand-700">
+                  <button onClick={onOpenResult} className="rounded-md border border-brand-300 bg-brand-50 px-2 py-1 text-[12px] font-bold text-brand-700">
                     + 작성
                   </button>
                 )}
               </td>
               <td className="px-2 py-2.5">
-                <div className="mb-0.5 text-[10.5px] font-semibold text-ink-400">필요시</div>
+                <div className="mb-0.5 text-[11.5px] font-semibold text-ink-600">필요시</div>
                 {plan?.changes?.length ? (
-                  <span className="text-[11.5px] font-semibold text-ink-700">{plan.changes.length}건 변경</span>
+                  <span className="text-[12.5px] font-semibold text-ink-700">{plan.changes.length}건 변경</span>
                 ) : (
-                  <span className="text-[11.5px] text-ink-300">변경 없음</span>
+                  <span className="text-[12.5px] text-ink-500">변경 없음</span>
                 )}
               </td>
             </tr>
             <tr className="bg-ink-50/40 align-top">
-              <td className="px-2 py-2 text-center text-[11px] text-ink-400">신규</td>
+              <td className="px-2 py-2 text-center text-[12px] text-ink-600">신규</td>
               <td className="px-2 py-2" colSpan={4}>
                 <div className="flex flex-wrap gap-1.5">
                   {['낙상위험도', '욕창위험도', '인지기능', '욕구사정'].map((label) => (
                     <button
                       key={label}
                       onClick={onNew}
-                      className="rounded-md border border-ink-200 bg-white px-2 py-1 text-[11px] font-semibold text-ink-600 transition hover:border-brand-300 hover:text-brand-700"
+                      className="rounded-md border border-ink-200 bg-white px-2 py-1 text-[12px] font-semibold text-ink-800 transition hover:border-brand-300 hover:text-brand-700"
                     >
                       {label} 작성
                     </button>
@@ -756,7 +756,7 @@ function CaseStatus({
                 </div>
               </td>
               <td className="px-2 py-2" colSpan={3}>
-                <span className="text-[11px] text-ink-400">계획·결과평가는 각 화면에서 작성합니다 · 변경·반영은 계획의 ‘급여제공 변경’ 탭에서 기록합니다.</span>
+                <span className="text-[12px] text-ink-600">계획·결과평가는 각 화면에서 작성합니다 · 변경·반영은 계획의 ‘급여제공 변경’ 탭에서 기록합니다.</span>
               </td>
             </tr>
           </tbody>
@@ -790,7 +790,7 @@ function ScaleBlock({
       <div className="flex items-center justify-between border-b border-ink-100 px-3 py-2">
         <div>
           <div className="text-[13px] font-bold text-ink-900">{title}</div>
-          <div className="text-[11px] text-ink-400">{sub}</div>
+          <div className="text-[12px] text-ink-600">{sub}</div>
         </div>
         {badge}
       </div>
@@ -798,11 +798,11 @@ function ScaleBlock({
         {items.map((it) => (
           <div key={it.id} className="px-3 py-1.5">
             <div className="mb-0.5 flex items-center justify-between">
-              <span className="text-[11.5px] font-semibold text-ink-700">{it.label}</span>
-              <span className="num text-[11px] font-bold text-ink-500">{values[it.id] ?? 0}점</span>
+              <span className="text-[12.5px] font-semibold text-ink-700">{it.label}</span>
+              <span className="num text-[12px] font-bold text-ink-700">{values[it.id] ?? 0}점</span>
             </div>
             {ro ? (
-              <span className="text-[11.5px] text-ink-600">{it.options.find((o) => o.score === (values[it.id] ?? 0))?.label ?? '—'}</span>
+              <span className="text-[12.5px] text-ink-800">{it.options.find((o) => o.score === (values[it.id] ?? 0))?.label ?? '—'}</span>
             ) : (
               <div className="flex flex-wrap gap-0.5">
                 {it.options.map((o) => {
@@ -812,8 +812,8 @@ function ScaleBlock({
                       key={o.label}
                       onClick={() => onChange(it.id, o.score)}
                       className={cn(
-                        'rounded border px-1.5 py-[2px] text-[10.5px] font-semibold transition',
-                        on ? 'border-brand-500 bg-brand-50 text-brand-800' : 'border-ink-200 bg-white text-ink-400 hover:text-ink-700',
+                        'rounded border px-1.5 py-[2px] text-[11.5px] font-semibold transition',
+                        on ? 'border-brand-500 bg-brand-50 text-brand-800' : 'border-ink-200 bg-white text-ink-600 hover:text-ink-700',
                       )}
                     >
                       {o.label}
@@ -826,7 +826,7 @@ function ScaleBlock({
         ))}
       </div>
       <div className="flex items-center justify-between border-t border-ink-100 bg-ink-50/60 px-3 py-1.5">
-        <span className="text-[11px] font-semibold text-ink-500">합계</span>
+        <span className="text-[12px] font-semibold text-ink-700">합계</span>
         <span className="num text-[15px] font-extrabold text-ink-900">{total}</span>
       </div>
     </div>

@@ -399,17 +399,17 @@ export function EvalFormWriteModal({
               data-field-row={f.key}
             >
               <th className="border-r border-ink-100 bg-ink-50/70 px-2.5 py-2 text-left align-top">
-                <span className="text-[11.5px] font-bold text-ink-700">
+                <span className="text-[12.5px] font-bold text-ink-700">
                   {f.kind === 'check' && /^[①-⑳]/.test(f.label) ? f.label.slice(0, 1) : f.label}
                   {f.required ? <span className="ml-0.5 text-danger-600">*</span> : null}
                 </span>
                 {f.auto ? (
-                  <span className="mt-0.5 block text-[9.5px] font-bold text-brand-600" title="앱 기록에서 자동으로 채웠습니다">
+                  <span className="mt-0.5 block text-[10.5px] font-bold text-brand-600" title="앱 기록에서 자동으로 채웠습니다">
                     자동
                   </span>
                 ) : null}
                 {f.hint && !(f.kind === 'check' && /^[①-⑳]/.test(f.label)) ? (
-                  <span className="mt-0.5 block break-keep text-[9.5px] font-medium leading-snug text-ink-400">{f.hint}</span>
+                  <span className="mt-0.5 block break-keep text-[10.5px] font-medium leading-snug text-ink-600">{f.hint}</span>
                 ) : null}
               </th>
               <td className="px-2 py-1.5 align-top">
@@ -440,7 +440,7 @@ export function EvalFormWriteModal({
       size="xl"
       footer={
         <>
-          <span className="mr-auto hidden text-[11.5px] text-ink-400 sm:block">
+          <span className="mr-auto hidden text-[12.5px] text-ink-600 sm:block">
             {resultForm ? (
               <>계획·결과·보고서 파일을 올리고 확인 사항을 누른 뒤 [저장] — [결과 보기]에서 한 번에 봅니다.</>
             ) : (
@@ -473,34 +473,34 @@ export function EvalFormWriteModal({
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5">
             {/* 901 운영규정·902 사업계획서·915 직원교육 — 폼 안의 작성일 칸을 없앴으므로 머리의 작성일도 세우지 않는다(2026-12-06 지시) */}
             {form.no === 901 || form.no === 902 || form.no === 915 ? null : (
-              <span className="text-[11.5px] font-bold text-ink-700">작성일 {fmtKo(todayISO())}</span>
+              <span className="text-[12.5px] font-bold text-ink-700">작성일 {fmtKo(todayISO())}</span>
             )}
             {form.period !== 'none' ? (
-              <label className="flex items-center gap-1.5 text-[11.5px] text-ink-600">
+              <label className="flex items-center gap-1.5 text-[12.5px] text-ink-800">
                 <span className="font-semibold">기간</span>
                 <input
                   value={period}
                   onChange={(e) => setPeriod(e.target.value)}
                   type={form.period === 'year' ? 'number' : form.period === 'month' ? 'month' : 'text'}
-                  className="h-7 rounded-md border border-ink-200 bg-white px-2 text-[11.5px]"
+                  className="h-7 rounded-md border border-ink-200 bg-white px-2 text-[12.5px]"
                 />
               </label>
             ) : null}
             <button
               type="button"
               onClick={loadPrev}
-              className="flex items-center gap-1 rounded-md px-1.5 py-[3px] text-[11.5px] font-semibold text-ink-500 hover:text-ink-800"
+              className="flex items-center gap-1 rounded-md px-1.5 py-[3px] text-[12.5px] font-semibold text-ink-700 hover:text-ink-800"
             >
               <Icon.history className="h-3.5 w-3.5" /> 지난 기록 불러오기
             </button>
             <button
               type="button"
               onClick={() => save('임시저장')}
-              className="rounded-md px-1.5 py-[3px] text-[11px] font-semibold text-ink-400 underline-offset-2 hover:text-ink-700 hover:underline"
+              className="rounded-md px-1.5 py-[3px] text-[12px] font-semibold text-ink-600 underline-offset-2 hover:text-ink-700 hover:underline"
             >
               임시저장
             </button>
-            {docId ? <span className="rounded bg-brand-50 px-1.5 py-[2px] text-[10.5px] font-bold text-brand-700">서류함에 있음</span> : null}
+            {docId ? <span className="rounded bg-brand-50 px-1.5 py-[2px] text-[11.5px] font-bold text-brand-700">서류함에 있음</span> : null}
           </div>
 
                     {/* 관련 문서 첨부 — 계획 · 결과 · 보고서 3칸 (2026-12-06 두 번째 개편)
@@ -517,7 +517,7 @@ export function EvalFormWriteModal({
                 <Icon.doc className="h-4 w-4" />
               </span>
               <span className="text-[13px] font-extrabold tracking-tight text-ink-900">관련 문서 첨부</span>
-              <span className="hidden text-[10.5px] font-semibold text-ink-500 md:inline">
+              <span className="hidden text-[11.5px] font-semibold text-ink-700 md:inline">
                 계획 → 결과 → 보고서 순서대로 올리면 평가 자료가 한눈에 정리됩니다
               </span>
               <div className="flex shrink-0 flex-wrap items-center gap-1 sm:ml-auto">
@@ -528,8 +528,8 @@ export function EvalFormWriteModal({
                     <span
                       key={s.key}
                       className={cn(
-                        'num inline-flex items-center gap-1 rounded-full px-2 py-[2px] text-[10.5px] font-extrabold ring-1 transition',
-                        n ? tone.sumOn : 'bg-white text-ink-400 ring-ink-200',
+                        'num inline-flex items-center gap-1 rounded-full px-2 py-[2px] text-[11.5px] font-extrabold ring-1 transition',
+                        n ? tone.sumOn : 'bg-white text-ink-600 ring-ink-200',
                       )}
                     >
                       <span className={cn('h-1.5 w-1.5 shrink-0 rounded-full', n ? tone.dot : 'bg-ink-300')} />
@@ -539,7 +539,7 @@ export function EvalFormWriteModal({
                   )
                 })}
                 <span
-                  className="num shrink-0 rounded-full bg-ink-800 px-2.5 py-[3px] text-[11px] font-extrabold text-white"
+                  className="num shrink-0 rounded-full bg-ink-800 px-2.5 py-[3px] text-[12px] font-extrabold text-white"
                   data-attach-total
                 >
                   총 {attach.filter((f) => slotOf(f) !== 'photo').length}건
@@ -579,17 +579,17 @@ export function EvalFormWriteModal({
                     <div className={cn('flex items-center gap-1.5 px-2.5 py-2', tone.head)}>
                       <span
                         className={cn(
-                          'num grid h-[23px] w-[23px] shrink-0 place-items-center rounded-full text-[11.5px] font-extrabold shadow-sm',
+                          'num grid h-[23px] w-[23px] shrink-0 place-items-center rounded-full text-[12.5px] font-extrabold shadow-sm',
                           tone.num,
                         )}
                       >
                         {si + 1}
                       </span>
                       <span className="truncate text-[13px] font-extrabold tracking-tight text-ink-900">{s.label}</span>
-                      <span className={cn('shrink-0 rounded px-1 py-[1px] text-[9px] font-bold', tone.chip)}>{s.hint}</span>
+                      <span className={cn('shrink-0 rounded px-1 py-[1px] text-[10px] font-bold', tone.chip)}>{s.hint}</span>
                       <span
                         className={cn(
-                          'num ml-auto shrink-0 rounded-full px-1.5 py-[1px] text-[10px] font-extrabold',
+                          'num ml-auto shrink-0 rounded-full px-1.5 py-[1px] text-[11px] font-extrabold',
                           emptyCard ? tone.countOff : tone.count,
                         )}
                         data-attach-count={s.key}
@@ -613,8 +613,8 @@ export function EvalFormWriteModal({
                         <span className={cn('grid h-8 w-8 place-items-center rounded-full', tone.iconBg)}>
                           <Icon.plus className="h-4 w-4" />
                         </span>
-                        <span className="text-[12px] font-extrabold text-ink-800">{busy === s.key ? '올리는 중…' : '파일 첨부'}</span>
-                        <span className="text-[9.5px] font-medium text-ink-400">끌어다 놓아도 됩니다 · 20MB까지</span>
+                        <span className="text-[13px] font-extrabold text-ink-800">{busy === s.key ? '올리는 중…' : '파일 첨부'}</span>
+                        <span className="text-[10.5px] font-medium text-ink-600">끌어다 놓아도 됩니다 · 20MB까지</span>
                       </button>
                     ) : (
                       <div className="flex min-w-0 flex-1 flex-col">
@@ -633,10 +633,10 @@ export function EvalFormWriteModal({
                                 {fileKindOf(f)}
                               </span>
                               <span className="min-w-0 flex-1">
-                                <span className="block truncate text-[11px] font-semibold text-ink-800" title={f.name}>
+                                <span className="block truncate text-[12px] font-semibold text-ink-800" title={f.name}>
                                   {f.name}
                                 </span>
-                                <span className="num block text-[9px] font-medium text-ink-400">{fileSizeOf(f.size ?? 0)}</span>
+                                <span className="num block text-[10px] font-medium text-ink-600">{fileSizeOf(f.size ?? 0)}</span>
                               </span>
                               {f.ref ? (
                                 <button
@@ -644,7 +644,7 @@ export function EvalFormWriteModal({
                                   onClick={() => void downloadOne(f)}
                                   title="내려받기"
                                   aria-label={`${f.name} 내려받기`}
-                                  className="grid h-5 w-5 shrink-0 place-items-center rounded text-ink-400 hover:bg-ink-100 hover:text-ink-800"
+                                  className="grid h-5 w-5 shrink-0 place-items-center rounded text-ink-600 hover:bg-ink-100 hover:text-ink-800"
                                 >
                                   <Icon.download className="h-3 w-3" />
                                 </button>
@@ -654,7 +654,7 @@ export function EvalFormWriteModal({
                                 onClick={() => removeAttach(f)}
                                 title="빼기"
                                 aria-label={`${f.name} 빼기`}
-                                className="grid h-5 w-5 shrink-0 place-items-center rounded text-ink-400 hover:bg-ink-100 hover:text-danger-600"
+                                className="grid h-5 w-5 shrink-0 place-items-center rounded text-ink-600 hover:bg-ink-100 hover:text-danger-600"
                               >
                                 <Icon.close className="h-2.5 w-2.5" />
                               </button>
@@ -666,7 +666,7 @@ export function EvalFormWriteModal({
                           onClick={pick}
                           disabled={busy !== null}
                           className={cn(
-                            'mx-2 mb-2 mt-1.5 flex items-center justify-center gap-1 rounded-lg border-2 border-dashed py-1.5 text-[11px] font-extrabold transition disabled:opacity-60',
+                            'mx-2 mb-2 mt-1.5 flex items-center justify-center gap-1 rounded-lg border-2 border-dashed py-1.5 text-[12px] font-extrabold transition disabled:opacity-60',
                             tone.add,
                           )}
                         >
@@ -709,22 +709,22 @@ export function EvalFormWriteModal({
           {/* 운영위원회 — 전 분기 건의사항을 그대로 읽어 와 참조로 보여 준다 */}
           {form.no === 8 && prevQuarter ? (
             <div className="rounded-xl border border-brand-200 bg-brand-50/50 px-3 py-2" data-prev-quarter={prevQuarter.label}>
-              <div className="flex flex-wrap items-center gap-1.5 text-[11.5px]">
-                <span className="rounded bg-white px-1.5 py-[1px] text-[10.5px] font-bold text-brand-700 ring-1 ring-brand-200">{prevQuarter.label} 건의사항</span>
-                <span className="text-[10.5px] text-ink-500">
+              <div className="flex flex-wrap items-center gap-1.5 text-[12.5px]">
+                <span className="rounded bg-white px-1.5 py-[1px] text-[11.5px] font-bold text-brand-700 ring-1 ring-brand-200">{prevQuarter.label} 건의사항</span>
+                <span className="text-[11.5px] text-ink-700">
                   {prevQuarter.at ? `${prevQuarter.at} 회의록에서 자동으로 불러왔습니다` : '지난 회의록에서 자동으로 불러옵니다'}
                 </span>
               </div>
-              <div className="mt-1 whitespace-pre-wrap break-keep text-[12px] font-semibold leading-relaxed text-ink-800">
+              <div className="mt-1 whitespace-pre-wrap break-keep text-[13px] font-semibold leading-relaxed text-ink-800">
                 {prevQuarter.request || '전 분기 회의록에 적힌 건의사항이 없습니다 — 이번 분기 건의사항을 적어 주세요.'}
               </div>
-              <div className="mt-1 text-[10.5px] text-ink-500">아래 <b>전 분기 건의사항에 대한 조치</b> 칸에 이 건의사항을 어떻게 처리했는지 적습니다.</div>
+              <div className="mt-1 text-[11.5px] text-ink-700">아래 <b>전 분기 건의사항에 대한 조치</b> 칸에 이 건의사항을 어떻게 처리했는지 적습니다.</div>
             </div>
           ) : null}
 
           {form.no === 49 ? (
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 rounded-xl border border-brand-200 bg-brand-50/40 px-2.5 py-2" data-msd-staff-picker>
-              <span className="text-[11.5px] font-bold text-ink-700">직원</span>
+              <span className="text-[12.5px] font-bold text-ink-700">직원</span>
               {state.staff.map((st) => (
                 <button
                   key={st.id}
@@ -737,28 +737,28 @@ export function EvalFormWriteModal({
                     }))
                   }
                   className={cn(
-                    'rounded-lg border px-2 py-[3px] text-[11.5px] font-semibold transition',
-                    values.staff === st.id ? 'border-brand-600 bg-brand-600 text-white' : 'border-ink-200 bg-white text-ink-600 hover:border-brand-300',
+                    'rounded-lg border px-2 py-[3px] text-[12.5px] font-semibold transition',
+                    values.staff === st.id ? 'border-brand-600 bg-brand-600 text-white' : 'border-ink-200 bg-white text-ink-800 hover:border-brand-300',
                   )}
                 >
-                  {st.name} <span className="text-[10px] font-normal opacity-80">{rolesTextOf(st)}</span>
+                  {st.name} <span className="text-[11px] font-normal opacity-80">{rolesTextOf(st)}</span>
                 </button>
               ))}
-              <span className="ml-auto text-[10.5px] text-ink-500">고른 직원의 성명·만 나이·직책이 1쪽에 자동으로 들어갑니다</span>
+              <span className="ml-auto text-[11.5px] text-ink-700">고른 직원의 성명·만 나이·직책이 1쪽에 자동으로 들어갑니다</span>
             </div>
           ) : null}
 
           {form.target === '어르신별' ? (
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-[11.5px] font-bold text-ink-600">어르신</span>
+              <span className="text-[12.5px] font-bold text-ink-800">어르신</span>
               {residents.map((r) => (
                 <button
                   key={r.id}
                   type="button"
                   onClick={() => switchResident(r.id)}
                   className={cn(
-                    'rounded-lg border px-2 py-[3px] text-[11.5px] font-semibold transition',
-                    rid === r.id ? 'border-brand-600 bg-brand-600 text-white' : 'border-ink-200 bg-white text-ink-600 hover:border-brand-300',
+                    'rounded-lg border px-2 py-[3px] text-[12.5px] font-semibold transition',
+                    rid === r.id ? 'border-brand-600 bg-brand-600 text-white' : 'border-ink-200 bg-white text-ink-800 hover:border-brand-300',
                   )}
                 >
                   {r.name}
@@ -783,8 +783,8 @@ export function EvalFormWriteModal({
               {/* ④ 메모 — 한두 줄. 긴 내용은 위 첨부 파일에 */}
               <div className="overflow-hidden rounded-xl border border-ink-200 bg-white">
                 <div className="flex items-center gap-2 border-b border-ink-100 bg-ink-50/70 px-3 py-1.5">
-                  <span className="text-[12px] font-bold text-ink-700">메모</span>
-                  <span className="text-[10.5px] text-ink-400">평가위원에게 한 줄로 덧붙일 말 — 없으면 비워 둡니다</span>
+                  <span className="text-[13px] font-bold text-ink-700">메모</span>
+                  <span className="text-[11.5px] text-ink-600">평가위원에게 한 줄로 덧붙일 말 — 없으면 비워 둡니다</span>
                 </div>
                 <textarea
                   value={values.memo ?? ''}
@@ -792,7 +792,7 @@ export function EvalFormWriteModal({
                   rows={2}
                   data-form-memo
                   placeholder="예: 2026년 운영위원회 1~3분기 회의록과 개정 전·후 대조표를 함께 올렸습니다"
-                  className="w-full resize-y border-0 px-3 py-2 text-[12px] leading-relaxed text-ink-800 placeholder:text-ink-300 focus:outline-none focus:ring-2 focus:ring-brand-100"
+                  className="w-full resize-y border-0 px-3 py-2 text-[13px] leading-relaxed text-ink-800 placeholder:text-ink-400 focus:outline-none focus:ring-2 focus:ring-brand-100"
                 />
               </div>
 
@@ -800,9 +800,9 @@ export function EvalFormWriteModal({
                *  지표 판정(예: 재난훈련 실시 일지)이 읽는 칸도 여기에 있다. */}
               {shortFields.length ? (
                 <details className="overflow-hidden rounded-xl border border-ink-200 bg-white" data-form-shortfields>
-                  <summary className="flex cursor-pointer items-center gap-2 bg-ink-50/70 px-3 py-1.5 text-[11.5px] font-bold text-ink-600 select-none">
+                  <summary className="flex cursor-pointer items-center gap-2 bg-ink-50/70 px-3 py-1.5 text-[12.5px] font-bold text-ink-800 select-none">
                     세부 칸 ({shortFields.length}) — 날짜·구분·장소 같은 사실값
-                    <span className="ml-auto text-[10px] font-medium text-ink-400">필요할 때만 펼쳐 적습니다</span>
+                    <span className="ml-auto text-[11px] font-medium text-ink-600">필요할 때만 펼쳐 적습니다</span>
                   </summary>
                   <div className="p-2">{renderFieldTable(shortFields)}</div>
                 </details>
@@ -838,7 +838,7 @@ export function EvalFormWriteModal({
               ) : null}
 
               {form.attachmentBoard ? (
-                <div className="rounded-lg border border-ink-200 bg-ink-50/70 px-3 py-2 text-[11.5px] leading-relaxed text-ink-700">
+                <div className="rounded-lg border border-ink-200 bg-ink-50/70 px-3 py-2 text-[12.5px] leading-relaxed text-ink-700">
                   <b className="text-ink-900">첨부가 본체인 서식입니다.</b> {form.boardHint ?? '원본 서류를 위 세 칸(계획·결과·보고서)에 올리면 됩니다.'}
                 </div>
               ) : null}
@@ -852,7 +852,7 @@ export function EvalFormWriteModal({
           )}
 
           {missing.length && tried ? (
-            <div className="rounded-lg border border-danger-200 bg-danger-50 px-3 py-2 text-[11.5px] font-semibold text-danger-700">
+            <div className="rounded-lg border border-danger-200 bg-danger-50 px-3 py-2 text-[12.5px] font-semibold text-danger-700">
               필수 칸 {missing.length}개가 비어 있습니다 — {missing.map((m) => m.label).join(', ')}
             </div>
           ) : null}
@@ -866,7 +866,7 @@ export function EvalFormWriteModal({
                 type="button"
                 onClick={() => ctx && onIssue(form, values, period, rid)}
                 title="이 내용으로 공단서식 양식을 미리 보고 인쇄합니다"
-                className="text-[11.5px] font-semibold text-ink-500 underline-offset-2 hover:text-hq-800 hover:underline"
+                className="text-[12.5px] font-semibold text-ink-700 underline-offset-2 hover:text-hq-800 hover:underline"
               >
                 공단 양식으로 보기
               </button>
@@ -912,7 +912,7 @@ function FieldBox({
   onRemovePhoto?: (f: EvalFile) => void
 }) {
   const base = cn(
-    'w-full rounded-md border bg-white px-2 py-1.5 text-[12px] text-ink-800 placeholder:text-ink-300 focus:outline-none focus:ring-2',
+    'w-full rounded-md border bg-white px-2 py-1.5 text-[13px] text-ink-800 placeholder:text-ink-400 focus:outline-none focus:ring-2',
     invalid ? 'border-danger-400 focus:ring-danger-100' : 'border-ink-200 focus:border-brand-400 focus:ring-brand-100',
   )
   const ph = placeholder ?? field.placeholder
@@ -934,7 +934,7 @@ function FieldBox({
           aria-pressed={!!value}
           title={value ? '확인됨 — 다시 누르면 해제' : '한 번 누르면 확인으로 표시됩니다'}
           className={cn(
-            'inline-flex shrink-0 items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11.5px] font-bold transition',
+            'inline-flex shrink-0 items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[12.5px] font-bold transition',
             value
               ? 'border-brand-700 bg-brand-600 text-white shadow-sm'
               : 'border-ink-300 bg-white text-ink-700 hover:border-brand-400 hover:bg-brand-50/40',
@@ -942,7 +942,7 @@ function FieldBox({
         >
           <span
             className={cn(
-              'grid h-[17px] w-[17px] shrink-0 place-items-center rounded-[4px] border text-[11px] font-bold leading-none',
+              'grid h-[17px] w-[17px] shrink-0 place-items-center rounded-[4px] border text-[12px] font-bold leading-none',
               value ? 'border-white/80 bg-white text-brand-700' : 'border-ink-400 bg-white text-transparent',
             )}
           >
@@ -951,9 +951,9 @@ function FieldBox({
           확인
         </button>
         {/^[①-⑳]/.test(field.label) ? (
-          <span className="min-w-0 w-full break-keep pt-0.5 text-[11.5px] font-semibold leading-snug text-ink-800 sm:w-auto sm:flex-1">
+          <span className="min-w-0 w-full break-keep pt-0.5 text-[12.5px] font-semibold leading-snug text-ink-800 sm:w-auto sm:flex-1">
             {field.label.slice(1).trim()}
-            {field.hint ? <span className="mt-0.5 block text-[10px] font-medium text-ink-400">{field.hint}</span> : null}
+            {field.hint ? <span className="mt-0.5 block text-[11px] font-medium text-ink-600">{field.hint}</span> : null}
           </span>
         ) : null}
       </div>
@@ -967,8 +967,8 @@ function FieldBox({
               type="button"
               onClick={() => onChange(on ? '' : o)}
               className={cn(
-                'inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11.5px] font-semibold transition',
-                on ? 'border-brand-600 bg-brand-600 text-white' : 'border-ink-200 bg-white text-ink-600 hover:border-brand-300',
+                'inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[12.5px] font-semibold transition',
+                on ? 'border-brand-600 bg-brand-600 text-white' : 'border-ink-200 bg-white text-ink-800 hover:border-brand-300',
               )}
             >
               <span className={cn('grid h-3.5 w-3.5 place-items-center rounded-full border', on ? 'border-white' : 'border-ink-300')}>
@@ -1002,13 +1002,13 @@ function FieldBox({
       {control}
       {field.quick?.length ? (
         <div className="mt-1 flex flex-wrap items-center gap-1">
-          <span className="text-[10px] text-ink-400">빠른 입력</span>
+          <span className="text-[11px] text-ink-600">빠른 입력</span>
           {field.quick.map((q) => (
             <button
               key={q}
               type="button"
               onClick={() => onChange(q)}
-              className="rounded-md border border-ink-200 bg-white px-1.5 py-[1px] text-[10.5px] font-semibold text-ink-600 transition hover:border-brand-300 hover:text-brand-700"
+              className="rounded-md border border-ink-200 bg-white px-1.5 py-[1px] text-[11.5px] font-semibold text-ink-800 transition hover:border-brand-300 hover:text-brand-700"
             >
               {q}
             </button>
@@ -1070,7 +1070,7 @@ function ChecklistCard({
           <Icon.check className="h-3.5 w-3.5" />
         </span>
         <span className="text-[13px] font-extrabold tracking-tight text-ink-900">확인 사항</span>
-        <span className="hidden text-[10.5px] font-semibold text-ink-500 sm:inline">누르면 확인 · 빠진 항목이 한눈에 보입니다</span>
+        <span className="hidden text-[11.5px] font-semibold text-ink-700 sm:inline">누르면 확인 · 빠진 항목이 한눈에 보입니다</span>
         <div className="ml-auto flex shrink-0 items-center gap-1.5">
           <span className="hidden h-1.5 w-16 overflow-hidden rounded-full bg-ink-200 sm:block">
             <span
@@ -1080,8 +1080,8 @@ function ChecklistCard({
           </span>
           <span
             className={cn(
-              'num rounded-full px-2 py-[2px] text-[10.5px] font-extrabold ring-1 transition',
-              allDone ? 'bg-emerald-100 text-emerald-800 ring-emerald-300' : 'bg-white text-ink-600 ring-ink-300',
+              'num rounded-full px-2 py-[2px] text-[11.5px] font-extrabold ring-1 transition',
+              allDone ? 'bg-emerald-100 text-emerald-800 ring-emerald-300' : 'bg-white text-ink-800 ring-ink-300',
             )}
             data-check-count
           >
@@ -1110,15 +1110,15 @@ function ChecklistCard({
                 aria-pressed={on}
                 title={on ? '확인됨 — 다시 누르면 해제' : '한 번 누르면 확인으로 표시됩니다'}
                 className={cn(
-                  'inline-flex h-8 w-full items-center justify-center gap-1 rounded-lg border text-[11.5px] font-extrabold transition',
+                  'inline-flex h-8 w-full items-center justify-center gap-1 rounded-lg border text-[12.5px] font-extrabold transition',
                   on
                     ? 'border-emerald-700 bg-emerald-600 text-white shadow-sm hover:bg-emerald-700'
-                    : 'border-ink-300 bg-white text-ink-600 hover:border-emerald-500 hover:bg-emerald-50 hover:text-emerald-700',
+                    : 'border-ink-300 bg-white text-ink-800 hover:border-emerald-500 hover:bg-emerald-50 hover:text-emerald-700',
                 )}
               >
                 <span
                   className={cn(
-                    'grid h-[15px] w-[15px] shrink-0 place-items-center rounded-[4px] border text-[10px] font-bold leading-none',
+                    'grid h-[15px] w-[15px] shrink-0 place-items-center rounded-[4px] border text-[11px] font-bold leading-none',
                     on ? 'border-white/70 bg-white text-emerald-700' : 'border-ink-400 bg-white text-transparent',
                   )}
                 >
@@ -1142,14 +1142,14 @@ function ChecklistCard({
                       aria-hidden="true"
                     />
                     <div className="flex flex-wrap items-baseline gap-x-1.5">
-                      <span className="text-[12px] font-extrabold text-ink-900">{main}</span>
+                      <span className="text-[13px] font-extrabold text-ink-900">{main}</span>
                       {on ? (
-                        <span className="rounded bg-emerald-600 px-1 py-[1px] text-[9px] font-bold text-white">확인</span>
+                        <span className="rounded bg-emerald-600 px-1 py-[1px] text-[10px] font-bold text-white">확인</span>
                       ) : (
-                        <span className="rounded bg-indigo-600 px-1 py-[1px] text-[9px] font-bold text-white">절차</span>
+                        <span className="rounded bg-indigo-600 px-1 py-[1px] text-[10px] font-bold text-white">절차</span>
                       )}
                     </div>
-                    {f.hint ? <div className="mt-0.5 break-keep text-[10px] font-medium text-ink-500">{f.hint}</div> : null}
+                    {f.hint ? <div className="mt-0.5 break-keep text-[11px] font-medium text-ink-700">{f.hint}</div> : null}
                   </td>
                   <td className="px-2 py-2 text-right align-middle">{button}</td>
                 </tr>
@@ -1173,16 +1173,16 @@ function ChecklistCard({
                   <span
                     className={cn(
                       'num relative block text-center text-[16px] font-extrabold leading-none',
-                      on ? 'text-emerald-700' : 'text-ink-400',
+                      on ? 'text-emerald-700' : 'text-ink-600',
                     )}
                   >
                     {num}
                   </span>
                 </td>
                 <th scope="row" className="px-1.5 py-2 text-left align-middle font-normal">
-                  <span className="block break-keep text-[12px] font-bold leading-snug text-ink-900">{main}</span>
+                  <span className="block break-keep text-[13px] font-bold leading-snug text-ink-900">{main}</span>
                   {f.hint ? (
-                    <span className="mt-0.5 block break-keep text-[10px] font-medium leading-snug text-ink-400">{f.hint}</span>
+                    <span className="mt-0.5 block break-keep text-[11px] font-medium leading-snug text-ink-600">{f.hint}</span>
                   ) : null}
                 </th>
                 <td className="px-2 py-2 text-right align-middle">{button}</td>

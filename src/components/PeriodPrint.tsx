@@ -101,7 +101,7 @@ export function PeriodPrintButton() {
       <button
         onClick={() => setOpen(true)}
         title="기간 출력 — 시작일~종료일을 정해 여러 기록을 한 번에 인쇄합니다"
-        className="hidden h-8 shrink-0 items-center gap-1.5 rounded-lg border border-white/15 bg-transparent px-2.5 text-[12px] font-semibold text-hq-100 transition hover:border-white/30 hover:bg-white/10 hover:text-white sm:flex"
+        className="hidden h-8 shrink-0 items-center gap-1.5 rounded-lg border border-white/15 bg-transparent px-2.5 text-[13px] font-semibold text-hq-100 transition hover:border-white/30 hover:bg-white/10 hover:text-white sm:flex"
       >
         <Icon.print className="h-3.5 w-3.5 text-brand-300" />
         <span className="hidden 2xl:inline">기간 출력</span>
@@ -114,7 +114,7 @@ export function PeriodPrintButton() {
         sub="어르신별로 기간 안의 기록을 한 장에 모아 인쇄합니다. 화면마다 따로 출력하지 않아도 됩니다."
         footer={
           <>
-            <span className="mr-auto text-[11px] text-ink-400">{picked.length}명 · {days.length}일</span>
+            <span className="mr-auto text-[12px] text-ink-600">{picked.length}명 · {days.length}일</span>
             <Btn onClick={() => setOpen(false)}>취소</Btn>
             <Btn variant="primary" onClick={print} disabled={!days.length || !picked.length}>
               <Icon.print className="h-4 w-4" /> 출력
@@ -125,27 +125,27 @@ export function PeriodPrintButton() {
         <div className="grid gap-3">
           <div className="grid gap-2 sm:grid-cols-3">
             <label className="grid gap-1">
-              <span className="text-[11px] font-bold text-ink-500">수급자</span>
+              <span className="text-[12px] font-bold text-ink-700">수급자</span>
               <Pick value={rid} onPick={setRid} size="sm" options={[{ value: '전체', label: '전체' }, ...residents.map((r) => ({ value: r.id, label: `${r.name} (${r.grade})` }))]} />
             </label>
             <label className="grid gap-1">
-              <span className="text-[11px] font-bold text-ink-500">시작일</span>
+              <span className="text-[12px] font-bold text-ink-700">시작일</span>
               <Inp type="date" value={from} onChange={setFrom} />
             </label>
             <label className="grid gap-1">
-              <span className="text-[11px] font-bold text-ink-500">종료일</span>
+              <span className="text-[12px] font-bold text-ink-700">종료일</span>
               <Inp type="date" value={to} onChange={setTo} />
             </label>
           </div>
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-[11px] font-bold text-ink-500">빠른 기간</span>
+            <span className="text-[12px] font-bold text-ink-700">빠른 기간</span>
             <Btn size="sm" onClick={() => monthQuick(0)}>이번 달</Btn>
             <Btn size="sm" onClick={() => monthQuick(-1)}>지난 달</Btn>
             <Btn size="sm" onClick={() => { const w = startOfWeek(today); setFrom(w); setTo(weekDates(w)[6]) }}>이번 주</Btn>
-            <span className="ml-2 text-[10.5px] text-ink-400">월 단위로 저장된 기록은 그 달 전체가 그대로 담깁니다.</span>
+            <span className="ml-2 text-[11.5px] text-ink-600">월 단위로 저장된 기록은 그 달 전체가 그대로 담깁니다.</span>
           </div>
           <div>
-            <div className="mb-1 text-[11px] font-bold text-ink-500">담을 기록</div>
+            <div className="mb-1 text-[12px] font-bold text-ink-700">담을 기록</div>
             <div className="flex flex-wrap gap-1.5">
               {KINDS.map((k) => {
                 const on = kinds.includes(k.k)
@@ -156,8 +156,8 @@ export function PeriodPrintButton() {
                     title={k.hint}
                     className={
                       on
-                        ? 'rounded-lg border border-brand-400 bg-brand-50 px-2.5 py-1 text-[11.5px] font-semibold text-brand-800'
-                        : 'rounded-lg border border-ink-200 bg-white px-2.5 py-1 text-[11.5px] font-semibold text-ink-500'
+                        ? 'rounded-lg border border-brand-400 bg-brand-50 px-2.5 py-1 text-[12.5px] font-semibold text-brand-800'
+                        : 'rounded-lg border border-ink-200 bg-white px-2.5 py-1 text-[12.5px] font-semibold text-ink-700'
                     }
                   >
                     {on ? '☑' : '☐'} {k.label}
@@ -166,7 +166,7 @@ export function PeriodPrintButton() {
               })}
             </div>
           </div>
-          <div className="rounded-lg border border-ink-200 bg-ink-50/50 px-3 py-2 text-[11.5px] leading-relaxed text-ink-500">
+          <div className="rounded-lg border border-ink-200 bg-ink-50/50 px-3 py-2 text-[12.5px] leading-relaxed text-ink-700">
             {from && to ? `${fmtKo(from)} ~ ${fmtKo(to)} · ${days.length}일` : '기간을 정해 주세요.'} — 어르신 1명당 A4 1장으로 출력됩니다. 결재란은 이 요약 문서에는 넣지 않고,
             원본 서식(2-1·3-1) 출력물의 원래 자리에 들어갑니다.
           </div>

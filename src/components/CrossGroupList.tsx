@@ -88,7 +88,7 @@ export function CrossGroupList({
 
   if (!items.length) {
     return (
-      <div className="rounded-lg bg-brand-50/60 px-2 py-1 text-[10.5px] font-semibold text-brand-700">
+      <div className="rounded-lg bg-brand-50/60 px-2 py-1 text-[11.5px] font-semibold text-brand-700">
         이번 주는 세 서식이 모두 맞습니다.
       </div>
     )
@@ -119,26 +119,26 @@ export function CrossGroupList({
             >
               <span
                 className={cn(
-                  'shrink-0 rounded px-1 py-[1px] text-[9px] font-extrabold text-white',
+                  'shrink-0 rounded px-1 py-[1px] text-[10px] font-extrabold text-white',
                   g.level === 'high' ? 'bg-danger-600' : 'bg-warn-500',
                 )}
               >
                 {g.level === 'high' ? '모순' : '누락'}
               </span>
-              <b className="num shrink-0 text-[11.5px] font-extrabold text-ink-800">{g.rids.length}명</b>
-              <span className="min-w-0 flex-1 truncate text-[11px] font-semibold text-ink-700">{g.label}</span>
-              <span className="num shrink-0 whitespace-nowrap text-[9.5px] text-ink-500">
+              <b className="num shrink-0 text-[12.5px] font-extrabold text-ink-800">{g.rids.length}명</b>
+              <span className="min-w-0 flex-1 truncate text-[12px] font-semibold text-ink-700">{g.label}</span>
+              <span className="num shrink-0 whitespace-nowrap text-[10.5px] text-ink-700">
                 {g.from === g.to ? fmtKo(g.from) : `${fmtKo(g.from)}~${fmtKo(g.to)}`}
               </span>
               {compact ? (
                 <Icon.chevronDown
-                  className={cn('h-3 w-3 shrink-0 text-ink-400 transition-transform', expanded ? 'rotate-0' : '-rotate-90')}
+                  className={cn('h-3 w-3 shrink-0 text-ink-600 transition-transform', expanded ? 'rotate-0' : '-rotate-90')}
                 />
               ) : null}
             </button>
 
             {!compact ? (
-              <p className="border-t border-ink-100 bg-ink-50/60 px-2 py-[3px] text-[10.5px] leading-snug text-ink-600">{g.hint}</p>
+              <p className="border-t border-ink-100 bg-ink-50/60 px-2 py-[3px] text-[11.5px] leading-snug text-ink-800">{g.hint}</p>
             ) : null}
 
             {expanded ? (
@@ -151,27 +151,27 @@ export function CrossGroupList({
                       title={`${i.name} · ${fmtKo(i.date)} — ${i.fix}`}
                     >
                       <span className="flex flex-wrap items-center gap-x-1.5">
-                        <b className="whitespace-nowrap text-[11.5px] text-ink-900">{i.name}</b>
-                        <span className="num whitespace-nowrap text-[10.5px] font-semibold text-danger-700">{fmtKo(i.date)}</span>
-                        <span className="shrink-0 rounded bg-ink-100 px-1 text-[9.5px] font-bold text-ink-600">{i.item}</span>
+                        <b className="whitespace-nowrap text-[12.5px] text-ink-900">{i.name}</b>
+                        <span className="num whitespace-nowrap text-[11.5px] font-semibold text-danger-700">{fmtKo(i.date)}</span>
+                        <span className="shrink-0 rounded bg-ink-100 px-1 text-[10.5px] font-bold text-ink-800">{i.item}</span>
                       </span>
                       {/* 같은 유형은 안내문이 이미 위에 한 번 나오므로, 한 건짜리 묶음만 상세를 붙인다 */}
                       {!compact && g.items.length === 1 ? (
-                        <span className="mt-[1px] block text-[10.5px] leading-snug text-ink-600">{i.detail}</span>
+                        <span className="mt-[1px] block text-[11.5px] leading-snug text-ink-800">{i.detail}</span>
                       ) : null}
                     </button>
                     {!compact ? (
                       <span className="flex shrink-0 items-center gap-1">
                         <button
                           onClick={() => onJump?.(i)}
-                          className="rounded-md border border-danger-300 bg-white px-1.5 py-[2px] text-[10px] font-bold text-danger-700 hover:bg-danger-50"
+                          className="rounded-md border border-danger-300 bg-white px-1.5 py-[2px] text-[11px] font-bold text-danger-700 hover:bg-danger-50"
                         >
                           바로잡기
                         </button>
                         {i.alt ? (
                           <button
                             onClick={() => onJump?.(i, i.alt!.screen)}
-                            className="rounded-md border border-ink-200 bg-white px-1.5 py-[2px] text-[10px] font-semibold text-ink-500 hover:bg-ink-50"
+                            className="rounded-md border border-ink-200 bg-white px-1.5 py-[2px] text-[11px] font-semibold text-ink-700 hover:bg-ink-50"
                           >
                             {i.alt.label}
                           </button>
@@ -191,21 +191,21 @@ export function CrossGroupList({
                     <button
                       key={rid}
                       onClick={() => one && onJump?.(one)}
-                      className="rounded bg-ink-50 px-1 py-[1px] text-[9.5px] font-bold text-ink-600 hover:bg-brand-50 hover:text-brand-700"
+                      className="rounded bg-ink-50 px-1 py-[1px] text-[10.5px] font-bold text-ink-800 hover:bg-brand-50 hover:text-brand-700"
                       title={`${itemTitle(one)} — 눌러서 그 화면으로`}
                     >
                       {one?.name ?? rid}
                     </button>
                   )
                 })}
-                {g.rids.length > 6 ? <span className="text-[9.5px] font-bold text-ink-400">+{g.rids.length - 6}</span> : null}
+                {g.rids.length > 6 ? <span className="text-[10.5px] font-bold text-ink-600">+{g.rids.length - 6}</span> : null}
               </div>
             ) : null}
           </div>
         )
       })}
       {hiddenItems ? (
-        <button onClick={onMore} className="px-1 pt-0.5 text-[10px] font-semibold text-danger-700 hover:underline">
+        <button onClick={onMore} className="px-1 pt-0.5 text-[11px] font-semibold text-danger-700 hover:underline">
           다른 유형 {groups.length - shown.length}묶음 · {hiddenItems}건 더 보기
         </button>
       ) : null}

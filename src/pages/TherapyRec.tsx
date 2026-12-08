@@ -112,7 +112,7 @@ export function TherapyRecPage() {
     const sub = `${resident.name} · ${resident.grade} · ${periodText}`
     printDoc(
       <PrintPage title={title} sub={`${state.orgInfo.name} · ${sub}`} seal={false}>
-        <table className="mb-1.5 w-full border-collapse text-[9px]">
+        <table className="mb-1.5 w-full border-collapse text-[10px]">
           <tbody>
             <tr>
               <th className="w-[64px] border border-neutral-500 bg-neutral-100 px-1.5 py-1 text-left">수급자</th>
@@ -243,11 +243,11 @@ export function TherapyRecPage() {
             ]}
           />
           <div className="flex items-center gap-1">
-            <button onClick={() => shift(-1)} className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-500 hover:bg-ink-50">
+            <button onClick={() => shift(-1)} className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-700 hover:bg-ink-50">
               <Icon.chevron className="h-3.5 w-3.5 rotate-180" />
             </button>
             <span className="num px-1 text-[13px] font-bold text-ink-900">{periodText}</span>
-            <button onClick={() => shift(1)} className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-500 hover:bg-ink-50">
+            <button onClick={() => shift(1)} className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-700 hover:bg-ink-50">
               <Icon.chevron className="h-3.5 w-3.5" />
             </button>
           </div>
@@ -255,7 +255,7 @@ export function TherapyRecPage() {
             {resident.name} · {resident.grade}
           </Badge>
           {evalDone ? <Badge tone="blue">평가 {state.therapyEvals[rid]?.date}</Badge> : <Badge tone="warn">평가 미작성</Badge>}
-          <span className="ml-auto hidden text-[11px] text-ink-400 sm:inline">
+          <span className="ml-auto hidden text-[12px] text-ink-600 sm:inline">
             실시 구분 — 온열·전기·운동·작업 (칸 버튼 한 번으로 찍기)
           </span>
         </div>
@@ -264,7 +264,7 @@ export function TherapyRecPage() {
           <FormGate editing={editing} className="block overflow-x-auto">
             <table className="w-full min-w-[960px] border-collapse">
               <thead>
-                <tr className="border-b border-ink-200 text-left text-[11px] text-ink-500">
+                <tr className="border-b border-ink-200 text-left text-[12px] text-ink-700">
                   <th className="w-[92px] px-2 py-2 font-semibold">일자 · 시간</th>
                   <th className="w-[104px] px-1.5 py-2 font-semibold">치료방법</th>
                   <th className="w-[150px] px-1.5 py-2 font-semibold">제공 여부</th>
@@ -283,15 +283,15 @@ export function TherapyRecPage() {
                   return (
                     <tr key={`${r.schedId}-${r.date}`} className={cn('border-b border-ink-100 align-top', isToday && 'bg-brand-50/40')}>
                       <td className="px-2 py-1.5">
-                        <div className="num text-[12px] font-semibold text-ink-800">{fmtKo(r.date)}</div>
-                        <div className="num text-[10.5px] text-ink-400">
+                        <div className="num text-[13px] font-semibold text-ink-800">{fmtKo(r.date)}</div>
+                        <div className="num text-[11.5px] text-ink-600">
                           {r.time}
                           {isToday ? <span className="ml-1 text-brand-600">오늘</span> : null}
                         </div>
                       </td>
                       <td className="px-1.5 py-1.5">
-                        <div className="text-[12px] text-ink-700">{r.method}</div>
-                        <div className="text-[9.5px] text-ink-400">{therapyKindOf(r.method)}</div>
+                        <div className="text-[13px] text-ink-700">{r.method}</div>
+                        <div className="text-[10.5px] text-ink-600">{therapyKindOf(r.method)}</div>
                       </td>
                       <td className="px-1.5 py-1.5">
                         <InlinePick
@@ -323,13 +323,13 @@ export function TherapyRecPage() {
                             value={rec.staffId || r.staffId}
                             onChange={(v) => set(r.schedId, r.date, { staffId: v })}
                             options={state.staff.map((s) => ({ value: s.id, label: s.name }))}
-                            className="px-1 py-1 text-[11px]"
+                            className="px-1 py-1 text-[12px]"
                           />
                         ) : (
                           <div>
-                            <div className="text-[12px] text-ink-700">{nameOf(rec.staffId || r.staffId)}</div>
+                            <div className="text-[13px] text-ink-700">{nameOf(rec.staffId || r.staffId)}</div>
                             {rolesSuffixOf(staffOf(rec.staffId || r.staffId)) ? (
-                              <div className="text-[9.5px] text-ink-400">{rolesSuffixOf(staffOf(rec.staffId || r.staffId))}</div>
+                              <div className="text-[10.5px] text-ink-600">{rolesSuffixOf(staffOf(rec.staffId || r.staffId))}</div>
                             ) : null}
                           </div>
                         )}
@@ -363,9 +363,9 @@ export function TherapyRecPage() {
         )}
 
         {rows.length ? (
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-ink-100 px-4 py-2 text-[11.5px] text-ink-500">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-ink-100 px-4 py-2 text-[12.5px] text-ink-700">
             {THERAPY_KINDS.map((k) => (
-              <span key={k} className={cn(stat.byKind[k] ? 'font-semibold text-ink-700' : 'text-ink-300')}>
+              <span key={k} className={cn(stat.byKind[k] ? 'font-semibold text-ink-700' : 'text-ink-500')}>
                 {k} {stat.byKind[k]?.count ?? 0}회 · {stat.byKind[k]?.minutes ?? 0}분
               </span>
             ))}
@@ -386,7 +386,7 @@ export function TherapyRecPage() {
         summary={<>제공 {stat.done} · 미기록 {stat.empty}</>}
       />
 
-      <div className="mt-3 grid gap-2 text-[11.5px] text-ink-400 sm:grid-cols-3">
+      <div className="mt-3 grid gap-2 text-[12.5px] text-ink-600 sm:grid-cols-3">
         <span>· 일정 요일 기준으로 자동 생성되며, 일정 변경은 4-2에서 합니다.</span>
         <span>· 결재란은 휴대폰에서 손가락 서명으로 받고, 인쇄 서식에 그대로 찍힙니다.</span>
         <span>· 미기록은 10-11 평가 서류의 물리(작업)치료 지표에 미작성으로 잡힙니다.</span>

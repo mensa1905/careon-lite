@@ -192,7 +192,7 @@ export function FormGate({
   return (
     <div className="relative">
       {!editing && hint ? (
-        <div className="mb-1 flex items-center gap-1 px-4 pt-2 text-[10.5px] font-semibold text-brand-700">
+        <div className="mb-1 flex items-center gap-1 px-4 pt-2 text-[11.5px] font-semibold text-brand-700">
           <Icon.pen className="h-3 w-3" /> 조회 중 — 칸을 그냥 누르면 바로 입력할 수 있습니다
         </div>
       ) : null}
@@ -219,7 +219,7 @@ export function EditFooterBar({
   if (!editing) return null
   return (
     <div className="sticky bottom-2 z-20 mt-2 flex items-center justify-between gap-3 rounded-lg border border-brand-400 bg-white/95 px-3 py-2 shadow-lift backdrop-blur">
-      <span className="text-[12px] font-semibold text-ink-600">
+      <span className="text-[13px] font-semibold text-ink-800">
         수정 중{summary ? <> · {summary}</> : null}
       </span>
       <div className="flex gap-1.5">

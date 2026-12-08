@@ -47,7 +47,7 @@ export function ReasonDialog() {
       }
     >
       <label className="block">
-        <span className="mb-1 block text-[12.5px] font-bold text-ink-700">{reason.label ?? '수정·취소 사유'}</span>
+        <span className="mb-1 block text-[13.5px] font-bold text-ink-700">{reason.label ?? '수정·취소 사유'}</span>
         <textarea
           autoFocus
           value={text}
@@ -63,7 +63,7 @@ export function ReasonDialog() {
           className="w-full rounded-xl border border-ink-200 bg-white px-3 py-2 text-[13px] leading-relaxed text-ink-900 outline-none transition focus:border-brand-400 focus:ring-2 focus:ring-brand-100"
         />
       </label>
-      <p className={err ? 'mt-1.5 text-[11.5px] font-semibold text-danger-600' : 'mt-1.5 text-[11.5px] text-ink-400'}>
+      <p className={err ? 'mt-1.5 text-[12.5px] font-semibold text-danger-600' : 'mt-1.5 text-[12.5px] text-ink-600'}>
         {err || '두 글자 이상 적으면 저장할 수 있습니다.'}
       </p>
     </Modal>

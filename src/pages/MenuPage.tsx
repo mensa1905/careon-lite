@@ -122,7 +122,7 @@ export function MenuPage() {
             ]}
           />
         </div>
-        <div className="mt-2 flex justify-between text-[9px]">
+        <div className="mt-2 flex justify-between text-[10px]">
           <span>원산지: {notes['원산지'] || '-'}</span>
           <span>검토: {review || '미검토'}</span>
         </div>
@@ -158,13 +158,13 @@ export function MenuPage() {
       <Card>
         <div className="flex flex-wrap items-center gap-2 border-b border-ink-100 px-4 py-3">
           <div className="flex items-center gap-1">
-            <button onClick={() => setWeekStart(addDays(weekStart, -7))} className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-500 hover:bg-ink-50">
+            <button onClick={() => setWeekStart(addDays(weekStart, -7))} className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-700 hover:bg-ink-50">
               <Icon.chevron className="h-3.5 w-3.5 rotate-180" />
             </button>
             <span className="num px-1 text-[13px] font-bold text-ink-900">
               {days[0].replace(/-/g, '.')} ~ {days[6].replace(/-/g, '.')}
             </span>
-            <button onClick={() => setWeekStart(addDays(weekStart, 7))} className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-500 hover:bg-ink-50">
+            <button onClick={() => setWeekStart(addDays(weekStart, 7))} className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-700 hover:bg-ink-50">
               <Icon.chevron className="h-3.5 w-3.5" />
             </button>
           </div>
@@ -189,24 +189,24 @@ export function MenuPage() {
                 key={d}
                 onClick={() => setDayIdx(i)}
                 className={cn(
-                  'flex min-w-[46px] shrink-0 flex-col items-center rounded-lg border px-2 py-1 text-[11px] font-bold',
-                  i === dayIdx ? 'border-brand-400 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-500',
+                  'flex min-w-[46px] shrink-0 flex-col items-center rounded-lg border px-2 py-1 text-[12px] font-bold',
+                  i === dayIdx ? 'border-brand-400 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-700',
                 )}
               >
                 {DOW[i]}
-                <span className="num text-[9.5px] font-normal text-ink-400">{d.slice(5).replace('-', '.')}</span>
+                <span className="num text-[10.5px] font-normal text-ink-600">{d.slice(5).replace('-', '.')}</span>
               </button>
             ))}
           </div>
           <div className="mt-2 grid gap-1.5">
             {ROWS.map((r) => (
               <label key={r.key} className="flex items-center gap-2">
-                <span className="w-[52px] shrink-0 text-[11px] font-bold text-ink-600">{r.label}</span>
+                <span className="w-[52px] shrink-0 text-[12px] font-bold text-ink-800">{r.label}</span>
                 <input
                   value={week[dayIdx]?.cell[r.key] ?? ''}
                   onChange={(e) => setCell(days[dayIdx], r.key, e.target.value)}
                   placeholder={`${DOW[dayIdx]}요일 ${r.label} 메뉴`}
-                  className="min-w-0 flex-1 rounded-lg border border-ink-200 bg-white px-2 py-1.5 text-[12px] text-ink-800 placeholder:text-ink-300 focus:border-brand-400 focus:outline-none"
+                  className="min-w-0 flex-1 rounded-lg border border-ink-200 bg-white px-2 py-1.5 text-[13px] text-ink-800 placeholder:text-ink-400 focus:border-brand-400 focus:outline-none"
                 />
               </label>
             ))}
@@ -217,13 +217,13 @@ export function MenuPage() {
           <table className="w-full min-w-[860px] border-collapse">
             <thead>
               <tr>
-                <th className="w-[92px] border-b border-r border-ink-200 bg-white px-3 py-2 text-left text-[11.5px] font-semibold text-ink-500">
+                <th className="w-[92px] border-b border-r border-ink-200 bg-white px-3 py-2 text-left text-[12.5px] font-semibold text-ink-700">
                   구분
                 </th>
                 {days.map((date, i) => (
                   <th key={date} className={cn('border-b border-l border-ink-100 px-1 py-1.5 text-center', date === todayISO() && 'bg-brand-50/60')}>
-                    <div className="text-[12px] font-bold text-ink-700">{DOW[i]}</div>
-                    <div className="num text-[10.5px] text-ink-400">{date.slice(5).replace('-', '.')}</div>
+                    <div className="text-[13px] font-bold text-ink-700">{DOW[i]}</div>
+                    <div className="num text-[11.5px] text-ink-600">{date.slice(5).replace('-', '.')}</div>
                   </th>
                 ))}
               </tr>
@@ -231,14 +231,14 @@ export function MenuPage() {
             <tbody>
               {ROWS.map((r) => (
                 <tr key={r.key}>
-                  <td className="border-b border-r border-ink-100 bg-ink-50/60 px-3 py-2 text-[12px] font-semibold text-ink-600">{r.label}</td>
+                  <td className="border-b border-r border-ink-100 bg-ink-50/60 px-3 py-2 text-[13px] font-semibold text-ink-800">{r.label}</td>
                   {week.map((w) => (
                     <td key={w.date + r.key} className="border-b border-l border-ink-100 p-1">
                       <input
                         value={w.cell[r.key]}
                         onChange={(e) => setCell(w.date, r.key, e.target.value)}
                         placeholder="메뉴"
-                        className="w-full rounded-md border border-transparent bg-transparent px-1.5 py-1.5 text-[11.5px] leading-snug text-ink-700 placeholder:text-ink-300 hover:border-ink-200 focus:border-brand-400 focus:bg-white focus:outline-none"
+                        className="w-full rounded-md border border-transparent bg-transparent px-1.5 py-1.5 text-[12.5px] leading-snug text-ink-700 placeholder:text-ink-400 hover:border-ink-200 focus:border-brand-400 focus:bg-white focus:outline-none"
                       />
                     </td>
                   ))}
@@ -259,33 +259,33 @@ export function MenuPage() {
           />
           <div className="grid gap-2 p-4 sm:grid-cols-2">
             <div>
-              <div className="mb-1 text-[11.5px] font-bold text-ink-500">식이 종류</div>
+              <div className="mb-1 text-[12.5px] font-bold text-ink-700">식이 종류</div>
               {Object.entries(dietTargets.byDiet).length ? (
                 Object.entries(dietTargets.byDiet).map(([k, names]) => (
-                  <div key={k} className="flex items-start gap-1.5 py-[2px] text-[11.5px]">
-                    <span className="shrink-0 rounded bg-accent-50 px-1.5 py-[1px] text-[10.5px] font-bold text-accent-700">{k}</span>
-                    <span className="min-w-0 text-ink-600">{names.join('·')}</span>
+                  <div key={k} className="flex items-start gap-1.5 py-[2px] text-[12.5px]">
+                    <span className="shrink-0 rounded bg-accent-50 px-1.5 py-[1px] text-[11.5px] font-bold text-accent-700">{k}</span>
+                    <span className="min-w-0 text-ink-800">{names.join('·')}</span>
                   </div>
                 ))
               ) : (
-                <div className="text-[11.5px] text-ink-400">해당 없음</div>
+                <div className="text-[12.5px] text-ink-600">해당 없음</div>
               )}
             </div>
             <div>
-              <div className="mb-1 text-[11.5px] font-bold text-ink-500">식사 형태</div>
+              <div className="mb-1 text-[12.5px] font-bold text-ink-700">식사 형태</div>
               {Object.entries(dietTargets.byForm).length ? (
                 Object.entries(dietTargets.byForm).map(([k, names]) => (
-                  <div key={k} className="flex items-start gap-1.5 py-[2px] text-[11.5px]">
-                    <span className="shrink-0 rounded bg-violet-50 px-1.5 py-[1px] text-[10.5px] font-bold text-violet-700">{k}</span>
-                    <span className="min-w-0 text-ink-600">{names.join('·')}</span>
+                  <div key={k} className="flex items-start gap-1.5 py-[2px] text-[12.5px]">
+                    <span className="shrink-0 rounded bg-violet-50 px-1.5 py-[1px] text-[11.5px] font-bold text-violet-700">{k}</span>
+                    <span className="min-w-0 text-ink-800">{names.join('·')}</span>
                   </div>
                 ))
               ) : (
-                <div className="text-[11.5px] text-ink-400">해당 없음</div>
+                <div className="text-[12.5px] text-ink-600">해당 없음</div>
               )}
             </div>
           </div>
-          <div className="flex flex-wrap items-center gap-1.5 border-t border-ink-100 bg-ink-50/60 px-4 py-2 text-[10.5px] text-ink-500">
+          <div className="flex flex-wrap items-center gap-1.5 border-t border-ink-100 bg-ink-50/60 px-4 py-2 text-[11.5px] text-ink-700">
             <span>식이 대상자 정보는 1-1 수급자 정보에서 고칩니다.</span>
             <button onClick={() => go('basic')} className="font-bold text-brand-700 hover:underline">1-1 열기 →</button>
             <button onClick={() => go('nurse')} className="ml-auto font-bold text-brand-700 hover:underline">3-1 식사량 기록 →</button>
@@ -296,8 +296,8 @@ export function MenuPage() {
           <div className="grid gap-2 p-4 sm:grid-cols-2">
             {DIETS.map((k) => (
               <div key={k} className="rounded-xl border border-ink-100 p-2.5">
-                <div className="mb-1 text-[11.5px] font-bold text-ink-600">{k}</div>
-                <Inp value={notes[k] ?? ''} onChange={(v) => setNote(k, v)} placeholder="식이 내용" className="px-2 py-1.5 text-[12px]" />
+                <div className="mb-1 text-[12.5px] font-bold text-ink-800">{k}</div>
+                <Inp value={notes[k] ?? ''} onChange={(v) => setNote(k, v)} placeholder="식이 내용" className="px-2 py-1.5 text-[13px]" />
               </div>
             ))}
           </div>
@@ -309,15 +309,15 @@ export function MenuPage() {
               value={notes['원산지'] ?? ''}
               onChange={(e) => setNote('원산지', e.target.value)}
               rows={4}
-              className="field text-[12.5px]"
+              className="field text-[13.5px]"
               placeholder="쌀(국내산) 배추(국내산) ..."
             />
-            <p className="mt-2 text-[11px] leading-relaxed text-ink-400">
+            <p className="mt-2 text-[12px] leading-relaxed text-ink-600">
               식단표는 10-10 지표 39(식사 제공) 출력 자료로 연결됩니다. 식사 선호도 조사(2-1-4) 결과를 반영해 주세요.
             </p>
-            <div className="mt-2 rounded-lg border border-ink-100 bg-ink-50/60 px-2.5 py-2 text-[11px] leading-relaxed text-ink-500">
+            <div className="mt-2 rounded-lg border border-ink-100 bg-ink-50/60 px-2.5 py-2 text-[12px] leading-relaxed text-ink-700">
               <b className="text-ink-700">검토</b> — {review || '아직 검토하지 않았습니다.'}
-              <div className="mt-0.5 text-[10px] text-ink-400">조리원이 식단을 확인한 뒤 [식단 검토]를 누르면 출력본 오른쪽 아래에 검토자·날짜가 찍힙니다.</div>
+              <div className="mt-0.5 text-[11px] text-ink-600">조리원이 식단을 확인한 뒤 [식단 검토]를 누르면 출력본 오른쪽 아래에 검토자·날짜가 찍힙니다.</div>
             </div>
           </div>
         </Card>

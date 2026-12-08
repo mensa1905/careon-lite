@@ -383,7 +383,7 @@ export function StaffPage() {
                 onClick={() => openExit()}
                 data-exit-open
                 title="퇴사일을 적고 계정을 잠급니다"
-                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-danger-300 bg-white px-3 text-[12.5px] font-bold text-danger-700 transition hover:bg-danger-50"
+                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-danger-300 bg-white px-3 text-[13.5px] font-bold text-danger-700 transition hover:bg-danger-50"
               >
                 퇴사 처리
               </button>
@@ -401,8 +401,8 @@ export function StaffPage() {
       />
 
       {isCeoLogin(state) ? (
-        <div className="mb-2 flex flex-wrap items-center gap-1.5 rounded-xl border border-brand-200 bg-brand-50/50 px-3 py-1.5 text-[11.5px] text-ink-600">
-          <span className="rounded bg-brand-600 px-1.5 py-[1px] text-[10px] font-extrabold text-white">대표(원장) 모드</span>
+        <div className="mb-2 flex flex-wrap items-center gap-1.5 rounded-xl border border-brand-200 bg-brand-50/50 px-3 py-1.5 text-[12.5px] text-ink-800">
+          <span className="rounded bg-brand-600 px-1.5 py-[1px] text-[11px] font-extrabold text-white">대표(원장) 모드</span>
           직원 초대·가입 승인·퇴사자 잠금과 <b className="text-ink-800">5-4 권한 매트릭스</b>가 이 계정에 모두 열려 있습니다 — 별도
           ‘대표님 어드민’ 메뉴 없이 이 화면과 5-4에서 그대로 처리합니다.
         </div>
@@ -425,12 +425,12 @@ export function StaffPage() {
             className={cn('tab flex items-center gap-1.5', tab === k && 'tab-active', k !== 'list' && !canManage && 'opacity-50')}
           >
             {label}
-            {n ? <span className="num rounded bg-warn-300 px-1.5 py-[1px] text-[10.5px] font-extrabold text-manual-900">{n}</span> : null}
+            {n ? <span className="num rounded bg-warn-300 px-1.5 py-[1px] text-[11.5px] font-extrabold text-manual-900">{n}</span> : null}
           </button>
         ))}
         <button
           onClick={() => go('perms')}
-          className="ml-auto flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-[12px] font-bold text-ink-600 hover:bg-white hover:text-brand-700"
+          className="ml-auto flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-[13px] font-bold text-ink-800 hover:bg-white hover:text-brand-700"
           title="5-4 직책별 권한 설정 — 문서×직책 권한 매트릭스"
         >
           <Icon.grid className="h-3.5 w-3.5" /> 5-4 권한 설정
@@ -481,21 +481,21 @@ export function StaffPage() {
                     : 'border-transparent hover:border-ink-200 hover:bg-ink-50',
                 )}
               >
-                <span className={cn('grid h-8 w-8 place-items-center rounded-full text-[12px] font-bold', s.id === sid ? 'bg-brand-600 text-white' : 'bg-ink-100 text-ink-600')}>
+                <span className={cn('grid h-8 w-8 place-items-center rounded-full text-[13px] font-bold', s.id === sid ? 'bg-brand-600 text-white' : 'bg-ink-100 text-ink-800')}>
                   {i + 1}
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="flex flex-wrap items-center gap-1.5">
                     <span className={cn('text-[13px] font-bold', s.id === sid ? 'text-brand-900' : 'text-ink-900')}>{s.name}</span>
-                    <span className="text-[11px] text-ink-400">{rolesSuffixOf(s)}</span>
-                    {s.id === sid ? <span className="rounded bg-brand-500 px-1 py-0 text-[9.5px] font-bold text-white">선택</span> : null}
+                    <span className="text-[12px] text-ink-600">{rolesSuffixOf(s)}</span>
+                    {s.id === sid ? <span className="rounded bg-brand-500 px-1 py-0 text-[10.5px] font-bold text-white">선택</span> : null}
                   </span>
-                  <span className="text-[11px] text-ink-400">
+                  <span className="text-[12px] text-ink-600">
                     {s.workType} · 입사 {s.hireDate}
                   </span>
                 </span>
-                {s.locked ? <Badge tone="danger" className="px-1.5 py-0 text-[9.5px]">잠금</Badge> : null}
-                {!s.signDone ? <Badge tone="warn" className="px-1.5 py-0 text-[9.5px]">서명 전</Badge> : null}
+                {s.locked ? <Badge tone="danger" className="px-1.5 py-0 text-[10.5px]">잠금</Badge> : null}
+                {!s.signDone ? <Badge tone="warn" className="px-1.5 py-0 text-[10.5px]">서명 전</Badge> : null}
               </button>
             ))}
           </div>
@@ -546,7 +546,7 @@ export function StaffPage() {
                   const plan = planOfStaff(draft, sym)
                   const m = shiftMetaOf(draft, sym)
                   return (
-                    <span className="num text-[12.5px] font-semibold text-ink-800">
+                    <span className="num text-[13.5px] font-semibold text-ink-800">
                       {sym} {isCook(draft) ? '주간(조리원)' : m.label} {m.time} · 휴게 {m.breakText} · 인정 {plan?.hours ?? m.hours}h
                     </span>
                   )
@@ -574,11 +574,11 @@ export function StaffPage() {
                     성함과 같게
                   </Btn>
                 </div>
-                <div className="mt-1 text-[11px] leading-relaxed">
+                <div className="mt-1 text-[12px] leading-relaxed">
                   {nameKey(draft.loginId) === nameKey(draft.name) && draft.name.trim() ? (
                     <span className="font-bold text-brand-700">성명 {draft.name} = 아이디 {draft.loginId} — 같습니다 ✓</span>
                   ) : (
-                    <span className="text-ink-500">
+                    <span className="text-ink-700">
                       성명 <b className="text-ink-700">{draft.name || '—'}</b> · 아이디 <b className="text-ink-700">{draft.loginId || '—'}</b> — 로그인은
                       <b className="text-ink-700"> 이 아이디</b>로 합니다(성함으로는 들어오지 않습니다).
                     </span>
@@ -618,8 +618,8 @@ export function StaffPage() {
                           aria-pressed={on}
                           data-role-chip={r}
                           className={cn(
-                            'inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-[12.5px] font-bold transition',
-                            on ? 'border-brand-400 bg-brand-50 text-brand-800' : 'border-ink-200 bg-white text-ink-400',
+                            'inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-[13.5px] font-bold transition',
+                            on ? 'border-brand-400 bg-brand-50 text-brand-800' : 'border-ink-200 bg-white text-ink-600',
                             editing ? 'hover:border-brand-300' : 'cursor-default',
                           )}
                         >
@@ -631,9 +631,9 @@ export function StaffPage() {
                       )
                     })}
                   </div>
-                  <div className="mt-2 rounded-lg bg-ink-50 px-2.5 py-1.5 text-[11.5px] text-ink-600">
+                  <div className="mt-2 rounded-lg bg-ink-50 px-2.5 py-1.5 text-[12.5px] text-ink-800">
                     합쳐진 직책 <b className="text-ink-900">{rolesText(draft.roles ?? [])}</b> — 권한은 이 직책들의 합집합(OR)입니다.
-                    <span className="ml-1 text-ink-400">열람 {union.view} · 작성 {union.write} · 수정 {union.edit} · 삭제 {union.del} · 서명 {union.sign}개 문서</span>
+                    <span className="ml-1 text-ink-600">열람 {union.view} · 작성 {union.write} · 수정 {union.edit} · 삭제 {union.del} · 서명 {union.sign}개 문서</span>
                   </div>
                 </Field>
               </div>
@@ -673,7 +673,7 @@ export function StaffPage() {
               </div>
               <div className="grid gap-2 pt-2 sm:grid-cols-2">
                 <div className="rounded-xl border border-ink-100 p-3">
-                  <div className="mb-1.5 flex items-center justify-between text-[12px] font-semibold text-ink-600">
+                  <div className="mb-1.5 flex items-center justify-between text-[13px] font-semibold text-ink-800">
                     <span>전자서명</span>
                     <Badge tone={draft.signDone ? 'brand' : 'warn'}>{draft.signDone ? '등록됨' : '미등록'}</Badge>
                   </div>
@@ -688,16 +688,16 @@ export function StaffPage() {
                       <SignCancelButton kind="staff" label="서명 취소" size="compact" onCancel={cancelSignature} title={`${draft.name} 님의 등록 전자서명 취소`} />
                     </span>
                   ) : null}
-                  <div className="mt-1.5 text-[11px] text-ink-500">
+                  <div className="mt-1.5 text-[12px] text-ink-700">
                     결재란(<b className="text-ink-700">[담당자 | 원장/시설장]</b>)의 [서명하기]를 누르면 <b className="text-ink-700">여기 등록한 본인 서명이 바로 날인</b>됩니다. 아직 등록 전이면 휴대폰 서명 창이 열리고(PC는 QR 안내), 그 서명이 최초 서명으로 저장됩니다.
-                    <span className="num ml-1 text-ink-400">{draft.phone}</span>
+                    <span className="num ml-1 text-ink-600">{draft.phone}</span>
                   </div>
-                  <p className="mt-1.5 text-[11px] leading-relaxed text-ink-400">
+                  <p className="mt-1.5 text-[12px] leading-relaxed text-ink-600">
                     본인 휴대폰에서만 손가락으로 서명합니다. 서명 일시·기기(모바일 터치)가 10-12 전자서명 증빙에 남습니다.
                   </p>
                 </div>
                 <div className="rounded-xl border border-ink-100 p-3">
-                  <div className="mb-1.5 text-[12px] font-semibold text-ink-600">처리권한</div>
+                  <div className="mb-1.5 text-[13px] font-semibold text-ink-800">처리권한</div>
                   <div className="flex flex-wrap gap-1">
                     {['수급자 삭제', '직원 삭제', '근무관리', '출력·다운로드'].map((p) => (
                       <Badge key={p} tone="gray">
@@ -705,7 +705,7 @@ export function StaffPage() {
                       </Badge>
                     ))}
                   </div>
-                  <p className="mt-1.5 text-[11px] leading-relaxed text-ink-400">대표만 부여할 수 있습니다.</p>
+                  <p className="mt-1.5 text-[12px] leading-relaxed text-ink-600">대표만 부여할 수 있습니다.</p>
                 </div>
               </div>
             </div>
@@ -740,20 +740,20 @@ export function StaffPage() {
       >
         <div className="grid gap-3 sm:grid-cols-[188px_minmax(0,1fr)]">
           <div className="rounded-xl border border-ink-100 p-2">
-            <div className="mb-1 px-1 text-[11px] font-bold uppercase tracking-wider text-ink-400">직책 프리셋</div>
+            <div className="mb-1 px-1 text-[12px] font-bold uppercase tracking-wider text-ink-600">직책 프리셋</div>
             {ROLE_PRESETS.map((p) => (
               <button
                 key={p.role}
                 onClick={() => setPermDraft(p.perms)}
                 className={cn(
-                  'mb-0.5 flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-left text-[12px] transition',
+                  'mb-0.5 flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-left text-[13px] transition',
                   permDraft.length === p.perms.length && p.perms.every((x) => permDraft.includes(x))
                     ? 'bg-brand-50 font-bold text-brand-800'
-                    : 'text-ink-600 hover:bg-ink-50',
+                    : 'text-ink-800 hover:bg-ink-50',
                 )}
               >
                 {p.role}
-                <span className="num text-[10.5px] text-ink-400">{p.perms.length}</span>
+                <span className="num text-[11.5px] text-ink-600">{p.perms.length}</span>
               </button>
             ))}
           </div>
@@ -761,14 +761,14 @@ export function StaffPage() {
             {PERM_TREE.map((g) => (
               <div key={g.group} className="rounded-xl border border-ink-100 p-2.5">
                 <div className="mb-1.5 flex items-center justify-between">
-                  <span className="text-[12px] font-bold text-ink-700">{g.group}</span>
+                  <span className="text-[13px] font-bold text-ink-700">{g.group}</span>
                   <button
                     onClick={() =>
                       setPermDraft((prev) =>
                         g.items.every((i) => prev.includes(i)) ? prev.filter((p) => !g.items.includes(p)) : Array.from(new Set([...prev, ...g.items])),
                       )
                     }
-                    className="text-[10.5px] font-semibold text-brand-700 hover:underline"
+                    className="text-[11.5px] font-semibold text-brand-700 hover:underline"
                   >
                     전체
                   </button>
@@ -781,8 +781,8 @@ export function StaffPage() {
                         key={item}
                         onClick={() => setPermDraft((prev) => (on ? prev.filter((p) => p !== item) : [...prev, item]))}
                         className={cn(
-                          'inline-flex items-center gap-1 rounded-lg border px-2 py-[3px] text-[11.5px] font-semibold transition',
-                          on ? 'border-brand-400 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-400 hover:text-ink-700',
+                          'inline-flex items-center gap-1 rounded-lg border px-2 py-[3px] text-[12.5px] font-semibold transition',
+                          on ? 'border-brand-400 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-600 hover:text-ink-700',
                         )}
                       >
                         {on ? <Icon.check className="h-3 w-3" /> : null}
@@ -793,7 +793,7 @@ export function StaffPage() {
                 </div>
               </div>
             ))}
-            <div className="rounded-xl bg-ink-50 px-3 py-2 text-[11.5px] text-ink-500">
+            <div className="rounded-xl bg-ink-50 px-3 py-2 text-[12.5px] text-ink-700">
               선택 {permDraft.length}개 · 권한은 저장 후 적용되며, 2-1 작성자 후보와 로그인 메뉴에 반영됩니다.
             </div>
           </div>
@@ -846,8 +846,8 @@ export function StaffPage() {
                     onClick={() => setHire({ ...hire, roles: on ? hire.roles.filter((x) => x !== r) : [...hire.roles, r] })}
                     aria-pressed={on}
                     className={cn(
-                      'inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-[12px] font-bold transition',
-                      on ? 'border-brand-400 bg-brand-50 text-brand-800' : 'border-ink-200 bg-white text-ink-400',
+                      'inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-[13px] font-bold transition',
+                      on ? 'border-brand-400 bg-brand-50 text-brand-800' : 'border-ink-200 bg-white text-ink-600',
                     )}
                   >
                     <span className={cn('grid h-4 w-4 place-items-center rounded border', on ? 'border-brand-600 bg-brand-600 text-white' : 'border-ink-300 bg-white')}>{on ? '✓' : ''}</span>
@@ -860,13 +860,13 @@ export function StaffPage() {
 
           <div className="sm:col-span-2 rounded-xl border border-amber-200 bg-amber-50/50 p-3">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[12.5px] font-extrabold text-ink-800">건강검진 결과통보서(결핵 포함) 첨부</span>
-              <span className="rounded bg-white px-1.5 py-[1px] text-[10.5px] font-bold text-ink-600 ring-1 ring-ink-200">{hireFiles.length}건</span>
+              <span className="text-[13.5px] font-extrabold text-ink-800">건강검진 결과통보서(결핵 포함) 첨부</span>
+              <span className="rounded bg-white px-1.5 py-[1px] text-[11.5px] font-bold text-ink-800 ring-1 ring-ink-200">{hireFiles.length}건</span>
               <button
                 type="button"
                 onClick={() => hireFile.current?.click()}
                 disabled={hireBusy}
-                className="ml-auto inline-flex h-8 items-center gap-1.5 rounded-lg bg-amber-600 px-3 text-[12px] font-bold text-white hover:bg-amber-700 disabled:opacity-60"
+                className="ml-auto inline-flex h-8 items-center gap-1.5 rounded-lg bg-amber-600 px-3 text-[13px] font-bold text-white hover:bg-amber-700 disabled:opacity-60"
               >
                 <Icon.plus className="h-3.5 w-3.5" /> {hireBusy ? '올리는 중…' : '파일 첨부'}
               </button>
@@ -875,37 +875,37 @@ export function StaffPage() {
             {hireFiles.length ? (
               <ul className="mt-1.5 divide-y divide-amber-100 overflow-hidden rounded-lg border border-amber-200 bg-white">
                 {hireFiles.map((f, i) => (
-                  <li key={`${f.name}-${i}`} className="flex items-center gap-2 px-2 py-1 text-[11px]">
-                    <Icon.doc className="h-3 w-3 text-ink-400" />
+                  <li key={`${f.name}-${i}`} className="flex items-center gap-2 px-2 py-1 text-[12px]">
+                    <Icon.doc className="h-3 w-3 text-ink-600" />
                     <span className="min-w-0 flex-1 truncate">{f.name}</span>
-                    <button type="button" onClick={() => setHireFiles((p) => p.filter((_, x) => x !== i))} className="text-ink-300 hover:text-danger-600" title="빼기">
+                    <button type="button" onClick={() => setHireFiles((p) => p.filter((_, x) => x !== i))} className="text-ink-500 hover:text-danger-600" title="빼기">
                       <Icon.close className="h-3 w-3" />
                     </button>
                   </li>
                 ))}
               </ul>
             ) : (
-              <p className="mt-1 text-[10.5px] text-ink-500">근무 시작일까지 받아 두는 서류입니다. 파일이 없으면 아래 검진일만 적어도 기록됩니다.</p>
+              <p className="mt-1 text-[11.5px] text-ink-700">근무 시작일까지 받아 두는 서류입니다. 파일이 없으면 아래 검진일만 적어도 기록됩니다.</p>
             )}
             <div className="mt-2 grid gap-2 sm:grid-cols-3">
               <label className="block">
-                <span className="mb-1 block text-[10.5px] font-bold text-ink-500">검진일</span>
+                <span className="mb-1 block text-[11.5px] font-bold text-ink-700">검진일</span>
                 <Inp type="date" value={hire.checkupDate} onChange={(v) => setHire({ ...hire, checkupDate: v })} />
               </label>
               <label className="block">
-                <span className="mb-1 block text-[10.5px] font-bold text-ink-500">판정</span>
+                <span className="mb-1 block text-[11.5px] font-bold text-ink-700">판정</span>
                 <Pick value={hire.checkupResult} ariaLabel="검진 판정" size="sm" onPick={(v) => setHire({ ...hire, checkupResult: v })} options={['정상', '유소견(일반)', '유소견(2차 검진 필요)'].map((v) => ({ value: v, label: v }))} />
               </label>
               <label className="block">
-                <span className="mb-1 block text-[10.5px] font-bold text-ink-500">결핵 검사</span>
+                <span className="mb-1 block text-[11.5px] font-bold text-ink-700">결핵 검사</span>
                 <Pick value={hire.tb} ariaLabel="결핵 검사" size="sm" onPick={(v) => setHire({ ...hire, tb: v })} options={['음성', '양성', '미실시'].map((v) => ({ value: v, label: v, tone: v === '미실시' ? 'off' : undefined }))} />
               </label>
             </div>
           </div>
 
           <div className="sm:col-span-2 rounded-xl border border-manual-200 bg-manual-50/40 p-3">
-            <div className="mb-1 text-[12.5px] font-extrabold text-ink-800">근골격계 증상조사(공단서식 49)</div>
-            <p className="mb-1.5 text-[10.5px] text-ink-500">입사 시 확인한 통증 부위를 찍습니다 — 자세한 조사는 직원이 5-5 「내 건강·근골격계 자가 문진」에서 직접 작성·서명합니다.</p>
+            <div className="mb-1 text-[13.5px] font-extrabold text-ink-800">근골격계 증상조사(공단서식 49)</div>
+            <p className="mb-1.5 text-[11.5px] text-ink-700">입사 시 확인한 통증 부위를 찍습니다 — 자세한 조사는 직원이 5-5 「내 건강·근골격계 자가 문진」에서 직접 작성·서명합니다.</p>
             <div className="flex flex-wrap gap-1.5">
               {['목', '어깨', '팔/팔꿈치', '손목/손', '허리', '다리', '발'].map((part) => {
                 const on = hire.painParts.includes(part)
@@ -915,7 +915,7 @@ export function StaffPage() {
                     type="button"
                     onClick={() => setHire({ ...hire, painParts: on ? hire.painParts.filter((x) => x !== part) : [...hire.painParts, part] })}
                     aria-pressed={on}
-                    className={cn('rounded-lg border px-2 py-1 text-[11.5px] font-bold transition', on ? 'border-warn-400 bg-warn-50 text-warn-800' : 'border-ink-200 bg-white text-ink-500')}
+                    className={cn('rounded-lg border px-2 py-1 text-[12.5px] font-bold transition', on ? 'border-warn-400 bg-warn-50 text-warn-800' : 'border-ink-200 bg-white text-ink-700')}
                   >
                     {part}
                   </button>
@@ -923,7 +923,7 @@ export function StaffPage() {
               })}
             </div>
             <label className="mt-2 block">
-              <span className="mb-1 block text-[10.5px] font-bold text-ink-500">특이사항</span>
+              <span className="mb-1 block text-[11.5px] font-bold text-ink-700">특이사항</span>
               <Inp value={hire.etc} onChange={(v) => setHire({ ...hire, etc: v })} placeholder="예: 허리 통증 3년, 중량물 작업 시 통증 심함" />
             </label>
           </div>
@@ -958,7 +958,7 @@ export function StaffPage() {
           <Field label="퇴사일" required>
             <Inp type="date" value={exitDate} onChange={setExitDate} />
           </Field>
-          <label className="flex items-start gap-2 rounded-xl border border-ink-200 bg-ink-50/60 px-3 py-2 text-[12px]">
+          <label className="flex items-start gap-2 rounded-xl border border-ink-200 bg-ink-50/60 px-3 py-2 text-[13px]">
             <input type="checkbox" checked={exitLock} onChange={(e) => setExitLock(e.target.checked)} className="mt-[2px] h-4 w-4 accent-danger-600" />
             <span>
               <b className="text-ink-800">계정 잠금</b> — 퇴사자는 즉시 잠급니다. 이미 열려 있던 화면도 다음 이동부터 막힙니다.

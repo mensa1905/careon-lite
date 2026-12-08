@@ -125,7 +125,7 @@ export function RightsPage() {
                   : [['', '', '기록 없음', '', '', '', '', '', '']]
               }
             />
-            <div className="mt-2 text-[9px] leading-relaxed">
+            <div className="mt-2 text-[10px] leading-relaxed">
               고충은 접수일부터 14일 이내에 조사·처리하고 결과를 본인·보호자에게 알립니다. 학대의심 사안은 즉시 분리·보호 후 지자체와 건강보험공단에 보고합니다.
             </div>
           </PrintPage>
@@ -152,10 +152,10 @@ export function RightsPage() {
               ['신고 절차', '학대 신고 절차와 연락처를 종사자가 알고 있는가', check ? '확인' : '', check ? '이상 없음' : ''],
             ]}
           />
-          <div className="mt-2 text-[9px] leading-relaxed">
+          <div className="mt-2 text-[10px] leading-relaxed">
             점검일 {check?.date ?? '—'} · 점검자 {check?.author ?? '—'} · 종합의견: {check ? `${check.investigation || check.content}` : '기록 없음'}
           </div>
-          <div className="mt-6 flex justify-end gap-8 pr-4 text-[9.5px]">
+          <div className="mt-6 flex justify-end gap-8 pr-4 text-[10.5px]">
             <div>점검자 ______________</div>
             <div>시설장 ______________</div>
           </div>
@@ -223,29 +223,29 @@ export function RightsPage() {
       ) : null}
 
       <Card className="my-3">
-        <div className="flex flex-wrap items-center gap-2 px-4 py-2.5 text-[12px]">
+        <div className="flex flex-wrap items-center gap-2 px-4 py-2.5 text-[13px]">
           <Pick value={year} onPick={setYear} ariaLabel="연도" size="sm" options={['전체', ...yearList].map((v) => ({ value: v, label: v === '전체' ? '연도 전체' : `${v}년` }))} />
           <Pick value={kind} onPick={setKind} ariaLabel="구분" size="sm" options={['전체', ...KINDS].map((v) => ({ value: v, label: v === '전체' ? '구분 전체' : v }))} />
           <Pick value={st} onPick={setSt} ariaLabel="처리 상태" size="sm" options={['전체', ...STATES].map((v) => ({ value: v, label: v === '전체' ? '상태 전체' : v }))} />
           <div className="relative">
-            <Icon.search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink-400" />
+            <Icon.search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink-600" />
             <input
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder="대상·내용"
-              className="w-[160px] rounded-lg border border-ink-200 bg-white py-1.5 pl-8 pr-2 text-[12px] focus:border-brand-400 focus:outline-none"
+              className="w-[160px] rounded-lg border border-ink-200 bg-white py-1.5 pl-8 pr-2 text-[13px] focus:border-brand-400 focus:outline-none"
             />
           </div>
-          <span className="ml-auto text-[11.5px] text-ink-400">{list.length}건</span>
+          <span className="ml-auto text-[12.5px] text-ink-600">{list.length}건</span>
         </div>
       </Card>
 
       <Card>
         <CardHead title="고충·인권 기록" sub="행을 누르면 조사·조치 내용을 봅니다" icon={<Icon.doc />} right={<Badge tone="gray">{list.length}건</Badge>} />
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[920px] border-collapse text-[12.5px]">
+          <table className="w-full min-w-[920px] border-collapse text-[13.5px]">
             <thead>
-              <tr className="border-b border-ink-200 bg-ink-50/70 text-left text-[11.5px] text-ink-500">
+              <tr className="border-b border-ink-200 bg-ink-50/70 text-left text-[12.5px] text-ink-700">
                 <th className="w-[92px] px-2 py-2 font-semibold">접수일</th>
                 <th className="w-[92px] px-2 py-2 font-semibold">구분</th>
                 <th className="w-[86px] px-2 py-2 font-semibold">대상</th>
@@ -259,29 +259,29 @@ export function RightsPage() {
             <tbody>
               {list.map((c) => (
                 <tr key={c.id} className="row-hover border-b border-ink-100">
-                  <td className="num px-2 py-1.5 text-[12px] text-ink-700">{c.date}</td>
+                  <td className="num px-2 py-1.5 text-[13px] text-ink-700">{c.date}</td>
                   <td className="px-2 py-1.5">
                     <Badge tone={c.kind === '학대의심' || c.kind === '인권침해' ? 'danger' : c.kind === '고충' ? 'warn' : 'blue'}>{c.kind}</Badge>
                   </td>
-                  <td className="px-2 py-1.5 text-[12px] font-semibold text-ink-700">
+                  <td className="px-2 py-1.5 text-[13px] font-semibold text-ink-700">
                     {c.rid ? (
                       <button onClick={() => { setRid(c.rid!); setDetail(c) }} className="hover:text-brand-700">
                         {nameOf(c.rid)}
                       </button>
                     ) : (
-                      <span className="text-ink-400">기관</span>
+                      <span className="text-ink-600">기관</span>
                     )}
                   </td>
-                  <td className="px-2 py-1.5 text-[11.5px] text-ink-600">{c.channel}</td>
-                  <td className="px-2 py-1.5 text-[11.5px] text-ink-700">
+                  <td className="px-2 py-1.5 text-[12.5px] text-ink-800">{c.channel}</td>
+                  <td className="px-2 py-1.5 text-[12.5px] text-ink-700">
                     <span className="line-clamp-1">{c.secret ? '🔒 비공개 사안' : c.content}</span>
                   </td>
                   <td className="px-2 py-1.5">
                     <Badge tone={c.state === '종결' ? 'brand' : c.state === '조치 완료' ? 'blue' : 'warn'}>{c.state}</Badge>
                   </td>
-                  <td className="px-2 py-1.5 text-[11.5px] text-ink-600">{c.reportTo}</td>
+                  <td className="px-2 py-1.5 text-[12.5px] text-ink-800">{c.reportTo}</td>
                   <td className="px-2 py-1.5 text-center">
-                    <button onClick={() => setDetail(c)} className="rounded-md border border-ink-200 px-1.5 py-0.5 text-[11px] font-semibold text-ink-600 hover:bg-ink-50">
+                    <button onClick={() => setDetail(c)} className="rounded-md border border-ink-200 px-1.5 py-0.5 text-[12px] font-semibold text-ink-800 hover:bg-ink-50">
                       조회
                     </button>
                   </td>
@@ -289,7 +289,7 @@ export function RightsPage() {
               ))}
               {!list.length ? (
                 <tr>
-                  <td colSpan={8} className="px-3 py-10 text-center text-[12px] text-ink-400">
+                  <td colSpan={8} className="px-3 py-10 text-center text-[13px] text-ink-600">
                     조건에 맞는 기록이 없습니다. [고충·인권 기록]으로 접수 내용을 남겨 주세요.
                   </td>
                 </tr>
@@ -336,7 +336,7 @@ export function RightsPage() {
         }
       >
         {detail ? (
-          <div className="space-y-2.5 text-[12.5px]">
+          <div className="space-y-2.5 text-[13.5px]">
             <div className="grid gap-2 sm:grid-cols-2">
               {[
                 ['구분', detail.kind],
@@ -349,7 +349,7 @@ export function RightsPage() {
                 ['통보일', detail.noticeDate || '—'],
               ].map(([k, v]) => (
                 <div key={k} className="flex items-start justify-between gap-3 rounded-lg border border-ink-100 px-3 py-2">
-                  <span className="shrink-0 text-[11.5px] font-semibold text-ink-400">{k}</span>
+                  <span className="shrink-0 text-[12.5px] font-semibold text-ink-600">{k}</span>
                   <span className="text-right font-semibold text-ink-800">{v}</span>
                 </div>
               ))}
@@ -360,7 +360,7 @@ export function RightsPage() {
               ['조치 내용', detail.action],
             ].map(([k, v]) => (
               <div key={k} className="rounded-lg border border-ink-100 px-3 py-2">
-                <div className="mb-1 text-[11.5px] font-semibold text-ink-400">{k}</div>
+                <div className="mb-1 text-[12.5px] font-semibold text-ink-600">{k}</div>
                 <p className="whitespace-pre-line leading-relaxed text-ink-700">{v || '—'}</p>
               </div>
             ))}
@@ -439,7 +439,7 @@ export function RightsPage() {
               <button
                 type="button"
                 onClick={() => setForm({ ...form, secret: !form.secret })}
-                className={cn('flex w-full items-center justify-between rounded-lg border px-3 py-2 text-[12.5px] font-semibold', form.secret ? 'border-danger-300 bg-danger-50 text-danger-700' : 'border-ink-200 bg-white text-ink-500')}
+                className={cn('flex w-full items-center justify-between rounded-lg border px-3 py-2 text-[13.5px] font-semibold', form.secret ? 'border-danger-300 bg-danger-50 text-danger-700' : 'border-ink-200 bg-white text-ink-700')}
               >
                 {form.secret ? '🔒 비공개 사안으로 관리' : '공개 가능'}
                 <span className={cn('h-4 w-7 rounded-full transition', form.secret ? 'bg-danger-500' : 'bg-ink-200')}>
@@ -448,7 +448,7 @@ export function RightsPage() {
               </button>
             </Field>
             <div className="sm:col-span-2 flex flex-wrap items-center gap-1.5 rounded-lg border border-ink-200 bg-ink-50/60 px-3 py-2">
-              <span className="text-[11.5px] font-semibold text-ink-500">이전 기록 불러오기</span>
+              <span className="text-[12.5px] font-semibold text-ink-700">이전 기록 불러오기</span>
               {KINDS.map((k) => (
                 <button
                   key={k}
@@ -458,7 +458,7 @@ export function RightsPage() {
                     if (!p) return
                     setForm({ ...form, kind: k, content: p.content, investigation: p.investigation, action: p.action, reportTo: p.reportTo })
                   }}
-                  className="rounded-md border border-ink-200 bg-white px-2 py-[3px] text-[11px] font-semibold text-ink-600 hover:border-brand-300 hover:text-brand-700"
+                  className="rounded-md border border-ink-200 bg-white px-2 py-[3px] text-[12px] font-semibold text-ink-800 hover:border-brand-300 hover:text-brand-700"
                 >
                   {k}
                 </button>

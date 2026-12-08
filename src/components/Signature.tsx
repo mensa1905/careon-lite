@@ -233,12 +233,12 @@ export function SignaturePad({
         />
         {empty ? (
           <div className="pointer-events-none absolute inset-0 grid place-items-center">
-            <span className="rounded-lg bg-white/80 px-2.5 py-1 text-[12px] font-semibold text-ink-300">{hint}</span>
+            <span className="rounded-lg bg-white/80 px-2.5 py-1 text-[13px] font-semibold text-ink-500">{hint}</span>
           </div>
         ) : null}
       </div>
       <div className="mt-1.5 flex items-center justify-between">
-        <span className="text-[11px] text-ink-400">서명은 PNG 이미지와 기기 정보로 함께 보관됩니다.</span>
+        <span className="text-[12px] text-ink-600">서명은 PNG 이미지와 기기 정보로 함께 보관됩니다.</span>
         {hideClear ? null : (
           <Btn size="xs" onClick={clear}>
             <Icon.reset className="h-3.5 w-3.5" /> 지우기
@@ -330,8 +330,8 @@ export function SignModal({
             증빙으로 함께 저장됩니다.
           </Banner>
           <SignaturePad key={padKey} onChange={setSig} height={190} hideClear hint="손가락으로 여기에 서명해 주세요." />
-          <p className="text-[11px] leading-relaxed text-ink-400">
-            서명을 마치면 <b className="text-ink-600">[서명 완료]</b>를 누르세요. 누른 시각과 기기가 함께 기록되고, 이 창은 닫힙니다.
+          <p className="text-[12px] leading-relaxed text-ink-600">
+            서명을 마치면 <b className="text-ink-800">[서명 완료]</b>를 누르세요. 누른 시각과 기기가 함께 기록되고, 이 창은 닫힙니다.
           </p>
         </div>
       ) : (
@@ -344,11 +344,11 @@ export function SignModal({
             </div>
           </Banner>
           <div className="rounded-xl border border-ink-200 bg-white p-3 text-center">
-            <div className="text-[12px] font-bold text-ink-700">휴대폰 카메라로 이 QR을 찍으세요</div>
+            <div className="text-[13px] font-bold text-ink-700">휴대폰 카메라로 이 QR을 찍으세요</div>
             <div className="mt-2 flex justify-center">
               <QrSvg text={link} size={172} className="ring-1 ring-ink-200" />
             </div>
-            <div className="mt-2 break-all rounded-lg bg-ink-50 px-2 py-1.5 text-left text-[10.5px] leading-snug text-ink-500">{link}</div>
+            <div className="mt-2 break-all rounded-lg bg-ink-50 px-2 py-1.5 text-left text-[11.5px] leading-snug text-ink-700">{link}</div>
             <div className="mt-2 flex flex-wrap justify-center gap-1.5">
               <Btn size="sm" onClick={copy}>
                 <Icon.copy className="h-3.5 w-3.5" /> 링크 복사
@@ -358,12 +358,12 @@ export function SignModal({
               </Btn>
             </div>
           </div>
-          <ul className="space-y-1 text-[11.5px] leading-relaxed text-ink-500">
+          <ul className="space-y-1 text-[12.5px] leading-relaxed text-ink-700">
             <li>· 휴대폰에서 링크를 열면 이 문서의 서명 화면이 바로 뜹니다(로그인 후).</li>
             <li>· 서명은 그 사람의 손가락 입력으로만 기록되고, 서명 일시·서명자·기기(모바일 터치)가 증빙에 남습니다.</li>
             <li>· 기관 직인·대표자 도장(7-1)은 이미 등록된 도장을 찍는 기능이라 이 제한과 별개로 그대로 씁니다.</li>
           </ul>
-          <div className="rounded-lg bg-ink-50 px-2.5 py-1.5 text-[10.5px] text-ink-400">
+          <div className="rounded-lg bg-ink-50 px-2.5 py-1.5 text-[11.5px] text-ink-600">
             지금 화면 폭 {typeof window !== 'undefined' ? window.innerWidth : 0}px — 768px 미만(휴대폰)에서 서명 창이 열립니다.
           </div>
         </div>
@@ -386,7 +386,7 @@ export function SigImage({
 }) {
   if (!dataUrl) {
     return (
-      <span className={cn('inline-flex h-[46px] min-w-[120px] items-center justify-center rounded-lg border border-dashed border-ink-200 px-2 text-[11px] text-ink-300', className)}>
+      <span className={cn('inline-flex h-[46px] min-w-[120px] items-center justify-center rounded-lg border border-dashed border-ink-200 px-2 text-[12px] text-ink-500', className)}>
         {label} 미등록
       </span>
     )
@@ -543,7 +543,7 @@ export function GuardianSignButton({
                 <div className="rounded-xl border border-brand-200 bg-brand-50/40 p-3">
                   <div className="mb-1.5 flex items-center gap-2">
                     <Badge tone="brand">서명 완료</Badge>
-                    <span className="text-[12px] text-ink-600">
+                    <span className="text-[13px] text-ink-800">
                       {signed.signerName}({signed.relation}) · {signed.signedAt.replace('T', ' ').slice(0, 16)}
                     </span>
                     {canCancelGuardianSign(state, state.staff.find((s) => s.id === state.session?.userId), screen) ? (
@@ -555,7 +555,7 @@ export function GuardianSignButton({
                   <SigImage dataUrl={signed.dataUrl} height={54} />
                 </div>
               ) : null}
-              <div className="rounded-xl bg-ink-50 p-3 text-[12px] leading-relaxed text-ink-600">
+              <div className="rounded-xl bg-ink-50 p-3 text-[13px] leading-relaxed text-ink-800">
                 보호자의 휴대폰으로 서명 링크와 6자리 코드를 보냅니다. 보호자가 문서를 확인하고 서명하면 원본 서식의 서명란에
                 서명 이미지가 들어가고, 발송·열람·서명 이력이 증빙으로 남습니다.
               </div>
@@ -580,8 +580,8 @@ export function GuardianSignButton({
                 </Field>
               </div>
               <div className="rounded-xl border border-ink-200 p-3">
-                <div className="mb-1 text-[11.5px] font-bold text-ink-500">요청할 문서 내용(스냅샷)</div>
-                <p className="whitespace-pre-wrap text-[12px] leading-relaxed text-ink-700">{snapshot || '—'}</p>
+                <div className="mb-1 text-[12.5px] font-bold text-ink-700">요청할 문서 내용(스냅샷)</div>
+                <p className="whitespace-pre-wrap text-[13px] leading-relaxed text-ink-700">{snapshot || '—'}</p>
               </div>
               <Btn variant="primary" onClick={create}>
                 <Icon.doc className="h-4 w-4" /> 서명 요청 보내기
@@ -590,12 +590,12 @@ export function GuardianSignButton({
           ) : latest.status === 'sent' ? (
             <>
               <div className="rounded-xl border border-warn-200 bg-warn-50/60 p-3">
-                <div className="text-[12px] font-bold text-warn-800">보호자 서명을 기다리고 있습니다.</div>
-                <div className="mt-1 text-[12.5px] text-ink-700">
+                <div className="text-[13px] font-bold text-warn-800">보호자 서명을 기다리고 있습니다.</div>
+                <div className="mt-1 text-[13.5px] text-ink-700">
                   보호자 {latest.guardianName}({latest.relation}) · {latest.phone}
                 </div>
                 <div className="mt-2 flex flex-wrap items-center gap-2">
-                  <span className="text-[11.5px] font-semibold text-ink-500">서명 코드</span>
+                  <span className="text-[12.5px] font-semibold text-ink-700">서명 코드</span>
                   <span className="num rounded-lg bg-white px-2.5 py-1 text-[17px] font-extrabold tracking-[0.2em] text-brand-700">
                     {latest.code}
                   </span>
@@ -607,7 +607,7 @@ export function GuardianSignButton({
                   </Btn>
                 </div>
               </div>
-              <div className="rounded-xl border border-ink-200 p-3 text-[11.5px] leading-relaxed text-ink-600">
+              <div className="rounded-xl border border-ink-200 p-3 text-[12.5px] leading-relaxed text-ink-800">
                 <b>원본 서식 스냅샷</b>
                 <p className="mt-1 whitespace-pre-wrap">{latest.snapshot}</p>
               </div>
@@ -626,7 +626,7 @@ export function GuardianSignButton({
                 <div className="rounded-xl border border-brand-200 bg-brand-50/40 p-3">
                   <div className="mb-1.5 flex items-center gap-2">
                     <Badge tone="brand">서명 완료</Badge>
-                    <span className="text-[12px] text-ink-600">
+                    <span className="text-[13px] text-ink-800">
                       {signed.signerName}({signed.relation}) · {signed.signedAt.replace('T', ' ').slice(0, 16)}
                     </span>
                     {canCancelGuardianSign(state, state.staff.find((s) => s.id === state.session?.userId), screen) ? (
@@ -642,7 +642,7 @@ export function GuardianSignButton({
             </>
           )}
           {list.length > 1 ? (
-            <div className="text-[11px] text-ink-400">이 문서의 서명 요청 이력 {list.length}건 — 최근 요청 기준으로 표시합니다.</div>
+            <div className="text-[12px] text-ink-600">이 문서의 서명 요청 이력 {list.length}건 — 최근 요청 기준으로 표시합니다.</div>
           ) : null}
         </div>
       </Modal>
@@ -666,18 +666,18 @@ export function EvidenceList({ req }: { req: SignRequest }) {
   ]
   return (
     <div className="rounded-xl border border-ink-200">
-      <div className="border-b border-ink-100 bg-ink-50 px-3 py-2 text-[11.5px] font-bold text-ink-600">전자서명 증빙 백데이터</div>
+      <div className="border-b border-ink-100 bg-ink-50 px-3 py-2 text-[12.5px] font-bold text-ink-800">전자서명 증빙 백데이터</div>
       <table className="grid-table">
         <tbody>
           {rows.map(([k, v]) => (
             <tr key={k}>
-              <th className="w-[104px] bg-ink-50 text-left text-[11px] font-bold text-ink-500">{k}</th>
-              <td className="text-[11.5px] text-ink-700">{v}</td>
+              <th className="w-[104px] bg-ink-50 text-left text-[12px] font-bold text-ink-700">{k}</th>
+              <td className="text-[12.5px] text-ink-700">{v}</td>
             </tr>
           ))}
         </tbody>
       </table>
-      <div className="border-t border-ink-100 px-3 py-2 text-[11px] text-ink-500">
+      <div className="border-t border-ink-100 px-3 py-2 text-[12px] text-ink-700">
         이력: {req.log.map((l) => `${l.action} ${l.at.replace('T', ' ').slice(0, 16)}`).join(' → ')}
       </div>
     </div>

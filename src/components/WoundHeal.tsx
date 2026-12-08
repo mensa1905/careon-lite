@@ -91,7 +91,7 @@ export function WoundHeal({
               <th colSpan={4} className="border border-neutral-500 bg-neutral-100 px-1 py-[3px] text-left">
                 합계 — 전체 발생 {sum.total}건 · 치유 {sum.healed}건{sum.avgDays !== null ? ` · 평균 소요 ${sum.avgDays}일` : ''}
               </th>
-              <td colSpan={3} className="border border-neutral-500 px-1 py-[3px] text-center text-[10px] font-bold">
+              <td colSpan={3} className="border border-neutral-500 px-1 py-[3px] text-center text-[11px] font-bold">
                 욕창 치유율 {sum.pct}%
               </td>
             </tr>
@@ -128,9 +128,9 @@ export function WoundHeal({
 
       {/* 산출표 — 자동 채움 */}
       <div className="overflow-x-auto border-b border-ink-100">
-        <table className="w-full min-w-[760px] border-collapse text-[11px]">
+        <table className="w-full min-w-[760px] border-collapse text-[12px]">
           <thead>
-            <tr className="bg-ink-50 text-[10.5px] text-ink-500">
+            <tr className="bg-ink-50 text-[11.5px] text-ink-700">
               {['수급자명', '발생일', '부위/단계', '치유(마감)일', '소요일수', '치유 여부', '조치내용'].map((h) => (
                 <th key={h} className="border border-ink-200 px-1.5 py-1 text-left font-bold">
                   {h}
@@ -146,30 +146,30 @@ export function WoundHeal({
                   <td className="num border border-ink-200 px-1.5 py-1 text-ink-700">{c.onset.replace(/-/g, '.')}</td>
                   <td className="border border-ink-200 px-1.5 py-1 text-ink-700">
                     {c.site}
-                    {c.stage ? <span className="text-ink-500"> · {c.stage}</span> : null}
+                    {c.stage ? <span className="text-ink-700"> · {c.stage}</span> : null}
                   </td>
                   <td className="num border border-ink-200 px-1.5 py-1 text-ink-700">{c.healedDate ? c.healedDate.replace(/-/g, '.') : '—'}</td>
-                  <td className="num border border-ink-200 px-1.5 py-1 text-ink-600">{c.days !== null ? `${c.days}일` : '—'}</td>
+                  <td className="num border border-ink-200 px-1.5 py-1 text-ink-800">{c.days !== null ? `${c.days}일` : '—'}</td>
                   <td className="border border-ink-200 px-1.5 py-1">
-                    <span className={cn('rounded px-1.5 py-[1px] text-[10px] font-bold', c.healed ? 'bg-brand-50 text-brand-700' : 'bg-warn-100 text-warn-800')}>
+                    <span className={cn('rounded px-1.5 py-[1px] text-[11px] font-bold', c.healed ? 'bg-brand-50 text-brand-700' : 'bg-warn-100 text-warn-800')}>
                       {c.healed ? '치유' : '치료 중'}
                     </span>
                   </td>
-                  <td className="border border-ink-200 px-1.5 py-1 text-[10px] leading-snug text-ink-600">{c.care || '—'}</td>
+                  <td className="border border-ink-200 px-1.5 py-1 text-[11px] leading-snug text-ink-800">{c.care || '—'}</td>
                 </tr>
               ))
             ) : (
               <tr>
-                <td colSpan={7} className="border border-ink-200 px-2 py-6 text-center text-[11.5px] text-ink-400">
+                <td colSpan={7} className="border border-ink-200 px-2 py-6 text-center text-[12.5px] text-ink-600">
                   3-6 욕창발생 관리·처치 기록이 없습니다 — 욕창이 발생하면 3-6에 발생일·부위·단계·치유일을 남기면 이 표가 자동으로 채워집니다.
                 </td>
               </tr>
             )}
             <tr>
-              <th colSpan={4} className="border border-ink-200 bg-ink-100 px-1.5 py-1 text-left text-[11px]">
+              <th colSpan={4} className="border border-ink-200 bg-ink-100 px-1.5 py-1 text-left text-[12px]">
                 합계 — 전체 발생 {sum.total}건 · 치유 {sum.healed}건{sum.avgDays !== null ? ` · 평균 소요 ${sum.avgDays}일` : ''}
               </th>
-              <td colSpan={3} className="num border border-ink-200 bg-brand-50 px-1.5 py-1 text-center text-[12px] font-extrabold text-brand-800">
+              <td colSpan={3} className="num border border-ink-200 bg-brand-50 px-1.5 py-1 text-center text-[13px] font-extrabold text-brand-800">
                 욕창 치유율 {sum.pct}%
               </td>
             </tr>
@@ -193,12 +193,12 @@ export function WoundHeal({
           {checked ? '✓ 확인됨' : '확인'}
         </ActBtn>
         {sum.ongoing.length ? (
-          <span className="ml-auto text-[10.5px] font-semibold text-warn-700">
+          <span className="ml-auto text-[11.5px] font-semibold text-warn-700">
             치료 중 {sum.ongoing.length}건 — {sum.ongoing.map((c) => `${c.name} ${c.site}`).slice(0, 3).join(', ')}
             {sum.ongoing.length > 3 ? ` 외 ${sum.ongoing.length - 3}건` : ''}
           </span>
         ) : (
-          <span className="ml-auto text-[10.5px] text-ink-400">치유일은 3-6 기록의 「치유(마감)일」에서 가져옵니다</span>
+          <span className="ml-auto text-[11.5px] text-ink-600">치유일은 3-6 기록의 「치유(마감)일」에서 가져옵니다</span>
         )}
       </div>
     </div>
@@ -208,10 +208,10 @@ export function WoundHeal({
 function Stat({ label, value, unit, tone }: { label: string; value: string; unit: string; tone: 'ink' | 'brand' | 'warn' }) {
   return (
     <div className="rounded-lg border border-ink-200 bg-white px-2 py-1.5">
-      <div className="text-[10px] font-bold text-ink-500">{label}</div>
+      <div className="text-[11px] font-bold text-ink-700">{label}</div>
       <div className="flex items-baseline gap-1">
         <span className={cn('num text-[17px] font-extrabold', tone === 'brand' ? 'text-brand-700' : tone === 'warn' ? 'text-warn-700' : 'text-ink-900')}>{value}</span>
-        <span className="text-[10px] font-bold text-ink-400">{unit}</span>
+        <span className="text-[11px] font-bold text-ink-600">{unit}</span>
       </div>
     </div>
   )

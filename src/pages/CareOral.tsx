@@ -105,7 +105,7 @@ export function CareOralPage() {
         approvalNode={<PrintApproval staffSign={sign} />}
         approval="top"
       >
-        <table className="w-full border-collapse text-[9px]">
+        <table className="w-full border-collapse text-[10px]">
           <tbody>
             <tr>
               <th className="w-[64px] border border-neutral-500 bg-neutral-100 px-1 py-[3px] text-left font-bold">수급자명</th>
@@ -122,7 +122,7 @@ export function CareOralPage() {
         <table className="mt-1 w-full border-collapse text-[8.5px]">
           <tbody>
             <tr>
-              <th className="w-[48px] border border-neutral-500 bg-neutral-100 px-1 py-1 text-center text-[9px] font-bold leading-snug">
+              <th className="w-[48px] border border-neutral-500 bg-neutral-100 px-1 py-1 text-center text-[10px] font-bold leading-snug">
                 구
                 <br />강
                 <br />관
@@ -242,12 +242,12 @@ export function CareOralPage() {
         <WeekBar days={days} weekStart={weekStart} onChange={setWeekStart}>
           <Badge tone="brand">{resident.name} · {resident.grade}</Badge>
           <Badge tone="gray">{resident.teeth}</Badge>
-          <span className="text-[11.5px] font-semibold text-ink-500">
+          <span className="text-[12.5px] font-semibold text-ink-700">
             기록 <b className="num text-brand-700">{filledDays}</b>/7일 · 제공 <b className="num text-ink-800">{totalCount}</b>회
           </span>
         </WeekBar>
 
-        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 border-b border-brand-100 bg-brand-50/40 px-3 py-1.5 text-[11px] font-semibold text-brand-800 sm:px-4">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 border-b border-brand-100 bg-brand-50/40 px-3 py-1.5 text-[12px] font-semibold text-brand-800 sm:px-4">
           <Icon.pen className="h-3 w-3" />
           <span>조회 중에도 칸을 그냥 누르면 수정 모드로 바뀌며 그 값이 찍힙니다. 관리방법은 여러 개를 함께 찍을 수 있습니다.</span>
         </div>
@@ -256,7 +256,7 @@ export function CareOralPage() {
           <table className="w-full min-w-[900px] border-collapse">
             <thead>
               <tr>
-                <th className="w-[116px] border-b border-r border-ink-200 bg-white px-2 py-2 text-left text-[11.5px] font-bold text-ink-600">
+                <th className="w-[116px] border-b border-r border-ink-200 bg-white px-2 py-2 text-left text-[12.5px] font-bold text-ink-800">
                   요일
                 </th>
                 {days.map((d) => (
@@ -264,17 +264,17 @@ export function CareOralPage() {
                     key={`oh-${d}`}
                     className={cn('border-b border-l border-ink-100 px-1 py-1.5 text-center', isWeekend(d) ? 'bg-ink-50' : 'bg-white')}
                   >
-                    <div className="text-[11.5px] font-bold text-ink-700">{DOW[dowIdx(d)]}</div>
-                    <div className="num text-[10px] text-ink-400">{d.slice(5).replace('-', '.')}</div>
+                    <div className="text-[12.5px] font-bold text-ink-700">{DOW[dowIdx(d)]}</div>
+                    <div className="num text-[11px] text-ink-600">{d.slice(5).replace('-', '.')}</div>
                   </th>
                 ))}
               </tr>
             </thead>
             <tbody>
               <tr className="border-b border-ink-100">
-                <th className="border-r border-ink-100 bg-ink-50/60 px-2 py-1.5 text-left text-[11.5px] font-semibold text-ink-600">
+                <th className="border-r border-ink-100 bg-ink-50/60 px-2 py-1.5 text-left text-[12.5px] font-semibold text-ink-800">
                   관리방법
-                  <div className="text-[9.5px] font-normal text-ink-400">복수 선택</div>
+                  <div className="text-[10.5px] font-normal text-ink-600">복수 선택</div>
                 </th>
                 {days.map((d) => (
                   <td key={`om-${d}`} className="border-l border-ink-100 px-1 py-1.5">
@@ -292,13 +292,13 @@ export function CareOralPage() {
                             data-pickv={on ? '' : '✓'}
                             onClick={() => toggle(d, m.key)}
                             className={cn(
-                              'inline-flex h-[27px] select-none items-center justify-center gap-[2px] rounded-[6px] border px-1 text-[10px] font-bold leading-none transition active:scale-[.96]',
+                              'inline-flex h-[27px] select-none items-center justify-center gap-[2px] rounded-[6px] border px-1 text-[11px] font-bold leading-none transition active:scale-[.96]',
                               on
                                 ? 'border-brand-500 bg-brand-50 text-brand-800'
-                                : 'border-ink-200 bg-white text-ink-500 hover:border-brand-300 hover:bg-brand-50/50 hover:text-brand-700',
+                                : 'border-ink-200 bg-white text-ink-700 hover:border-brand-300 hover:bg-brand-50/50 hover:text-brand-700',
                             )}
                           >
-                            <span className={cn('text-[9px]', on ? 'text-brand-600' : 'text-ink-300')}>{on ? '☑' : '□'}</span>
+                            <span className={cn('text-[10px]', on ? 'text-brand-600' : 'text-ink-500')}>{on ? '☑' : '□'}</span>
                             <span className="truncate">{m.label}</span>
                           </button>
                         )
@@ -308,9 +308,9 @@ export function CareOralPage() {
                 ))}
               </tr>
               <tr className="border-b border-ink-100">
-                <th className="border-r border-ink-100 bg-ink-50/60 px-2 py-1.5 text-left text-[11.5px] font-semibold text-ink-600">
+                <th className="border-r border-ink-100 bg-ink-50/60 px-2 py-1.5 text-left text-[12.5px] font-semibold text-ink-800">
                   제공회수
-                  <div className="text-[9.5px] font-normal text-ink-400">회</div>
+                  <div className="text-[10.5px] font-normal text-ink-600">회</div>
                 </th>
                 {days.map((d) => (
                   <td key={`oc-${d}`} className="border-l border-ink-100 px-1 py-1.5">
@@ -319,7 +319,7 @@ export function CareOralPage() {
                         type="button"
                         aria-label={`${d} 제공회수 줄이기`}
                         onClick={() => step(d, -1)}
-                        className="grid h-[27px] w-[22px] shrink-0 place-items-center rounded-[5px] border border-ink-200 bg-white text-[12px] font-bold leading-none text-ink-600 transition hover:border-brand-300 hover:bg-brand-50/60"
+                        className="grid h-[27px] w-[22px] shrink-0 place-items-center rounded-[5px] border border-ink-200 bg-white text-[13px] font-bold leading-none text-ink-800 transition hover:border-brand-300 hover:bg-brand-50/60"
                       >
                         −
                       </button>
@@ -330,13 +330,13 @@ export function CareOralPage() {
                         inputMode="numeric"
                         placeholder="0"
                         aria-label={`${d} 제공회수`}
-                        className="num h-[27px] w-[34px] rounded-[5px] border border-ink-200 bg-white text-center text-[11.5px] font-bold text-ink-800 placeholder:text-ink-300 read-only:border-transparent read-only:bg-transparent focus:border-brand-400 focus:outline-none"
+                        className="num h-[27px] w-[34px] rounded-[5px] border border-ink-200 bg-white text-center text-[12.5px] font-bold text-ink-800 placeholder:text-ink-400 read-only:border-transparent read-only:bg-transparent focus:border-brand-400 focus:outline-none"
                       />
                       <button
                         type="button"
                         aria-label={`${d} 제공회수 늘리기`}
                         onClick={() => step(d, 1)}
-                        className="grid h-[27px] w-[22px] shrink-0 place-items-center rounded-[5px] border border-ink-200 bg-white text-[12px] font-bold leading-none text-ink-600 transition hover:border-brand-300 hover:bg-brand-50/60"
+                        className="grid h-[27px] w-[22px] shrink-0 place-items-center rounded-[5px] border border-ink-200 bg-white text-[13px] font-bold leading-none text-ink-800 transition hover:border-brand-300 hover:bg-brand-50/60"
                       >
                         +
                       </button>
@@ -345,7 +345,7 @@ export function CareOralPage() {
                 ))}
               </tr>
               <tr>
-                <th className="border-r border-ink-100 bg-ink-50/60 px-2 py-1.5 text-left text-[11.5px] font-semibold text-ink-600">비고</th>
+                <th className="border-r border-ink-100 bg-ink-50/60 px-2 py-1.5 text-left text-[12.5px] font-semibold text-ink-800">비고</th>
                 {days.map((d) => (
                   <td key={`on-${d}`} className="border-l border-ink-100 px-1 py-1.5">
                     <input
@@ -360,7 +360,7 @@ export function CareOralPage() {
                 ))}
               </tr>
               <tr>
-                <th className="border-r border-ink-100 bg-ink-50/60 px-2 py-1.5 text-left text-[11.5px] font-semibold text-ink-600">
+                <th className="border-r border-ink-100 bg-ink-50/60 px-2 py-1.5 text-left text-[12.5px] font-semibold text-ink-800">
                   서명
                 </th>
                 {days.map((d) => (
@@ -391,8 +391,8 @@ export function CareOralPage() {
             return (
               <div key={`mos-${d}`} className="flex items-center justify-between gap-2 rounded-xl border border-ink-200 bg-white px-2.5 py-2">
                 <span className="min-w-0">
-                  <b className="num block text-[12.5px] text-ink-800">{DOW[dowIdx(d)]} {d.slice(5).replace('-', '.')}</b>
-                  <span className="text-[10px] text-ink-400">{n ? `기록 ${n}칸 · ${cell(d, 'count') || 0}회` : '미기록'}</span>
+                  <b className="num block text-[13.5px] text-ink-800">{DOW[dowIdx(d)]} {d.slice(5).replace('-', '.')}</b>
+                  <span className="text-[11px] text-ink-600">{n ? `기록 ${n}칸 · ${cell(d, 'count') || 0}회` : '미기록'}</span>
                 </span>
                 <RecordSign
                   screen="care-oral"
@@ -412,19 +412,19 @@ export function CareOralPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-ink-100 px-3 py-2.5 sm:px-4">
-          <span className="text-[11.5px] font-bold text-ink-600">작성자 성명</span>
+          <span className="text-[12.5px] font-bold text-ink-800">작성자 성명</span>
           {editing ? (
             isManager ? (
               <Sel value={writerId} onChange={setWriter} options={staffOpts} className="w-[190px]" />
             ) : (
-              <span className="text-[12px] font-semibold text-ink-700">{state.staff.find((s) => s.id === writerId)?.name ?? '—'}</span>
+              <span className="text-[13px] font-semibold text-ink-700">{state.staff.find((s) => s.id === writerId)?.name ?? '—'}</span>
             )
           ) : (
-            <span className="text-[12px] font-semibold text-ink-800">
-              {writer?.name ?? '—'} <span className="text-[11px] font-normal text-ink-400">{rolesSuffixOf(writer)}</span>
+            <span className="text-[13px] font-semibold text-ink-800">
+              {writer?.name ?? '—'} <span className="text-[12px] font-normal text-ink-600">{rolesSuffixOf(writer)}</span>
             </span>
           )}
-          <span className="ml-auto text-[10.5px] leading-relaxed text-ink-400">
+          <span className="ml-auto text-[11.5px] leading-relaxed text-ink-600">
             서명은 위 표의 날짜 칸에서 날마다 남깁니다(2~3명이 함께 제공했으면 [서명 추가]). 아침·점심·저녁 식사 후 제공한 방법과 회수를 적습니다 — 평가 지표 25(구강관리)의 현장 확인 자료입니다.
           </span>
         </div>

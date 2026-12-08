@@ -141,8 +141,8 @@ export function DisasterTriple({
             </>
           }
         >
-          <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 pl-1 text-[10.5px] text-ink-500">
-            <span className="rounded bg-ink-100 px-1.5 py-[1px] font-bold text-ink-600">구분: 계획 / 실시</span>
+          <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 pl-1 text-[11.5px] text-ink-700">
+            <span className="rounded bg-ink-100 px-1.5 py-[1px] font-bold text-ink-800">구분: 계획 / 실시</span>
             <span>일자·시간·장소·참가자명·훈련내용·훈련사진이 한 장에 들어가야 인정됩니다.</span>
             <span className="ml-auto inline-flex items-center gap-1 font-bold text-amber-700">
               훈련사진 첨부 {photos.length}건 — [작성] 창 맨 위 파일 첨부
@@ -161,7 +161,7 @@ export function DisasterTriple({
               : `현장에서 눈으로 확인한 항목만 체크 (${demoDone.length}/${DEMO_ITEMS.length})`
           }
           buttons={
-            <span className="rounded bg-white px-1.5 py-[2px] text-[10.5px] font-bold text-ink-500 ring-1 ring-ink-200">
+            <span className="rounded bg-white px-1.5 py-[2px] text-[11.5px] font-bold text-ink-700 ring-1 ring-ink-200">
               아래 체크
             </span>
           }
@@ -183,15 +183,15 @@ export function DisasterTriple({
                 >
                   <span
                     className={cn(
-                      'mt-[1px] grid h-[16px] w-[16px] shrink-0 place-items-center rounded-[4px] border text-[10px] font-bold',
+                      'mt-[1px] grid h-[16px] w-[16px] shrink-0 place-items-center rounded-[4px] border text-[11px] font-bold',
                       on ? 'border-manual-600 bg-manual-600 text-white' : 'border-ink-300 bg-white text-transparent',
                     )}
                   >
                     ✓
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block text-[11.5px] font-bold text-ink-800">{x.label}</span>
-                    <span className="block text-[10px] leading-snug text-ink-400">{x.hint}</span>
+                    <span className="block text-[12.5px] font-bold text-ink-800">{x.label}</span>
+                    <span className="block text-[11px] leading-snug text-ink-600">{x.hint}</span>
                   </span>
                 </button>
               )

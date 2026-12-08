@@ -93,7 +93,7 @@ export function MedsPage() {
               : [['기록 없음', '', '', '', '', '', '', '']]
           }
         />
-        <div className="mt-2 text-[9px] leading-relaxed">
+        <div className="mt-2 text-[10px] leading-relaxed">
           투약은 처방전·약봉투와 대조하여 확인하고, 시각·용량을 지켜 투약합니다. 투약 후 이상 반응이 있으면 즉시 간호기록(3-1)과
           진료내역(3-3)에 남기고 보호자·의료기관에 알립니다.
         </div>
@@ -198,8 +198,8 @@ export function MedsPage() {
                 >
                   <div className="flex items-center gap-1.5">
                     <b className="text-[13px] text-ink-800">{row.resident.name}</b>
-                    <span className="text-[10.5px] text-ink-400">{row.resident.grade} · {row.resident.room}</span>
-                    {on ? <span className="ml-auto rounded bg-brand-600 px-1.5 py-[1px] text-[9.5px] font-bold text-white">보고 있음</span> : null}
+                    <span className="text-[11.5px] text-ink-600">{row.resident.grade} · {row.resident.room}</span>
+                    {on ? <span className="ml-auto rounded bg-brand-600 px-1.5 py-[1px] text-[10.5px] font-bold text-white">보고 있음</span> : null}
                   </div>
                   <div className="mt-1 flex items-center gap-1.5">
                     <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-ink-100">
@@ -208,11 +208,11 @@ export function MedsPage() {
                         style={{ width: `${row.total ? Math.max(row.rate, 3) : 0}%` }}
                       />
                     </span>
-                    <span className="num w-[74px] text-right text-[10.5px] font-semibold text-ink-500">
+                    <span className="num w-[74px] text-right text-[11.5px] font-semibold text-ink-700">
                       {row.active.length ? `오늘 ${row.done}/${row.total}` : '처방 없음'}
                     </span>
                   </div>
-                  <div className="mt-0.5 text-[10.5px] text-ink-400">
+                  <div className="mt-0.5 text-[11.5px] text-ink-600">
                     {row.active.length ? `주간 ${row.week}% · ${row.active.length}건 처방` : '2-1-2에서 처방을 등록하세요'}
                   </div>
                 </button>

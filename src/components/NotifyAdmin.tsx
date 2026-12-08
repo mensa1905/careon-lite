@@ -174,7 +174,7 @@ export function NotifyAdmin({ open, onClose }: { open: boolean; onClose: () => v
           ['보호자·직원', `${guardians.length}+${staff.length}명`],
         ].map(([k, v]) => (
           <div key={k} className="rounded-xl border border-ink-200 bg-ink-50/50 px-3 py-2">
-            <div className="text-[10.5px] font-semibold text-ink-400">{k}</div>
+            <div className="text-[11.5px] font-semibold text-ink-600">{k}</div>
             <div className="num mt-0.5 text-[16px] font-extrabold text-ink-800">{v}</div>
           </div>
         ))}
@@ -182,19 +182,19 @@ export function NotifyAdmin({ open, onClose }: { open: boolean; onClose: () => v
 
       <div className="mb-3 flex flex-wrap items-center gap-1 rounded-xl bg-ink-100 p-1">
         <button onClick={() => setTab('list')} className={cn('tab', tab === 'list' && 'tab-active')}>
-          발송 내역 <span className="num ml-1 text-[10.5px] text-ink-400">{rows.length}</span>
+          발송 내역 <span className="num ml-1 text-[11.5px] text-ink-600">{rows.length}</span>
         </button>
         <button onClick={() => setTab('new')} className={cn('tab', tab === 'new' && 'tab-active')}>
           새 발송
         </button>
         {tab === 'list' ? (
           <div className="relative ml-auto">
-            <Icon.search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink-400" />
+            <Icon.search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink-600" />
             <input
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder="제목·내용 조회"
-              className="w-[168px] rounded-lg border border-ink-200 bg-white py-1.5 pl-8 pr-2 text-[12px] focus:border-brand-400 focus:outline-none"
+              className="w-[168px] rounded-lg border border-ink-200 bg-white py-1.5 pl-8 pr-2 text-[13px] focus:border-brand-400 focus:outline-none"
             />
           </div>
         ) : null}
@@ -208,8 +208,8 @@ export function NotifyAdmin({ open, onClose }: { open: boolean; onClose: () => v
                 key={t}
                 onClick={() => setFTarget(t as '전체' | Target)}
                 className={cn(
-                  'rounded-md border px-2 py-[3px] text-[11px] font-semibold transition',
-                  fTarget === t ? 'border-brand-500 bg-brand-50 text-brand-800' : 'border-ink-200 bg-white text-ink-500 hover:border-brand-300',
+                  'rounded-md border px-2 py-[3px] text-[12px] font-semibold transition',
+                  fTarget === t ? 'border-brand-500 bg-brand-50 text-brand-800' : 'border-ink-200 bg-white text-ink-700 hover:border-brand-300',
                 )}
               >
                 {t}
@@ -222,21 +222,21 @@ export function NotifyAdmin({ open, onClose }: { open: boolean; onClose: () => v
               {rows.map((r) => (
                 <div key={r.id} className="px-3 py-2.5">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className={cn('rounded-[4px] border px-1.5 py-[1px] text-[10px] font-bold', CHANNEL_TONE[r.values.channel] ?? 'border-ink-200 bg-white text-ink-500')}>
+                    <span className={cn('rounded-[4px] border px-1.5 py-[1px] text-[11px] font-bold', CHANNEL_TONE[r.values.channel] ?? 'border-ink-200 bg-white text-ink-700')}>
                       {r.values.channel}
                     </span>
                     <Badge tone="gray">{r.values.target}</Badge>
                     {r.values.kind === '자동' ? <Badge tone="blue">자동</Badge> : null}
                     {r.id.startsWith('demo-') ? <Badge tone="warn">예시</Badge> : null}
-                    <span className="num ml-auto text-[10.5px] text-ink-400">
+                    <span className="num ml-auto text-[11.5px] text-ink-600">
                       {r.values.date} {r.values.time ?? ''}
                     </span>
                   </div>
                   <div className="mt-1 flex items-start gap-2">
                     <div className="min-w-0 flex-1">
-                      <div className="text-[12.5px] font-bold text-ink-900">{r.values.title}</div>
-                      <div className="mt-0.5 line-clamp-2 text-[11.5px] leading-relaxed text-ink-500">{r.values.body}</div>
-                      <div className="mt-1 flex flex-wrap items-center gap-2 text-[10.5px] text-ink-400">
+                      <div className="text-[13.5px] font-bold text-ink-900">{r.values.title}</div>
+                      <div className="mt-0.5 line-clamp-2 text-[12.5px] leading-relaxed text-ink-700">{r.values.body}</div>
+                      <div className="mt-1 flex flex-wrap items-center gap-2 text-[11.5px] text-ink-600">
                         <span>수신 {r.values.count ?? '—'}명</span>
                         <span>· {r.values.status}</span>
                         {r.values.by ? <span>· 보낸 사람 {state.staff.find((s) => s.id === r.values.by)?.name ?? r.values.by}</span> : null}
@@ -250,7 +250,7 @@ export function NotifyAdmin({ open, onClose }: { open: boolean; onClose: () => v
                   </div>
                 </div>
               ))}
-              {!rows.length ? <div className="px-3 py-8 text-center text-[12px] text-ink-400">조건에 맞는 발송 내역이 없습니다.</div> : null}
+              {!rows.length ? <div className="px-3 py-8 text-center text-[13px] text-ink-600">조건에 맞는 발송 내역이 없습니다.</div> : null}
             </div>
           </Card>
         </>
@@ -274,11 +274,11 @@ export function NotifyAdmin({ open, onClose }: { open: boolean; onClose: () => v
                   onChange={(e) => setForm((f) => ({ ...f, body: e.target.value }))}
                   rows={6}
                   placeholder="예) 12월 1일부터 면회 시간이 10:00~17:00로 변경됩니다. 방문 전 발열 확인과 손소독에 협조해 주세요."
-                  className="w-full resize-y rounded-lg border border-ink-200 bg-white px-3 py-2 text-[12.5px] leading-relaxed focus:border-brand-400 focus:outline-none"
+                  className="w-full resize-y rounded-lg border border-ink-200 bg-white px-3 py-2 text-[13.5px] leading-relaxed focus:border-brand-400 focus:outline-none"
                 />
               </Field>
               <div className="flex flex-wrap items-center justify-between gap-2 border-t border-ink-100 pt-3">
-                <span className="text-[11.5px] text-ink-500">
+                <span className="text-[12.5px] text-ink-700">
                   받는 사람 <b className="num text-ink-800">{countOf(form.target)}명</b> · {form.channel}
                 </span>
                 <Btn variant="primary" onClick={send}>
@@ -295,7 +295,7 @@ export function NotifyAdmin({ open, onClose }: { open: boolean; onClose: () => v
                 {(form.target !== '직원' ? guardians.map((r) => ({ id: r.id, name: `${r.name} 보호자(${r.guardian.relation})` })) : [])
                   .concat(form.target !== '보호자' ? staff.map((s) => ({ id: s.id, name: `${s.name} (${s.roles.join('·')})` })) : [])
                   .map((p) => (
-                    <div key={p.id} className="flex items-center gap-1.5 px-3 py-1.5 text-[11.5px] text-ink-600">
+                    <div key={p.id} className="flex items-center gap-1.5 px-3 py-1.5 text-[12.5px] text-ink-800">
                       <span className="h-1 w-1 rounded-full bg-brand-500" />
                       <span className="truncate">{p.name}</span>
                     </div>

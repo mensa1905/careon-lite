@@ -221,8 +221,8 @@ export function NewsletterPage() {
                 key={m}
                 onClick={() => setMonthFilter(m)}
                 className={cn(
-                  'rounded-md border px-1.5 py-[2px] text-[11px] font-semibold transition',
-                  monthFilter === m ? 'border-brand-500 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-500 hover:border-brand-300',
+                  'rounded-md border px-1.5 py-[2px] text-[12px] font-semibold transition',
+                  monthFilter === m ? 'border-brand-500 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-700 hover:border-brand-300',
                 )}
               >
                 {m === '전체' ? '전체' : m.replace('-', '.')}
@@ -248,18 +248,18 @@ export function NewsletterPage() {
                   )}
                 >
                   <div className="flex items-center gap-1.5">
-                    <span className="num text-[10.5px] font-bold text-ink-400">{l.month.replace('-', '.')}</span>
+                    <span className="num text-[11.5px] font-bold text-ink-600">{l.month.replace('-', '.')}</span>
                     <Badge tone={l.sentAt ? 'brand' : 'warn'}>{l.sentAt ? '발송' : '미발송'}</Badge>
-                    <span className="ml-auto text-[10px] text-ink-400">{l.scope}</span>
+                    <span className="ml-auto text-[11px] text-ink-600">{l.scope}</span>
                   </div>
-                  <div className="mt-0.5 line-clamp-1 text-[12.5px] font-bold text-ink-800">{l.title || '(제목 없음)'}</div>
-                  <div className="mt-0.5 text-[10.5px] text-ink-400">
+                  <div className="mt-0.5 line-clamp-1 text-[13.5px] font-bold text-ink-800">{l.title || '(제목 없음)'}</div>
+                  <div className="mt-0.5 text-[11.5px] text-ink-600">
                     대상 {t.length}명 · 확인 {c}/{t.length} · {l.channel}
                   </div>
                 </button>
               )
             })}
-            {!list.length ? <div className="px-2 py-8 text-center text-[12px] text-ink-400">통신문 이력이 없습니다. 「작성」으로 시작하세요.</div> : null}
+            {!list.length ? <div className="px-2 py-8 text-center text-[13px] text-ink-600">통신문 이력이 없습니다. 「작성」으로 시작하세요.</div> : null}
           </div>
         </Card>
 
@@ -300,9 +300,9 @@ export function NewsletterPage() {
           {!doc ? (
             <Card>
               <div className="grid place-items-center gap-2 px-6 py-16 text-center">
-                <Icon.doc className="h-8 w-8 text-ink-300" />
-                <div className="text-[13px] font-bold text-ink-600">작성 중인 통신문이 없습니다</div>
-                <p className="max-w-[420px] text-[12px] leading-relaxed text-ink-400">
+                <Icon.doc className="h-8 w-8 text-ink-500" />
+                <div className="text-[13px] font-bold text-ink-800">작성 중인 통신문이 없습니다</div>
+                <p className="max-w-[420px] text-[13px] leading-relaxed text-ink-600">
                   오른쪽 위 「작성」을 누르면 이번 달({thisMonth.replace('-', '.')}) 통신문이 열리고, 월별 템플릿으로 문안을 바로 채울 수 있습니다.
                 </p>
               </div>
@@ -366,8 +366,8 @@ export function NewsletterPage() {
                                 key={r.id}
                                 onClick={() => patch({ rids: on ? draft.rids.filter((x) => x !== r.id) : [...draft.rids, r.id] })}
                                 className={cn(
-                                  'rounded-md border px-2 py-[3px] text-[11.5px] font-semibold transition',
-                                  on ? 'border-brand-500 bg-brand-50 text-brand-800' : 'border-ink-200 bg-white text-ink-500 hover:border-brand-300',
+                                  'rounded-md border px-2 py-[3px] text-[12.5px] font-semibold transition',
+                                  on ? 'border-brand-500 bg-brand-50 text-brand-800' : 'border-ink-200 bg-white text-ink-700 hover:border-brand-300',
                                 )}
                               >
                                 {r.name}
@@ -385,7 +385,7 @@ export function NewsletterPage() {
                     {editing ? (
                       <Area value={draft?.body ?? ''} onChange={(v) => patch({ body: v })} rows={12} placeholder="보호자님께 전하는 안내 문안을 작성합니다." />
                     ) : (
-                      <div className="whitespace-pre-line rounded-lg border border-ink-200 bg-white px-3 py-2.5 text-[12.5px] leading-relaxed text-ink-800">
+                      <div className="whitespace-pre-line rounded-lg border border-ink-200 bg-white px-3 py-2.5 text-[13.5px] leading-relaxed text-ink-800">
                         {doc.body || '—'}
                       </div>
                     )}
@@ -395,11 +395,11 @@ export function NewsletterPage() {
                   {/* 오른쪽 — 어르신별 맞춤 기록 */}
                   <div className="rounded-xl border border-ink-200 bg-ink-50/50">
                     <div className="border-b border-ink-200 px-3 py-2">
-                      <div className="flex items-center gap-1.5 text-[12.5px] font-bold text-ink-800">
+                      <div className="flex items-center gap-1.5 text-[13.5px] font-bold text-ink-800">
                         어르신별 맞춤 기록
                         <Badge tone={personalCount ? 'brand' : 'gray'}>{personalCount}/{targets.length}</Badge>
                       </div>
-                      <div className="mt-0.5 text-[10.5px] leading-relaxed text-ink-400">
+                      <div className="mt-0.5 text-[11.5px] leading-relaxed text-ink-600">
                         공통 문안 뒤에 이어 붙어 1인 1장 가정통신문이 됩니다.
                       </div>
                     </div>
@@ -412,12 +412,12 @@ export function NewsletterPage() {
                             key={r.id}
                             onClick={() => setPerRid(r.id)}
                             className={cn(
-                              'flex items-center justify-center gap-0.5 rounded-md border px-1 py-[3px] text-[11px] font-semibold transition',
+                              'flex items-center justify-center gap-0.5 rounded-md border px-1 py-[3px] text-[12px] font-semibold transition',
                               on
                                 ? 'border-brand-500 bg-brand-600 text-white'
                                 : has
                                   ? 'border-brand-200 bg-brand-50 text-brand-800'
-                                  : 'border-ink-200 bg-white text-ink-500 hover:border-brand-300',
+                                  : 'border-ink-200 bg-white text-ink-700 hover:border-brand-300',
                             )}
                           >
                             {r.name}
@@ -425,11 +425,11 @@ export function NewsletterPage() {
                           </button>
                         )
                       })}
-                      {!targets.length ? <span className="col-span-3 py-3 text-center text-[11px] text-ink-400">발송 대상을 먼저 정해 주세요.</span> : null}
+                      {!targets.length ? <span className="col-span-3 py-3 text-center text-[12px] text-ink-600">발송 대상을 먼저 정해 주세요.</span> : null}
                     </div>
                     {activePer ? (
                       <div className="border-t border-ink-200 px-2.5 py-2">
-                        <div className="mb-1 text-[11px] font-bold text-ink-600">
+                        <div className="mb-1 text-[12px] font-bold text-ink-800">
                           {activePer.name} 어르신 · {activePer.guardian.name}({activePer.guardian.relation}) 보호자
                         </div>
                         {editing ? (
@@ -440,16 +440,16 @@ export function NewsletterPage() {
                             placeholder="예: 이번 달 식사량·수면·투약 변화, 욕창·낙상 예방 조치 등 이 어르신에게만 필요한 안내"
                           />
                         ) : (
-                          <p className="min-h-[76px] whitespace-pre-line rounded-lg border border-ink-200 bg-white px-2.5 py-2 text-[11.5px] leading-relaxed text-ink-700">
-                            {doc?.personal?.[activePer.id] || <span className="text-ink-300">맞춤 기록 없음 — 공통 문안만 발송됩니다.</span>}
+                          <p className="min-h-[76px] whitespace-pre-line rounded-lg border border-ink-200 bg-white px-2.5 py-2 text-[12.5px] leading-relaxed text-ink-700">
+                            {doc?.personal?.[activePer.id] || <span className="text-ink-500">맞춤 기록 없음 — 공통 문안만 발송됩니다.</span>}
                           </p>
                         )}
                         <div className="mt-1 flex items-center justify-between gap-1">
-                          <span className="text-[10px] text-ink-400">공통 문안 + 이 기록 = {activePer.name} 1장</span>
+                          <span className="text-[11px] text-ink-600">공통 문안 + 이 기록 = {activePer.name} 1장</span>
                           {targets.length ? (
                             <button
                               onClick={() => setPreview(true)}
-                              className="rounded-md border border-ink-200 bg-white px-1.5 py-[2px] text-[10.5px] font-semibold text-ink-600 hover:border-brand-300 hover:text-brand-700"
+                              className="rounded-md border border-ink-200 bg-white px-1.5 py-[2px] text-[11.5px] font-semibold text-ink-800 hover:border-brand-300 hover:text-brand-700"
                             >
                               A4 보기
                             </button>
@@ -465,7 +465,7 @@ export function NewsletterPage() {
                     <Btn size="sm" onClick={markSent}>
                       <Icon.check className="h-3.5 w-3.5" /> 발송 완료로 기록
                     </Btn>
-                    <span className="text-[11px] text-ink-400">발송 완료로 기록하면 수신자 전달이 모두 체크됩니다. 실제 발송(문자·앱)은 연동 후 자동 기록됩니다.</span>
+                    <span className="text-[12px] text-ink-600">발송 완료로 기록하면 수신자 전달이 모두 체크됩니다. 실제 발송(문자·앱)은 연동 후 자동 기록됩니다.</span>
                   </div>
                 ) : null}
               </Card>
@@ -487,10 +487,10 @@ export function NewsletterPage() {
                         editing ? 'border-ink-200 bg-white hover:border-brand-300 hover:bg-brand-50/40' : 'border-ink-100 bg-ink-50/60 opacity-70',
                       )}
                     >
-                      <span className="num mt-0.5 rounded bg-ink-100 px-1 py-[1px] text-[10px] font-bold text-ink-500">{t.month}월</span>
+                      <span className="num mt-0.5 rounded bg-ink-100 px-1 py-[1px] text-[11px] font-bold text-ink-700">{t.month}월</span>
                       <span className="min-w-0">
-                        <span className="block truncate text-[12px] font-bold text-ink-800">{t.title}</span>
-                        <span className="mt-0.5 line-clamp-1 block text-[10.5px] text-ink-400">{t.body.split('\n')[0]}</span>
+                        <span className="block truncate text-[13px] font-bold text-ink-800">{t.title}</span>
+                        <span className="mt-0.5 line-clamp-1 block text-[11.5px] text-ink-600">{t.body.split('\n')[0]}</span>
                       </span>
                     </button>
                   ))}
@@ -524,9 +524,9 @@ export function NewsletterPage() {
                   }
                 />
                 <div className="overflow-x-auto">
-                  <table className="w-full min-w-[640px] border-collapse text-[12.5px]">
+                  <table className="w-full min-w-[640px] border-collapse text-[13.5px]">
                     <thead>
-                      <tr className="border-b border-ink-200 bg-ink-50/70 text-left text-[11.5px] text-ink-500">
+                      <tr className="border-b border-ink-200 bg-ink-50/70 text-left text-[12.5px] text-ink-700">
                         <th className="w-[44px] px-2 py-2 text-center font-semibold">연번</th>
                         <th className="w-[78px] px-2 py-2 font-semibold">수급자</th>
                         <th className="px-2 py-2 font-semibold">보호자</th>
@@ -539,9 +539,9 @@ export function NewsletterPage() {
                         const rec = receipts.find((x) => x.rid === r.id)
                         return (
                           <tr key={r.id} className="border-b border-ink-100">
-                            <td className="num px-2 py-1.5 text-center text-[11.5px] text-ink-400">{i + 1}</td>
+                            <td className="num px-2 py-1.5 text-center text-[12.5px] text-ink-600">{i + 1}</td>
                             <td className="px-2 py-1.5 font-semibold text-ink-800">{r.name}</td>
-                            <td className="px-2 py-1.5 text-[12px] text-ink-600">
+                            <td className="px-2 py-1.5 text-[13px] text-ink-800">
                               {r.guardian.name} ({r.guardian.relation}) · {r.guardian.phone}
                             </td>
                             <td className="px-2 py-1.5">
@@ -549,8 +549,8 @@ export function NewsletterPage() {
                                 <button
                                   onClick={() => toggleReceipt(r.id, 'delivered')}
                                   className={cn(
-                                    'rounded-md border px-2 py-[2px] text-[11px] font-semibold',
-                                    rec?.delivered ? 'border-brand-500 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-400',
+                                    'rounded-md border px-2 py-[2px] text-[12px] font-semibold',
+                                    rec?.delivered ? 'border-brand-500 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-600',
                                   )}
                                 >
                                   {rec?.delivered ? '전달됨' : '미전달'}
@@ -564,14 +564,14 @@ export function NewsletterPage() {
                                 <button
                                   onClick={() => toggleReceipt(r.id, 'confirmed')}
                                   className={cn(
-                                    'rounded-md border px-2 py-[2px] text-[11px] font-semibold',
-                                    rec?.confirmedAt ? 'border-brand-500 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-400',
+                                    'rounded-md border px-2 py-[2px] text-[12px] font-semibold',
+                                    rec?.confirmedAt ? 'border-brand-500 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-600',
                                   )}
                                 >
                                   {rec?.confirmedAt ? rec.confirmedAt.slice(5) : '확인 전'}
                                 </button>
                               ) : (
-                                <span className="num text-[11.5px] text-ink-500">{rec?.confirmedAt || <span className="text-ink-300">확인 전</span>}</span>
+                                <span className="num text-[12.5px] text-ink-700">{rec?.confirmedAt || <span className="text-ink-500">확인 전</span>}</span>
                               )}
                             </td>
                           </tr>
@@ -579,7 +579,7 @@ export function NewsletterPage() {
                       })}
                       {!targets.length ? (
                         <tr>
-                          <td colSpan={5} className="px-3 py-8 text-center text-[12px] text-ink-400">
+                          <td colSpan={5} className="px-3 py-8 text-center text-[13px] text-ink-600">
                             발송 대상이 없습니다. 대상(전체/개별)을 먼저 정해 주세요.
                           </td>
                         </tr>
@@ -587,7 +587,7 @@ export function NewsletterPage() {
                     </tbody>
                   </table>
                 </div>
-                <div className="border-t border-ink-100 px-3 py-2 text-[11px] leading-relaxed text-ink-400">
+                <div className="border-t border-ink-100 px-3 py-2 text-[12px] leading-relaxed text-ink-600">
                   입소·퇴소·계약갱신·계약종료에 따른 개별 안내는{' '}
                   <button onClick={() => go('admit')} className="font-semibold text-brand-700 hover:underline">
                     1-3 입·퇴소 및 계약종료 관리
@@ -633,28 +633,28 @@ function LetterDoc({ letter, resident, orgName, today }: { letter: Newsletter; r
   const d = letter.sentAt || letter.month + '-01'
   return (
     <PrintPage title={letter.title || '가정통신문'} sub={`${d.slice(0, 4)}년 ${Number(d.slice(5, 7))}월 · ${orgName}`} seal={false}>
-      <div className="text-[10px] leading-[1.75]">
+      <div className="text-[11px] leading-[1.75]">
         <div className="mb-2 flex items-end justify-between border-b border-neutral-400 pb-1">
-          <div className="text-[10.5px] font-bold">{resident ? `${resident.guardian.name} 보호자님 (${resident.name} 어르신 보호자)` : '보호자님'}</div>
-          <div className="num text-[9px] text-neutral-600">발송 {letter.sentAt || '작성 중'}</div>
+          <div className="text-[11.5px] font-bold">{resident ? `${resident.guardian.name} 보호자님 (${resident.name} 어르신 보호자)` : '보호자님'}</div>
+          <div className="num text-[10px] text-neutral-600">발송 {letter.sentAt || '작성 중'}</div>
         </div>
         <p className="mb-2">안녕하십니까. 어르신을 모시는 {orgName}입니다.</p>
-        <div className="whitespace-pre-line text-[10px] leading-[1.8]">{letter.body || '본문을 작성해 주세요.'}</div>
+        <div className="whitespace-pre-line text-[11px] leading-[1.8]">{letter.body || '본문을 작성해 주세요.'}</div>
         {resident && (letter.personal?.[resident.id] ?? '').trim() ? (
           <div className="mt-2 rounded border border-neutral-400 px-2 py-1.5">
-            <div className="mb-1 text-[9.5px] font-bold">
+            <div className="mb-1 text-[10.5px] font-bold">
               {resident.name} 어르신 맞춤 안내
             </div>
-            <div className="whitespace-pre-line text-[9.5px] leading-[1.75]">{letter.personal?.[resident.id]}</div>
+            <div className="whitespace-pre-line text-[10.5px] leading-[1.75]">{letter.personal?.[resident.id]}</div>
           </div>
         ) : null}
         <p className="mt-3">궁금하신 점은 언제든 기관으로 연락 주시기 바랍니다.</p>
         <div className="mt-4 flex items-end justify-between">
-          <div className="text-[9px] text-neutral-600">
+          <div className="text-[10px] text-neutral-600">
             문의 {orgName} · {today.slice(0, 4)}년 {Number(today.slice(5, 7))}월 {Number(today.slice(8))}일
           </div>
           <div className="flex items-center gap-2">
-            <span className="text-[9.5px]">{orgName}장</span>
+            <span className="text-[10.5px]">{orgName}장</span>
             <SealImg kind="org" size={44} />
           </div>
         </div>

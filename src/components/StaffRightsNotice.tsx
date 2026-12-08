@@ -37,17 +37,17 @@ export function StaffRightsNotice({ itemNo }: { itemNo: number }) {
           const ok = c.state === '동의 완료'
           return (
             <div key={r.id} className="flex flex-wrap items-center gap-x-2 gap-y-1 px-3 py-1.5" data-notice-resident={r.id}>
-              <span className={cn('grid h-5 w-5 shrink-0 place-items-center rounded text-[10px] font-extrabold', ok ? 'bg-brand-600 text-white' : 'bg-ink-100 text-ink-500')}>
+              <span className={cn('grid h-5 w-5 shrink-0 place-items-center rounded text-[11px] font-extrabold', ok ? 'bg-brand-600 text-white' : 'bg-ink-100 text-ink-700')}>
                 {ok ? '✓' : '·'}
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-[12px] font-bold text-ink-900">
+                <span className="block truncate text-[13px] font-bold text-ink-900">
                   {r.name}
-                  <span className="ml-1 text-[10.5px] font-normal text-ink-400">
+                  <span className="ml-1 text-[11.5px] font-normal text-ink-600">
                     보호자 {c.name || r.guardian?.name || '—'}({c.relation || r.guardian?.relation || '—'})
                   </span>
                 </span>
-                <span className={cn('block truncate text-[10.5px]', ok ? 'text-brand-700' : 'text-ink-400')}>
+                <span className={cn('block truncate text-[11.5px]', ok ? 'text-brand-700' : 'text-ink-600')}>
                   {ok
                     ? `${c.date || '—'} · 안내방법 ${methodLabelOf(DOC, c.method)}${c.note ? ` · ${c.note}` : ''}`
                     : c.state === '서명 대기'
@@ -63,7 +63,7 @@ export function StaffRightsNotice({ itemNo }: { itemNo: number }) {
           )
         })}
       </div>
-      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-manual-100 bg-manual-50/40 px-3 py-1.5 text-[10.5px] text-ink-500">
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-manual-100 bg-manual-50/40 px-3 py-1.5 text-[11.5px] text-ink-700">
         {miss.length ? (
           <span className="font-bold text-danger-600">미안내 {miss.length}명 — {miss.slice(0, 3).map((m) => m.r.name).join('·')}{miss.length > 3 ? ` 외 ${miss.length - 3}명` : ''}</span>
         ) : (
@@ -72,12 +72,12 @@ export function StaffRightsNotice({ itemNo }: { itemNo: number }) {
         <button
           type="button"
           onClick={() => open()}
-          className="ml-auto inline-flex items-center gap-1 font-semibold text-ink-500 hover:text-brand-700"
+          className="ml-auto inline-flex items-center gap-1 font-semibold text-ink-700 hover:text-brand-700"
         >
           <Icon.history className="h-3.5 w-3.5" /> 1-1-3 각종 서약서 및 동의서 <Icon.chevron className="h-3 w-3" />
         </button>
       </div>
-      <div className="border-t border-ink-100 px-3 py-1.5 text-[10px] text-ink-400">
+      <div className="border-t border-ink-100 px-3 py-1.5 text-[11px] text-ink-600">
         {itemNo}번 지표 ③ — 작성일·수급자명·보호자명(관계)·안내방법이 남아야 인정됩니다. 1-1-3의 문서 카드에서 본문 보기 → [작성] → 보호자 전자서명·
         동의 완료 순서로 남기면 됩니다.
       </div>

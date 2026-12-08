@@ -187,7 +187,7 @@ export function ContractPanel({ resident }: { resident: Resident }) {
                   ) : (
                     <span className="flex flex-wrap items-center gap-2">
                       <b className="num text-[13px] text-ink-900">{doc.doc.no}</b>
-                      <span className="text-ink-300">|</span>
+                      <span className="text-ink-500">|</span>
                       <b className="num text-[13px] text-ink-900">{doc.doc.date}</b>
                     </span>
                   )}
@@ -196,9 +196,9 @@ export function ContractPanel({ resident }: { resident: Resident }) {
                   {doc.editing ? (
                     <div className="flex flex-wrap items-center gap-2">
                       <Inp type="date" value={doc.draft.from} onChange={(v) => doc.patch({ from: v })} className="w-[150px]" />
-                      <span className="text-ink-400">~</span>
+                      <span className="text-ink-600">~</span>
                       <Inp type="date" value={doc.draft.to} onChange={(v) => doc.patch({ to: v })} className="w-[150px]" />
-                      <span className="text-[11.5px] text-ink-400">인정기간 내에서 자동 갱신</span>
+                      <span className="text-[12.5px] text-ink-600">인정기간 내에서 자동 갱신</span>
                     </div>
                   ) : (
                     <span className="num text-[13px] font-semibold text-ink-900">
@@ -237,10 +237,10 @@ export function ContractPanel({ resident }: { resident: Resident }) {
                   {doc.editing ? (
                     <div className="flex flex-wrap items-center gap-2">
                       <Inp value={doc.draft.dailyFee} onChange={(v) => doc.patch({ dailyFee: v.replace(/[^\d]/g, '') })} className="w-[120px]" />
-                      <span className="text-[11.5px] text-ink-400">원/일</span>
-                      <span className="text-ink-300">×</span>
+                      <span className="text-[12.5px] text-ink-600">원/일</span>
+                      <span className="text-ink-500">×</span>
                       <Inp value={doc.draft.daysPerMonth} onChange={(v) => patchCost({ daysPerMonth: v.replace(/[^\d]/g, '') })} className="w-[64px]" />
-                      <span className="text-[11.5px] text-ink-400">일/월</span>
+                      <span className="text-[12.5px] text-ink-600">일/월</span>
                     </div>
                   ) : (
                     <span className="num text-[13px] font-semibold text-ink-900">
@@ -251,14 +251,14 @@ export function ContractPanel({ resident }: { resident: Resident }) {
                 <FormRow label="본인부담률">
                   <span className="flex flex-wrap items-center gap-2">
                     <b className="num text-[13px] text-ink-900">{copayLabel(doc.doc.copayRate)}</b>
-                    <span className="text-[11.5px] text-ink-400">월 본인부담 {won(fee.copay)}</span>
-                    {doc.editing ? <span className="rounded bg-brand-50 px-1.5 py-[1px] text-[10.5px] font-semibold text-brand-700">아래 「비용 산정」에서 고칩니다</span> : null}
+                    <span className="text-[12.5px] text-ink-600">월 본인부담 {won(fee.copay)}</span>
+                    {doc.editing ? <span className="rounded bg-brand-50 px-1.5 py-[1px] text-[11.5px] font-semibold text-brand-700">아래 「비용 산정」에서 고칩니다</span> : null}
                   </span>
                 </FormRow>
                 <FormRow label="비급여(월)">
                   <span className="flex flex-wrap items-center gap-2">
                     <b className="num text-[13px] text-ink-900">{won(extras.total)}</b>
-                    <span className="text-[11.5px] text-ink-400">
+                    <span className="text-[12.5px] text-ink-600">
                       ④ 식사재료비 {won(extras.meal)} · ⑤ 상급침실료 {won(extras.room)} · ⑥ 이·미용비 {won(extras.beauty)} · ⑦ 간식·기타 {won(extras.snack + extras.other)}
                     </span>
                   </span>
@@ -287,7 +287,7 @@ export function ContractPanel({ resident }: { resident: Resident }) {
                   ) : (
                     <div className="space-y-0.5 text-[13px] font-semibold leading-relaxed text-ink-900">
                       <div>{doc.doc.scheduleDays} · {doc.doc.scheduleTimes}</div>
-                      {doc.doc.scheduleNote ? <div className="text-[12px] font-normal text-ink-500">{doc.doc.scheduleNote}</div> : null}
+                      {doc.doc.scheduleNote ? <div className="text-[13px] font-normal text-ink-700">{doc.doc.scheduleNote}</div> : null}
                     </div>
                   )}
                 </FormRow>
@@ -300,7 +300,7 @@ export function ContractPanel({ resident }: { resident: Resident }) {
                       <Area value={doc.draft.special} onChange={(v) => doc.patch({ special: v })} rows={3} placeholder="상급침실료·면회·외출 조건 등 기관과 수급자가 합의한 사항" />
                     </div>
                   ) : (
-                    <p className="whitespace-pre-line text-[12.5px] leading-relaxed text-ink-800">{doc.doc.special || '—'}</p>
+                    <p className="whitespace-pre-line text-[13.5px] leading-relaxed text-ink-800">{doc.doc.special || '—'}</p>
                   )}
                 </FormRow>
                 <FormRow label="담당자 / 대표자">
@@ -354,13 +354,13 @@ export function ContractPanel({ resident }: { resident: Resident }) {
                           }}
                           className="w-[54px] text-center"
                         />
-                        <span className="text-[11.5px] font-semibold text-ink-400">% 직접입력</span>
+                        <span className="text-[12.5px] font-semibold text-ink-600">% 직접입력</span>
                       </span>
                     </div>
                   ) : (
                     <span className="flex flex-wrap items-center gap-2">
                       <b className="text-[13px] text-ink-900">{copayLabel(doc.doc.copayRate)}</b>
-                      <span className="text-[11.5px] text-ink-400">월 본인부담 {won(fee.copay)}</span>
+                      <span className="text-[12.5px] text-ink-600">월 본인부담 {won(fee.copay)}</span>
                     </span>
                   )}
                 </CostRow>
@@ -401,7 +401,7 @@ export function ContractPanel({ resident }: { resident: Resident }) {
                   {doc.editing ? (
                     <div className="flex items-center gap-1.5">
                       <Inp value={doc.draft.beautyFee ?? ''} onChange={(v) => patchCost({ beautyFee: v.replace(/[^\d]/g, '') })} className="w-[112px] text-right" ariaLabel="이·미용비" />
-                      <span className="text-[11.5px] text-ink-400">원 / 월</span>
+                      <span className="text-[12.5px] text-ink-600">원 / 월</span>
                     </div>
                   ) : (
                     <CostAmount amount={extras.beauty} hint="월정액" />
@@ -420,7 +420,7 @@ export function ContractPanel({ resident }: { resident: Resident }) {
                   {doc.editing ? (
                     <div className="flex flex-wrap items-center gap-1.5">
                       <Inp value={doc.draft.otherExtraFee ?? ''} onChange={(v) => patchCost({ otherExtraFee: v.replace(/[^\d]/g, '') })} className="w-[112px] text-right" ariaLabel="기타 비급여" />
-                      <span className="text-[11.5px] text-ink-400">원 / 월</span>
+                      <span className="text-[12.5px] text-ink-600">원 / 월</span>
                       <Inp value={doc.draft.extraNote ?? ''} onChange={(v) => patchCost({ extraNote: v })} className="w-[176px]" placeholder="항목명 — 예) 기저귀·위생소모품" ariaLabel="기타 비급여 항목명" />
                     </div>
                   ) : (
@@ -433,23 +433,23 @@ export function ContractPanel({ resident }: { resident: Resident }) {
               <div className="bg-ink-50/60 px-3.5 py-3">
                 <div className="grid gap-2 sm:grid-cols-3">
                   <div className="rounded-xl border border-ink-200 bg-white px-3 py-2">
-                    <div className="text-[11px] font-semibold text-ink-500">③ 급여 계</div>
+                    <div className="text-[12px] font-semibold text-ink-700">③ 급여 계</div>
                     <div className="num text-[16px] font-extrabold text-ink-900">{won(fee.total)}</div>
-                    <div className="text-[10px] text-ink-400">{won(Number(doc.doc.dailyFee) || 0)} × {doc.doc.daysPerMonth}일</div>
+                    <div className="text-[11px] text-ink-600">{won(Number(doc.doc.dailyFee) || 0)} × {doc.doc.daysPerMonth}일</div>
                   </div>
                   <div className="rounded-xl border border-ink-200 bg-white px-3 py-2">
-                    <div className="text-[11px] font-semibold text-ink-500">⑧ 비급여 계</div>
+                    <div className="text-[12px] font-semibold text-ink-700">⑧ 비급여 계</div>
                     <div className="num text-[16px] font-extrabold text-ink-900">{won(extras.total)}</div>
-                    <div className="text-[10px] text-ink-400">④+⑤+⑥+⑦ 합계</div>
+                    <div className="text-[11px] text-ink-600">④+⑤+⑥+⑦ 합계</div>
                   </div>
                   <div className="rounded-xl bg-brand-50 px-3 py-2">
-                    <div className="text-[11px] font-semibold text-brand-800">⑩ 본인부담총액 (①+⑧)</div>
+                    <div className="text-[12px] font-semibold text-brand-800">⑩ 본인부담총액 (①+⑧)</div>
                     <div className="num text-[18px] font-extrabold text-brand-700">{won(fee.copay + extras.total)}</div>
-                    <div className="num text-[10px] text-brand-800/70">① {won(fee.copay)} + ⑧ {won(extras.total)}</div>
+                    <div className="num text-[11px] text-brand-800/70">① {won(fee.copay)} + ⑧ {won(extras.total)}</div>
                   </div>
                 </div>
-                <p className="mt-2 text-[10.5px] leading-relaxed text-ink-400">
-                  1일 단가로 넣은 칸은 월 급여일수 <b className="num text-ink-500">{extras.days}일</b>을 곱해 계산합니다. 저장하면 6번 본인부담금 관리의 청구액·청구서에 같은 값으로 반영됩니다.
+                <p className="mt-2 text-[11.5px] leading-relaxed text-ink-600">
+                  1일 단가로 넣은 칸은 월 급여일수 <b className="num text-ink-700">{extras.days}일</b>을 곱해 계산합니다. 저장하면 6번 본인부담금 관리의 청구액·청구서에 같은 값으로 반영됩니다.
                 </p>
               </div>
             </div>
@@ -460,21 +460,21 @@ export function ContractPanel({ resident }: { resident: Resident }) {
             <div className="grid gap-3 p-5 md:grid-cols-3">
               <div className="rounded-xl border border-ink-200 p-3">
                 <div className="mb-1.5 flex items-center justify-between">
-                  <b className="text-[12.5px] text-ink-800">수급자</b>
+                  <b className="text-[13.5px] text-ink-800">수급자</b>
                   <Badge tone={source.residentSigned ? 'brand' : 'gray'}>{source.residentSigned ? '서명' : '서명 전'}</Badge>
                 </div>
-                <div className="text-[12px] leading-relaxed text-ink-600">
+                <div className="text-[13px] leading-relaxed text-ink-800">
                   {resident.name} ({resident.gender}, {resident.birth})
                   <br />
                   인정번호 {resident.certNo}
                   <br />
                   {resident.grade} · {resident.room}
                 </div>
-                <div className="mt-2 grid h-[52px] place-items-center rounded-lg border border-dashed border-ink-200 text-[11px] text-ink-300">
+                <div className="mt-2 grid h-[52px] place-items-center rounded-lg border border-dashed border-ink-200 text-[12px] text-ink-500">
                   {doc.editing ? (
                     <button
                       onClick={() => doc.patch({ residentSigned: !doc.draft.residentSigned })}
-                      className="text-[11.5px] font-semibold text-brand-600 hover:underline"
+                      className="text-[12.5px] font-semibold text-brand-600 hover:underline"
                     >
                       {doc.draft.residentSigned ? '서명 확인 취소' : '서명 확인으로 표시'}
                     </button>
@@ -485,17 +485,17 @@ export function ContractPanel({ resident }: { resident: Resident }) {
               </div>
               <div className="rounded-xl border border-ink-200 p-3">
                 <div className="mb-1.5 flex items-center justify-between">
-                  <b className="text-[12.5px] text-ink-800">보호자</b>
+                  <b className="text-[13.5px] text-ink-800">보호자</b>
                   <Badge tone={guardianSig || source.guardianSigned ? 'brand' : 'warn'}>
                     {guardianSig ? '전자서명 완료' : source.guardianSigned ? '서면 서명' : '미서명'}
                   </Badge>
                 </div>
-                <div className="text-[12px] leading-relaxed text-ink-600">
+                <div className="text-[13px] leading-relaxed text-ink-800">
                   {resident.guardian.name} ({resident.guardian.relation})
                   <br />
                   {resident.guardian.phone}
                   <br />
-                  <span className="text-ink-400">입소 계약서 동의</span>
+                  <span className="text-ink-600">입소 계약서 동의</span>
                 </div>
                 <div className="mt-2 grid h-[52px] place-items-center rounded-lg border border-dashed border-ink-200">
                   <SigImage dataUrl={guardianSig?.dataUrl} height={40} label="보호자 서명" />
@@ -506,15 +506,15 @@ export function ContractPanel({ resident }: { resident: Resident }) {
               </div>
               <div className="rounded-xl border border-ink-200 p-3">
                 <div className="mb-1.5 flex items-center justify-between">
-                  <b className="text-[12.5px] text-ink-800">기관</b>
+                  <b className="text-[13.5px] text-ink-800">기관</b>
                   <Badge tone="blue">{state.orgInfo.name}</Badge>
                 </div>
-                <div className="text-[12px] leading-relaxed text-ink-600">
+                <div className="text-[13px] leading-relaxed text-ink-800">
                   대표자 {state.orgInfo.ceo}
                   <br />
                   기관번호 {state.orgInfo.orgNo}
                   <br />
-                  <span className="text-ink-400">{state.orgInfo.address}</span>
+                  <span className="text-ink-600">{state.orgInfo.address}</span>
                 </div>
                 <div className="mt-2 flex h-[52px] items-center justify-end gap-2">
                   <SigImage dataUrl={state.signatures[`staff:${doc.doc.repName}`]?.dataUrl} height={36} label="대표자 서명" />
@@ -541,7 +541,7 @@ export function ContractPanel({ resident }: { resident: Resident }) {
               }
             />
             <div className="p-4">
-              <p className="mb-2 rounded-lg bg-ink-50 px-2.5 py-2 text-[11.5px] leading-relaxed text-ink-500">
+              <p className="mb-2 rounded-lg bg-ink-50 px-2.5 py-2 text-[12.5px] leading-relaxed text-ink-700">
                 계약서와 함께 A4로 출력됩니다. 장을 누르면 조문 본문이 펼쳐집니다. 전문은 「입소 계약서」 탭에서 언제든 확인할 수 있고,
                 개인정보 동의서·비용 부담 확인서는 별지로 함께 출력됩니다.
               </p>
@@ -557,23 +557,23 @@ export function ContractPanel({ resident }: { resident: Resident }) {
                           open ? 'bg-brand-50/70' : 'bg-white hover:bg-ink-50',
                         )}
                       >
-                        <span className={cn('shrink-0 text-[12.5px] font-bold', open ? 'text-brand-800' : 'text-ink-800')}>{ch.title}</span>
-                        <span className="min-w-0 flex-1 truncate text-[11px] text-ink-400">{ch.articles.map((a) => a.title).join(' · ')}</span>
-                        <span className="num shrink-0 text-[11px] font-semibold text-ink-400">
+                        <span className={cn('shrink-0 text-[13.5px] font-bold', open ? 'text-brand-800' : 'text-ink-800')}>{ch.title}</span>
+                        <span className="min-w-0 flex-1 truncate text-[12px] text-ink-600">{ch.articles.map((a) => a.title).join(' · ')}</span>
+                        <span className="num shrink-0 text-[12px] font-semibold text-ink-600">
                           {ch.articles[0].no}~{ch.articles[ch.articles.length - 1].no}
                         </span>
-                        <Icon.chevron className={cn('h-3.5 w-3.5 shrink-0 text-ink-400 transition', open && 'rotate-90')} />
+                        <Icon.chevron className={cn('h-3.5 w-3.5 shrink-0 text-ink-600 transition', open && 'rotate-90')} />
                       </button>
                       {open ? (
                         <div className="border-t border-ink-100 bg-white px-3.5 py-2.5">
-                          {ch.sub ? <div className="mb-1.5 text-[11px] font-semibold text-ink-400">{ch.sub}</div> : null}
+                          {ch.sub ? <div className="mb-1.5 text-[12px] font-semibold text-ink-600">{ch.sub}</div> : null}
                           {ch.articles.map((a) => (
                             <div key={a.no} className="mb-2.5 last:mb-0">
-                              <div className="text-[12.5px] font-bold text-ink-800">
+                              <div className="text-[13.5px] font-bold text-ink-800">
                                 {a.no}({a.title})
                               </div>
                               {a.body.map((p, i) => (
-                                <p key={i} className="mt-0.5 flex gap-1.5 text-[12px] leading-relaxed text-ink-600">
+                                <p key={i} className="mt-0.5 flex gap-1.5 text-[13px] leading-relaxed text-ink-800">
                                   <span className="shrink-0 font-semibold text-brand-700">{CIRCLED[i]}</span>
                                   <span>{p}</span>
                                 </p>
@@ -594,8 +594,8 @@ export function ContractPanel({ resident }: { resident: Resident }) {
                 ].map((x) => (
                   <div key={x.t} className="flex items-center justify-between gap-2 rounded-xl border border-ink-200 px-3 py-2">
                     <div>
-                      <div className="text-[12px] font-bold text-ink-800">{x.t}</div>
-                      <div className="text-[10.5px] text-ink-400">{x.d} · 계약서와 함께 출력</div>
+                      <div className="text-[13px] font-bold text-ink-800">{x.t}</div>
+                      <div className="text-[11.5px] text-ink-600">{x.d} · 계약서와 함께 출력</div>
                     </div>
                     <Btn size="xs" onClick={() => printDoc(x.n)}>
                       <Icon.print className="h-3 w-3" /> 출력
@@ -609,9 +609,9 @@ export function ContractPanel({ resident }: { resident: Resident }) {
           <Card>
             <CardHead title="계약서 이력" sub="계약·변경 기록" icon={<Icon.history />} right={<Badge tone="gray">{1 + state.changeReqs.filter((c) => c.rid === rid).length}건</Badge>} />
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[620px] border-collapse text-[12.5px]">
+              <table className="w-full min-w-[620px] border-collapse text-[13.5px]">
                 <thead>
-                  <tr className="border-b border-ink-200 bg-ink-50/70 text-left text-[11.5px] text-ink-500">
+                  <tr className="border-b border-ink-200 bg-ink-50/70 text-left text-[12.5px] text-ink-700">
                     <th className="w-[46px] px-2 py-2 text-center font-semibold">연번</th>
                     <th className="px-2 py-2 font-semibold">구분</th>
                     <th className="px-2 py-2 font-semibold">계약일</th>
@@ -623,10 +623,10 @@ export function ContractPanel({ resident }: { resident: Resident }) {
                 </thead>
                 <tbody>
                   <tr className="border-b border-ink-100">
-                    <td className="num px-2 py-1.5 text-center text-[11.5px] text-ink-400">1</td>
+                    <td className="num px-2 py-1.5 text-center text-[12.5px] text-ink-600">1</td>
                     <td className="px-2 py-1.5 font-semibold text-ink-800">이용계약</td>
                     <td className="num px-2 py-1.5 text-ink-700">{source.date}</td>
-                    <td className="num px-2 py-1.5 text-ink-600">{source.from} ~ {source.to}</td>
+                    <td className="num px-2 py-1.5 text-ink-800">{source.from} ~ {source.to}</td>
                     <td className="px-2 py-1.5">
                       <Badge tone={source.residentSigned ? 'brand' : 'gray'}>{source.residentSigned ? '서명' : '미서명'}</Badge>
                     </td>
@@ -645,13 +645,13 @@ export function ContractPanel({ resident }: { resident: Resident }) {
                     .filter((c) => c.rid === rid)
                     .map((c, i) => (
                       <tr key={c.id} className="border-b border-ink-100">
-                        <td className="num px-2 py-1.5 text-center text-[11.5px] text-ink-400">{i + 2}</td>
+                        <td className="num px-2 py-1.5 text-center text-[12.5px] text-ink-600">{i + 2}</td>
                         <td className="px-2 py-1.5 text-ink-700">{c.kind}</td>
                         <td className="num px-2 py-1.5 text-ink-700">{c.date}</td>
-                        <td className="px-2 py-1.5 text-[11.5px] text-ink-500">
+                        <td className="px-2 py-1.5 text-[12.5px] text-ink-700">
                           {c.before} → {c.after}
                         </td>
-                        <td className="px-2 py-1.5 text-ink-300">—</td>
+                        <td className="px-2 py-1.5 text-ink-500">—</td>
                         <td className="px-2 py-1.5">
                           <Badge tone={c.agreed ? 'brand' : 'warn'}>{c.agreed ? '동의' : '대기'}</Badge>
                         </td>
@@ -679,36 +679,36 @@ export function ContractPanel({ resident }: { resident: Resident }) {
             <div className="space-y-1.5 p-4">
               <div className="flex items-baseline justify-between gap-2 border-b border-dashed border-ink-100 pb-1.5">
                 <div className="min-w-0">
-                  <div className="text-[12px] font-semibold text-ink-600">③ 급여 계</div>
-                  <div className="text-[10.5px] text-ink-400">
+                  <div className="text-[13px] font-semibold text-ink-800">③ 급여 계</div>
+                  <div className="text-[11.5px] text-ink-600">
                     {won(Number(doc.doc.dailyFee))} × {doc.doc.daysPerMonth}일
                   </div>
                 </div>
                 <div className="num shrink-0 text-[13px] font-bold text-ink-800">{won(fee.total)}</div>
               </div>
               <div className="flex items-baseline justify-between gap-2 pl-2">
-                <span className="text-[11.5px] text-ink-500">① 본인부담 ({copayLabel(doc.doc.copayRate)})</span>
-                <span className="num text-[12.5px] font-semibold text-ink-700">{won(fee.copay)}</span>
+                <span className="text-[12.5px] text-ink-700">① 본인부담 ({copayLabel(doc.doc.copayRate)})</span>
+                <span className="num text-[13.5px] font-semibold text-ink-700">{won(fee.copay)}</span>
               </div>
               <div className="flex items-baseline justify-between gap-2 pl-2 border-b border-dashed border-ink-100 pb-1.5">
-                <span className="text-[11.5px] text-ink-500">② 공단부담</span>
-                <span className="num text-[12.5px] font-semibold text-ink-700">{won(fee.benefit)}</span>
+                <span className="text-[12.5px] text-ink-700">② 공단부담</span>
+                <span className="num text-[13.5px] font-semibold text-ink-700">{won(fee.benefit)}</span>
               </div>
               <div className="flex items-baseline justify-between gap-2 pb-1.5">
                 <div className="min-w-0">
-                  <div className="text-[12px] font-semibold text-ink-600">⑧ 비급여 계</div>
-                  <div className="text-[10.5px] text-ink-400">{extras.detailed ? '④ 식사 · ⑤ 상급침실 · ⑥ 이·미용 · ⑦ 간식·기타' : '예전 계약 — 합계 기준'}</div>
+                  <div className="text-[13px] font-semibold text-ink-800">⑧ 비급여 계</div>
+                  <div className="text-[11.5px] text-ink-600">{extras.detailed ? '④ 식사 · ⑤ 상급침실 · ⑥ 이·미용 · ⑦ 간식·기타' : '예전 계약 — 합계 기준'}</div>
                 </div>
                 <div className="num shrink-0 text-[13px] font-bold text-ink-800">{won(extras.total)}</div>
               </div>
               <div className="mt-1 rounded-xl bg-brand-50 px-3 py-2.5">
-                <div className="text-[11.5px] font-semibold text-brand-800">⑩ 본인부담총액 (①+⑧)</div>
+                <div className="text-[12.5px] font-semibold text-brand-800">⑩ 본인부담총액 (①+⑧)</div>
                 <div className="num mt-0.5 text-[19px] font-extrabold text-brand-700">{won(fee.copay + extras.total)}</div>
-                <div className="mt-0.5 text-[10.5px] text-brand-800/70">
+                <div className="mt-0.5 text-[11.5px] text-brand-800/70">
                   {doc.doc.payDay} · {doc.doc.payMethod}
                 </div>
               </div>
-              <p className="text-[10.5px] leading-relaxed text-ink-400">
+              <p className="text-[11.5px] leading-relaxed text-ink-600">
                 본인부담률·비급여 칸은 계약 정보 아래 「비용 산정」에서 고칩니다. 저장하면 6번 본인부담금 관리가 같은 값으로 계산합니다.
               </p>
             </div>
@@ -770,8 +770,8 @@ function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; chi
       type="button"
       onClick={onClick}
       className={cn(
-        'rounded-lg border px-2.5 py-1 text-[12px] font-semibold transition',
-        on ? 'border-brand-500 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-500 hover:border-brand-300',
+        'rounded-lg border px-2.5 py-1 text-[13px] font-semibold transition',
+        on ? 'border-brand-500 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-700 hover:border-brand-300',
       )}
     >
       {children}
@@ -783,7 +783,7 @@ function MoneyRow({ value, onChange, unit, onUnit, ariaLabel }: { value: string;
   return (
     <div className="flex flex-wrap items-center gap-1.5">
       <Inp value={value} onChange={(v) => onChange(v.replace(/[^\d]/g, ''))} className="w-[112px] text-right" ariaLabel={ariaLabel} />
-      <span className="text-[11.5px] text-ink-400">원</span>
+      <span className="text-[12.5px] text-ink-600">원</span>
       <span className="ml-1 flex gap-1">
         {FEE_UNITS.map((u) => (
           <Chip key={u} on={unit === u} onClick={() => onUnit(u)}>
@@ -799,9 +799,9 @@ function CostRow({ no, title, hint, children }: { no: string; title: string; hin
   return (
     <div className="px-3.5 py-2.5">
       <div className="flex flex-wrap items-center gap-1.5">
-        <span className="num grid h-[19px] w-[19px] shrink-0 place-items-center rounded-md bg-ink-100 text-[10.5px] font-extrabold text-ink-500">{no}</span>
-        <b className="text-[12.5px] text-ink-800">{title}</b>
-        {hint ? <span className="text-[10.5px] leading-snug text-ink-400">{hint}</span> : null}
+        <span className="num grid h-[19px] w-[19px] shrink-0 place-items-center rounded-md bg-ink-100 text-[11.5px] font-extrabold text-ink-700">{no}</span>
+        <b className="text-[13.5px] text-ink-800">{title}</b>
+        {hint ? <span className="text-[11.5px] leading-snug text-ink-600">{hint}</span> : null}
       </div>
       <div className="mt-1.5 pl-[25px]">{children}</div>
     </div>
@@ -811,8 +811,8 @@ function CostRow({ no, title, hint, children }: { no: string; title: string; hin
 function CostAmount({ amount, hint }: { amount: number; hint?: string }) {
   return (
     <span className="flex flex-wrap items-baseline gap-2">
-      <b className={cn('num text-[13px]', amount ? 'text-ink-900' : 'text-ink-300')}>{won(amount)}</b>
-      {hint ? <span className="text-[11.5px] text-ink-400">{hint}</span> : null}
+      <b className={cn('num text-[13px]', amount ? 'text-ink-900' : 'text-ink-500')}>{won(amount)}</b>
+      {hint ? <span className="text-[12.5px] text-ink-600">{hint}</span> : null}
     </span>
   )
 }
@@ -824,7 +824,7 @@ function ContractDoc({ resident, c, guardianSig, guardianAt }: { resident: Resid
   const fee = feeBreakdown({ daily: c.dailyFee, days: c.daysPerMonth, copayRate: c.copayRate, extra: ex.total })
   return (
     <PrintPage title="장기요양급여 이용계약서" sub={`계약번호 ${c.no} · 계약일 ${c.date} · 시설급여(노인요양공동생활가정)`} seal={false}>
-      <table className="w-full border-collapse text-[9px]">
+      <table className="w-full border-collapse text-[10px]">
         <tbody>
           <tr>
             <th className="w-[70px] border border-neutral-500 bg-neutral-100 px-1.5 py-1 text-left">기관</th>
@@ -853,7 +853,7 @@ function ContractDoc({ resident, c, guardianSig, guardianAt }: { resident: Resid
         </tbody>
       </table>
 
-      <div className="mt-1.5 text-[9px] font-bold">[ 계약 조건 ]</div>
+      <div className="mt-1.5 text-[10px] font-bold">[ 계약 조건 ]</div>
       <table className="mt-0.5 w-full border-collapse text-[8.6px]">
         <tbody>
           {[
@@ -964,7 +964,7 @@ export function TermsDoc({ compact = false }: { compact?: boolean }) {
         </div>
         {STANDARD_TERMS.map((ch) => (
           <div key={ch.title} className="mb-1.5">
-            <div className="mb-0.5 border-b border-neutral-400 pb-0.5 text-[9px] font-bold">
+            <div className="mb-0.5 border-b border-neutral-400 pb-0.5 text-[10px] font-bold">
               {ch.title}
               {ch.sub ? <span className="ml-1 text-[7.6px] font-normal text-neutral-600">— {ch.sub}</span> : null}
             </div>
@@ -983,7 +983,7 @@ export function TermsDoc({ compact = false }: { compact?: boolean }) {
           </div>
         ))}
         <div className="mt-1 border-t border-neutral-400 pt-1">
-          <div className="mb-0.5 text-[9px] font-bold">부칙</div>
+          <div className="mb-0.5 text-[10px] font-bold">부칙</div>
           {TERMS_ADDENDUM.map((p, i) => (
             <p key={i} className="mb-[2px]">
               <span className="font-semibold">제{i + 1}조</span> {p}
@@ -1194,9 +1194,9 @@ export function ChangePanel({ resident }: { resident: Resident }) {
         <Card>
           <CardHead title={`${resident.name} 급여변경 이력`} sub="급여종류·수가·일정·담당자가 바뀐 사유" icon={<Icon.history />} right={<Badge tone="gray">{list.length}건</Badge>} />
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[760px] border-collapse text-[12.5px]">
+            <table className="w-full min-w-[760px] border-collapse text-[13.5px]">
               <thead>
-                <tr className="border-b border-ink-200 bg-ink-50/70 text-left text-[11.5px] text-ink-500">
+                <tr className="border-b border-ink-200 bg-ink-50/70 text-left text-[12.5px] text-ink-700">
                   <th className="w-[46px] px-2 py-2 text-center font-semibold">연번</th>
                   <th className="w-[104px] px-2 py-2 font-semibold">변경일</th>
                   <th className="w-[108px] px-2 py-2 font-semibold">구분</th>
@@ -1210,14 +1210,14 @@ export function ChangePanel({ resident }: { resident: Resident }) {
               <tbody>
                 {list.map((c, i) => (
                   <tr key={c.id} className="row-hover border-b border-ink-100">
-                    <td className="num px-2 py-1.5 text-center text-[11.5px] text-ink-400">{list.length - i}</td>
+                    <td className="num px-2 py-1.5 text-center text-[12.5px] text-ink-600">{list.length - i}</td>
                     <td className="num px-2 py-1.5 text-ink-700">{c.date}</td>
                     <td className="px-2 py-1.5">
                       <Badge tone="blue">{c.kind}</Badge>
                     </td>
-                    <td className="px-2 py-1.5 text-[12px] text-ink-600">{c.before}</td>
-                    <td className="px-2 py-1.5 text-[12px] font-semibold text-ink-800">{c.after}</td>
-                    <td className="max-w-[240px] px-2 py-1.5 text-[11.5px] leading-snug text-ink-500">{c.reason}</td>
+                    <td className="px-2 py-1.5 text-[13px] text-ink-800">{c.before}</td>
+                    <td className="px-2 py-1.5 text-[13px] font-semibold text-ink-800">{c.after}</td>
+                    <td className="max-w-[240px] px-2 py-1.5 text-[12.5px] leading-snug text-ink-700">{c.reason}</td>
                     <td className="px-2 py-1.5">
                       <Badge tone={c.agreed ? 'brand' : 'warn'}>{c.agreed ? '동의' : '대기'}</Badge>
                     </td>
@@ -1228,11 +1228,11 @@ export function ChangePanel({ resident }: { resident: Resident }) {
                             setEditing(true)
                             setModal(c)
                           }}
-                          className="rounded-md border border-ink-200 px-1.5 py-0.5 text-[11px] font-semibold text-ink-600 hover:bg-ink-50"
+                          className="rounded-md border border-ink-200 px-1.5 py-0.5 text-[12px] font-semibold text-ink-800 hover:bg-ink-50"
                         >
                           조회
                         </button>
-                        <button onClick={() => printOne(c)} className="rounded-md border border-ink-200 px-1.5 py-0.5 text-[11px] font-semibold text-ink-600 hover:bg-ink-50">
+                        <button onClick={() => printOne(c)} className="rounded-md border border-ink-200 px-1.5 py-0.5 text-[12px] font-semibold text-ink-800 hover:bg-ink-50">
                           출력
                         </button>
                       </div>
@@ -1305,7 +1305,7 @@ export function ChangePanel({ resident }: { resident: Resident }) {
               right={editing ? null : <AIBtn label="AI 다듬기" onClick={() => setAi(true)} />}
             >
               {editing ? (
-                <p className="whitespace-pre-line text-[12.5px] leading-relaxed text-ink-800">{modal.reason || '—'}</p>
+                <p className="whitespace-pre-line text-[13.5px] leading-relaxed text-ink-800">{modal.reason || '—'}</p>
               ) : (
                 <Area value={modal.reason} onChange={(v) => setModal({ ...modal, reason: v })} rows={3} placeholder="인정등급 변경, 상태 변화, 보호자 요청 등 변경 사유를 기록체로 적습니다." />
               )}
@@ -1330,8 +1330,8 @@ export function ChangePanel({ resident }: { resident: Resident }) {
                       key={String(v)}
                       onClick={() => setModal({ ...modal, agreed: v as boolean })}
                       className={cn(
-                        'rounded-lg border px-2.5 py-1 text-[12px] font-semibold',
-                        modal.agreed === v ? 'border-brand-500 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-500',
+                        'rounded-lg border px-2.5 py-1 text-[13px] font-semibold',
+                        modal.agreed === v ? 'border-brand-500 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-700',
                       )}
                     >
                       {String(label)}
@@ -1340,7 +1340,7 @@ export function ChangePanel({ resident }: { resident: Resident }) {
                 </div>
               )}
             </Field>
-            <div className="sm:col-span-2 rounded-xl bg-ink-50 px-3 py-2 text-[11.5px] text-ink-500">
+            <div className="sm:col-span-2 rounded-xl bg-ink-50 px-3 py-2 text-[12.5px] text-ink-700">
               저장하면 계약서 이력에 함께 남고, 인쇄 시 직인·보호자 서명 자리가 포함됩니다.
             </div>
           </div>
@@ -1366,7 +1366,7 @@ function ChangeDoc({ resident, c }: { resident: Resident; c: ChangeRequest }) {
   const { state } = useStore()
   return (
     <PrintPage title="급여변경 사유서" sub={`${resident.name} · ${c.date}`} seal={['org']}>
-      <table className="w-full border-collapse text-[9.5px]">
+      <table className="w-full border-collapse text-[10.5px]">
         <tbody>
           <tr>
             <th className="w-[86px] border border-neutral-500 bg-neutral-100 px-2 py-1.5 text-left">수급자</th>
@@ -1406,10 +1406,10 @@ function ChangeDoc({ resident, c }: { resident: Resident; c: ChangeRequest }) {
           </tr>
         </tbody>
       </table>
-      <p className="mt-2 text-[9.5px] leading-relaxed">
+      <p className="mt-2 text-[10.5px] leading-relaxed">
         위와 같이 급여제공계획 및 계약 내용을 변경하고자 하며, 변경 내용을 수급자·보호자에게 안내하였습니다. 보호자는 변경 내용에 동의합니다.
       </p>
-      <div className="mt-3 flex items-end justify-between text-[9.5px]">
+      <div className="mt-3 flex items-end justify-between text-[10.5px]">
         <div>
           보호자 {resident.guardian.name} (서명)
           <div className="mt-4 inline-block h-6 w-[120px] border-b border-neutral-400" />
@@ -1496,7 +1496,7 @@ export function DocsPanel({ resident }: { resident: Resident }) {
     if (!meta) return
     printDoc(
       <PrintPage title={meta.title} sub={`${resident.name} · ${resident.birth}`} seal={['org']}>
-        <table className="w-full border-collapse text-[9.5px]">
+        <table className="w-full border-collapse text-[10.5px]">
           <tbody>
             <tr>
               <th className="w-[70px] border border-neutral-500 bg-neutral-100 px-2 py-1.5 text-left">수급자</th>
@@ -1516,15 +1516,15 @@ export function DocsPanel({ resident }: { resident: Resident }) {
             </tr>
           </tbody>
         </table>
-        <div className="mt-2 space-y-1 border border-neutral-400 px-2.5 py-2 text-[9.5px] leading-relaxed">
+        <div className="mt-2 space-y-1 border border-neutral-400 px-2.5 py-2 text-[10.5px] leading-relaxed">
           {meta.paras.map((p) => (
             <p key={p}>{p}</p>
           ))}
         </div>
-        <p className="mt-2 text-[9.5px]">
+        <p className="mt-2 text-[10.5px]">
           본인(보호자)은 위 내용을 충분히 설명 듣고 이해하였으며 이에 동의합니다.
         </p>
-        <div className="mt-5 flex items-end justify-between text-[9.5px]">
+        <div className="mt-5 flex items-end justify-between text-[10.5px]">
           <div>
             보호자 {resident.guardian.name} (서명)
             <div className="mt-5 inline-block h-6 w-[130px] border-b border-neutral-400" />
@@ -1543,10 +1543,10 @@ export function DocsPanel({ resident }: { resident: Resident }) {
   return (
     <>
       <div className="mb-3 flex flex-wrap items-center gap-2 rounded-xl border border-ink-200 bg-white px-3.5 py-2.5">
-        <span className="inline-flex items-center gap-1.5 rounded-lg bg-ink-100 px-2 py-1 text-[11.5px] font-bold text-ink-600">
+        <span className="inline-flex items-center gap-1.5 rounded-lg bg-ink-100 px-2 py-1 text-[12.5px] font-bold text-ink-800">
           <Icon.doc className="h-3.5 w-3.5" /> {editing ? '수정 중' : '조회 모드'}
         </span>
-        <span className="text-[11.5px] leading-snug text-ink-500">
+        <span className="text-[12.5px] leading-snug text-ink-700">
           입소 시 제공해야 하는 문서입니다. 「제공」으로 바꾸면 10-10·10-11 평가 지표(제공문서 동의)에 반영됩니다.
         </span>
         <div className="ml-auto flex items-center gap-1.5">
@@ -1569,7 +1569,7 @@ export function DocsPanel({ resident }: { resident: Resident }) {
             <Card key={d.key}>
               <CardHead title={d.label} sub={d.short} icon={<Icon.doc />} right={<Badge tone={st === '제공' ? 'brand' : st === '필요시 안내' ? 'blue' : 'warn'}>{st}</Badge>} />
               <div className="space-y-2 p-3.5">
-                <div className="rounded-lg bg-ink-50 px-2.5 py-2 text-[11px] leading-relaxed text-ink-500">{DOC_TEXTS[d.key].paras[0]}</div>
+                <div className="rounded-lg bg-ink-50 px-2.5 py-2 text-[12px] leading-relaxed text-ink-700">{DOC_TEXTS[d.key].paras[0]}</div>
                 {editing ? (
                   <div className="grid grid-cols-3 gap-1">
                     {(['제공', '필요시 안내', '미작성'] as const).map((v) => (
@@ -1577,8 +1577,8 @@ export function DocsPanel({ resident }: { resident: Resident }) {
                         key={v}
                         onClick={() => setDocState(d.key, d.label, v)}
                         className={cn(
-                          'rounded-md border px-1 py-1 text-[10.5px] font-semibold transition',
-                          stateOf(d.key) === v ? 'border-brand-500 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-500 hover:border-brand-300',
+                          'rounded-md border px-1 py-1 text-[11.5px] font-semibold transition',
+                          stateOf(d.key) === v ? 'border-brand-500 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-700 hover:border-brand-300',
                         )}
                       >
                         {v}

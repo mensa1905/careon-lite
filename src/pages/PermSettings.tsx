@@ -183,8 +183,8 @@ export function PermSettingsPage() {
               key={g}
               onClick={() => setGroup(g)}
               className={cn(
-                'rounded-lg border px-2 py-1 text-[11.5px] font-semibold transition',
-                group === g ? 'border-brand-300 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-500 hover:text-ink-800',
+                'rounded-lg border px-2 py-1 text-[12.5px] font-semibold transition',
+                group === g ? 'border-brand-300 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-700 hover:text-ink-800',
               )}
             >
               {g}
@@ -224,9 +224,9 @@ export function PermSettingsPage() {
                 const p = permFor(matrix, d.key, role)
                 return (
                   <tr key={d.key}>
-                    <td className="num text-[11.5px] font-bold text-ink-500">{d.no}</td>
-                    <td className="text-[12.5px] font-semibold text-ink-800">{d.label}</td>
-                    <td className="text-[11px] text-ink-400">{d.group}</td>
+                    <td className="num text-[12.5px] font-bold text-ink-700">{d.no}</td>
+                    <td className="text-[13.5px] font-semibold text-ink-800">{d.label}</td>
+                    <td className="text-[12px] text-ink-600">{d.group}</td>
                     {ACTIONS.map((a) => {
                       const on = !!p[a.key]
                       const dim = a.key !== 'view' && !p.view
@@ -238,7 +238,7 @@ export function PermSettingsPage() {
                             aria-label={`${d.label} ${role} ${a.label} ${on ? '해제' : '부여'}`}
                             title={`${d.label} · ${roleLabel(role)} ${a.label} — ${a.hint}`}
                             className={cn(
-                              'mx-auto grid h-6 w-6 place-items-center rounded-md border text-[12px] font-bold transition',
+                              'mx-auto grid h-6 w-6 place-items-center rounded-md border text-[13px] font-bold transition',
                               on
                                 ? a.key === 'del'
                                   ? 'border-danger-400 bg-danger-500 text-white'
@@ -259,7 +259,7 @@ export function PermSettingsPage() {
             </tbody>
           </table>
         </div>
-        <div className="border-t border-ink-100 bg-ink-50/60 px-4 py-2 text-[11px] leading-relaxed text-ink-500">
+        <div className="border-t border-ink-100 bg-ink-50/60 px-4 py-2 text-[12px] leading-relaxed text-ink-700">
           · <b>작성</b>은 새 문서를 만들 때, <b>본인수정·타인수정</b>은 이미 저장된 기록을 고칠 때 씁니다. 작성만 켜 두면 [저장] 뒤에 기록이 잠깁니다.<br />
           · <b>타인수정</b>을 켜면 본인수정도 함께 켜집니다. 대표(원장)는 전 문서의 모든 권한을 가지며, 시설장 권한도 주거나 뺄 수 있습니다.
         </div>
@@ -272,19 +272,19 @@ export function PermSettingsPage() {
             <div key={r} className="flex items-center gap-3 rounded-xl border border-ink-200 bg-white px-3 py-2">
               <span
                 className={cn(
-                  'grid h-7 w-7 shrink-0 place-items-center rounded-lg text-[11px] font-bold',
-                  r === '대표' ? 'bg-brand-500 text-white' : 'bg-ink-100 text-ink-600',
+                  'grid h-7 w-7 shrink-0 place-items-center rounded-lg text-[12px] font-bold',
+                  r === '대표' ? 'bg-brand-500 text-white' : 'bg-ink-100 text-ink-800',
                 )}
               >
                 {r.slice(0, 1)}
               </span>
               <div className="min-w-0 flex-1">
-                <div className="text-[12.5px] font-bold text-ink-800">{roleLabel(r)}</div>
-                <div className="text-[11px] text-ink-400">
+                <div className="text-[13.5px] font-bold text-ink-800">{roleLabel(r)}</div>
+                <div className="text-[12px] text-ink-600">
                   열람 {s.view} · 작성 {s.write} · 수정 {s.edit} · 삭제 {s.del} · 서명 {s.sign}
                 </div>
               </div>
-              <button onClick={() => setRole(r)} className="text-[11px] font-semibold text-brand-700 hover:underline">
+              <button onClick={() => setRole(r)} className="text-[12px] font-semibold text-brand-700 hover:underline">
                 설정
               </button>
             </div>
@@ -292,7 +292,7 @@ export function PermSettingsPage() {
         })}
       </div>
 
-      <div className="mt-3 flex flex-wrap items-center gap-2 rounded-xl border border-ink-200 bg-white px-3.5 py-2.5 text-[11.5px] text-ink-500">
+      <div className="mt-3 flex flex-wrap items-center gap-2 rounded-xl border border-ink-200 bg-white px-3.5 py-2.5 text-[12.5px] text-ink-700">
         <Icon.user className="h-4 w-4 text-brand-600" />
         지금 로그인 <b className="text-ink-800">{me?.name}</b> · {rolesTextOf(me)} · <span className="num">{me?.phone}</span>
         <span className="ml-auto flex gap-1.5">

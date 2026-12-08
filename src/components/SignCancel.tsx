@@ -39,8 +39,8 @@ export function SignCancelButton({
         onCancel()
       }}
       className={cn(
-        'relative inline-flex shrink-0 items-center justify-center gap-[2px] rounded-[4px] border border-ink-200 bg-white font-bold leading-none text-ink-400 shadow-[0_1px_0_rgba(17,24,39,0.04)] transition after:absolute after:-inset-[2px] after:content-[""] hover:border-danger-300 hover:bg-danger-50 hover:text-danger-600 active:scale-[.96]',
-        size === 'micro' ? 'h-[16px] min-w-[16px] px-[3px] text-[9px]' : size === 'compact' ? 'h-[17px] px-[4px] text-[9.5px]' : 'h-[20px] px-[6px] text-[10px]',
+        'relative inline-flex shrink-0 items-center justify-center gap-[2px] rounded-[4px] border border-ink-200 bg-white font-bold leading-none text-ink-600 shadow-[0_1px_0_rgba(17,24,39,0.04)] transition after:absolute after:-inset-[2px] after:content-[""] hover:border-danger-300 hover:bg-danger-50 hover:text-danger-600 active:scale-[.96]',
+        size === 'micro' ? 'h-[16px] min-w-[16px] px-[3px] text-[10px]' : size === 'compact' ? 'h-[17px] px-[4px] text-[10.5px]' : 'h-[20px] px-[6px] text-[11px]',
         className,
       )}
     >

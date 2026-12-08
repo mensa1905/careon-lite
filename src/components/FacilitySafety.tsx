@@ -75,7 +75,7 @@ export function FacilitySafety({
         count={`증빙 첨부 ${files.length}건`}
       />
 
-      <div className="border-b border-ink-100 bg-ink-50/60 px-3 py-1 text-[10.5px] font-extrabold tracking-wide text-ink-500">12-1 소방 자체점검</div>
+      <div className="border-b border-ink-100 bg-ink-50/60 px-3 py-1 text-[11.5px] font-extrabold tracking-wide text-ink-700">12-1 소방 자체점검</div>
       <div className="divide-y divide-ink-100">
         <ActRow
           tag="월간"
@@ -101,7 +101,7 @@ export function FacilitySafety({
         />
       </div>
 
-      <div className="border-y border-ink-100 bg-ink-50/60 px-3 py-1 text-[10.5px] font-extrabold tracking-wide text-ink-500">12-2 전기·가스 설비 월간 자체점검</div>
+      <div className="border-y border-ink-100 bg-ink-50/60 px-3 py-1 text-[11.5px] font-extrabold tracking-wide text-ink-700">12-2 전기·가스 설비 월간 자체점검</div>
       <div className="divide-y divide-ink-100">
         <ActRow
           tag="월간"
@@ -114,14 +114,14 @@ export function FacilitySafety({
           }
           buttons={<BtnPair form={elecGas} doc={eg} />}
         >
-          <div className="mt-1 rounded-lg border border-warn-200 bg-warn-50/70 px-2 py-1 text-[10.5px] leading-relaxed text-warn-800">
+          <div className="mt-1 rounded-lg border border-warn-200 bg-warn-50/70 px-2 py-1 text-[11.5px] leading-relaxed text-warn-800">
             주의 — <b>선임 안전관리자 점검은 ③·④ 어느 쪽으로도 인정되지 않습니다.</b> 이 표는 기관이 직접 하는 ④ 자체점검이고, 연 1회 법정점검(③
             한국전기안전공사·도시가스)은 12-3에 따로 붙입니다.
           </div>
         </ActRow>
       </div>
 
-      <div className="border-y border-ink-100 bg-ink-50/60 px-3 py-1 text-[10.5px] font-extrabold tracking-wide text-ink-500">
+      <div className="border-y border-ink-100 bg-ink-50/60 px-3 py-1 text-[11.5px] font-extrabold tracking-wide text-ink-700">
         12-3 법정점검 및 부적합 사항 조치
       </div>
       <div className="divide-y divide-ink-100">
@@ -136,23 +136,23 @@ export function FacilitySafety({
           }
           buttons={<BtnPair form={legal} doc={legalLatest} />}
         >
-          <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[10.5px]">
+          <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11.5px]">
             {legalDocs.length ? (
-              <span className="text-ink-500">
+              <span className="text-ink-700">
                 기록 {legalDocs.length}건 · 부적합 {defects.length}건 ·{' '}
                 <span className={cn('font-bold', unfixed.length ? 'text-danger-600' : 'text-brand-700')}>
                   {unfixed.length ? '조치 결과서·사진을 붙여 주세요' : '첨부 확인'}
                 </span>
               </span>
             ) : (
-              <span className="text-ink-400">결과서(접수증·진단보고서) 원본을 [작성] 창에서 올리면 됩니다.</span>
+              <span className="text-ink-600">결과서(접수증·진단보고서) 원본을 [작성] 창에서 올리면 됩니다.</span>
             )}
             <span className="ml-auto inline-flex items-center gap-1 font-bold text-amber-700">증빙 사진·PDF 첨부 {files.length}건</span>
           </div>
           {unfixed.length ? (
             <div className="mt-1 space-y-1">
               {unfixed.slice(0, 3).map((d) => (
-                <div key={d.id} className="rounded-lg border border-danger-200 bg-danger-50/60 px-2 py-1 text-[10.5px] text-danger-700">
+                <div key={d.id} className="rounded-lg border border-danger-200 bg-danger-50/60 px-2 py-1 text-[11.5px] text-danger-700">
                   <b>{d.values.kind || '법정점검'}</b> — 결과가 <b>부적합</b>인데 조치 결과서·사진이 붙어 있지 않습니다. [수정]에서 첨부해 주세요
                 </div>
               ))}
@@ -160,9 +160,9 @@ export function FacilitySafety({
           ) : null}
         </ActRow>
       </div>
-      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-manual-100 bg-manual-50/40 px-3 py-1.5 text-[10.5px] text-ink-500">
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-manual-100 bg-manual-50/40 px-3 py-1.5 text-[11.5px] text-ink-700">
         <span>MYBOX `12 시설안전_소방시설` — 12-1 소방 / 12-3 전기가스설비 폴더 서식 준용</span>
-        <span className="ml-auto text-ink-400">파일은 [작성] 창 맨 위 파일 첨부로 여러 건 올립니다</span>
+        <span className="ml-auto text-ink-600">파일은 [작성] 창 맨 위 파일 첨부로 여러 건 올립니다</span>
       </div>
     </div>
   )

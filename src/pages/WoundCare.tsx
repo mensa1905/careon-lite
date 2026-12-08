@@ -241,7 +241,7 @@ export function WoundCarePage() {
               type="button"
               onClick={() => setYm((v) => (Number(v.slice(5, 7)) === 1 ? `${Number(v.slice(0, 4)) - 1}-12` : `${v.slice(0, 4)}-${String(Number(v.slice(5, 7)) - 1).padStart(2, '0')}`))}
               aria-label="이전 달"
-              className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-500 hover:bg-ink-50"
+              className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-700 hover:bg-ink-50"
             >
               <Icon.chevron className="h-3.5 w-3.5 rotate-180" />
             </button>
@@ -252,7 +252,7 @@ export function WoundCarePage() {
               type="button"
               onClick={() => setYm((v) => (Number(v.slice(5, 7)) === 12 ? `${Number(v.slice(0, 4)) + 1}-01` : `${v.slice(0, 4)}-${String(Number(v.slice(5, 7)) + 1).padStart(2, '0')}`))}
               aria-label="다음 달"
-              className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-500 hover:bg-ink-50"
+              className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-700 hover:bg-ink-50"
             >
               <Icon.chevron className="h-3.5 w-3.5" />
             </button>
@@ -262,20 +262,20 @@ export function WoundCarePage() {
           </div>
           <Badge tone="brand">{resident.name} · {resident.grade}</Badge>
           <Badge tone={rows.length ? 'warn' : 'gray'}>{rows.length}건</Badge>
-          <span className="ml-auto text-[11px] text-ink-400">월별 누적 저장 · 작성자·확인자 서명 · A4 인쇄</span>
+          <span className="ml-auto text-[12px] text-ink-600">월별 누적 저장 · 작성자·확인자 서명 · A4 인쇄</span>
         </div>
 
         {rows.length === 0 ? (
-          <div className="px-4 py-10 text-center text-[12.5px] text-ink-400">
+          <div className="px-4 py-10 text-center text-[13.5px] text-ink-600">
             이 달의 욕창 발생 기록이 없습니다. 욕창이 발생하면 [발생 기록 추가]로 부위·사진·처치를 남겨 주세요.
           </div>
         ) : (
           <>
             {/* PC — 원본 표 항목 그대로 */}
             <div className="hidden overflow-x-auto md:block">
-              <table className="w-full min-w-[980px] border-collapse text-[11px]">
+              <table className="w-full min-w-[980px] border-collapse text-[12px]">
                 <thead>
-                  <tr className="bg-ink-50 text-[10.5px] text-ink-500">
+                  <tr className="bg-ink-50 text-[11.5px] text-ink-700">
                     {['날짜', '부위', '사진', '크기', '색깔', '깊이(정도)', '배액', '냄새', '처치', '비고', '치유(마감)일', '서명', '관리'].map((h) => (
                       <th key={h} className="border border-ink-200 px-1.5 py-1.5 text-left font-bold">
                         {h}
@@ -290,37 +290,37 @@ export function WoundCarePage() {
                       <tr key={`r-${r.id}`} className="align-top hover:bg-ink-50/40">
                         <td className="num whitespace-nowrap border border-ink-200 px-1.5 py-1.5 font-semibold text-ink-800">{r.values.date}</td>
                         <td className="border border-ink-200 px-1.5 py-1.5 text-ink-800">{r.values.site || '—'}</td>
-                        <td className="border border-ink-200 px-1.5 py-1.5 text-[10.5px] text-ink-500">{photos.length ? `${photos.length}장` : '—'}</td>
+                        <td className="border border-ink-200 px-1.5 py-1.5 text-[11.5px] text-ink-700">{photos.length ? `${photos.length}장` : '—'}</td>
                         <td className="border border-ink-200 px-1.5 py-1.5">{r.values.size || '—'}</td>
                         <td className="border border-ink-200 px-1.5 py-1.5">{r.values.color || '—'}</td>
-                        <td className="border border-ink-200 px-1.5 py-1.5 text-[10px]">{r.values.depth || '—'}</td>
-                        <td className="border border-ink-200 px-1.5 py-1.5 text-[10px]">{r.values.exudate || '—'}</td>
-                        <td className="border border-ink-200 px-1.5 py-1.5 text-[10px]">{r.values.odor || '—'}</td>
-                        <td className="border border-ink-200 px-1.5 py-1.5 text-[10px] leading-snug">
+                        <td className="border border-ink-200 px-1.5 py-1.5 text-[11px]">{r.values.depth || '—'}</td>
+                        <td className="border border-ink-200 px-1.5 py-1.5 text-[11px]">{r.values.exudate || '—'}</td>
+                        <td className="border border-ink-200 px-1.5 py-1.5 text-[11px]">{r.values.odor || '—'}</td>
+                        <td className="border border-ink-200 px-1.5 py-1.5 text-[11px] leading-snug">
                           {careListOf(r.values.care).join(' · ') || '—'}
-                          {r.values.careEtc ? <div className="text-ink-500">기타: {r.values.careEtc}</div> : null}
+                          {r.values.careEtc ? <div className="text-ink-700">기타: {r.values.careEtc}</div> : null}
                         </td>
-                        <td className="border border-ink-200 px-1.5 py-1.5 text-[10px] leading-snug text-ink-600">{r.values.memo || '—'}</td>
+                        <td className="border border-ink-200 px-1.5 py-1.5 text-[11px] leading-snug text-ink-800">{r.values.memo || '—'}</td>
                         <td className="border border-ink-200 px-1.5 py-1.5 text-center">
                           {r.values.healed ? (
-                            <span className="rounded bg-brand-50 px-1.5 py-[1px] text-[10px] font-bold text-brand-700">{r.values.healed}</span>
+                            <span className="rounded bg-brand-50 px-1.5 py-[1px] text-[11px] font-bold text-brand-700">{r.values.healed}</span>
                           ) : (
-                            <span className="text-[10px] text-ink-400">치료 중</span>
+                            <span className="text-[11px] text-ink-600">치료 중</span>
                           )}
                         </td>
                         <td className="border border-ink-200 px-1 py-1 text-center">
                           <div className="flex flex-col items-center gap-0.5">
-                            <span className="text-[9px] font-bold text-ink-400">작성</span>
+                            <span className="text-[10px] font-bold text-ink-600">작성</span>
                             <RecordSign screen={KEY} docKey={KEY} docNo="3-6" docTitle="욕창발생 관리 및 처치 기록" scope={`${r.id}|staff`} snapshot={`욕창발생 관리·처치 · ${resident.name} · ${r.values.date} ${r.values.site}`} compact />
-                            <span className="mt-0.5 text-[9px] font-bold text-ink-400">확인</span>
+                            <span className="mt-0.5 text-[10px] font-bold text-ink-600">확인</span>
                             <RecordSign screen={KEY} docKey={KEY} docNo="3-6" docTitle="욕창발생 관리 및 처치 기록(확인)" scope={`${r.id}|head`} snapshot={`욕창발생 관리·처치 확인 · ${resident.name} · ${r.values.date}`} compact />
                           </div>
                         </td>
                         <td className="whitespace-nowrap border border-ink-200 px-1 py-1 text-center">
-                          <button type="button" onClick={() => setForm({ ...r, values: { ...r.values } })} className="rounded-md px-1.5 py-1 text-[10.5px] font-bold text-ink-500 hover:bg-ink-100 hover:text-ink-800">
+                          <button type="button" onClick={() => setForm({ ...r, values: { ...r.values } })} className="rounded-md px-1.5 py-1 text-[11.5px] font-bold text-ink-700 hover:bg-ink-100 hover:text-ink-800">
                             수정
                           </button>
-                          <button type="button" onClick={() => remove(r)} className="rounded-md px-1.5 py-1 text-[10.5px] font-bold text-danger-600 hover:bg-danger-50">
+                          <button type="button" onClick={() => remove(r)} className="rounded-md px-1.5 py-1 text-[11.5px] font-bold text-danger-600 hover:bg-danger-50">
                             삭제
                           </button>
                         </td>
@@ -338,18 +338,18 @@ export function WoundCarePage() {
                 return (
                   <div key={`m-${r.id}`} className="px-3 py-2.5">
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="num text-[12.5px] font-bold text-ink-900">{r.values.date ? fmtKo(r.values.date) : '날짜 없음'}</span>
+                      <span className="num text-[13.5px] font-bold text-ink-900">{r.values.date ? fmtKo(r.values.date) : '날짜 없음'}</span>
                       <Badge tone="warn">{r.values.site || '부위 미입력'}</Badge>
                       <span className="ml-auto flex gap-1">
-                        <button type="button" onClick={() => setForm({ ...r, values: { ...r.values } })} className="rounded-md border border-ink-200 px-2 py-1 text-[10.5px] font-bold text-ink-600">
+                        <button type="button" onClick={() => setForm({ ...r, values: { ...r.values } })} className="rounded-md border border-ink-200 px-2 py-1 text-[11.5px] font-bold text-ink-800">
                           수정
                         </button>
-                        <button type="button" onClick={() => remove(r)} className="rounded-md border border-danger-200 px-2 py-1 text-[10.5px] font-bold text-danger-600">
+                        <button type="button" onClick={() => remove(r)} className="rounded-md border border-danger-200 px-2 py-1 text-[11.5px] font-bold text-danger-600">
                           삭제
                         </button>
                       </span>
                     </div>
-                    <div className="mt-1 grid grid-cols-2 gap-x-2 gap-y-0.5 text-[11px] text-ink-700">
+                    <div className="mt-1 grid grid-cols-2 gap-x-2 gap-y-0.5 text-[12px] text-ink-700">
                       <span>크기 {r.values.size || '—'}</span>
                       <span>색깔 {r.values.color || '—'}</span>
                       <span className="col-span-2">깊이 {r.values.depth || '—'}</span>
@@ -358,12 +358,12 @@ export function WoundCarePage() {
                       <span className="col-span-2">처치 {careListOf(r.values.care).join(' · ') || '—'}{r.values.careEtc ? ` · 기타 ${r.values.careEtc}` : ''}</span>
                       <span className="col-span-2">사진 {photos.length ? `${photos.length}장` : '없음'}</span>
                       <span className="col-span-2">치유(마감)일 {r.values.healed || '치료 중'}</span>
-                      {r.values.memo ? <span className="col-span-2 text-ink-600">비고 {r.values.memo}</span> : null}
+                      {r.values.memo ? <span className="col-span-2 text-ink-800">비고 {r.values.memo}</span> : null}
                     </div>
                     <div className="mt-1.5 flex items-center justify-between gap-2 rounded-lg bg-ink-50/60 px-2 py-1">
-                      <span className="text-[10px] font-bold text-ink-500">작성자</span>
+                      <span className="text-[11px] font-bold text-ink-700">작성자</span>
                       <RecordSign screen={KEY} docKey={KEY} docNo="3-6" docTitle="욕창발생 관리 및 처치 기록" scope={`${r.id}|staff`} snapshot={`욕창발생 관리·처치 · ${resident.name} · ${r.values.date}`} compact />
-                      <span className="ml-2 text-[10px] font-bold text-ink-500">확인자</span>
+                      <span className="ml-2 text-[11px] font-bold text-ink-700">확인자</span>
                       <RecordSign screen={KEY} docKey={KEY} docNo="3-6" docTitle="욕창발생 관리 및 처치 기록(확인)" scope={`${r.id}|head`} snapshot={`욕창발생 관리·처치 확인 · ${resident.name} · ${r.values.date}`} compact />
                     </div>
                   </div>
@@ -372,10 +372,10 @@ export function WoundCarePage() {
             </div>
           </>
         )}
-        <div className="border-t border-ink-100 px-3 py-2 text-[11px] leading-relaxed text-ink-400">
+        <div className="border-t border-ink-100 px-3 py-2 text-[12px] leading-relaxed text-ink-600">
           · 원본 T181의 깊이(①~④)·배액(①~③)·냄새(①~③)·처치(①~⑦+기타) 항목을 그대로 따릅니다. 처치는 여러 개를 함께 고를 수 있습니다.
           <br />· 사진은 IndexedDB에 보관되고, 출력물에는 사진 장수를 적습니다. 이 기록이 평가 서류 「욕창 예방 및 관리」 지표의 증빙입니다.
-          <br />· <b className="text-ink-600">치유(마감)일</b>은 화면 기록에만 두고, 평가 37번 「욕창 치유율 산출표」가 이 값으로 치유율을 계산해 출력합니다.
+          <br />· <b className="text-ink-800">치유(마감)일</b>은 화면 기록에만 두고, 평가 37번 「욕창 치유율 산출표」가 이 값으로 치유율을 계산해 출력합니다.
         </div>
       </Card>
 
@@ -428,8 +428,8 @@ export function WoundCarePage() {
                       type="button"
                       onClick={() => setForm({ ...form, values: { ...form.values, care: (on ? list.filter((x) => x !== c) : [...list, c]).join(',') } })}
                       className={cn(
-                        'rounded-md border px-1.5 py-[3px] text-[10.5px] leading-snug',
-                        on ? 'border-brand-400 bg-brand-50 font-bold text-brand-700' : 'border-ink-200 bg-white text-ink-600',
+                        'rounded-md border px-1.5 py-[3px] text-[11.5px] leading-snug',
+                        on ? 'border-brand-400 bg-brand-50 font-bold text-brand-700' : 'border-ink-200 bg-white text-ink-800',
                       )}
                     >
                       {on ? '☑' : '☐'} {c}
@@ -438,7 +438,7 @@ export function WoundCarePage() {
                 })}
               </div>
               <div className="mt-1.5 flex items-center gap-1.5">
-                <span className="text-[10.5px] font-bold text-ink-500">⑧ 기타</span>
+                <span className="text-[11.5px] font-bold text-ink-700">⑧ 기타</span>
                 <Inp value={form.values.careEtc ?? ''} onChange={(v) => setForm({ ...form, values: { ...form.values, careEtc: v } })} placeholder="직접 입력 — 예) 항생제 연고 도포" className="flex-1" />
               </div>
             </Field>
@@ -467,19 +467,19 @@ export function WoundCarePage() {
                   type="date"
                   value={form.values.healed ?? ''}
                   onChange={(e) => setForm({ ...form, values: { ...form.values, healed: e.target.value } })}
-                  className="rounded-lg border border-ink-200 px-2 py-1 text-[12px]"
+                  className="rounded-lg border border-ink-200 px-2 py-1 text-[13px]"
                 />
                 <button
                   type="button"
                   onClick={() => setForm({ ...form, values: { ...form.values, healed: form.values.healed ? '' : todayISO() } })}
                   className={cn(
-                    'h-8 rounded-lg border px-2.5 text-[11.5px] font-bold',
-                    form.values.healed ? 'border-brand-400 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-600',
+                    'h-8 rounded-lg border px-2.5 text-[12.5px] font-bold',
+                    form.values.healed ? 'border-brand-400 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-800',
                   )}
                 >
                   {form.values.healed ? '✓ 치유 완료' : '치유 완료로 표시'}
                 </button>
-                <span className="text-[10.5px] leading-relaxed text-ink-500">
+                <span className="text-[11.5px] leading-relaxed text-ink-700">
                   비우면 <b>치료 중</b>으로 남고, 날짜가 있으면 37번 욕창 치유율 산출표에서 <b>치유</b>로 셈니다.
                 </span>
               </div>
@@ -497,7 +497,7 @@ export function WoundCarePage() {
                 ))}
               </select>
             </Field>
-            <div className="rounded-lg border border-brand-200 bg-brand-50/50 px-2.5 py-2 text-[11px] leading-relaxed text-brand-800">
+            <div className="rounded-lg border border-brand-200 bg-brand-50/50 px-2.5 py-2 text-[12px] leading-relaxed text-brand-800">
               저장한 뒤 표에서 <b>작성자 서명</b>과 <b>확인자(시설장) 서명</b>을 각각 날인합니다. 서명은 10-12 전자서명 관리에 기록됩니다.
             </div>
           </div>

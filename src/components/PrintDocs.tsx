@@ -46,14 +46,14 @@ export function PrintPage({
   const approvalBox = approvalNode ?? autoApproval
   const approvalTop = printPlace === 'top' ? approvalBox : null
   return (
-    <div className={wide ? 'print-page print-wide bg-white px-2 py-1 text-[11px] text-black' : 'print-page bg-white px-2 py-1 text-[11px] text-black'}>
+    <div className={wide ? 'print-page print-wide bg-white px-2 py-1 text-[12px] text-black' : 'print-page bg-white px-2 py-1 text-[12px] text-black'}>
       {/* 결재란은 서식 원본처럼 제목 줄 맨 오른쪽에 '자리를 잡고' 놓는다.
           absolute로 띄우면 긴 제목과 겹치거나 허공에 뜨므로, 흐름 안에서 오른쪽 칸을 차지하게 둔다. */}
       <div className="mb-3 flex items-start gap-3 border-b-2 border-black pb-2">
         <div className="min-w-0 flex-1 text-center">
-          <div className="text-[9px] tracking-[0.3em] text-neutral-500">아름다운요양원</div>
+          <div className="text-[10px] tracking-[0.3em] text-neutral-500">아름다운요양원</div>
           <h1 className="mt-1 text-[16px] font-bold leading-snug">{title}</h1>
-          {sub ? <div className="mt-0.5 text-[10px] text-neutral-600">{sub}</div> : null}
+          {sub ? <div className="mt-0.5 text-[11px] text-neutral-600">{sub}</div> : null}
         </div>
         {approvalTop ? <div className="shrink-0">{approvalTop}</div> : null}
       </div>
@@ -93,7 +93,7 @@ export function PrintTable({
   widths?: string[]
 }) {
   return (
-    <table className="w-full border-collapse text-[10px]">
+    <table className="w-full border-collapse text-[11px]">
       <thead>
         <tr>
           {head.map((h, i) => (
@@ -125,8 +125,8 @@ export function PrintTable({
 export function PrintSection({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div className="print-section mb-2.5">
-      <div className="mb-1 border-l-[3px] border-black pl-1.5 text-[11px] font-bold">{title}</div>
-      <div className="pl-1 text-[10px] leading-relaxed">{children}</div>
+      <div className="mb-1 border-l-[3px] border-black pl-1.5 text-[12px] font-bold">{title}</div>
+      <div className="pl-1 text-[11px] leading-relaxed">{children}</div>
     </div>
   )
 }

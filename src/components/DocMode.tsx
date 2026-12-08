@@ -112,22 +112,22 @@ export function DocToolbar({
       )}
     >
       {editing ? (
-        <span className="inline-flex items-center gap-1.5 rounded-lg bg-brand-600 px-2 py-1 text-[11.5px] font-bold text-white">
+        <span className="inline-flex items-center gap-1.5 rounded-lg bg-brand-600 px-2 py-1 text-[12.5px] font-bold text-white">
           <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white" />
           {hasData ? '수정 중' : '작성 중'}
         </span>
       ) : (
         <span
           className={cn(
-            'inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-[11.5px] font-bold',
-            hasData ? 'bg-ink-100 text-ink-600' : 'bg-warn-50 text-warn-700',
+            'inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-[12.5px] font-bold',
+            hasData ? 'bg-ink-100 text-ink-800' : 'bg-warn-50 text-warn-700',
           )}
         >
           <Icon.doc className="h-3.5 w-3.5" />
           {hasData ? '조회 모드' : '미작성'}
         </span>
       )}
-      <span className={cn('text-[11.5px] leading-snug', editing ? 'font-semibold text-brand-800' : 'text-ink-500')}>
+      <span className={cn('text-[12.5px] leading-snug', editing ? 'font-semibold text-brand-800' : 'text-ink-700')}>
         {editing
           ? '입력 중 — 다 적었으면 [저장]'
           : !allow
@@ -136,7 +136,7 @@ export function DocToolbar({
               ? '조회 중 — 값을 바꾸려면 [수정]'
               : '저장된 내용이 없습니다 — [작성]으로 시작'}
       </span>
-      {meta ? <span className="ml-auto hidden items-center gap-2 text-[11.5px] text-ink-500 sm:flex">{meta}</span> : null}
+      {meta ? <span className="ml-auto hidden items-center gap-2 text-[12.5px] text-ink-700 sm:flex">{meta}</span> : null}
       <div className={cn('flex flex-wrap items-center gap-1.5', meta ? '' : 'ml-auto')}>
         {extra}
         {editing ? (
@@ -176,9 +176,9 @@ export function DocToolbar({
 export function Ro({ value, unit, className, empty = '—' }: { value?: string; unit?: string; className?: string; empty?: string }) {
   const v = (value ?? '').trim()
   return (
-    <span className={cn('text-[13px] leading-relaxed', v ? 'font-semibold text-ink-900' : 'text-ink-300', className)}>
+    <span className={cn('text-[13px] leading-relaxed', v ? 'font-semibold text-ink-900' : 'text-ink-500', className)}>
       {v || empty}
-      {v && unit ? <span className="ml-0.5 text-[11.5px] font-normal text-ink-400">{unit}</span> : null}
+      {v && unit ? <span className="ml-0.5 text-[12.5px] font-normal text-ink-600">{unit}</span> : null}
     </span>
   )
 }
@@ -200,7 +200,7 @@ export function Radios({
   if (ro) {
     if (!value) return <Ro value="" />
     return (
-      <span className="inline-flex items-center gap-1 rounded-md bg-brand-50 px-2 py-[2px] text-[12.5px] font-bold text-brand-800 ring-1 ring-brand-200">
+      <span className="inline-flex items-center gap-1 rounded-md bg-brand-50 px-2 py-[2px] text-[13.5px] font-bold text-brand-800 ring-1 ring-brand-200">
         {value}
       </span>
     )
@@ -216,10 +216,10 @@ export function Radios({
             onClick={() => onChange(o === value ? '' : o)}
             className={cn(
               'rounded-md border font-semibold transition',
-              compact ? 'px-1.5 py-[2px] text-[11px]' : 'px-2 py-[3px] text-[11.5px]',
+              compact ? 'px-1.5 py-[2px] text-[12px]' : 'px-2 py-[3px] text-[12.5px]',
               on
                 ? 'border-brand-500 bg-brand-500 text-white shadow-sm'
-                : 'border-ink-200 bg-white text-ink-500 hover:border-brand-300 hover:text-brand-700',
+                : 'border-ink-200 bg-white text-ink-700 hover:border-brand-300 hover:text-brand-700',
             )}
           >
             {o}
@@ -244,7 +244,7 @@ export function Checks({
 }) {
   if (ro) {
     if (!values.length) return <Ro value="" />
-    return <span className="text-[12.5px] font-semibold leading-relaxed text-ink-800">{values.join(' · ')}</span>
+    return <span className="text-[13.5px] font-semibold leading-relaxed text-ink-800">{values.join(' · ')}</span>
   }
   return (
     <div className="flex flex-wrap gap-1">
@@ -256,10 +256,10 @@ export function Checks({
             type="button"
             onClick={() => onToggle(o)}
             className={cn(
-              'inline-flex items-center gap-1 rounded-md border px-2 py-[3px] text-[11.5px] font-semibold transition',
+              'inline-flex items-center gap-1 rounded-md border px-2 py-[3px] text-[12.5px] font-semibold transition',
               on
                 ? 'border-brand-500 bg-brand-50 text-brand-800'
-                : 'border-ink-200 bg-white text-ink-500 hover:border-brand-300 hover:text-brand-700',
+                : 'border-ink-200 bg-white text-ink-700 hover:border-brand-300 hover:text-brand-700',
             )}
           >
             <span
@@ -282,7 +282,7 @@ export function Checks({
 export function FormTable({ children, className }: { children: ReactNode; className?: string }) {
   return (
     <div className={cn('overflow-x-auto rounded-lg border border-ink-300', className)}>
-      <table className="w-full border-collapse text-left text-[12.5px]">{children}</table>
+      <table className="w-full border-collapse text-left text-[13.5px]">{children}</table>
     </div>
   )
 }
@@ -290,7 +290,7 @@ export function FormTable({ children, className }: { children: ReactNode; classN
 export function FormRow({ label, children, className, labelWidth = 'w-[132px]' }: { label: ReactNode; children: ReactNode; className?: string; labelWidth?: string }) {
   return (
     <tr className={cn('border-b-2 border-ink-200 last:border-b-0', className)}>
-      <th className={cn(labelWidth, 'whitespace-pre-line border-r border-ink-300 bg-ink-100 px-2.5 py-2 align-middle text-[12px] font-extrabold leading-snug text-ink-700')}>
+      <th className={cn(labelWidth, 'whitespace-pre-line border-r border-ink-300 bg-ink-100 px-2.5 py-2 align-middle text-[13px] font-extrabold leading-snug text-ink-700')}>
         {label}
       </th>
       <td className="bg-white px-2.5 py-2 align-middle">{children}</td>

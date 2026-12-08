@@ -111,7 +111,7 @@ export function VaccineManagePage() {
       />
 
       <div className="mb-3 flex flex-wrap items-center gap-2">
-        <label className="flex items-center gap-1 text-[11.5px] font-bold text-ink-500">
+        <label className="flex items-center gap-1 text-[12.5px] font-bold text-ink-700">
           연도
           <input
             type="number"
@@ -122,11 +122,11 @@ export function VaccineManagePage() {
               setYear(e.target.value || yearOf())
               setDraft(null)
             }}
-            className="num w-[84px] rounded-lg border border-ink-200 px-2 py-1 text-[12px] font-bold text-ink-800"
+            className="num w-[84px] rounded-lg border border-ink-200 px-2 py-1 text-[13px] font-bold text-ink-800"
           />
         </label>
         {VAC_KEYS.map((k) => (
-          <span key={k} className="inline-flex items-center gap-1 rounded-lg border border-ink-200 bg-white px-2 py-1 text-[11px]">
+          <span key={k} className="inline-flex items-center gap-1 rounded-lg border border-ink-200 bg-white px-2 py-1 text-[12px]">
             <b className="text-ink-700">{VAC_SHORT[k]}</b>
             <span className="num font-bold text-brand-700">
               {done(k)}/{admitted.length}
@@ -134,7 +134,7 @@ export function VaccineManagePage() {
             {miss(k) ? <span className="num font-bold text-danger-600">미접종 {miss(k)}</span> : null}
           </span>
         ))}
-        <span className="ml-auto text-[10.5px] text-ink-400">접종일·증빙은 칸 안에서 바로 적습니다</span>
+        <span className="ml-auto text-[11.5px] text-ink-600">접종일·증빙은 칸 안에서 바로 적습니다</span>
       </div>
 
       <Card>
@@ -145,14 +145,14 @@ export function VaccineManagePage() {
           right={<Badge tone="brand">{admitted.length}명</Badge>}
         />
         <div className="overflow-x-auto">
-          <table data-vaccine-table className="w-full min-w-[900px] border-collapse text-[11.5px]">
+          <table data-vaccine-table className="w-full min-w-[900px] border-collapse text-[12.5px]">
             <thead>
-              <tr className="bg-ink-50 text-[10.5px] text-ink-500">
+              <tr className="bg-ink-50 text-[11.5px] text-ink-700">
                 <th className="w-[110px] border border-ink-200 px-2 py-1.5 text-left font-bold">수급자</th>
                 {VAC_KEYS.map((k) => (
                   <th key={k} className="border border-ink-200 px-2 py-1.5 text-left font-bold">
                     {VAC_NAME[k]}
-                    {k === 'etc' ? <span className="ml-1 font-normal text-ink-400">(이름 직접 입력)</span> : null}
+                    {k === 'etc' ? <span className="ml-1 font-normal text-ink-600">(이름 직접 입력)</span> : null}
                   </th>
                 ))}
                 <th className="w-[96px] border border-ink-200 px-2 py-1.5 text-left font-bold">증빙</th>
@@ -165,7 +165,7 @@ export function VaccineManagePage() {
                   <tr key={r.id} className="hover:bg-ink-50/40">
                     <td className="border border-ink-200 px-2 py-1.5">
                       <div className="font-bold text-ink-900">{r.name}</div>
-                      <div className="text-[10px] text-ink-400">
+                      <div className="text-[11px] text-ink-600">
                         {r.grade} · {r.room}
                       </div>
                     </td>
@@ -191,10 +191,10 @@ export function VaccineManagePage() {
                         type="button"
                         onClick={() => setProofRid(r.id)}
                         className={cn(
-                          'inline-flex h-7 items-center gap-1 rounded-md px-2 text-[10.5px] font-bold ring-1',
+                          'inline-flex h-7 items-center gap-1 rounded-md px-2 text-[11.5px] font-bold ring-1',
                           attachListOf(state, `vaccine|${year}|${r.id}`).length
                             ? 'bg-brand-50 text-brand-700 ring-brand-200'
-                            : 'bg-white text-ink-500 ring-ink-200',
+                            : 'bg-white text-ink-700 ring-ink-200',
                         )}
                         title="접종 영수증·접종확인서를 첨부합니다"
                       >
@@ -208,10 +208,10 @@ export function VaccineManagePage() {
           </table>
         </div>
         <div className="flex flex-wrap items-center gap-2 border-t border-ink-100 bg-ink-50/50 px-3 py-2">
-          <span className="text-[10.5px] text-ink-500">
+          <span className="text-[11.5px] text-ink-700">
             독감·코로나19는 접종일만 적어도 접종으로 셉니다. 미접종이면 [미접종]을 눌러 사유를 비고에 남기세요.
           </span>
-          <span className="ml-auto text-[10.5px] font-bold text-amber-700">증빙(영수증)은 [증빙] 버튼에서 여러 장 첨부</span>
+          <span className="ml-auto text-[11.5px] font-bold text-amber-700">증빙(영수증)은 [증빙] 버튼에서 여러 장 첨부</span>
         </div>
       </Card>
 
@@ -246,7 +246,7 @@ export function VaccineManagePage() {
               }
             />
             <label className="grid gap-1">
-              <span className="text-[11px] font-bold text-ink-500">접종 메모(미접종 사유 포함)</span>
+              <span className="text-[12px] font-bold text-ink-700">접종 메모(미접종 사유 포함)</span>
               <Area
                 value={cur[proofRid]?.vaccineNote ?? ''}
                 onChange={(v) => patch(proofRid, { vaccineNote: v })}
@@ -254,7 +254,7 @@ export function VaccineManagePage() {
                 placeholder="예: 10.16 보건소 접종, 영수증 첨부 / 미접종 — 보호자 요청으로 가정에서 접종 예정"
               />
             </label>
-            <div className="rounded-lg bg-ink-50 px-2 py-1.5 text-[10.5px] text-ink-500">
+            <div className="rounded-lg bg-ink-50 px-2 py-1.5 text-[11.5px] text-ink-700">
               메모는 [저장]을 눌러야 반영됩니다.
             </div>
           </div>
@@ -288,8 +288,8 @@ function VacCell({
         onClick={() => onPick('접종')}
         aria-pressed={on}
         className={cn(
-          'h-7 rounded-md border px-2 text-[10.5px] font-bold transition',
-          on ? 'border-brand-400 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-500 hover:border-brand-200',
+          'h-7 rounded-md border px-2 text-[11.5px] font-bold transition',
+          on ? 'border-brand-400 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-700 hover:border-brand-200',
         )}
       >
         {on ? '✓ 접종' : '접종'}
@@ -299,8 +299,8 @@ function VacCell({
         onClick={() => onPick('미접종')}
         aria-pressed={no}
         className={cn(
-          'h-7 rounded-md border px-2 text-[10.5px] font-bold transition',
-          no ? 'border-danger-400 bg-danger-50 text-danger-700' : 'border-ink-200 bg-white text-ink-500 hover:border-danger-200',
+          'h-7 rounded-md border px-2 text-[11.5px] font-bold transition',
+          no ? 'border-danger-400 bg-danger-50 text-danger-700' : 'border-ink-200 bg-white text-ink-700 hover:border-danger-200',
         )}
       >
         미접종

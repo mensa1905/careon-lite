@@ -98,7 +98,7 @@
   }
 
   .btn {
-    @apply inline-flex select-none items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-[12.5px] font-bold
+    @apply inline-flex select-none items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-[13.5px] font-bold
       transition active:translate-y-[0.5px] disabled:cursor-not-allowed disabled:opacity-45;
   }
   .btn-primary {
@@ -120,42 +120,42 @@
     @apply btn border border-danger-200 bg-danger-50 text-danger-700 hover:bg-danger-100;
   }
   .btn-xs {
-    @apply rounded-lg px-2 py-0.5 text-[11.5px] font-semibold;
+    @apply rounded-lg px-2 py-0.5 text-[12.5px] font-semibold;
   }
 
   .field {
-    @apply w-full rounded-lg border border-ink-300 bg-white px-2.5 py-1.5 text-[13px] text-ink-900 placeholder:text-ink-400
+    @apply w-full rounded-lg border border-ink-300 bg-white px-2.5 py-1.5 text-[14px] text-ink-900 placeholder:text-ink-500
       transition focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-200;
   }
   .field-sm {
-    @apply w-full rounded-lg border border-ink-200 bg-white px-2.5 py-1.5 text-[13px] text-ink-800 placeholder:text-ink-400
+    @apply w-full rounded-lg border border-ink-300 bg-white px-2.5 py-1.5 text-[14px] text-ink-900 placeholder:text-ink-500
       transition focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-100;
   }
   .field-cell {
-    @apply w-full rounded border border-transparent bg-transparent px-1.5 py-1 text-[12.5px] text-ink-900
+    @apply w-full rounded border border-transparent bg-transparent px-1.5 py-1 text-[13.5px] font-medium text-ink-900
       transition hover:border-ink-300 focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-1 focus:ring-brand-300;
   }
 
   .label {
-    @apply mb-1 block text-[12px] font-bold text-ink-600;
+    @apply mb-1 block text-[13px] font-bold text-ink-800;
   }
 
   .chip {
-    @apply inline-flex items-center gap-1 rounded-md border px-2 py-[2px] text-[11px] font-bold leading-[16px];
+    @apply inline-flex items-center gap-1 rounded-md border px-2 py-[2px] text-[12px] font-bold leading-[17px];
   }
 
   .tab {
-    @apply relative whitespace-nowrap rounded-md px-2.5 py-1 text-[12.5px] font-semibold text-ink-600 transition hover:bg-white hover:text-ink-900;
+    @apply relative whitespace-nowrap rounded-md px-2.5 py-1 text-[13.5px] font-semibold text-ink-700 transition hover:bg-white hover:text-ink-900;
   }
   .tab-active {
     @apply bg-brand-50 text-brand-700 ring-1 ring-brand-200;
   }
 
   .th {
-    @apply whitespace-nowrap border-b border-ink-300 bg-ink-50 px-2 py-1.5 text-left text-[11px] font-bold text-ink-700;
+    @apply whitespace-nowrap border-b border-ink-300 bg-[color:var(--tbl-head)] px-2 py-1.5 text-left text-[12px] font-bold text-ink-800;
   }
   .td {
-    @apply border-b border-ink-200 px-2 py-1.5 text-[12.5px] text-ink-700;
+    @apply border-b border-ink-200 px-2 py-1.5 text-[13.5px] font-medium text-ink-800;
   }
 
   .row-hover {
@@ -163,10 +163,10 @@
   }
 
   .section-title {
-    @apply text-[14px] font-bold text-ink-900;
+    @apply text-[15px] font-bold text-ink-900;
   }
   .section-sub {
-    @apply mt-0.5 text-[12px] leading-relaxed text-ink-500;
+    @apply mt-0.5 text-[13px] leading-relaxed text-ink-600;
   }
 
   .soft-line {
@@ -192,10 +192,14 @@
     @apply w-full border-collapse text-left;
   }
   .grid-table thead th {
-    @apply border-r border-ink-300 bg-ink-100 px-1.5 py-1.5 text-left text-[10.5px] font-extrabold leading-tight text-ink-700 last:border-r-0;
+    @apply border-r border-ink-300 bg-[color:var(--tbl-head)] px-1.5 py-1.5 text-left text-[11.5px] font-extrabold leading-tight text-ink-800 last:border-r-0;
   }
   .grid-table tbody td {
     @apply border-r border-t border-ink-300 px-1.5 py-1 align-middle last:border-r-0;
+  }
+  /* 왼쪽 기준 열(항목명) — 흰 입력칸과 구분되게 옅은 음영 */
+  .grid-table tbody tr > :is(td, th):first-child:not([class*='bg-']) {
+    background-color: var(--tbl-side);
   }
   .grid-table tbody tr:nth-child(even) td {
     @apply bg-ink-50/50;
@@ -209,8 +213,52 @@
   }
 
   .kbd {
-    @apply rounded-md border border-ink-200 bg-white px-1.5 py-0.5 font-num text-[11px] font-bold text-ink-500;
+    @apply rounded-md border border-ink-200 bg-white px-1.5 py-0.5 font-num text-[12px] font-bold text-ink-600;
   }
+
+  /* 표 머리행·기준 열 음영 — 흰 입력칸과 확실히 갈리게 */
+  .tbl-head {
+    background-color: var(--tbl-head);
+  }
+  .tbl-side {
+    background-color: var(--tbl-side);
+  }
+}
+
+/* ───────── 기록지·일지 표 — 머리행·왼쪽 기준 칸 음영과 격자선 (2026-12-08 사용자 지시) ─────────
+ * · 음영: 어르신·직원 모두 흰 입력칸과 구분해 한눈에 기준을 찾도록 옅은 쿨그레이를 깐다.
+ *   :where()로 특이도 0 — 화면이 일부러 준 배경색(Tailwind bg-*)은 그 색을 지킨다.
+ * · 격자선: #e6eaee·#dce1e6 같은 흐린 선은 칸 경계가 안 보인다는 지적에 따라
+ *   표 안의 칸 선을 #aab6c5로 올린다. 상태색(브랜드·경고·위험) 테두리와
+ *   인쇄 서식의 진한 선(border-neutral-500)·이미 진한 잉크선은 건드리지 않는다.
+ * ──────────────────────────────────────────────────────────── */
+:root {
+  --tbl-head: #e6ecf4;
+  --tbl-side: #eff3f9;
+  --tbl-line: #aab6c5;
+}
+
+:where(main, [data-app-dialog]) :where(table) :where(thead th) {
+  background-color: var(--tbl-head);
+}
+:where(main, [data-app-dialog]) :where(table) :where(tbody th) {
+  background-color: var(--tbl-side);
+}
+/* 머리행·항목명 칸에 흰색이 직접 지정된 경우에도 음영을 준다 */
+main table thead th[class*='bg-white'],
+[data-app-dialog] table thead th[class*='bg-white'] {
+  background-color: var(--tbl-head);
+}
+main table tbody th[class*='bg-white'],
+[data-app-dialog] table tbody th[class*='bg-white'] {
+  background-color: var(--tbl-side);
+}
+/* 기록지 격자(틀 고정 표)의 왼쪽 첫 칸 — 날짜·항목명 기준 열 */
+.freeze-tbl > table > tbody > tr > td:first-child:not([class*='bg-']) {
+  background-color: var(--tbl-side);
+}
+:where(main, [data-app-dialog]) :where(table) :where(th, td):not([class*='border-neutral']):not([class*='border-black']):not([class*='border-white']):not([class*='border-transparent']):not([class*='border-brand']):not([class*='border-danger']):not([class*='border-warn']):not([class*='border-accent']):not([class*='border-violet']):not([class*='border-manual']):not([class*='border-hq']):not([class*='border-ink-5']):not([class*='border-ink-6']):not([class*='border-ink-7']):not([class*='border-ink-8']):not([class*='border-ink-9']) {
+  border-color: var(--tbl-line) !important;
 }
 
 @layer utilities {
@@ -299,7 +347,7 @@
     width: 100px;
     left: 0;
     padding: 4px 6px;
-    font-size: 10.5px;
+    font-size: 11.5px;
     line-height: 1.28;
     /* 옆으로 밀 때 서비스명 열이 위에 떠 있는 느낌 */
     box-shadow: 4px 0 6px -4px rgba(16, 20, 28, 0.18);
@@ -325,7 +373,7 @@
     padding-right: 2px;
   }
   .care-matrix .c-writer [data-pickgrp] button {
-    font-size: 10px;
+    font-size: 11px;
     padding-left: 4px;
     padding-right: 4px;
   }
@@ -357,11 +405,12 @@
 }
 .freeze-tbl > table > thead > tr > * {
   /* border-collapse: collapse 표에서 sticky 머리행의 테두리는 스크롤할 때 사라진다 — 그림자로 대신 */
-  box-shadow: 0 1px 0 0 #cbd5e1;
+  box-shadow: 0 1px 0 0 var(--tbl-line);
 }
-/* 배경색을 따로 주지 않은 머리행 칸은 아래 줄 글자가 비치므로 흰 바탕을 깔아 둔다 */
+/* 배경색을 따로 주지 않은 머리행 칸은 아래 줄 글자가 비치므로 바탕을 깔아 둔다
+ * (2026-12-08 — 흰색 대신 머리행 음영 — 기록지 기준 행이 한눈에 보이도록) */
 .freeze-tbl > table > thead > tr > th:not([class*='bg-']) {
-  background-color: #fff;
+  background-color: var(--tbl-head);
 }
 
 /* ───────── 3-1 간호기록 — 주간 매트릭스 ─────────
@@ -413,7 +462,7 @@
     left: 20px;
     width: 96px;
     padding: 4px 6px;
-    font-size: 10.5px;
+    font-size: 11.5px;
     line-height: 1.28;
     box-shadow: 4px 0 6px -4px rgba(16, 20, 28, 0.18);
   }
@@ -612,7 +661,7 @@
   background: #fff;
   padding: 2px 6px;
   min-height: 25px;
-  font-size: 11.5px;
+  font-size: 12.5px;
   font-weight: 600;
   color: #122539;
 }
@@ -623,5 +672,5 @@
 }
 .msd-in::placeholder {
   font-weight: 500;
-  color: #9aa4ae;
+  color: #7a838c;
 }

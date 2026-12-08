@@ -67,8 +67,8 @@ export function DocPreviewModal({
       size="xl"
       footer={
         <>
-          <span className="mr-auto hidden text-[11.5px] text-ink-400 sm:block">
-            브라우저 인쇄 창에서 대상을 <b className="text-ink-600">PDF로 저장</b>으로 바꾸면 파일로 보관할 수 있습니다.
+          <span className="mr-auto hidden text-[12.5px] text-ink-600 sm:block">
+            브라우저 인쇄 창에서 대상을 <b className="text-ink-800">PDF로 저장</b>으로 바꾸면 파일로 보관할 수 있습니다.
           </span>
           <Btn onClick={onClose}>닫기</Btn>
           <Btn variant="primary" onClick={printAll}>
@@ -83,18 +83,18 @@ export function DocPreviewModal({
             key={d.name + i}
             onClick={() => setIdx(i)}
             className={cn(
-              'rounded-lg border px-2.5 py-1.5 text-left text-[12px] font-semibold transition',
-              i === idx ? 'border-brand-500 bg-brand-50 text-brand-800' : 'border-ink-200 bg-white text-ink-500 hover:border-ink-300',
+              'rounded-lg border px-2.5 py-1.5 text-left text-[13px] font-semibold transition',
+              i === idx ? 'border-brand-500 bg-brand-50 text-brand-800' : 'border-ink-200 bg-white text-ink-700 hover:border-ink-300',
             )}
           >
-            <span className="mr-1 rounded bg-white/70 px-1 text-[10px] font-bold text-ink-400 ring-1 ring-ink-200">{i + 1}단</span>
+            <span className="mr-1 rounded bg-white/70 px-1 text-[11px] font-bold text-ink-600 ring-1 ring-ink-200">{i + 1}단</span>
             {d.name}
           </button>
         ))}
       </div>
-      {current?.hint ? <div className="mb-2 text-[11.5px] text-ink-400">{current.hint}</div> : null}
+      {current?.hint ? <div className="mb-2 text-[12.5px] text-ink-600">{current.hint}</div> : null}
       {zoom < 0.75 ? (
-        <div className="mb-2 rounded-lg border border-ink-200 bg-ink-50 px-2.5 py-1.5 text-[11px] leading-relaxed text-ink-500">
+        <div className="mb-2 rounded-lg border border-ink-200 bg-ink-50 px-2.5 py-1.5 text-[12px] leading-relaxed text-ink-700">
           화면이 좌아 종이를 줄여 한 장 전체를 보여 줍니다. 글자를 크게 보려면 두 손가락으로 벌리세요 — 인쇄·PDF는 원래 크기로 나갑니다.
         </div>
       ) : null}

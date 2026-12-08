@@ -41,7 +41,7 @@ function HqLoginForm({ onDone }: { onDone: () => void }) {
   const f = useHqLogin(onDone)
   return (
     <>
-      <div className="rounded-xl border border-hq-200 bg-hq-50/70 px-3 py-2 text-[11.5px] leading-relaxed text-hq-800">
+      <div className="rounded-xl border border-hq-200 bg-hq-50/70 px-3 py-2 text-[12.5px] leading-relaxed text-hq-800">
         <b>시제품 본사 계정</b> — 아이디 <span className="num font-bold">{HQ_ID}</span>, 비밀번호 <span className="num font-bold">{HQ_PW}</span>
       </div>
       <div className="mt-3 grid gap-2.5">
@@ -76,7 +76,7 @@ function HqLoginForm({ onDone }: { onDone: () => void }) {
         </Field>
       </div>
       {f.error ? (
-        <div className="mt-2 flex items-start gap-1.5 rounded-lg border border-danger-200 bg-danger-50 px-2.5 py-1.5 text-[11.5px] text-danger-700">
+        <div className="mt-2 flex items-start gap-1.5 rounded-lg border border-danger-200 bg-danger-50 px-2.5 py-1.5 text-[12.5px] text-danger-700">
           <Icon.alert className="mt-0.5 h-3.5 w-3.5 shrink-0" />
           {f.error}
         </div>
@@ -90,9 +90,9 @@ function HqLoginForm({ onDone }: { onDone: () => void }) {
         >
           <Icon.monitor className="h-3.5 w-3.5" /> 본사 로그인
         </button>
-        <span className="text-[10.5px] text-ink-400">요양원 직원 계정과 별개입니다</span>
+        <span className="text-[11.5px] text-ink-600">요양원 직원 계정과 별개입니다</span>
       </div>
-      <p className="mt-2 text-[10.5px] leading-relaxed text-ink-400">
+      <p className="mt-2 text-[11.5px] leading-relaxed text-ink-600">
         원격 지원은 회원사가 허용한 경우에만 열리며, 접속·수정·종료가 본사 감사로그에 기록됩니다.
       </p>
     </>
@@ -144,14 +144,14 @@ export function HqLoginPage() {
           <div className="leading-tight">
             <div className="flex items-center gap-1.5">
               <span className="text-[17px] font-extrabold tracking-tight text-white">케어온</span>
-              <span className="rounded-md bg-brand-400 px-1.5 py-[1px] text-[10.5px] font-extrabold tracking-wide text-hq-900">HQ</span>
+              <span className="rounded-md bg-brand-400 px-1.5 py-[1px] text-[11.5px] font-extrabold tracking-wide text-hq-900">HQ</span>
             </div>
-            <div className="text-[11px] font-semibold text-hq-300">운영사 본사 슈퍼어드민 · 전용 입구 (#hq)</div>
+            <div className="text-[12px] font-semibold text-hq-300">운영사 본사 슈퍼어드민 · 전용 입구 (#hq)</div>
           </div>
         </div>
         <div className="rounded-2xl border border-hq-700 bg-white p-5 shadow-lift">
           <h1 className="text-[17px] font-extrabold tracking-tight text-ink-900">본사 운영자 로그인</h1>
-          <p className="mt-1 text-[12px] leading-relaxed text-ink-500">
+          <p className="mt-1 text-[13px] leading-relaxed text-ink-700">
             가입한 요양원(회원사) 전체를 관리하는 본사 계정입니다. 요양원 화면과 완전히 분리되어 있고, 요양원 화면에는 본사로 가는 버튼이 없습니다.
           </p>
           <div className="mt-3">
@@ -174,7 +174,7 @@ export function HqLoginPage() {
             </Btn>
           </div>
         </div>
-        <p className="mt-3 text-center text-[10px] leading-relaxed text-hq-400">
+        <p className="mt-3 text-center text-[11px] leading-relaxed text-hq-400">
           본사 운영자는 회원사 승인·요금제·서비스 제어·원격 지원·공통 배포를 맡습니다. 요양원 직원·권한은 각 기관의 5-1·5-4에서 관리합니다.
         </p>
       </div>

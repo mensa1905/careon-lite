@@ -112,7 +112,7 @@ export function ProgPlanPage() {
           <div className="flex items-center gap-1">
             <button
               onClick={() => (view === 'week' ? setWeekStart(addDays(weekStart, -7)) : setMonth((m) => (m.m === 1 ? { y: m.y - 1, m: 12 } : { ...m, m: m.m - 1 })))}
-              className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-500 hover:bg-ink-50"
+              className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-700 hover:bg-ink-50"
             >
               <Icon.chevron className="h-3.5 w-3.5 rotate-180" />
             </button>
@@ -121,7 +121,7 @@ export function ProgPlanPage() {
             </span>
             <button
               onClick={() => (view === 'week' ? setWeekStart(addDays(weekStart, 7)) : setMonth((m) => (m.m === 12 ? { y: m.y + 1, m: 1 } : { ...m, m: m.m + 1 })))}
-              className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-500 hover:bg-ink-50"
+              className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-700 hover:bg-ink-50"
             >
               <Icon.chevron className="h-3.5 w-3.5" />
             </button>
@@ -144,8 +144,8 @@ export function ProgPlanPage() {
               return (
                 <div key={date} className={cn('rounded-xl border p-2', isToday ? 'border-brand-300 bg-brand-50/40' : 'border-ink-100 bg-white')}>
                   <div className="mb-1.5 flex items-center justify-between px-0.5">
-                    <span className={cn('text-[12px] font-bold', isToday ? 'text-brand-700' : 'text-ink-700')}>{DOW[i]}</span>
-                    <span className="num text-[10.5px] text-ink-400">{date.slice(5).replace('-', '.')}</span>
+                    <span className={cn('text-[13px] font-bold', isToday ? 'text-brand-700' : 'text-ink-700')}>{DOW[i]}</span>
+                    <span className="num text-[11.5px] text-ink-600">{date.slice(5).replace('-', '.')}</span>
                   </div>
                   <div className="space-y-1">
                     {items.map((s) => {
@@ -157,19 +157,19 @@ export function ProgPlanPage() {
                           className="w-full rounded-lg border border-ink-200 bg-white px-2 py-1.5 text-left transition hover:border-brand-300 hover:shadow-sm"
                         >
                           <div className="flex items-center justify-between">
-                            <span className="num text-[10.5px] font-bold text-ink-500">{s.time}</span>
-                            <Badge tone={TYPE_TONE[p?.type ?? '인지'] ?? 'gray'} className="px-1.5 py-0 text-[9.5px]">
+                            <span className="num text-[11.5px] font-bold text-ink-700">{s.time}</span>
+                            <Badge tone={TYPE_TONE[p?.type ?? '인지'] ?? 'gray'} className="px-1.5 py-0 text-[10.5px]">
                               {p?.type}
                             </Badge>
                           </div>
-                          <div className="mt-0.5 text-[11.5px] font-bold leading-tight text-ink-800">{p?.name}</div>
-                          <div className="mt-0.5 text-[10px] text-ink-400">
+                          <div className="mt-0.5 text-[12.5px] font-bold leading-tight text-ink-800">{p?.name}</div>
+                          <div className="mt-0.5 text-[11px] text-ink-600">
                             {s.group} · {s.place}
                           </div>
                         </button>
                       )
                     })}
-                    {!items.length ? <div className="px-1 py-4 text-center text-[10.5px] text-ink-300">일정 없음</div> : null}
+                    {!items.length ? <div className="px-1 py-4 text-center text-[11.5px] text-ink-500">일정 없음</div> : null}
                   </div>
                 </div>
               )
@@ -179,7 +179,7 @@ export function ProgPlanPage() {
           <div className="p-3">
             <div className="mb-1 grid grid-cols-7 gap-1">
               {DOW.map((d) => (
-                <div key={d} className="py-1 text-center text-[11px] font-bold text-ink-400">
+                <div key={d} className="py-1 text-center text-[12px] font-bold text-ink-600">
                   {d}
                 </div>
               ))}
@@ -191,22 +191,22 @@ export function ProgPlanPage() {
                 const isToday = d === todayISO()
                 return (
                   <div key={d} className={cn('min-h-[92px] rounded-lg border p-1', isToday ? 'border-brand-300 bg-brand-50/40' : 'border-ink-100')}>
-                    <div className={cn('mb-1 text-[10.5px] font-bold', isToday ? 'text-brand-700' : 'text-ink-500')}>
+                    <div className={cn('mb-1 text-[11.5px] font-bold', isToday ? 'text-brand-700' : 'text-ink-700')}>
                       {Number(d.slice(8))}
                     </div>
                     <div className="space-y-0.5">
                       {items.slice(0, 3).map((s) => (
-                        <div key={s.id} className="truncate rounded bg-ink-50 px-1 py-0.5 text-[9.5px] text-ink-600">
+                        <div key={s.id} className="truncate rounded bg-ink-50 px-1 py-0.5 text-[10.5px] text-ink-800">
                           {s.time} {programOf(s.programId)?.name}
                         </div>
                       ))}
-                      {items.length > 3 ? <div className="px-1 text-[9px] text-ink-400">+{items.length - 3}</div> : null}
+                      {items.length > 3 ? <div className="px-1 text-[10px] text-ink-600">+{items.length - 3}</div> : null}
                     </div>
                   </div>
                 )
               })}
             </div>
-            <p className="mt-2 px-1 text-[11px] text-ink-400">
+            <p className="mt-2 px-1 text-[12px] text-ink-600">
               월별 보기는 주간 반복 일정을 달력에 배치한 것입니다. {daysInMonth(month.y, month.m)}일 · 일정 {state.programScheds.length}종
             </p>
           </div>
@@ -284,7 +284,7 @@ export function ProgPlanPage() {
                 options={state.staff.map((s) => ({ value: s.id, label: `${s.name} (${rolesTextOf(s)})` }))}
               />
             </Field>
-            <div className="sm:col-span-2 rounded-xl bg-ink-50 px-3 py-2 text-[11.5px] text-ink-500">
+            <div className="sm:col-span-2 rounded-xl bg-ink-50 px-3 py-2 text-[12.5px] text-ink-700">
               준비물: {programOf(form.programId)?.prep ?? '-'} · 소요 {programOf(form.programId)?.minutes ?? '-'}분
             </div>
           </div>

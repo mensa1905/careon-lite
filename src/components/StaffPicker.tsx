@@ -34,13 +34,13 @@ export function StaffPickerButton() {
       >
         <span
           className={cn(
-            'grid h-6 w-6 shrink-0 place-items-center rounded-md text-[11px] font-bold',
+            'grid h-6 w-6 shrink-0 place-items-center rounded-md text-[12px] font-bold',
             roles.includes('대표') ? 'bg-brand-400 text-hq-900' : 'bg-white/15 text-hq-100',
           )}
         >
           {roles.includes('대표') ? '대' : '직'}
         </span>
-        <span className="hidden max-w-[64px] truncate text-[11.5px] font-semibold text-white sm:block">{me?.name}</span>
+        <span className="hidden max-w-[64px] truncate text-[12.5px] font-semibold text-white sm:block">{me?.name}</span>
         <Icon.chevronDown className="h-2.5 w-2.5 shrink-0 text-hq-300" />
       </button>
 
@@ -99,9 +99,9 @@ function StaffSheet({ onClose, currentId, onPick }: { onClose: () => void; curre
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-1.5">
               <span className="text-[15.5px] font-bold text-ink-900">직원 전환</span>
-              <span className="rounded bg-ink-100 px-1.5 py-[1px] text-[10px] font-bold text-ink-500">전체 {state.staff.length}명</span>
+              <span className="rounded bg-ink-100 px-1.5 py-[1px] text-[11px] font-bold text-ink-700">전체 {state.staff.length}명</span>
             </div>
-            <div className="mt-0.5 truncate text-[11.5px] text-ink-500">
+            <div className="mt-0.5 truncate text-[12.5px] text-ink-700">
               지금 접속 <b className="font-semibold text-ink-800">{staffLabel(me)}</b>
             </div>
           </div>
@@ -109,7 +109,7 @@ function StaffSheet({ onClose, currentId, onPick }: { onClose: () => void; curre
             type="button"
             onClick={onClose}
             aria-label="닫기"
-            className="-mr-1 grid h-8 w-8 shrink-0 place-items-center rounded-lg text-ink-400 transition hover:bg-ink-50 hover:text-ink-700"
+            className="-mr-1 grid h-8 w-8 shrink-0 place-items-center rounded-lg text-ink-600 transition hover:bg-ink-50 hover:text-ink-700"
           >
             <Icon.close className="h-4 w-4" />
           </button>
@@ -118,16 +118,16 @@ function StaffSheet({ onClose, currentId, onPick }: { onClose: () => void; curre
         {many ? (
           <div className="border-b border-ink-100 px-3 py-2">
             <label className="flex items-center gap-1.5 rounded-lg border border-ink-200 bg-ink-50/70 px-2.5 py-1.5 focus-within:border-brand-500 focus-within:bg-white">
-              <Icon.search className="h-3.5 w-3.5 shrink-0 text-ink-400" />
+              <Icon.search className="h-3.5 w-3.5 shrink-0 text-ink-600" />
               <input
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
                 placeholder="이름·직책으로 찾기"
                 aria-label="직원 찾기"
-                className="min-w-0 flex-1 bg-transparent text-[12.5px] text-ink-900 outline-none placeholder:text-ink-400"
+                className="min-w-0 flex-1 bg-transparent text-[13.5px] text-ink-900 outline-none placeholder:text-ink-500"
               />
               {q ? (
-                <button type="button" onClick={() => setQ('')} aria-label="찾기 지우기" className="rounded p-0.5 text-ink-400 hover:bg-ink-100">
+                <button type="button" onClick={() => setQ('')} aria-label="찾기 지우기" className="rounded p-0.5 text-ink-600 hover:bg-ink-100">
                   <Icon.close className="h-3 w-3" />
                 </button>
               ) : null}
@@ -137,7 +137,7 @@ function StaffSheet({ onClose, currentId, onPick }: { onClose: () => void; curre
 
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-2">
           {list.length === 0 ? (
-            <div className="px-3 py-8 text-center text-[12px] text-ink-500">찾는 직원이 없습니다.</div>
+            <div className="px-3 py-8 text-center text-[13px] text-ink-700">찾는 직원이 없습니다.</div>
           ) : (
             list.map((s) => {
               const on = s.id === currentId
@@ -158,7 +158,7 @@ function StaffSheet({ onClose, currentId, onPick }: { onClose: () => void; curre
                 >
                   <span
                     className={cn(
-                      'grid h-9 w-9 shrink-0 place-items-center rounded-full text-[12.5px] font-bold',
+                      'grid h-9 w-9 shrink-0 place-items-center rounded-full text-[13.5px] font-bold',
                       on ? 'bg-brand-600 text-white' : 'bg-hq-800 text-white',
                     )}
                   >
@@ -167,17 +167,17 @@ function StaffSheet({ onClose, currentId, onPick }: { onClose: () => void; curre
                   <span className="min-w-0 flex-1">
                     <span className="flex flex-wrap items-center gap-1">
                       <span className={cn('truncate text-[13.5px] font-bold', on ? 'text-brand-900' : 'text-ink-900')}>{s.name}</span>
-                      {on ? <span className="rounded bg-brand-600 px-1 py-[1px] text-[9.5px] font-bold text-white">접속 중</span> : null}
-                      {s.locked ? <span className="rounded bg-danger-100 px-1 py-[1px] text-[9.5px] font-bold text-danger-800">계정 잠금</span> : null}
+                      {on ? <span className="rounded bg-brand-600 px-1 py-[1px] text-[10.5px] font-bold text-white">접속 중</span> : null}
+                      {s.locked ? <span className="rounded bg-danger-100 px-1 py-[1px] text-[10.5px] font-bold text-danger-800">계정 잠금</span> : null}
                     </span>
-                    <span className="mt-0.5 block truncate text-[11.5px] text-ink-500">
+                    <span className="mt-0.5 block truncate text-[12.5px] text-ink-700">
                       {suffix || rolesTextOf(s) || '직책 없음'}
                     </span>
                   </span>
                   {on ? (
                     <Icon.check className="h-4 w-4 shrink-0 text-brand-600" />
                   ) : s.locked ? null : (
-                    <span className="shrink-0 rounded-md border border-ink-200 px-1.5 py-0.5 text-[10.5px] font-bold text-ink-500">전환</span>
+                    <span className="shrink-0 rounded-md border border-ink-200 px-1.5 py-0.5 text-[11.5px] font-bold text-ink-700">전환</span>
                   )}
                 </button>
               )
@@ -185,7 +185,7 @@ function StaffSheet({ onClose, currentId, onPick }: { onClose: () => void; curre
           )}
         </div>
 
-        <div className="border-t border-ink-100 bg-ink-50/70 px-4 py-2 text-[10.5px] leading-relaxed text-ink-500">
+        <div className="border-t border-ink-100 bg-ink-50/70 px-4 py-2 text-[11.5px] leading-relaxed text-ink-700">
           같은 휴대폰 로그인으로 다시 들어갑니다 · 화면·서명 권한은 그 직책 기준으로 바뀝니다.
         </div>
       </div>

@@ -133,7 +133,7 @@ export function OutingPage() {
               : [['', '기록 없음', '', '', '', '', '', '']]
           }
         />
-        <div className="mt-2 text-[9px] leading-relaxed">
+        <div className="mt-2 text-[10px] leading-relaxed">
           외박·외출 시 보호자 동의와 행선지를 확인하고, 귀원 시 건강 상태와 소지품을 확인합니다. 미복귀자는 즉시 보호자에게 연락하고 관할 지자체에 보고합니다.
         </div>
       </PrintPage>,
@@ -144,7 +144,7 @@ export function OutingPage() {
     const res = residentOf(rec.rid)
     printDoc(
       <PrintPage title="외출·외박 확인서" sub={`${nameOf(rec.rid)} · ${rec.values.outDate} · ${state.orgInfo.name}`} seal={['org']}>
-        <table className="w-full border-collapse text-[9.5px]">
+        <table className="w-full border-collapse text-[10.5px]">
           <tbody>
             <tr>
               <th className="w-[86px] border border-neutral-500 bg-neutral-100 px-2 py-1 text-left">성명</th>
@@ -232,13 +232,13 @@ export function OutingPage() {
           {outNow.map((r) => {
             const rec = all.find((x) => x.rid === r.id && !x.values.backDate)
             return (
-              <span key={r.id} className="inline-flex items-center gap-1.5 rounded-lg bg-white px-2 py-1 text-[12px] font-semibold text-ink-700 shadow-sm">
+              <span key={r.id} className="inline-flex items-center gap-1.5 rounded-lg bg-white px-2 py-1 text-[13px] font-semibold text-ink-700 shadow-sm">
                 {r.name}
-                <span className="text-[10.5px] font-normal text-ink-400">
+                <span className="text-[11.5px] font-normal text-ink-600">
                   {rec ? `${rec.values.place || rec.values.kind} · ${rec.values.outTime}~` : ''}
                 </span>
                 {rec ? (
-                  <button onClick={() => checkBack(rec)} className="rounded bg-brand-600 px-1.5 py-[1px] text-[10px] font-bold text-white hover:bg-brand-700">
+                  <button onClick={() => checkBack(rec)} className="rounded bg-brand-600 px-1.5 py-[1px] text-[11px] font-bold text-white hover:bg-brand-700">
                     귀원
                   </button>
                 ) : null}
@@ -250,20 +250,20 @@ export function OutingPage() {
 
       {pending.length ? (
         <div className="mb-3 rounded-xl border border-danger-200 bg-danger-50/60 px-3.5 py-2.5">
-          <div className="flex flex-wrap items-center gap-2 text-[12px] font-bold text-danger-700">
+          <div className="flex flex-wrap items-center gap-2 text-[13px] font-bold text-danger-700">
             <Icon.alert className="h-4 w-4" /> 복귀 미확인 {pending.length}건
-            <span className="text-[11px] font-normal text-danger-600">· 외박은 복귀 예정일이 지나면 보호자에게 연락하고 지자체에 보고합니다.</span>
+            <span className="text-[12px] font-normal text-danger-600">· 외박은 복귀 예정일이 지나면 보호자에게 연락하고 지자체에 보고합니다.</span>
           </div>
           <div className="mt-1.5 flex flex-wrap gap-1.5">
             {pending.map((r) => (
               <button
                 key={r.id}
                 onClick={() => { setView(r); setEditing(false) }}
-                className="inline-flex items-center gap-1 rounded-lg border border-danger-200 bg-white px-2 py-1 text-[11.5px] font-semibold text-ink-700 hover:border-danger-300"
+                className="inline-flex items-center gap-1 rounded-lg border border-danger-200 bg-white px-2 py-1 text-[12.5px] font-semibold text-ink-700 hover:border-danger-300"
               >
                 {nameOf(r.rid)}
-                <span className="text-[10.5px] font-normal text-ink-400">{r.values.kind} {r.values.outDate.slice(5)}</span>
-                {daysSince(r.values.outDate) >= 1 ? <span className="text-[10.5px] font-bold text-danger-600">{daysSince(r.values.outDate)}일 경과</span> : null}
+                <span className="text-[11.5px] font-normal text-ink-600">{r.values.kind} {r.values.outDate.slice(5)}</span>
+                {daysSince(r.values.outDate) >= 1 ? <span className="text-[11.5px] font-bold text-danger-600">{daysSince(r.values.outDate)}일 경과</span> : null}
               </button>
             ))}
           </div>
@@ -271,9 +271,9 @@ export function OutingPage() {
       ) : null}
 
       <Card className="mb-3">
-        <div className="flex flex-wrap items-center gap-2 px-4 py-2.5 text-[12px]">
-          <span className="text-[11.5px] font-semibold text-ink-400">조회월</span>
-          <input type="month" value={month} onChange={(e) => setMonth(e.target.value)} className="rounded-lg border border-ink-200 px-2 py-1.5 text-[12px]" />
+        <div className="flex flex-wrap items-center gap-2 px-4 py-2.5 text-[13px]">
+          <span className="text-[12.5px] font-semibold text-ink-600">조회월</span>
+          <input type="month" value={month} onChange={(e) => setMonth(e.target.value)} className="rounded-lg border border-ink-200 px-2 py-1.5 text-[13px]" />
           <Pick value={kind} onPick={setKind} ariaLabel="구분" size="sm" options={['전체', ...KINDS].map((v) => ({ value: v, label: v === '전체' ? '구분 전체' : v }))} />
           <Pick
             value={back}
@@ -287,15 +287,15 @@ export function OutingPage() {
             ]}
           />
           <div className="relative">
-            <Icon.search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink-400" />
+            <Icon.search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink-600" />
             <input
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder="수급자·행선지"
-              className="w-[150px] rounded-lg border border-ink-200 bg-white py-1.5 pl-8 pr-2 text-[12px] focus:border-brand-400 focus:outline-none"
+              className="w-[150px] rounded-lg border border-ink-200 bg-white py-1.5 pl-8 pr-2 text-[13px] focus:border-brand-400 focus:outline-none"
             />
           </div>
-          <span className="ml-auto text-[11.5px] text-ink-400">
+          <span className="ml-auto text-[12.5px] text-ink-600">
             {list.length}건 · 외박 {list.filter((r) => r.values.kind === '외박').length}건
           </span>
         </div>
@@ -304,9 +304,9 @@ export function OutingPage() {
       <Card>
         <CardHead title={`${month.replace('-', '.')} 외출·외박 기록`} sub="행을 누르면 수정" icon={<Icon.doc />} right={<Badge tone="gray">{list.length}건</Badge>} />
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[780px] border-collapse text-[12.5px]">
+          <table className="w-full min-w-[780px] border-collapse text-[13.5px]">
             <thead>
-              <tr className="border-b border-ink-200 bg-ink-50/70 text-left text-[11.5px] text-ink-500">
+              <tr className="border-b border-ink-200 bg-ink-50/70 text-left text-[12.5px] text-ink-700">
                 <th className="w-[46px] px-2 py-2 text-center font-semibold">연번</th>
                 <th className="w-[80px] px-2 py-2 font-semibold">수급자</th>
                 <th className="w-[92px] px-2 py-2 font-semibold">구분</th>
@@ -320,12 +320,12 @@ export function OutingPage() {
             <tbody>
               {list.map((r, i) => (
                 <tr key={r.id} className="row-hover border-b border-ink-100">
-                  <td className="num px-2 py-1.5 text-center text-[11.5px] text-ink-400">{list.length - i}</td>
+                  <td className="num px-2 py-1.5 text-center text-[12.5px] text-ink-600">{list.length - i}</td>
                   <td className="px-2 py-1.5">
                     <button onClick={() => { setRid(r.rid ?? rid); go('basic') }} className="font-bold text-ink-800 hover:text-brand-700">
                       {nameOf(r.rid)}
                     </button>
-                    <span className="ml-1 text-[10.5px] text-ink-400">{residentOf(r.rid)?.room}</span>
+                    <span className="ml-1 text-[11.5px] text-ink-600">{residentOf(r.rid)?.room}</span>
                   </td>
                   <td className="px-2 py-1.5">
                     <Badge tone={r.values.kind === '외박' ? 'violet' : r.values.kind.includes('병원') ? 'blue' : 'brand'}>{r.values.kind}</Badge>
@@ -334,14 +334,14 @@ export function OutingPage() {
                     {r.values.outDate} {r.values.outTime}
                   </td>
                   <td className="px-2 py-1.5">
-                    <div className="num text-[12px] text-ink-700">{r.values.backDate ? `${r.values.backDate} ${r.values.backTime}` : <span className="text-danger-500">미복귀</span>}</div>
+                    <div className="num text-[13px] text-ink-700">{r.values.backDate ? `${r.values.backDate} ${r.values.backTime}` : <span className="text-danger-500">미복귀</span>}</div>
                     {!r.values.backDate && daysSince(r.values.outDate) >= 1 ? (
-                      <div className="text-[10.5px] font-semibold text-danger-600">{daysSince(r.values.outDate)}일 경과</div>
+                      <div className="text-[11.5px] font-semibold text-danger-600">{daysSince(r.values.outDate)}일 경과</div>
                     ) : null}
                     <Badge tone={r.values.backDate ? 'brand' : 'warn'} className="mt-0.5">{r.values.backDate ? '복귀' : '외출 중'}</Badge>
                   </td>
-                  <td className="px-2 py-1.5 text-[12px] text-ink-600">{[r.values.place, r.values.hospital].filter(Boolean).join(' / ') || '-'}</td>
-                  <td className="px-2 py-1.5 text-[12px] text-ink-600">{r.values.guardian || '-'}</td>
+                  <td className="px-2 py-1.5 text-[13px] text-ink-800">{[r.values.place, r.values.hospital].filter(Boolean).join(' / ') || '-'}</td>
+                  <td className="px-2 py-1.5 text-[13px] text-ink-800">{r.values.guardian || '-'}</td>
                   <td className="px-2 py-1.5">
                     <div className="flex justify-center gap-1">
                       <button
@@ -349,14 +349,14 @@ export function OutingPage() {
                           setView(r)
                           setEditing(false)
                         }}
-                        className="rounded-md border border-ink-200 px-1.5 py-0.5 text-[11px] font-semibold text-ink-600 hover:bg-ink-50"
+                        className="rounded-md border border-ink-200 px-1.5 py-0.5 text-[12px] font-semibold text-ink-800 hover:bg-ink-50"
                       >
                         조회
                       </button>
                       {!r.values.backDate ? (
                         <button
                           onClick={() => checkBack(r)}
-                          className="rounded-md border border-brand-200 bg-brand-50 px-1.5 py-0.5 text-[11px] font-semibold text-brand-700 hover:bg-brand-100"
+                          className="rounded-md border border-brand-200 bg-brand-50 px-1.5 py-0.5 text-[12px] font-semibold text-brand-700 hover:bg-brand-100"
                         >
                           귀원 확인
                         </button>
@@ -367,7 +367,7 @@ export function OutingPage() {
               ))}
               {!list.length ? (
                 <tr>
-                  <td colSpan={8} className="px-3 py-10 text-center text-[12px] text-ink-400">
+                  <td colSpan={8} className="px-3 py-10 text-center text-[13px] text-ink-600">
                     {month.replace('-', '.')} 외출·외박 기록이 없습니다. [외출·외박 등록]으로 첫 기록을 남겨 주세요.
                   </td>
                 </tr>
@@ -515,7 +515,7 @@ export function OutingPage() {
         }
       >
         {view ? (
-          <div className="grid gap-2.5 text-[12.5px] sm:grid-cols-2">
+          <div className="grid gap-2.5 text-[13.5px] sm:grid-cols-2">
             {[
               ['수급자', `${nameOf(view.rid)} (${residentOf(view.rid)?.grade ?? ''} · ${residentOf(view.rid)?.room ?? ''})`],
               ['구분', view.values.kind],
@@ -528,12 +528,12 @@ export function OutingPage() {
               ['작성자', view.values.author],
             ].map(([k, v]) => (
               <div key={k} className="flex items-start justify-between gap-3 rounded-lg border border-ink-100 px-3 py-2">
-                <span className="shrink-0 text-[11.5px] font-semibold text-ink-400">{k}</span>
+                <span className="shrink-0 text-[12.5px] font-semibold text-ink-600">{k}</span>
                 <span className={cn('text-right font-semibold text-ink-800', k === '복귀' && !view.values.backDate && 'text-danger-500')}>{v}</span>
               </div>
             ))}
             <div className="sm:col-span-2 rounded-lg border border-ink-100 px-3 py-2">
-              <div className="mb-1 text-[11.5px] font-semibold text-ink-400">목적·특이사항</div>
+              <div className="mb-1 text-[12.5px] font-semibold text-ink-600">목적·특이사항</div>
               <p className="whitespace-pre-line leading-relaxed text-ink-700">{view.values.purpose || '—'}</p>
             </div>
           </div>

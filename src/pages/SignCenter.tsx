@@ -17,21 +17,21 @@ import { rolesTextOf } from '../lib/permissions'
 function DocSignRow({ ds, me, onCancel }: { ds: DocSign; me?: Staff; onCancel: () => void }) {
   return (
     <div className="flex flex-wrap items-center gap-3 px-4 py-2.5" data-docsign-row={ds.key}>
-      <span className="num w-[46px] shrink-0 text-[11.5px] font-bold text-ink-500">{ds.docNo}</span>
+      <span className="num w-[46px] shrink-0 text-[12.5px] font-bold text-ink-700">{ds.docNo}</span>
       <div className="min-w-[160px] flex-1">
-        <div className="flex flex-wrap items-center gap-1.5 text-[12.5px] font-bold text-ink-800">
+        <div className="flex flex-wrap items-center gap-1.5 text-[13.5px] font-bold text-ink-800">
           {ds.docTitle}
           <Badge tone={ds.cell === 'head' ? 'violet' : 'brand'}>{CELL_LABEL[ds.cell === 'head' ? 'head' : 'staff']}</Badge>
         </div>
-        <div className="num text-[10.5px] text-ink-400">범위 {ds.scope}</div>
+        <div className="num text-[11.5px] text-ink-600">범위 {ds.scope}</div>
       </div>
       <img src={ds.dataUrl} alt="서명" className="h-7 max-w-[90px] object-contain" />
-      <div className="text-[11px] leading-tight text-ink-500">
+      <div className="text-[12px] leading-tight text-ink-700">
         <b className="block text-ink-800">
           {ds.name} · {ds.role}
         </b>
         <span className="num">{stampKo(ds.signedAt)}</span>
-        <span className="block text-[10px] text-ink-400">{ds.device}</span>
+        <span className="block text-[11px] text-ink-600">{ds.device}</span>
       </div>
       {canCancelDocSign(me, ds) ? (
         <SignCancelButton kind="doc" label="서명 취소" size="compact" onCancel={onCancel} title={`${ds.name} 님의 ${ds.docNo} ${ds.docTitle} 서명 취소`} />
@@ -247,7 +247,7 @@ export function SignCenterPage() {
 
   const printEvidence = (req: SignRequest) => {    printDoc(
       <PrintPage title="전자서명 확인서" sub={`${req.docTitle} · ${req.rid}`}>
-        <table className="w-full border-collapse text-[9.5px]">
+        <table className="w-full border-collapse text-[10.5px]">
           <tbody>
             <tr>
               <th className="w-[110px] border border-neutral-500 bg-neutral-100 px-2 py-1 text-left">문서</th>
@@ -320,15 +320,15 @@ export function SignCenterPage() {
         <div className="divide-y divide-ink-100">
           {linkedDocs.map((d) => (
             <div key={d.key} className="flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2.5">
-              <span className="w-[34px] shrink-0 text-[11px] font-bold text-ink-400">{d.no}</span>
-              <span className="w-[190px] shrink-0 text-[12.5px] font-semibold text-ink-800">{d.name}</span>
+              <span className="w-[34px] shrink-0 text-[12px] font-bold text-ink-600">{d.no}</span>
+              <span className="w-[190px] shrink-0 text-[13.5px] font-semibold text-ink-800">{d.name}</span>
               <span className="flex min-w-[130px] items-center gap-1.5">
                 <span className="h-1.5 w-[96px] overflow-hidden rounded-full bg-ink-100">
                   <span className={cn('block h-full rounded-full', d.done >= d.total && d.total ? 'bg-brand-600' : 'bg-warn-500')} style={{ width: `${d.total ? Math.round((d.done / d.total) * 100) : 0}%` }} />
                 </span>
-                <b className="num text-[12px] text-ink-700">{d.done}/{d.total}{d.unit}</b>
+                <b className="num text-[13px] text-ink-700">{d.done}/{d.total}{d.unit}</b>
               </span>
-              <span className="min-w-[150px] flex-1 text-[11px] text-ink-400">{d.latest ? `최근 ${d.latest}` : '아직 서명 없음'}</span>
+              <span className="min-w-[150px] flex-1 text-[12px] text-ink-600">{d.latest ? `최근 ${d.latest}` : '아직 서명 없음'}</span>
               <span className="flex items-center gap-1">
                 {d.type ? (
                   <Btn size="xs" onClick={() => startNew(d.rid ?? currentRid, d.type!)}>
@@ -342,7 +342,7 @@ export function SignCenterPage() {
             </div>
           ))}
         </div>
-        <div className="border-t border-ink-100 bg-ink-50/50 px-4 py-2 text-[11px] text-ink-500">
+        <div className="border-t border-ink-100 bg-ink-50/50 px-4 py-2 text-[12px] text-ink-700">
           서명 요청 → 보호자 휴대폰 서명 → 증빙(서명일시·서명자·관계·기기) 저장 → 문서·인쇄 서식 자동 반영. 직원 서명은 아래 [직원 서명] 탭에서 등록합니다.
         </div>
       </Card>
@@ -377,7 +377,7 @@ export function SignCenterPage() {
                 <DocSignRow key={ds.key} ds={ds} me={me} onCancel={() => cancelDoc(ds)} />
               ))}
             {!Object.keys(state.docSigns ?? {}).length ? (
-              <div className="px-4 py-6 text-center text-[11.5px] text-ink-400">
+              <div className="px-4 py-6 text-center text-[12.5px] text-ink-600">
                 서류 오른쪽 위 결재란의 [서명하기]를 누르면(등록 서명 자동 날인 포함) 여기에 기록됩니다.
               </div>
             ) : null}
@@ -391,26 +391,26 @@ export function SignCenterPage() {
             icon={<Icon.doc />}
             right={<Badge tone="gray">로컬 저장 · Supabase 연동 대비</Badge>}
           />
-          <div className="flex flex-wrap gap-1.5 border-b border-ink-100 bg-ink-50/50 px-4 py-2.5 text-[11.5px] text-ink-500">
-            <span className="font-semibold text-ink-600">바로 요청:</span>
+          <div className="flex flex-wrap gap-1.5 border-b border-ink-100 bg-ink-50/50 px-4 py-2.5 text-[12.5px] text-ink-700">
+            <span className="font-semibold text-ink-800">바로 요청:</span>
             {state.residents.filter((r) => r.status !== '퇴소').slice(0, 3).map((r) => (
               <button
                 key={r.id}
                 onClick={() => startNew(r.id, 'contract')}
-                className="rounded-lg border border-ink-200 bg-white px-2 py-1 font-semibold text-ink-600 hover:border-brand-300 hover:text-brand-700"
+                className="rounded-lg border border-ink-200 bg-white px-2 py-1 font-semibold text-ink-800 hover:border-brand-300 hover:text-brand-700"
               >
                 {r.name} · 계약서
               </button>
             ))}
             <button
               onClick={() => startNew(currentRid, 'plan')}
-              className="rounded-lg border border-ink-200 bg-white px-2 py-1 font-semibold text-ink-600 hover:border-brand-300 hover:text-brand-700"
+              className="rounded-lg border border-ink-200 bg-white px-2 py-1 font-semibold text-ink-800 hover:border-brand-300 hover:text-brand-700"
             >
               급여제공계획 동의
             </button>
             <button
               onClick={() => startNew(currentRid, 'result')}
-              className="rounded-lg border border-ink-200 bg-white px-2 py-1 font-semibold text-ink-600 hover:border-brand-300 hover:text-brand-700"
+              className="rounded-lg border border-ink-200 bg-white px-2 py-1 font-semibold text-ink-800 hover:border-brand-300 hover:text-brand-700"
             >
               결과평가 확인
             </button>
@@ -425,14 +425,14 @@ export function SignCenterPage() {
                 key={k}
                 onClick={() => setStatusFilter(k)}
                 className={cn(
-                  'rounded-lg border px-2 py-1 text-[11.5px] font-semibold transition',
-                  statusFilter === k ? 'border-brand-300 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-500 hover:text-ink-800',
+                  'rounded-lg border px-2 py-1 text-[12.5px] font-semibold transition',
+                  statusFilter === k ? 'border-brand-300 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-700 hover:text-ink-800',
                 )}
               >
                 {label}
               </button>
             ))}
-            <span className="ml-auto text-[11px] text-ink-400">케어포 전자서명 발송 이력과 같은 목록입니다.</span>
+            <span className="ml-auto text-[12px] text-ink-600">케어포 전자서명 발송 이력과 같은 목록입니다.</span>
           </div>
           <div className="overflow-x-auto">
             <table className="grid-table min-w-[900px]">
@@ -454,17 +454,17 @@ export function SignCenterPage() {
                     const res = state.residents.find((x) => x.id === r.rid)
                     return (
                       <tr key={r.id}>
-                        <td className="text-[12px] font-semibold text-ink-800">{r.docTitle}</td>
-                        <td className="text-[12px]">{res?.name ?? r.rid}</td>
-                        <td className="text-[12px]">{r.guardianName} ({r.relation})</td>
-                        <td className="num text-[11.5px]">{r.phone}</td>
-                        <td className="num text-[11px] text-ink-500">{r.sentAt.replace('T', ' ').slice(0, 16)}</td>
+                        <td className="text-[13px] font-semibold text-ink-800">{r.docTitle}</td>
+                        <td className="text-[13px]">{res?.name ?? r.rid}</td>
+                        <td className="text-[13px]">{r.guardianName} ({r.relation})</td>
+                        <td className="num text-[12.5px]">{r.phone}</td>
+                        <td className="num text-[12px] text-ink-700">{r.sentAt.replace('T', ' ').slice(0, 16)}</td>
                         <td>
                           <Badge tone={r.status === 'signed' ? 'brand' : r.status === 'sent' ? 'warn' : 'gray'}>
                             {r.status === 'signed' ? '서명 완료' : r.status === 'sent' ? '서명 대기' : '취소'}
                           </Badge>
                         </td>
-                        <td className="num text-[11.5px] font-bold text-brand-700">{r.code}</td>
+                        <td className="num text-[12.5px] font-bold text-brand-700">{r.code}</td>
                         <td>
                           <div className="flex flex-wrap gap-1">
                             <Btn size="xs" onClick={() => window.open(signLink(r.code), '_blank')}>
@@ -498,7 +498,7 @@ export function SignCenterPage() {
                   })
                 ) : (
                   <tr>
-                    <td colSpan={8} className="py-10 text-center text-[12.5px] text-ink-400">
+                    <td colSpan={8} className="py-10 text-center text-[13.5px] text-ink-600">
                       아직 보호자 서명 요청이 없습니다. 위 [서명 요청]으로 시작하세요.
                     </td>
                   </tr>
@@ -510,8 +510,8 @@ export function SignCenterPage() {
             <div className="border-t border-ink-100 bg-ink-50/40 p-4">
               <div className="mb-2 flex items-center gap-2">
                 <Badge tone="brand">최근 서명 증빙</Badge>
-                <span className="text-[12px] font-semibold text-ink-700">{latestSigned.docTitle}</span>
-                <span className="text-[11px] text-ink-400">
+                <span className="text-[13px] font-semibold text-ink-700">{latestSigned.docTitle}</span>
+                <span className="text-[12px] text-ink-600">
                   {latestSigned.guardianName}({latestSigned.relation}) · {(latestSigned.signedAt ?? '').replace('T', ' ').slice(0, 16)}
                 </span>
               </div>
@@ -557,11 +557,11 @@ export function SignCenterPage() {
                 />
                 <div className="grid gap-3 p-4 sm:grid-cols-[220px_minmax(0,1fr)]">
                   <SigImage dataUrl={e.dataUrl} height={64} />
-                  <div className="text-[11.5px] leading-relaxed text-ink-600">
+                  <div className="text-[12.5px] leading-relaxed text-ink-800">
                     <div>연락처 {e.phone ?? '—'}</div>
                     <div>기기 {e.device}</div>
-                    {e.snapshot ? <div className="mt-1 line-clamp-3 text-ink-400">{e.snapshot}</div> : null}
-                    {e.requestId ? <div className="mt-1 text-ink-400">요청 {e.requestId}</div> : null}
+                    {e.snapshot ? <div className="mt-1 line-clamp-3 text-ink-600">{e.snapshot}</div> : null}
+                    {e.requestId ? <div className="mt-1 text-ink-600">요청 {e.requestId}</div> : null}
                   </div>
                 </div>
               </Card>
@@ -587,7 +587,7 @@ export function SignCenterPage() {
                 <DocSignRow key={ds.key} ds={ds} me={me} onCancel={() => cancelDoc(ds)} />
               ))}
             {!Object.keys(state.docSigns ?? {}).length ? (
-              <div className="px-4 py-6 text-center text-[11.5px] text-ink-400">
+              <div className="px-4 py-6 text-center text-[12.5px] text-ink-600">
                 서류 오른쪽 위 결재란의 [서명하기]를 누르면(등록 서명 자동 날인 포함) 여기에 기록됩니다.
               </div>
             ) : null}
@@ -601,13 +601,13 @@ export function SignCenterPage() {
               return (
                 <div key={s.id} className="flex flex-wrap items-center gap-3 px-4 py-2.5">
                   <div className="w-[120px] shrink-0">
-                    <div className="text-[12.5px] font-bold text-ink-800">{s.name}</div>
-                    <div className="text-[11px] text-ink-400">{rolesTextOf(s)}</div>
+                    <div className="text-[13.5px] font-bold text-ink-800">{s.name}</div>
+                    <div className="text-[12px] text-ink-600">{rolesTextOf(s)}</div>
                   </div>
                   <div className="min-w-[130px] flex-1">
-                    {sig ? <SigImage dataUrl={sig.dataUrl} height={40} /> : <span className="text-[11.5px] text-ink-300">서명 미등록</span>}
+                    {sig ? <SigImage dataUrl={sig.dataUrl} height={40} /> : <span className="text-[12.5px] text-ink-500">서명 미등록</span>}
                   </div>
-                  <div className="num hidden text-[11px] text-ink-400 sm:block">
+                  <div className="num hidden text-[12px] text-ink-600 sm:block">
                     {sig ? sig.signedAt.replace('T', ' ').slice(0, 16) : '—'}
                   </div>
                   <Btn size="xs" onClick={() => setSigOpen(s.id)}>

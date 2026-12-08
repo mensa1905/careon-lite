@@ -124,17 +124,17 @@ export function PageHead({
     <div className="mb-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0 flex-1 basis-full sm:basis-0">
-          <div className="mb-1 flex items-center gap-1.5 text-[11.5px] text-ink-400">
+          <div className="mb-1 flex items-center gap-1.5 text-[12.5px] text-ink-600">
             <button onClick={() => go(group.items[0].key)} className="hover:text-ink-700">
               {group.label}
             </button>
             <Icon.chevron className="h-3 w-3" />
-            <span className="font-semibold text-ink-600">
+            <span className="font-semibold text-ink-800">
               {no} {title}
             </span>
           </div>
           <h1 className="text-[21px] font-extrabold tracking-tight text-ink-900">{title}</h1>
-          {desc ? <div className="mt-1 max-w-3xl text-[12.5px] leading-relaxed text-ink-500">{desc}</div> : null}
+          {desc ? <div className="mt-1 max-w-3xl text-[13.5px] leading-relaxed text-ink-700">{desc}</div> : null}
         </div>
         <div className="flex w-full shrink-0 flex-col items-end gap-2 sm:w-auto">
           {showSign ? (

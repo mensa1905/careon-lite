@@ -92,7 +92,7 @@ export function FacilityPage() {
         <PrintSection title="특이사항">
           <p className="whitespace-pre-wrap">{draft.note || '-'}</p>
         </PrintSection>
-        <div className="mt-2 flex items-center gap-2 text-[9px]">
+        <div className="mt-2 flex items-center gap-2 text-[10px]">
           <span>근거: 노인복지법 시행규칙 제22조 제2항 별표 5의 6항 다 · 작성자 {staffName(state, draft.author)}</span>
           {state.signatures[`staff:${draft.author}`] ? (
             <img src={state.signatures[`staff:${draft.author}`].dataUrl} alt="서명" style={{ height: 26 }} />
@@ -131,11 +131,11 @@ export function FacilityPage() {
 
 
       <div className="mb-3 flex flex-wrap items-center gap-2">
-        <button onClick={() => setDate(addDays(date, -1))} className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 bg-white text-ink-500 hover:bg-ink-50">
+        <button onClick={() => setDate(addDays(date, -1))} className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 bg-white text-ink-700 hover:bg-ink-50">
           <Icon.chevron className="h-3.5 w-3.5 rotate-180" />
         </button>
         <span className="num text-[13px] font-bold text-ink-900">{fmtKo(date)}</span>
-        <button onClick={() => setDate(addDays(date, 1))} className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 bg-white text-ink-500 hover:bg-ink-50">
+        <button onClick={() => setDate(addDays(date, 1))} className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 bg-white text-ink-700 hover:bg-ink-50">
           <Icon.chevron className="h-3.5 w-3.5" />
         </button>
         <Btn size="sm" onClick={() => setDate(todayISO())}>
@@ -165,7 +165,7 @@ export function FacilityPage() {
               <Badge tone="blue">남 {agg.alive.filter((r) => r.gender === '남').length}</Badge>
               <Badge tone="violet">여 {agg.alive.filter((r) => r.gender === '여').length}</Badge>
             </div>
-            <div className="rounded-xl bg-ink-50 p-3 text-[12px] leading-relaxed text-ink-600">
+            <div className="rounded-xl bg-ink-50 p-3 text-[13px] leading-relaxed text-ink-800">
               <div className="mb-1 font-semibold text-ink-700">외출 · 외박 · 진료</div>
               {agg.out.length ? (
                 agg.out.map((r) => (
@@ -177,17 +177,17 @@ export function FacilityPage() {
                   </div>
                 ))
               ) : (
-                <span className="text-ink-400">없음</span>
+                <span className="text-ink-600">없음</span>
               )}
               <div className="mt-2 mb-1 font-semibold text-ink-700">입·퇴소</div>
-              <span className="text-ink-400">{agg.admitted.length ? agg.admitted.map((r) => `${r.name} 입소`).join(', ') : '없음'}</span>
+              <span className="text-ink-600">{agg.admitted.length ? agg.admitted.map((r) => `${r.name} 입소`).join(', ') : '없음'}</span>
             </div>
           </div>
         </Card>
 
         <Card>
           <CardHead title="금일 식단 · 프로그램" icon={<Icon.check />} right={<Badge tone="gray">4-1 / 5-2 자동</Badge>} />
-          <div className="space-y-2 p-4 text-[12px]">
+          <div className="space-y-2 p-4 text-[13px]">
             {(
               [
                 ['아침', agg.menu?.breakfast],
@@ -197,25 +197,25 @@ export function FacilityPage() {
               ] as [string, string | undefined][]
             ).map(([k, v]) => (
               <div key={k} className="flex gap-3 border-b border-ink-100 pb-1.5 last:border-0">
-                <span className="w-10 shrink-0 font-semibold text-ink-500">{k}</span>
+                <span className="w-10 shrink-0 font-semibold text-ink-700">{k}</span>
                 <span className="text-ink-700">{v || '식단 미등록'}</span>
               </div>
             ))}
             <div className="pt-1">
-              <div className="mb-1 font-semibold text-ink-500">프로그램</div>
+              <div className="mb-1 font-semibold text-ink-700">프로그램</div>
               {agg.programs.length ? (
                 <div className="space-y-1">
                   {agg.programs.map((p) => (
                     <div key={p.id} className="flex items-center gap-2">
-                      <span className="num text-[11.5px] font-bold text-ink-400">{p.time}</span>
+                      <span className="num text-[12.5px] font-bold text-ink-600">{p.time}</span>
                       <span className="text-ink-700">{p.program?.name}</span>
                       <Badge tone="blue">{p.group}</Badge>
-                      <span className="text-[11px] text-ink-400">{p.place}</span>
+                      <span className="text-[12px] text-ink-600">{p.place}</span>
                     </div>
                   ))}
                 </div>
               ) : (
-                <span className="text-ink-400">일정 없음</span>
+                <span className="text-ink-600">일정 없음</span>
               )}
             </div>
           </div>
@@ -230,10 +230,10 @@ export function FacilityPage() {
                   const sym = state.shifts[s.id]?.[date]
                   return (
                     <div key={s.id} className="flex items-center justify-between rounded-lg border border-ink-100 px-2.5 py-1.5">
-                      <span className="text-[12.5px] font-semibold text-ink-700">
-                        {s.name} <span className="text-[11px] font-normal text-ink-400">{rolesTextOf(s)}</span>
+                      <span className="text-[13.5px] font-semibold text-ink-700">
+                        {s.name} <span className="text-[12px] font-normal text-ink-600">{rolesTextOf(s)}</span>
                       </span>
-                      <span className="num text-[12px] font-bold text-brand-700">
+                      <span className="num text-[13px] font-bold text-brand-700">
                         {sym} {shiftMetaOf(s, sym ?? '―').label} · 인정 {shiftMetaOf(s, sym ?? '―').hours}h
                       </span>
                     </div>
@@ -241,11 +241,11 @@ export function FacilityPage() {
                 })}
               </div>
             ) : (
-              <div className="text-[12px] text-ink-400">오늘 근무자가 등록되어 있지 않습니다.</div>
+              <div className="text-[13px] text-ink-600">오늘 근무자가 등록되어 있지 않습니다.</div>
             )}
-            <div className="mt-3 rounded-xl bg-ink-50 p-3 text-[12px]">
-              <div className="mb-1 font-semibold text-ink-600">금일 목욕자</div>
-              <div className="text-ink-500">{agg.bath.map((r) => `${r.name}(${r.room})`).join(', ') || '없음'}</div>
+            <div className="mt-3 rounded-xl bg-ink-50 p-3 text-[13px]">
+              <div className="mb-1 font-semibold text-ink-800">금일 목욕자</div>
+              <div className="text-ink-700">{agg.bath.map((r) => `${r.name}(${r.room})`).join(', ') || '없음'}</div>
             </div>
           </div>
         </Card>
@@ -262,12 +262,12 @@ export function FacilityPage() {
               <Area value={draft.work} onChange={(v) => setDraft({ ...draft, work: v })} rows={4} placeholder="예) 주말 당직. 오전 체온·혈압 측정, 오후 프로그램실 정리." />
               <Area value={draft.note} onChange={(v) => setDraft({ ...draft, note: v })} rows={2} placeholder="특이사항" />
               <div className="flex items-center gap-2">
-                <span className="text-[11.5px] font-semibold text-ink-400">작성자</span>
+                <span className="text-[12.5px] font-semibold text-ink-600">작성자</span>
                 <Sel
                   value={draft.author}
                   onChange={(v) => setDraft({ ...draft, author: v })}
                   options={state.staff.map((s) => ({ value: s.id, label: `${s.name} (${rolesTextOf(s)})` }))}
-                  className="w-[160px] py-1.5 text-[12px]"
+                  className="w-[160px] py-1.5 text-[13px]"
                 />
               </div>
             </FormGate>

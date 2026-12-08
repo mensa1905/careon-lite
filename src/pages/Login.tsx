@@ -74,13 +74,13 @@ export function LoginPage({ hqMode }: { hqMode?: boolean }) {
           <div className="leading-tight">
             <div className="flex items-center gap-1.5">
               <span className="text-[17px] font-extrabold tracking-tight text-ink-900">케어온</span>
-              <span className="rounded-md bg-brand-50 px-1.5 py-[1px] text-[10.5px] font-extrabold tracking-wide text-brand-700">CareOn</span>
+              <span className="rounded-md bg-brand-50 px-1.5 py-[1px] text-[11.5px] font-extrabold tracking-wide text-brand-700">CareOn</span>
             </div>
-            <div className="text-[11px] font-semibold text-brand-700">아름다운요양원 · 장기요양 통합 기록·평가 플랫폼</div>
+            <div className="text-[12px] font-semibold text-brand-700">아름다운요양원 · 장기요양 통합 기록·평가 플랫폼</div>
           </div>
         </div>
 
-        <div className="mb-2 flex items-center justify-center gap-1.5 text-[10.5px] text-ink-400">
+        <div className="mb-2 flex items-center justify-center gap-1.5 text-[11.5px] text-ink-600">
           {hqMode ? (
             <span className="rounded bg-hq-800 px-1.5 py-[1px] font-bold text-white">본사 운영자 전용 입구</span>
           ) : (
@@ -91,7 +91,7 @@ export function LoginPage({ hqMode }: { hqMode?: boolean }) {
           )}
         </div>
         {hqMode ? (
-          <p className="mb-2 text-center text-[11px] leading-relaxed text-ink-500">
+          <p className="mb-2 text-center text-[12px] leading-relaxed text-ink-700">
             가입한 요양원 전체를 관리하는 본사 계정으로 들어갑니다. 요양원 직원 계정과는 완전히 분리되어 있고,
             요양원 화면에는 본사로 가는 버튼이 없습니다.
           </p>
@@ -128,7 +128,7 @@ export function LoginPage({ hqMode }: { hqMode?: boolean }) {
                   aria-label="아이디"
                   className="field text-[17px] py-2.5"
                 />
-                <span className="mt-1 block text-[11.5px] leading-relaxed text-ink-500">
+                <span className="mt-1 block text-[12.5px] leading-relaxed text-ink-700">
                   본인이 만든 아이디를 넣으세요 — 한글·영문·숫자 2자 이상. 아이디를 잊었으면 휴대폰 번호로 들어올 수 있습니다.
                 </span>
               </label>
@@ -156,7 +156,7 @@ export function LoginPage({ hqMode }: { hqMode?: boolean }) {
                       onClick={() => setShowPw((v) => !v)}
                       aria-pressed={showPw}
                       aria-label={showPw ? '비밀번호 가리기' : '비밀번호 보기'}
-                      className="absolute right-1 top-1/2 -translate-y-1/2 rounded-md px-2 py-1 text-[12.5px] font-bold text-ink-500 hover:bg-ink-100 hover:text-ink-800"
+                      className="absolute right-1 top-1/2 -translate-y-1/2 rounded-md px-2 py-1 text-[13.5px] font-bold text-ink-700 hover:bg-ink-100 hover:text-ink-800"
                     >
                       {showPw ? '가리기' : '보기'}
                     </button>
@@ -166,7 +166,7 @@ export function LoginPage({ hqMode }: { hqMode?: boolean }) {
                   </Btn>
                 </div>
               </label>
-              <p className="text-[11.5px] leading-relaxed text-ink-500">
+              <p className="text-[12.5px] leading-relaxed text-ink-700">
                 시제품 기본 아이디 — <b className="text-ink-800">김병조·이상훈·김미숙·이영자·박선미·최은정·한정희</b>(처음에는 성함을 아이디로 씀), 비밀번호{' '}
                 <b className="text-ink-800">{DEFAULT_PASSWORD}</b> (대표는 이상훈). 아이디는 5-1 직원 정보에서 본인 마음대로 바꿀 수 있습니다.
               </p>
@@ -174,9 +174,9 @@ export function LoginPage({ hqMode }: { hqMode?: boolean }) {
           ) : (
             <div>
               <h1 className="text-[14.5px] font-bold text-ink-900">휴대폰 번호로 로그인</h1>
-              <p className="mt-1 text-[12px] leading-relaxed text-ink-500">5-1 직원 정보에 등록된 번호를 넣으면 이름·직책을 확인해 그 직책의 권한으로 접속합니다.</p>
+              <p className="mt-1 text-[13px] leading-relaxed text-ink-700">5-1 직원 정보에 등록된 번호를 넣으면 이름·직책을 확인해 그 직책의 권한으로 접속합니다.</p>
               <label className="mt-3 block">
-                <span className="mb-1 block text-[11.5px] font-bold text-ink-600">휴대폰 번호</span>
+                <span className="mb-1 block text-[12.5px] font-bold text-ink-800">휴대폰 번호</span>
                 <div className="flex gap-1.5">
                   <input
                     value={phone}
@@ -211,12 +211,12 @@ export function LoginPage({ hqMode }: { hqMode?: boolean }) {
             <Btn size="sm" onClick={() => setJoinOpen(true)}>
               <Icon.plus className="h-3.5 w-3.5" /> 초대 코드로 가입 신청
             </Btn>
-            <span className="text-[10.5px] text-ink-400">대표가 보낸 초대 코드가 있어야 신청할 수 있습니다</span>
+            <span className="text-[11.5px] text-ink-600">대표가 보낸 초대 코드가 있어야 신청할 수 있습니다</span>
           </div>
 
           <button
             onClick={() => setShowList((v) => !v)}
-            className="mt-3 flex w-full items-center justify-between rounded-lg bg-ink-50 px-3 py-2 text-[11.5px] font-bold text-ink-600 hover:bg-ink-100"
+            className="mt-3 flex w-full items-center justify-between rounded-lg bg-ink-50 px-3 py-2 text-[12.5px] font-bold text-ink-800 hover:bg-ink-100"
           >
             <span className="flex items-center gap-1.5">
               <Icon.user className="h-3.5 w-3.5" /> 직원 목록에서 선택 (시제품용)
@@ -237,33 +237,33 @@ export function LoginPage({ hqMode }: { hqMode?: boolean }) {
                 >
                   <span
                     className={cn(
-                      'grid h-7 w-7 shrink-0 place-items-center rounded-full text-[11px] font-bold',
-                      hasRole(s, '대표') ? 'bg-brand-500 text-white' : 'bg-ink-100 text-ink-600',
+                      'grid h-7 w-7 shrink-0 place-items-center rounded-full text-[12px] font-bold',
+                      hasRole(s, '대표') ? 'bg-brand-500 text-white' : 'bg-ink-100 text-ink-800',
                     )}
                   >
                     {s.name.slice(0, 1)}
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block text-[12.5px] font-bold text-ink-900">
+                    <span className="block text-[13.5px] font-bold text-ink-900">
                       {s.name}
-                      <span className="ml-1.5 text-[11px] font-semibold text-ink-500">{rolesSuffixOf(s)}</span>
+                      <span className="ml-1.5 text-[12px] font-semibold text-ink-700">{rolesSuffixOf(s)}</span>
                       {nameKey(s.loginId) !== nameKey(s.name) ? (
-                        <span className="ml-1.5 text-[10.5px] font-normal text-ink-400">(아이디 {s.loginId})</span>
+                        <span className="ml-1.5 text-[11.5px] font-normal text-ink-600">(아이디 {s.loginId})</span>
                       ) : null}
                     </span>
-                    <span className="num block text-[10.5px] text-ink-400">{s.phone}</span>
+                    <span className="num block text-[11.5px] text-ink-600">{s.phone}</span>
                   </span>
                   {s.locked ? (
-                    <span className="rounded bg-danger-50 px-1.5 py-[1px] text-[9.5px] font-bold text-danger-700">잠금</span>
+                    <span className="rounded bg-danger-50 px-1.5 py-[1px] text-[10.5px] font-bold text-danger-700">잠금</span>
                   ) : hasRole(s, '대표') ? (
-                    <span className="rounded bg-brand-50 px-1.5 py-[1px] text-[9.5px] font-bold text-brand-700">전체 권한</span>
+                    <span className="rounded bg-brand-50 px-1.5 py-[1px] text-[10.5px] font-bold text-brand-700">전체 권한</span>
                   ) : null}
                 </button>
               ))}
             </div>
           ) : null}
 
-          <p className="mt-3 text-[10.5px] leading-relaxed text-ink-400">
+          <p className="mt-3 text-[11.5px] leading-relaxed text-ink-600">
             시제품이므로 실제 개인 번호가 아닌 비식별 샘플 번호(010-0000-0001~0007)만 등록되어 있습니다. 로그인한 직원·시각은 저장되며,
             서류 오른쪽 위 결재란의 [서명하기](등록 서명 자동 날인)와 권한 판정에 함께 쓰입니다.
           </p>
@@ -275,7 +275,7 @@ export function LoginPage({ hqMode }: { hqMode?: boolean }) {
         <div className="mt-3 grid gap-2 sm:grid-cols-2">
           <button
             onClick={() => setHqOpen(true)}
-            className="flex items-center justify-center gap-2 rounded-xl border border-hq-300 bg-hq-800 px-3 py-2.5 text-[12.5px] font-bold text-white transition hover:bg-hq-700"
+            className="flex items-center justify-center gap-2 rounded-xl border border-hq-300 bg-hq-800 px-3 py-2.5 text-[13.5px] font-bold text-white transition hover:bg-hq-700"
           >
             <Icon.monitor className="h-4 w-4 text-brand-300" />
             본사 운영자 로그인
@@ -284,19 +284,19 @@ export function LoginPage({ hqMode }: { hqMode?: boolean }) {
             onClick={() => {
               window.location.hash = '#apply'
             }}
-            className="flex items-center justify-center gap-2 rounded-xl border border-ink-200 bg-white px-3 py-2.5 text-[12.5px] font-bold text-ink-700 transition hover:border-brand-300 hover:text-brand-700"
+            className="flex items-center justify-center gap-2 rounded-xl border border-ink-200 bg-white px-3 py-2.5 text-[13.5px] font-bold text-ink-700 transition hover:border-brand-300 hover:text-brand-700"
           >
-            <Icon.home className="h-4 w-4 text-ink-400" />
+            <Icon.home className="h-4 w-4 text-ink-600" />
             우리 요양원 가입 신청
           </button>
         </div>
-        <p className="mt-2 text-center text-[10px] leading-relaxed text-ink-400">
+        <p className="mt-2 text-center text-[11px] leading-relaxed text-ink-600">
           본사 운영자는 가입한 요양원 전부를 관리하고, 요양원 직원·권한은 각 기관의 5-1 직원 정보 · 5-4 권한 설정에서 관리합니다.
         </p>
         </>
         )}
 
-        <p className="mt-3 text-center text-[10.5px] text-ink-400">
+        <p className="mt-3 text-center text-[11.5px] text-ink-600">
           접속 기기 {deviceSummary()} · 데이터는 이 브라우저에만 저장됩니다
         </p>
       </div>

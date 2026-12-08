@@ -227,7 +227,7 @@ export function DocApproval({
           <div className="flex">
             {/* 왼쪽 세로 '결재' */}
             <div className="flex w-[32px] shrink-0 items-center justify-center border-r-[1.5px] border-ink-500 bg-ink-100/70">
-              <span className="[writing-mode:vertical-rl] py-1.5 text-[10.5px] font-extrabold leading-none tracking-[0.26em] text-ink-700">결재</span>
+              <span className="[writing-mode:vertical-rl] py-1.5 text-[11.5px] font-extrabold leading-none tracking-[0.26em] text-ink-700">결재</span>
             </div>
             <div className="grid min-w-0 flex-1 grid-cols-2">
               {(['staff', 'head'] as SignCell[]).map((c, i) => {
@@ -236,7 +236,7 @@ export function DocApproval({
                 return (
                   <div key={c} className={cn('flex flex-col', i === 0 ? 'border-r border-ink-300' : '')}>
                     {/* 칸 이름 */}
-                    <div className="border-b border-ink-300 bg-ink-50/80 py-[3.5px] text-center text-[9.5px] font-bold leading-none tracking-[0.01em] text-ink-700">
+                    <div className="border-b border-ink-300 bg-ink-50/80 py-[3.5px] text-center text-[10.5px] font-bold leading-none tracking-[0.01em] text-ink-700">
                       {CELL_LABEL[c]}
                     </div>
                     {/* 서명 자리 */}
@@ -247,7 +247,7 @@ export function DocApproval({
                           className="flex w-full flex-col items-center rounded-[3px] py-0.5"
                         >
                           <img src={sign.dataUrl} alt={`${CELL_LABEL[c]} 서명`} className="h-[30px] w-[78px] object-contain" />
-                          <span className="num mt-0.5 max-w-[84px] truncate text-[8.5px] leading-none text-ink-500">
+                          <span className="num mt-0.5 max-w-[84px] truncate text-[8.5px] leading-none text-ink-700">
                             {sign.name} {stampKo(sign.signedAt).slice(5, 10)}
                           </span>
                           <span className="mt-[1.5px] flex items-center justify-center gap-[3px]">
@@ -256,7 +256,7 @@ export function DocApproval({
                                 type="button"
                                 data-rewrite={c}
                                 onClick={() => doSign(c, true)}
-                                className="text-[7.5px] font-semibold leading-none text-ink-400 underline decoration-dotted hover:text-brand-700"
+                                className="text-[7.5px] font-semibold leading-none text-ink-600 underline decoration-dotted hover:text-brand-700"
                                 title={hasRegistered ? '등록된 서명 대신 이 문서만 새로 서명합니다' : '서명을 다시 그립니다'}
                               >
                                 다시 쓰기
@@ -279,12 +279,12 @@ export function DocApproval({
                           data-sign-now={c}
                           onClick={() => doSign(c)}
                           title={hasRegistered ? `${me?.name ?? ''} 님의 등록 서명으로 바로 날인합니다` : '처음 한 번은 본인 휴대폰에서 서명을 등록합니다'}
-                          className="rounded-[3px] border border-brand-400/70 bg-white px-2 py-[3.5px] text-[9.5px] font-bold leading-none text-brand-700 shadow-[0_1px_0_rgba(3,199,90,0.15)] transition hover:bg-brand-50"
+                          className="rounded-[3px] border border-brand-400/70 bg-white px-2 py-[3.5px] text-[10.5px] font-bold leading-none text-brand-700 shadow-[0_1px_0_rgba(3,199,90,0.15)] transition hover:bg-brand-50"
                         >
                           서명하기
                         </button>
                       ) : (
-                        <span className="text-[9px] leading-none text-ink-300">서명 전</span>
+                        <span className="text-[10px] leading-none text-ink-500">서명 전</span>
                       )}
                     </div>
                   </div>
@@ -293,8 +293,8 @@ export function DocApproval({
             </div>
           </div>
           <div className="flex items-center justify-between gap-1 border-t border-ink-200 bg-ink-50/50 px-1.5 py-[2.5px]">
-            <span className="truncate text-[8px] leading-none text-ink-400">{docNo} · {hasRegistered ? '등록 서명' : '휴대폰 서명'}</span>
-            <span className="num shrink-0 text-[8px] font-bold leading-none text-ink-400">{signed}/2</span>
+            <span className="truncate text-[8px] leading-none text-ink-600">{docNo} · {hasRegistered ? '등록 서명' : '휴대폰 서명'}</span>
+            <span className="num shrink-0 text-[8px] font-bold leading-none text-ink-600">{signed}/2</span>
           </div>
         </div>
       </div>
@@ -363,19 +363,19 @@ export function DocSignButton({
         onClick={() => setOpen(true)}
         title="결재·서명 — 출력물의 결재란에 그대로 인쇄됩니다"
         className={cn(
-          'flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-[12px] font-semibold transition',
-          done ? 'border-brand-300 bg-brand-50 text-brand-800 hover:bg-brand-100' : 'border-ink-200 bg-white text-ink-600 hover:bg-ink-50',
+          'flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-[13px] font-semibold transition',
+          done ? 'border-brand-300 bg-brand-50 text-brand-800 hover:bg-brand-100' : 'border-ink-200 bg-white text-ink-800 hover:bg-ink-50',
         )}
       >
         <Icon.pen className="h-3.5 w-3.5" />
         결재·서명
-        <span className={cn('num rounded px-1 text-[10.5px] font-extrabold', done ? 'bg-brand-600 text-white' : 'bg-ink-100 text-ink-500')}>{done}/2</span>
+        <span className={cn('num rounded px-1 text-[11.5px] font-extrabold', done ? 'bg-brand-600 text-white' : 'bg-ink-100 text-ink-700')}>{done}/2</span>
       </button>
       <Modal open={open} onClose={() => setOpen(false)} size="sm" title={`${docNo} ${docTitle} 결재`} sub="서명하면 이 문서의 출력·미리보기 결재란에 그대로 들어갑니다.">
         <div className="flex justify-center py-2">
           <DocApproval docKey={docKey} docNo={docNo} docTitle={docTitle} scope={scope} position={position} />
         </div>
-        <p className="mt-2 text-[11.5px] leading-relaxed text-ink-500">
+        <p className="mt-2 text-[12.5px] leading-relaxed text-ink-700">
           웹 화면에는 결재란을 띄우지 않습니다. 서식 원본(회의록·공문은 상단 우측, 기록지는 하단 작성자·담당자 서명란) 위치에 인쇄됩니다.
         </p>
       </Modal>

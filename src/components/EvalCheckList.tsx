@@ -73,12 +73,12 @@ export function EvalCheckList({
         <span className="grid h-5 w-5 place-items-center rounded-md bg-brand-50 text-brand-700">
           <Icon.check className="h-3.5 w-3.5" />
         </span>
-        <span className="text-[12.5px] font-extrabold text-ink-800">{title}</span>
-        <span className="rounded bg-white px-1.5 py-[1px] text-[10.5px] font-bold text-ink-600 ring-1 ring-ink-200">
+        <span className="text-[13.5px] font-extrabold text-ink-800">{title}</span>
+        <span className="rounded bg-white px-1.5 py-[1px] text-[11.5px] font-bold text-ink-800 ring-1 ring-ink-200">
           {done}/{checks.length}
         </span>
-        <span className="hidden text-[10.5px] text-ink-500 sm:inline">{hint ?? '항목마다 따로 눌러 확인 — 누른 결과는 서식에 저장됩니다'}</span>
-        <span className="ml-auto rounded bg-ink-100 px-1.5 py-[1px] text-[10px] font-bold text-ink-500">
+        <span className="hidden text-[11.5px] text-ink-700 sm:inline">{hint ?? '항목마다 따로 눌러 확인 — 누른 결과는 서식에 저장됩니다'}</span>
+        <span className="ml-auto rounded bg-ink-100 px-1.5 py-[1px] text-[11px] font-bold text-ink-700">
           {form.self ? '자체서식' : `공단서식 ${form.no}`}
         </span>
       </div>
@@ -98,13 +98,13 @@ export function EvalCheckList({
             >
               <span
                 className={cn(
-                  'mt-[1px] grid h-[18px] w-[18px] shrink-0 place-items-center rounded-[5px] border text-[11px] font-bold transition',
+                  'mt-[1px] grid h-[18px] w-[18px] shrink-0 place-items-center rounded-[5px] border text-[12px] font-bold transition',
                   marked ? 'border-brand-600 bg-brand-600 text-white' : 'border-ink-300 bg-white text-transparent',
                 )}
               >
                 ✓
               </span>
-              <span className={cn('min-w-0 flex-1 break-keep text-[12px] leading-relaxed', marked ? 'font-semibold text-ink-900' : 'text-ink-600')}>
+              <span className={cn('min-w-0 flex-1 break-keep text-[13px] leading-relaxed', marked ? 'font-semibold text-ink-900' : 'text-ink-800')}>
                 {f.label}
               </span>
             </button>

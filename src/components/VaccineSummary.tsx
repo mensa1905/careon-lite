@@ -71,27 +71,27 @@ export function VaccineSummary({
       </div>
 
       {/* 미접종자 */}
-      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 border-b border-ink-100 px-3 py-2 text-[11.5px]">
-        <span className="rounded bg-danger-50 px-1.5 py-[2px] text-[10.5px] font-extrabold text-danger-700 ring-1 ring-danger-200">미접종</span>
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 border-b border-ink-100 px-3 py-2 text-[12.5px]">
+        <span className="rounded bg-danger-50 px-1.5 py-[2px] text-[11.5px] font-extrabold text-danger-700 ring-1 ring-danger-200">미접종</span>
         {missR.length ? (
           <span className="font-bold text-ink-800">
             어르신 {missR.map((x) => x.name).join(', ')}
           </span>
         ) : (
-          <span className="text-ink-500">어르신 없음</span>
+          <span className="text-ink-700">어르신 없음</span>
         )}
-        <span className="text-ink-300">·</span>
+        <span className="text-ink-500">·</span>
         {missS.length ? (
           <span className="font-bold text-ink-800">직원 {missS.map((x) => x.name).join(', ')}</span>
         ) : (
-          <span className="text-ink-500">직원 없음</span>
+          <span className="text-ink-700">직원 없음</span>
         )}
         {noRec.length ? (
-          <span className="ml-1 rounded bg-ink-100 px-1.5 py-[2px] text-[10.5px] font-semibold text-ink-600">
+          <span className="ml-1 rounded bg-ink-100 px-1.5 py-[2px] text-[11.5px] font-semibold text-ink-800">
             기록 없음 {noRec.length}명 — {noRec.map((x) => x.name).join(', ')}
           </span>
         ) : null}
-        <span className="ml-auto text-[10.5px] text-ink-400">미접종 사유·증빙(영수증)은 입력 화면에서 남깁니다</span>
+        <span className="ml-auto text-[11.5px] text-ink-600">미접종 사유·증빙(영수증)은 입력 화면에서 남깁니다</span>
       </div>
 
       <div className="flex flex-wrap items-center gap-2 px-3 py-2">
@@ -106,7 +106,7 @@ export function VaccineSummary({
             예방접종 대장
           </ActBtn>
         ) : null}
-        <span className="ml-auto text-[10.5px] text-ink-500">
+        <span className="ml-auto text-[11.5px] text-ink-700">
           접종률 = 접종 인원 ÷ 대상 인원 · 기타는 접종일이 적힌 어르신·직원을 셉니다
         </span>
       </div>
@@ -117,9 +117,9 @@ export function VaccineSummary({
 function GroupHead({ title, sub, onGo, goLabel }: { title: string; sub: string; onGo: () => void; goLabel: string }) {
   return (
     <div className="flex flex-wrap items-center gap-2 bg-ink-50/60 px-3 py-1.5">
-      <span className="text-[12px] font-extrabold text-ink-800">{title}</span>
-      <span className="hidden text-[10.5px] text-ink-500 sm:inline">{sub}</span>
-      <button type="button" onClick={onGo} className="ml-auto text-[10.5px] font-bold text-brand-700 hover:underline">
+      <span className="text-[13px] font-extrabold text-ink-800">{title}</span>
+      <span className="hidden text-[11.5px] text-ink-700 sm:inline">{sub}</span>
+      <button type="button" onClick={onGo} className="ml-auto text-[11.5px] font-bold text-brand-700 hover:underline">
         {goLabel} →
       </button>
     </div>
@@ -132,7 +132,7 @@ function TallyTile({ k, t }: { k: VacKey; t: VacTally }) {
   return (
     <div className="rounded-lg border border-ink-200 bg-white px-2.5 py-2" data-vac={k}>
       <div className="flex items-baseline gap-1">
-        <span className="text-[11px] font-bold text-ink-700">{VAC_NAME[k]}</span>
+        <span className="text-[12px] font-bold text-ink-700">{VAC_NAME[k]}</span>
         <span className={cn('num ml-auto text-[16px] font-extrabold', tone === 'brand' ? 'text-brand-700' : tone === 'warn' ? 'text-warn-700' : 'text-danger-600')}>
           {t.pct}%
         </span>
@@ -140,7 +140,7 @@ function TallyTile({ k, t }: { k: VacKey; t: VacTally }) {
       <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-ink-100">
         <div className={cn('h-full rounded-full', bar)} style={{ width: `${Math.min(100, t.pct)}%` }} />
       </div>
-      <div className="mt-1 flex items-center gap-1 text-[10px] text-ink-500">
+      <div className="mt-1 flex items-center gap-1 text-[11px] text-ink-700">
         <span className="num font-bold text-ink-700">
           {t.done}/{t.total}명
         </span>

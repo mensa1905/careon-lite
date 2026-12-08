@@ -27,7 +27,7 @@ export function ProgTabs() {
           </button>
         )
       })}
-      <span className="ml-auto mr-1 hidden text-[10.5px] text-ink-400 sm:block">계획 → 일정 → 제공기록 → 리포트</span>
+      <span className="ml-auto mr-1 hidden text-[11.5px] text-ink-600 sm:block">계획 → 일정 → 제공기록 → 리포트</span>
     </div>
   )
 }

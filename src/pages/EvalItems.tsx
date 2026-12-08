@@ -141,15 +141,15 @@ export function EvalItemsPage() {
 
       <Card className="mb-3 border-manual-200">
         <div className="flex flex-wrap items-center gap-2 border-b border-manual-200 bg-manual-50/60 px-4 py-2.5">
-          <span className="text-[12.5px] font-bold text-manual-800">{items.length}지표 상태 (10-11 평가 서류과 동일 계산)</span>
-          <span className="num rounded bg-white px-1.5 py-[1px] text-[10.5px] font-bold text-manual-700 ring-1 ring-manual-200">{sum.done}/{sum.total} · {sum.pct}%</span>
+          <span className="text-[13.5px] font-bold text-manual-800">{items.length}지표 상태 (10-11 평가 서류과 동일 계산)</span>
+          <span className="num rounded bg-white px-1.5 py-[1px] text-[11.5px] font-bold text-manual-700 ring-1 ring-manual-200">{sum.done}/{sum.total} · {sum.pct}%</span>
           {(['충족', '진행 중', '주의', '부족', '현장 확인'] as const).map((v) => (
-            <span key={v} className="flex items-center gap-1 text-[10.5px] text-ink-500">
+            <span key={v} className="flex items-center gap-1 text-[11.5px] text-ink-700">
               <span className={cn('h-1.5 w-1.5 rounded-full', STATUS_DOT[v])} />
               {STATUS_LABEL[v]}
             </span>
           ))}
-          <button onClick={() => go('evalPrep')} className="ml-auto rounded-md border border-manual-300 bg-white px-2 py-[3px] text-[11px] font-bold text-manual-700 hover:bg-manual-100">
+          <button onClick={() => go('evalPrep')} className="ml-auto rounded-md border border-manual-300 bg-white px-2 py-[3px] text-[12px] font-bold text-manual-700 hover:bg-manual-100">
             평가 서류에서 보기
           </button>
         </div>
@@ -161,7 +161,7 @@ export function EvalItemsPage() {
                 key={i.no}
                 onClick={() => go('evalPrep')}
                 title={`${i.no}. ${i.title} — ${STATUS_LABEL[st.verdict]} · ${st.note}`}
-                className={cn('num grid h-6 min-w-[26px] place-items-center rounded-md border px-1 text-[10.5px] font-bold transition hover:brightness-[0.97]', STATUS_STYLE[st.verdict])}
+                className={cn('num grid h-6 min-w-[26px] place-items-center rounded-md border px-1 text-[11.5px] font-bold transition hover:brightness-[0.97]', STATUS_STYLE[st.verdict])}
               >
                 {i.no}
               </button>
@@ -175,11 +175,11 @@ export function EvalItemsPage() {
           {(['수급자', '직원', '기관운영'] as const).map((t) => (
             <button key={t} onClick={() => setTab(t)} className={cn('tab', tab === t && 'tab-active')}>
               {t}
-              <span className="ml-1 num text-[10.5px] text-ink-400">{EVAL_ROWS.filter((r) => r.tab === t).length}</span>
+              <span className="ml-1 num text-[11.5px] text-ink-600">{EVAL_ROWS.filter((r) => r.tab === t).length}</span>
             </button>
           ))}
         </div>
-        <div className="ml-auto flex gap-1.5 text-[11.5px] text-ink-400">
+        <div className="ml-auto flex gap-1.5 text-[12.5px] text-ink-600">
           <Badge tone="brand">충족</Badge>
           <Badge tone="warn">미흡</Badge>
           <Badge tone="danger">부족</Badge>
@@ -192,7 +192,7 @@ export function EvalItemsPage() {
         <div className="overflow-x-auto">
           <table className="w-full min-w-[980px] border-collapse">
             <thead>
-              <tr className="border-b border-ink-200 text-left text-[11.5px] text-ink-500">
+              <tr className="border-b border-ink-200 text-left text-[12.5px] text-ink-700">
                 <th className="w-[58px] px-3 py-2 font-semibold">번호</th>
                 <th className="w-[132px] px-2 py-2 font-semibold">평가항목</th>
                 <th className="px-2 py-2 font-semibold">확인내용</th>
@@ -207,22 +207,22 @@ export function EvalItemsPage() {
                 const st = ready[r.source]
                 return (
                   <tr key={r.no + r.tab} className="border-b border-ink-100 hover:bg-brand-50/20">
-                    <td className="num px-3 py-2 text-[12.5px] font-bold text-ink-700">{r.no}</td>
-                    <td className="px-2 py-2 text-[12.5px] font-semibold text-ink-800">{r.title}</td>
-                    <td className="px-2 py-2 text-[12px] text-ink-600">{r.check}</td>
-                    <td className="px-2 py-2 text-[11.5px] text-ink-500">{r.period}</td>
+                    <td className="num px-3 py-2 text-[13.5px] font-bold text-ink-700">{r.no}</td>
+                    <td className="px-2 py-2 text-[13.5px] font-semibold text-ink-800">{r.title}</td>
+                    <td className="px-2 py-2 text-[13px] text-ink-800">{r.check}</td>
+                    <td className="px-2 py-2 text-[12.5px] text-ink-700">{r.period}</td>
                     <td className="px-2 py-2">
                       {r.menuKey ? (
-                        <button onClick={() => go(r.menuKey!)} className="rounded-md bg-brand-50 px-1.5 py-0.5 text-[11.5px] font-bold text-brand-700 hover:bg-brand-100">
+                        <button onClick={() => go(r.menuKey!)} className="rounded-md bg-brand-50 px-1.5 py-0.5 text-[12.5px] font-bold text-brand-700 hover:bg-brand-100">
                           {menuText(r.menuKey, r.menu)}
                         </button>
                       ) : (
-                        <span className="rounded-md bg-ink-100 px-1.5 py-0.5 text-[11.5px] font-semibold text-ink-400" title="이 시제품에는 없는 화면">
+                        <span className="rounded-md bg-ink-100 px-1.5 py-0.5 text-[12.5px] font-semibold text-ink-600" title="이 시제품에는 없는 화면">
                           {menuText(r.menuKey, r.menu)}
                         </span>
                       )}
                     </td>
-                    <td className="px-2 py-2 text-[11.5px] text-ink-500">{r.output}</td>
+                    <td className="px-2 py-2 text-[12.5px] text-ink-700">{r.output}</td>
                     <td className="px-2 py-2">
                       <button onClick={() => setSel(r)}>
                         <Badge tone={TONE[st.level]}>{st.level}</Badge>
@@ -258,18 +258,18 @@ export function EvalItemsPage() {
           />
           <div className="grid gap-3 p-4 sm:grid-cols-3">
             <div className="rounded-xl border border-ink-100 p-3">
-              <div className="text-[11px] font-semibold text-ink-400">확인내용</div>
-              <div className="mt-1 text-[12.5px] leading-relaxed text-ink-700">{sel.check}</div>
+              <div className="text-[12px] font-semibold text-ink-600">확인내용</div>
+              <div className="mt-1 text-[13.5px] leading-relaxed text-ink-700">{sel.check}</div>
             </div>
             <div className="rounded-xl border border-ink-100 p-3">
-              <div className="text-[11px] font-semibold text-ink-400">확인기간 / 작성메뉴</div>
-              <div className="mt-1 text-[12.5px] leading-relaxed text-ink-700">
+              <div className="text-[12px] font-semibold text-ink-600">확인기간 / 작성메뉴</div>
+              <div className="mt-1 text-[13.5px] leading-relaxed text-ink-700">
                 {sel.period} · {menuText(sel.menuKey, sel.menu)}
               </div>
             </div>
             <div className="rounded-xl border border-ink-100 p-3">
-              <div className="text-[11px] font-semibold text-ink-400">출력 자료</div>
-              <div className="mt-1 text-[12.5px] leading-relaxed text-ink-700">{sel.output}</div>
+              <div className="text-[12px] font-semibold text-ink-600">출력 자료</div>
+              <div className="mt-1 text-[13.5px] leading-relaxed text-ink-700">{sel.output}</div>
             </div>
           </div>
         </Card>

@@ -92,10 +92,10 @@ export function ModeBadge({ editing, hasData }: { editing: boolean; hasData: boo
     <span
       className={
         editing
-          ? 'inline-flex items-center gap-1.5 rounded-lg bg-brand-600 px-2 py-1 text-[11.5px] font-bold text-white'
+          ? 'inline-flex items-center gap-1.5 rounded-lg bg-brand-600 px-2 py-1 text-[12.5px] font-bold text-white'
           : hasData
-            ? 'inline-flex items-center gap-1.5 rounded-lg bg-ink-100 px-2 py-1 text-[11.5px] font-bold text-ink-600'
-            : 'inline-flex items-center gap-1.5 rounded-lg bg-warn-50 px-2 py-1 text-[11.5px] font-bold text-warn-700'
+            ? 'inline-flex items-center gap-1.5 rounded-lg bg-ink-100 px-2 py-1 text-[12.5px] font-bold text-ink-800'
+            : 'inline-flex items-center gap-1.5 rounded-lg bg-warn-50 px-2 py-1 text-[12.5px] font-bold text-warn-700'
       }
     >
       <Icon.doc className="h-3.5 w-3.5" />

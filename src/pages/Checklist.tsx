@@ -214,7 +214,7 @@ export function ChecklistPage({ screen }: { screen: string }) {
         meta={
           <>
             <span>점검 주기 <b className="text-ink-700">{set.cycle}</b></span>
-            <span>근거 지표 <b className="text-ink-600">{set.indicators}</b></span>
+            <span>근거 지표 <b className="text-ink-800">{set.indicators}</b></span>
           </>
         }
       />
@@ -252,15 +252,15 @@ export function ChecklistPage({ screen }: { screen: string }) {
             >
               <span
                 className={cn(
-                  'grid h-5 w-5 shrink-0 place-items-center rounded-md text-[11px] font-bold',
-                  lastVal === '○' ? 'bg-brand-50 text-brand-700' : lastVal === '△' ? 'bg-warn-50 text-warn-700' : lastVal === '×' ? 'bg-danger-50 text-danger-600' : 'bg-ink-100 text-ink-400',
+                  'grid h-5 w-5 shrink-0 place-items-center rounded-md text-[12px] font-bold',
+                  lastVal === '○' ? 'bg-brand-50 text-brand-700' : lastVal === '△' ? 'bg-warn-50 text-warn-700' : lastVal === '×' ? 'bg-danger-50 text-danger-600' : 'bg-ink-100 text-ink-600',
                 )}
               >
                 {lastVal || '·'}
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-[11.5px] font-semibold text-ink-700">{it.label}</span>
-                <span className="block text-[10px] text-ink-400">
+                <span className="block truncate text-[12.5px] font-semibold text-ink-700">{it.label}</span>
+                <span className="block text-[11px] text-ink-600">
                   {lastDay ? `최근 ${ym.m}/${lastDay}` : '이번 달 기록 없음'}
                   {overdue && lastVal !== '○' ? ' · 확인 필요' : ''}
                 </span>
@@ -268,7 +268,7 @@ export function ChecklistPage({ screen }: { screen: string }) {
             </div>
           ))}
         </div>
-        <div className="border-t border-ink-100 px-3 py-2 text-[11px] text-ink-400">
+        <div className="border-t border-ink-100 px-3 py-2 text-[12px] text-ink-600">
           최근 결과가 ○가 아니거나 점검 주기를 넘긴 항목을 위쪽에 모았습니다. 출력물에는 점검률과 함께 인쇄됩니다.
         </div>
       </Card>
@@ -278,14 +278,14 @@ export function ChecklistPage({ screen }: { screen: string }) {
           <div className="flex items-center gap-1">
             <button
               onClick={() => setYm((v) => (v.m === 1 ? { y: v.y - 1, m: 12 } : { ...v, m: v.m - 1 }))}
-              className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-500 hover:bg-ink-50"
+              className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-700 hover:bg-ink-50"
             >
               <Icon.chevron className="h-3.5 w-3.5 rotate-180" />
             </button>
             <span className="num px-1 text-[13px] font-bold text-ink-900">{ym.y}년 {ym.m}월</span>
             <button
               onClick={() => setYm((v) => (v.m === 12 ? { y: v.y + 1, m: 1 } : { ...v, m: v.m + 1 }))}
-              className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-500 hover:bg-ink-50"
+              className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-700 hover:bg-ink-50"
             >
               <Icon.chevron className="h-3.5 w-3.5" />
             </button>
@@ -305,7 +305,7 @@ export function ChecklistPage({ screen }: { screen: string }) {
                 </Btn>
               </>
             ) : (
-              <span className="text-[11.5px] text-ink-400">[수정]을 누르면 칸을 찍을 수 있습니다</span>
+              <span className="text-[12.5px] text-ink-600">[수정]을 누르면 칸을 찍을 수 있습니다</span>
             )}
           </div>
         </div>
@@ -314,7 +314,7 @@ export function ChecklistPage({ screen }: { screen: string }) {
           <table className="w-full min-w-[980px] border-collapse">
             <thead>
               <tr>
-                <th className="sticky left-0 z-10 w-[150px] border-b border-r border-ink-200 bg-white px-2 py-1.5 text-left text-[11px] font-semibold text-ink-500">점검 항목</th>
+                <th className="sticky left-0 z-10 w-[150px] border-b border-r border-ink-200 bg-white px-2 py-1.5 text-left text-[12px] font-semibold text-ink-700">점검 항목</th>
                 {dayList.map((d) => {
                   const wd = new Date(ym.y, ym.m - 1, d).getDay()
                   const isToday = isoOf(ym.y, ym.m, d) === todayISO()
@@ -322,8 +322,8 @@ export function ChecklistPage({ screen }: { screen: string }) {
                     <th
                       key={d}
                       className={cn(
-                        'border-b border-l border-ink-100 px-0 py-1 text-center text-[10px] font-bold',
-                        isToday ? 'bg-brand-50 text-brand-700' : wd === 0 ? 'text-danger-500' : wd === 6 ? 'text-accent-700' : 'text-ink-500',
+                        'border-b border-l border-ink-100 px-0 py-1 text-center text-[11px] font-bold',
+                        isToday ? 'bg-brand-50 text-brand-700' : wd === 0 ? 'text-danger-500' : wd === 6 ? 'text-accent-700' : 'text-ink-700',
                       )}
                     >
                       {d}
@@ -336,13 +336,13 @@ export function ChecklistPage({ screen }: { screen: string }) {
               {set.groups.map((g) => (
                 <Fragment key={g.label}>
                   <tr>
-                    <td colSpan={days + 1} className="border-b border-ink-200 bg-ink-50 px-2 py-1 text-left text-[11px] font-bold text-ink-600">
+                    <td colSpan={days + 1} className="border-b border-ink-200 bg-ink-50 px-2 py-1 text-left text-[12px] font-bold text-ink-800">
                       {g.label}
                     </td>
                   </tr>
                   {g.items.map((it) => (
                     <tr key={it.key}>
-                      <th className="sticky left-0 z-10 border-b border-r border-ink-100 bg-white px-2 py-1 text-left text-[11.5px] font-medium text-ink-700">{it.label}</th>
+                      <th className="sticky left-0 z-10 border-b border-r border-ink-100 bg-white px-2 py-1 text-left text-[12.5px] font-medium text-ink-700">{it.label}</th>
                       {dayList.map((d) => {
                         const v = cell(it.key, d)
                         return (
@@ -352,7 +352,7 @@ export function ChecklistPage({ screen }: { screen: string }) {
                               onClick={() => cycle(it.key, d)}
                               title={`${it.label} · ${ym.m}월 ${d}일`}
                               className={cn(
-                                'grid h-7 w-full place-items-center text-[12px] font-bold transition',
+                                'grid h-7 w-full place-items-center text-[13px] font-bold transition',
                                 v === '○' && 'bg-brand-50 text-brand-700',
                                 v === '△' && 'bg-warn-50 text-warn-700',
                                 v === '×' && 'bg-danger-50 text-danger-600',
@@ -374,15 +374,15 @@ export function ChecklistPage({ screen }: { screen: string }) {
 
         <div className="border-t border-ink-200 p-4">
           <div className="mb-1.5 flex items-center justify-between">
-            <span className="text-[12px] font-bold text-ink-600">특이사항 및 조치</span>
+            <span className="text-[13px] font-bold text-ink-800">특이사항 및 조치</span>
             {doc.editing ? <AIBtn label="AI 다듬기" onClick={() => setAi(true)} /> : null}
           </div>
           {doc.editing ? (
             <Area value={doc.draft.memo} onChange={(v) => doc.patch({ memo: v })} rows={3} placeholder="예) 11/12 소방점검 — 소화기 2대 압력 저하로 교체 완료. 11/18 욕실 미끄럼 방지 매트 교체." />
           ) : (
-            <p className="whitespace-pre-line rounded-xl bg-ink-50 px-3 py-2.5 text-[12.5px] leading-relaxed text-ink-700">{doc.doc.memo || '기록된 특이사항이 없습니다.'}</p>
+            <p className="whitespace-pre-line rounded-xl bg-ink-50 px-3 py-2.5 text-[13.5px] leading-relaxed text-ink-700">{doc.doc.memo || '기록된 특이사항이 없습니다.'}</p>
           )}
-          <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-[11.5px] text-ink-400">
+          <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-[12.5px] text-ink-600">
             <span>점검자 {doc.doc.author} · 이번 달 {stat.filled}칸 기록</span>
             <span>○ 양호 / △ 보완 필요 / × 미실시 (칸을 누르면 순서대로 바뀝니다)</span>
           </div>

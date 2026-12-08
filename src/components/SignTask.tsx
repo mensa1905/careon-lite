@@ -149,7 +149,7 @@ export function SignTaskRequestModal({
         sub={`${doc.no} ${doc.title} — 대상과 유형을 골라 보냅니다.`}
         footer={
           <>
-            <span className="mr-auto text-[11.5px] text-ink-500">
+            <span className="mr-auto text-[12.5px] text-ink-700">
               대상 <b className="text-ink-800">{targets.length}명</b> · {SIGN_TASK_KIND_LABEL[kind]}
             </span>
             <Btn onClick={onClose}>취소</Btn>
@@ -182,8 +182,8 @@ export function SignTaskRequestModal({
                     kind === k ? 'border-brand-500 bg-brand-50' : 'border-ink-200 bg-white hover:border-brand-300',
                   )}
                 >
-                  <span className="block text-[12.5px] font-bold text-ink-900">{SIGN_TASK_KIND_LABEL[k]}</span>
-                  <span className="mt-0.5 block text-[10.5px] text-ink-500">
+                  <span className="block text-[13.5px] font-bold text-ink-900">{SIGN_TASK_KIND_LABEL[k]}</span>
+                  <span className="mt-0.5 block text-[11.5px] text-ink-700">
                     {k === 'read' ? '문서를 읽고 본인 서명만 남깁니다 (교육자료·공람·회의록)' : '근골격계 증상조사표 같은 양식을 작성해 서명·제출합니다'}
                   </span>
                 </button>
@@ -208,8 +208,8 @@ export function SignTaskRequestModal({
                   aria-pressed={group === k}
                   data-signtask-group={k}
                   className={cn(
-                    'h-9 rounded-xl border px-3 text-[12px] font-bold transition',
-                    group === k ? 'border-brand-500 bg-brand-50 text-brand-800' : 'border-ink-200 bg-white text-ink-600',
+                    'h-9 rounded-xl border px-3 text-[13px] font-bold transition',
+                    group === k ? 'border-brand-500 bg-brand-50 text-brand-800' : 'border-ink-200 bg-white text-ink-800',
                   )}
                 >
                   {label}
@@ -219,7 +219,7 @@ export function SignTaskRequestModal({
           </Field>
 
           {group === 'all' ? (
-            <div className="rounded-lg border border-ink-200 bg-ink-50/60 px-2.5 py-2 text-[11.5px] leading-relaxed text-ink-600">
+            <div className="rounded-lg border border-ink-200 bg-ink-50/60 px-2.5 py-2 text-[12.5px] leading-relaxed text-ink-800">
               재직 직원 {staffList.length}명 전원에게 보냅니다 — {staffList.map((s) => s.name).join(', ')}
             </div>
           ) : null}
@@ -235,12 +235,12 @@ export function SignTaskRequestModal({
                     onClick={() => setPicked((p) => (on ? p.filter((x) => x !== s.id) : [...p, s.id]))}
                     aria-pressed={on}
                     className={cn(
-                      'rounded-lg border px-2 py-1 text-[11.5px] font-semibold transition',
-                      on ? 'border-brand-500 bg-brand-50 text-brand-800' : 'border-ink-200 bg-white text-ink-600',
+                      'rounded-lg border px-2 py-1 text-[12.5px] font-semibold transition',
+                      on ? 'border-brand-500 bg-brand-50 text-brand-800' : 'border-ink-200 bg-white text-ink-800',
                     )}
                   >
                     {on ? '✓ ' : ''}
-                    {s.name} <span className="text-[10px] font-normal text-ink-400">{rolesTextOf(s)}</span>
+                    {s.name} <span className="text-[11px] font-normal text-ink-600">{rolesTextOf(s)}</span>
                   </button>
                 )
               })}
@@ -258,16 +258,16 @@ export function SignTaskRequestModal({
                     onClick={() => setPicked((p) => (on ? p.filter((x) => x !== m.id) : [...p, m.id]))}
                     aria-pressed={on}
                     className={cn(
-                      'rounded-lg border px-2 py-1 text-[11.5px] font-semibold transition',
-                      on ? 'border-brand-500 bg-brand-50 text-brand-800' : 'border-ink-200 bg-white text-ink-600',
+                      'rounded-lg border px-2 py-1 text-[12.5px] font-semibold transition',
+                      on ? 'border-brand-500 bg-brand-50 text-brand-800' : 'border-ink-200 bg-white text-ink-800',
                     )}
                   >
                     {on ? '✓ ' : ''}
-                    {m.name} <span className="text-[10px] font-normal text-ink-400">{m.role}</span>
+                    {m.name} <span className="text-[11px] font-normal text-ink-600">{m.role}</span>
                   </button>
                 )
               })}
-              <div className="w-full text-[10.5px] leading-relaxed text-ink-400">
+              <div className="w-full text-[11.5px] leading-relaxed text-ink-600">
                 운영위원은 로그인 없이 <b>서명 링크(#sign/…)</b>로 열어 본인 이름을 고르고 서명합니다. 발송 뒤 「취합 현황」에서 [서명 링크 복사]로
                 카톡·문자로 보내면 됩니다.
               </div>
@@ -293,8 +293,8 @@ export function ApprovalStamp({ by, at, size = 'sm' }: { by: string; at: string;
         size === 'md' ? 'h-[62px] w-[62px]' : 'h-[46px] w-[46px]',
       )}
     >
-      <span className={cn('font-extrabold leading-none tracking-[1px]', size === 'md' ? 'text-[12px]' : 'text-[9.5px]')}>결 재</span>
-      <span className={cn('mt-[2px] font-bold leading-none', size === 'md' ? 'text-[10px]' : 'text-[8px]')}>{by.slice(0, 3)}</span>
+      <span className={cn('font-extrabold leading-none tracking-[1px]', size === 'md' ? 'text-[13px]' : 'text-[10.5px]')}>결 재</span>
+      <span className={cn('mt-[2px] font-bold leading-none', size === 'md' ? 'text-[11px]' : 'text-[8px]')}>{by.slice(0, 3)}</span>
       <span className={cn('num mt-[2px] leading-none opacity-80', size === 'md' ? 'text-[8.5px]' : 'text-[7px]')}>
         {at.slice(2, 10).replace(/-/g, '.')}
       </span>
@@ -310,7 +310,7 @@ export function TargetChip({ t, onClick }: { t: SignTaskTarget; onClick?: () => 
     <Tag
       {...(onClick ? { type: 'button' as const, onClick } : {})}
       className={cn(
-        'inline-flex items-center gap-1 rounded-lg border px-1.5 py-[2px] text-[11px] font-semibold',
+        'inline-flex items-center gap-1 rounded-lg border px-1.5 py-[2px] text-[12px] font-semibold',
         t.state === 'done' ? 'border-brand-200 bg-brand-50 text-brand-800' : t.state === 'opened' ? 'border-accent-200 bg-accent-50 text-accent-800' : 'border-warn-200 bg-warn-50 text-warn-800',
         onClick && 'hover:brightness-[.98]',
       )}
@@ -319,8 +319,8 @@ export function TargetChip({ t, onClick }: { t: SignTaskTarget; onClick?: () => 
       title={`${t.name} · ${t.role} · ${SIGN_TASK_STATE_LABEL[t.state]}${t.signedAt ? ` ${t.signedAt.slice(0, 16).replace('T', ' ')}` : ''}`}
     >
       {t.state === 'done' ? '✓' : t.state === 'opened' ? '◐' : '○'} {t.name}
-      <span className="text-[9.5px] font-normal opacity-70">{t.role}</span>
-      <Badge tone={tone} className="!px-1 !py-0 !text-[9px]">
+      <span className="text-[10.5px] font-normal opacity-70">{t.role}</span>
+      <Badge tone={tone} className="!px-1 !py-0 !text-[10px]">
         {SIGN_TASK_STATE_LABEL[t.state]}
       </Badge>
     </Tag>
@@ -395,8 +395,8 @@ export function SignTaskBoard({ compact = false }: { compact?: boolean }) {
         }
       />
       {!tasks.length ? (
-        <div className="px-4 py-8 text-center text-[12px] text-ink-400">
-          아직 보낸 요청이 없습니다. 3번 운영위원회·4번 직원교육·5번 직원건강관리·회의록 화면의 <b className="text-ink-600">[열람 및 서명 요청]</b> 버튼으로 보냅니다.
+        <div className="px-4 py-8 text-center text-[13px] text-ink-600">
+          아직 보낸 요청이 없습니다. 3번 운영위원회·4번 직원교육·5번 직원건강관리·회의록 화면의 <b className="text-ink-800">[열람 및 서명 요청]</b> 버튼으로 보냅니다.
         </div>
       ) : (
         <div className="divide-y divide-ink-100">
@@ -407,8 +407,8 @@ export function SignTaskBoard({ compact = false }: { compact?: boolean }) {
             return (
               <div key={t.id} className="px-3 py-2.5" data-signtask={t.id} data-signtask-status={t.status}>
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                  <span className="num rounded bg-ink-100 px-1.5 py-[1px] text-[10.5px] font-extrabold text-ink-600">{t.no}</span>
-                  <button type="button" onClick={() => setDocId(t.id)} className="text-left text-[12.5px] font-bold text-ink-900 hover:text-brand-700" title="요청한 문서 내용 보기">
+                  <span className="num rounded bg-ink-100 px-1.5 py-[1px] text-[11.5px] font-extrabold text-ink-800">{t.no}</span>
+                  <button type="button" onClick={() => setDocId(t.id)} className="text-left text-[13.5px] font-bold text-ink-900 hover:text-brand-700" title="요청한 문서 내용 보기">
                     {t.title}
                   </button>
                   <Badge tone={t.kind === 'write' ? 'violet' : 'blue'}>{SIGN_TASK_KIND_LABEL[t.kind]}</Badge>
@@ -419,7 +419,7 @@ export function SignTaskBoard({ compact = false }: { compact?: boolean }) {
                   ) : (
                     <Badge tone={p.done >= p.total ? 'brand' : 'warn'}>{progressText(t)}</Badge>
                   )}
-                  <span className="num text-[10.5px] text-ink-400">{t.createdAt.slice(0, 16).replace('T', ' ')} · {t.createdBy}</span>
+                  <span className="num text-[11.5px] text-ink-600">{t.createdAt.slice(0, 16).replace('T', ' ')} · {t.createdBy}</span>
 
                   <span className="ml-auto flex flex-wrap items-center gap-1">
                     <Btn size="xs" onClick={() => void copyLink(t)} title="로그인 없이 열리는 운영위원·외부인 서명 링크">
@@ -450,7 +450,7 @@ export function SignTaskBoard({ compact = false }: { compact?: boolean }) {
                   <span className="h-1.5 w-[150px] shrink-0 overflow-hidden rounded-full bg-ink-100">
                     <span className={cn('block h-full rounded-full', p.done >= p.total ? 'bg-brand-600' : 'bg-warn-500')} style={{ width: `${pct}%` }} />
                   </span>
-                  <span className="num shrink-0 whitespace-nowrap text-[11px] font-bold text-ink-700">
+                  <span className="num shrink-0 whitespace-nowrap text-[12px] font-bold text-ink-700">
                     {p.done}/{p.total}명 완료
                   </span>
                   {t.status === 'approved' ? <ApprovalStamp by={t.approvedBy ?? ''} at={t.approvedAt ?? ''} /> : null}
@@ -463,9 +463,9 @@ export function SignTaskBoard({ compact = false }: { compact?: boolean }) {
 
                 {expanded ? (
                   <div className="mt-2 overflow-hidden rounded-lg border border-ink-200">
-                    <table className="w-full border-collapse text-[11.5px]">
+                    <table className="w-full border-collapse text-[12.5px]">
                       <thead>
-                        <tr className="bg-ink-50 text-[10.5px] text-ink-500">
+                        <tr className="bg-ink-50 text-[11.5px] text-ink-700">
                           <th className="border border-ink-200 px-2 py-1 text-left font-bold">대상</th>
                           <th className="border border-ink-200 px-2 py-1 text-left font-bold">구분</th>
                           <th className="border border-ink-200 px-2 py-1 text-left font-bold">상태</th>
@@ -478,18 +478,18 @@ export function SignTaskBoard({ compact = false }: { compact?: boolean }) {
                         {t.targets.map((x) => (
                           <tr key={x.key} data-signtask-row={x.key}>
                             <td className="border border-ink-200 px-2 py-1 font-bold text-ink-800">{x.name}</td>
-                            <td className="border border-ink-200 px-2 py-1 text-ink-600">{x.role}</td>
+                            <td className="border border-ink-200 px-2 py-1 text-ink-800">{x.role}</td>
                             <td className="border border-ink-200 px-2 py-1">
                               <Badge tone={x.state === 'done' ? 'brand' : x.state === 'opened' ? 'blue' : 'warn'}>{SIGN_TASK_STATE_LABEL[x.state]}</Badge>
                             </td>
-                            <td className="num border border-ink-200 px-2 py-1 text-[10.5px] text-ink-500">{x.openedAt ? x.openedAt.slice(5, 16).replace('T', ' ') : '—'}</td>
-                            <td className="num border border-ink-200 px-2 py-1 text-[10.5px] text-ink-500">{x.signedAt ? x.signedAt.slice(5, 16).replace('T', ' ') : '—'}</td>
+                            <td className="num border border-ink-200 px-2 py-1 text-[11.5px] text-ink-700">{x.openedAt ? x.openedAt.slice(5, 16).replace('T', ' ') : '—'}</td>
+                            <td className="num border border-ink-200 px-2 py-1 text-[11.5px] text-ink-700">{x.signedAt ? x.signedAt.slice(5, 16).replace('T', ' ') : '—'}</td>
                             <td className="border border-ink-200 px-2 py-1">
                               {x.signature ? (
                                 <span className="inline-flex items-center gap-1.5">
                                   <SigImage dataUrl={x.signature} height={22} />
                                   {x.data ? (
-                                    <button type="button" onClick={() => setDocId(t.id)} className="text-[10.5px] font-bold text-brand-700 underline">
+                                    <button type="button" onClick={() => setDocId(t.id)} className="text-[11.5px] font-bold text-brand-700 underline">
                                       조사표 보기
                                     </button>
                                   ) : null}
@@ -498,7 +498,7 @@ export function SignTaskBoard({ compact = false }: { compact?: boolean }) {
                                   ) : null}
                                 </span>
                               ) : (
-                                <span className="text-[10.5px] text-ink-300">—</span>
+                                <span className="text-[11.5px] text-ink-500">—</span>
                               )}
                             </td>
                           </tr>
@@ -512,7 +512,7 @@ export function SignTaskBoard({ compact = false }: { compact?: boolean }) {
           })}
         </div>
       )}
-      <div className="border-t border-ink-100 bg-ink-50/50 px-4 py-2 text-[11px] text-ink-500">
+      <div className="border-t border-ink-100 bg-ink-50/50 px-4 py-2 text-[12px] text-ink-700">
         흐름 — 요청 발송 → 직원은 홈 「열람 및 서명 요청」에서 서명·제출, 운영위원은 <b className="text-ink-700">#sign 링크</b>로 서명 → 여기서 취합 확인 → <b className="text-ink-700">[최종 결재]</b>
         {tasks.length ? (
           <button type="button" onClick={() => go('signreq')} className="ml-1 font-bold text-brand-700 underline">
@@ -534,21 +534,21 @@ export function SignTaskBoard({ compact = false }: { compact?: boolean }) {
       >
         {docTask ? (
           <div className="space-y-3">
-            <div className="max-h-[340px] overflow-y-auto whitespace-pre-wrap rounded-xl border border-ink-200 bg-ink-50/50 px-3 py-2.5 text-[12.5px] leading-relaxed text-ink-700">
+            <div className="max-h-[340px] overflow-y-auto whitespace-pre-wrap rounded-xl border border-ink-200 bg-ink-50/50 px-3 py-2.5 text-[13.5px] leading-relaxed text-ink-700">
               {docTask.body}
             </div>
             {docTask.kind === 'write' && docTask.form === 'msd' ? (
               <div className="space-y-2">
-                <div className="text-[11.5px] font-bold text-ink-600">제출된 근골격계 증상조사표</div>
+                <div className="text-[12.5px] font-bold text-ink-800">제출된 근골격계 증상조사표</div>
                 {docTask.targets.filter((x) => x.data && x.state === 'done').length ? (
                   <div className="space-y-3">
                     {docTask.targets
                       .filter((x) => x.data && x.state === 'done')
                       .map((x) => (
                         <div key={x.key} className="overflow-hidden rounded-xl border border-ink-200">
-                          <div className="flex items-center gap-2 bg-ink-50 px-2.5 py-1.5 text-[11.5px] font-bold text-ink-700">
+                          <div className="flex items-center gap-2 bg-ink-50 px-2.5 py-1.5 text-[12.5px] font-bold text-ink-700">
                             <Icon.user className="h-3.5 w-3.5" /> {x.name} · {x.role}
-                            <span className="num ml-auto text-[10.5px] font-normal text-ink-400">{x.signedAt?.slice(0, 16).replace('T', ' ')}</span>
+                            <span className="num ml-auto text-[11.5px] font-normal text-ink-600">{x.signedAt?.slice(0, 16).replace('T', ' ')}</span>
                           </div>
                           <div className="scale-[0.72] origin-top-left" style={{ width: '139%' }}>
                             <MsdPaper value={parseMsd(x.data)} signerName={x.name} signUrl={x.signature} />
@@ -557,11 +557,11 @@ export function SignTaskBoard({ compact = false }: { compact?: boolean }) {
                       ))}
                   </div>
                 ) : (
-                  <div className="rounded-lg bg-ink-50 px-2.5 py-2 text-[11.5px] text-ink-500">아직 제출된 조사표가 없습니다.</div>
+                  <div className="rounded-lg bg-ink-50 px-2.5 py-2 text-[12.5px] text-ink-700">아직 제출된 조사표가 없습니다.</div>
                 )}
               </div>
             ) : null}
-            <div className="text-[10.5px] text-ink-400">
+            <div className="text-[11.5px] text-ink-600">
               요청 코드 {docTask.code} · 서명 링크 {signTaskLink(docTask.id)}
             </div>
           </div>

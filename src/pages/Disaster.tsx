@@ -128,7 +128,7 @@ export function DisasterPage() {
                 : [['', '', '기록 없음', '', '', '', '', '']]
             }
           />
-          <div className="mt-2 text-[9px] leading-relaxed">
+          <div className="mt-2 text-[10px] leading-relaxed">
             재난 대응 훈련은 연 1회 이상 실시하고, 발생 시 119 신고·대피·인원 확인·보호자 통보 순서로 대응합니다. 점검 결과 보완 사항은 담당·기한을 정해 조치합니다.
           </div>
         </PrintPage>
@@ -139,17 +139,17 @@ export function DisasterPage() {
       hint: '내부 역할별 연락처와 외부 신고·협력 기관을 한 장에 출력합니다.',
       node: (
         <PrintPage title="재난 대비 비상연락망" sub={`${state.orgInfo.name} · ${todayISO()} 기준`} seal={['org']}>
-          <div className="mb-1 text-[10px] font-bold">1. 내부 연락 체계</div>
+          <div className="mb-1 text-[11px] font-bold">1. 내부 연락 체계</div>
           <PrintTable
             head={['역할', '담당', '휴대폰', '대체 연락처', '비고']}
             rows={contacts.filter((c) => c.kind === '내부').map((c) => [c.role, c.name, c.phone, c.alt || '-', c.note || '-'])}
           />
-          <div className="mb-1 mt-3 text-[10px] font-bold">2. 외부 신고·협력 기관</div>
+          <div className="mb-1 mt-3 text-[11px] font-bold">2. 외부 신고·협력 기관</div>
           <PrintTable
             head={['기관', '연락처', '용도', '비고']}
             rows={contacts.filter((c) => c.kind === '외부').map((c) => [c.role ? `${c.role} (${c.name})` : c.name, c.phone, c.name === '119' ? '화재·응급 이송' : '신고·연계', c.note || '-'])}
           />
-          <div className="mt-2 rounded border border-neutral-400 px-2 py-1.5 text-[9px] leading-relaxed">
+          <div className="mt-2 rounded border border-neutral-400 px-2 py-1.5 text-[10px] leading-relaxed">
             <b>대응 순서</b> ① 상황 발견·전파 ② 119 신고 및 대피 유도 ③ 인원 확인·부상자 처치 ④ 보호자 통보 ⑤ 지자체·공단 보고 ⑥ 기록·복구
           </div>
         </PrintPage>
@@ -228,28 +228,28 @@ export function DisasterPage() {
       {tab === 'log' ? (
         <>
           <Card className="mb-3">
-            <div className="flex flex-wrap items-center gap-2 px-4 py-2.5 text-[12px]">
+            <div className="flex flex-wrap items-center gap-2 px-4 py-2.5 text-[13px]">
               <Pick value={kind} onPick={setKind} ariaLabel="재난 유형" size="sm" options={['전체', ...KINDS].map((v) => ({ value: v, label: v === '전체' ? '유형 전체' : v }))} />
               <Pick value={type} onPick={setType} ariaLabel="구분" size="sm" options={['전체', ...TYPES].map((v) => ({ value: v, label: v === '전체' ? '구분 전체' : v }))} />
               <div className="relative">
-                <Icon.search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink-400" />
+                <Icon.search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink-600" />
                 <input
                   value={q}
                   onChange={(e) => setQ(e.target.value)}
                   placeholder="내용 검색"
-                  className="w-[160px] rounded-lg border border-ink-200 bg-white py-1.5 pl-8 pr-2 text-[12px] focus:border-brand-400 focus:outline-none"
+                  className="w-[160px] rounded-lg border border-ink-200 bg-white py-1.5 pl-8 pr-2 text-[13px] focus:border-brand-400 focus:outline-none"
                 />
               </div>
-              <span className="ml-auto text-[11.5px] text-ink-400">{list.length}건</span>
+              <span className="ml-auto text-[12.5px] text-ink-600">{list.length}건</span>
             </div>
           </Card>
 
           <Card>
             <CardHead title="재해재난 기록" sub="행을 누르면 수정" icon={<Icon.alert />} right={<Badge tone="gray">{list.length}건</Badge>} />
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[860px] border-collapse text-[12.5px]">
+              <table className="w-full min-w-[860px] border-collapse text-[13.5px]">
                 <thead>
-                  <tr className="border-b border-ink-200 bg-ink-50/70 text-left text-[11.5px] text-ink-500">
+                  <tr className="border-b border-ink-200 bg-ink-50/70 text-left text-[12.5px] text-ink-700">
                     <th className="w-[92px] px-2 py-2 font-semibold">일자</th>
                     <th className="w-[62px] px-2 py-2 font-semibold">구분</th>
                     <th className="w-[92px] px-2 py-2 font-semibold">유형</th>
@@ -262,20 +262,20 @@ export function DisasterPage() {
                 <tbody>
                   {list.map((d) => (
                     <tr key={d.id} className="row-hover border-b border-ink-100">
-                      <td className="num px-2 py-1.5 text-[12px] text-ink-700">{d.date}</td>
+                      <td className="num px-2 py-1.5 text-[13px] text-ink-700">{d.date}</td>
                       <td className="px-2 py-1.5">
                         <Badge tone={d.type === '발생' ? 'danger' : d.type === '훈련' ? 'brand' : 'blue'}>{d.type}</Badge>
                       </td>
-                      <td className="px-2 py-1.5 text-[12px] font-semibold text-ink-700">{d.kind}</td>
-                      <td className="px-2 py-1.5 text-[11.5px] text-ink-700">
+                      <td className="px-2 py-1.5 text-[13px] font-semibold text-ink-700">{d.kind}</td>
+                      <td className="px-2 py-1.5 text-[12.5px] text-ink-700">
                         <span className="line-clamp-1">{d.content}</span>
                       </td>
-                      <td className="px-2 py-1.5 text-[11.5px] text-ink-500">
+                      <td className="px-2 py-1.5 text-[12.5px] text-ink-700">
                         <span className="line-clamp-1">{d.action || '-'}</span>
                       </td>
-                      <td className="num px-2 py-1.5 text-[11.5px] text-ink-600">{d.participants.length}명</td>
+                      <td className="num px-2 py-1.5 text-[12.5px] text-ink-800">{d.participants.length}명</td>
                       <td className="px-2 py-1.5 text-center">
-                        <button onClick={() => setDetail(d)} className="rounded-md border border-ink-200 px-1.5 py-0.5 text-[11px] font-semibold text-ink-600 hover:bg-ink-50">
+                        <button onClick={() => setDetail(d)} className="rounded-md border border-ink-200 px-1.5 py-0.5 text-[12px] font-semibold text-ink-800 hover:bg-ink-50">
                           조회
                         </button>
                       </td>
@@ -283,7 +283,7 @@ export function DisasterPage() {
                   ))}
                   {!list.length ? (
                     <tr>
-                      <td colSpan={7} className="px-3 py-10 text-center text-[12px] text-ink-400">
+                      <td colSpan={7} className="px-3 py-10 text-center text-[13px] text-ink-600">
                         조건에 맞는 기록이 없습니다. [재난 기록]으로 훈련·점검 결과를 남겨 주세요.
                       </td>
                     </tr>
@@ -299,7 +299,7 @@ export function DisasterPage() {
           <div className="grid gap-3 p-3 lg:grid-cols-2">
             {(['내부', '외부'] as const).map((k) => (
               <div key={k}>
-                <div className="mb-1.5 flex items-center gap-1.5 text-[12px] font-bold text-ink-700">
+                <div className="mb-1.5 flex items-center gap-1.5 text-[13px] font-bold text-ink-700">
                   <Badge tone={k === '내부' ? 'brand' : 'blue'}>{k}</Badge>
                   {k === '내부' ? '역할별 담당' : '신고·협력 기관'}
                 </div>
@@ -310,24 +310,24 @@ export function DisasterPage() {
                       <div key={c.id} className="flex items-start gap-2 border-b border-ink-100 px-3 py-2 last:border-b-0">
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center gap-1.5">
-                            <b className="text-[12.5px] text-ink-800">{c.role || c.name}</b>
-                            {c.kind === '내부' ? <span className="text-[11.5px] text-ink-500">{c.name}</span> : null}
+                            <b className="text-[13.5px] text-ink-800">{c.role || c.name}</b>
+                            {c.kind === '내부' ? <span className="text-[12.5px] text-ink-700">{c.name}</span> : null}
                           </div>
-                          <div className="num mt-0.5 text-[11.5px] text-ink-600">
+                          <div className="num mt-0.5 text-[12.5px] text-ink-800">
                             {c.phone}
-                            {c.alt ? <span className="text-ink-400"> · 대체 {c.alt}</span> : null}
+                            {c.alt ? <span className="text-ink-600"> · 대체 {c.alt}</span> : null}
                           </div>
-                          {c.note ? <div className="text-[10.5px] text-ink-400">{c.note}</div> : null}
+                          {c.note ? <div className="text-[11.5px] text-ink-600">{c.note}</div> : null}
                         </div>
-                        <button onClick={() => setCForm(c)} className="rounded border border-ink-200 px-1.5 py-0.5 text-[10.5px] font-semibold text-ink-500 hover:bg-ink-50">
+                        <button onClick={() => setCForm(c)} className="rounded border border-ink-200 px-1.5 py-0.5 text-[11.5px] font-semibold text-ink-700 hover:bg-ink-50">
                           수정
                         </button>
-                        <button onClick={() => removeContact(c)} className="rounded border border-danger-200 px-1.5 py-0.5 text-[10.5px] font-semibold text-danger-600 hover:bg-danger-50">
+                        <button onClick={() => removeContact(c)} className="rounded border border-danger-200 px-1.5 py-0.5 text-[11.5px] font-semibold text-danger-600 hover:bg-danger-50">
                           삭제
                         </button>
                       </div>
                     ))}
-                  {!contacts.filter((c) => c.kind === k).length ? <div className="px-3 py-5 text-center text-[11.5px] text-ink-400">등록된 연락처가 없습니다.</div> : null}
+                  {!contacts.filter((c) => c.kind === k).length ? <div className="px-3 py-5 text-center text-[12.5px] text-ink-600">등록된 연락처가 없습니다.</div> : null}
                 </div>
               </div>
             ))}
@@ -368,7 +368,7 @@ export function DisasterPage() {
         }
       >
         {detail ? (
-          <div className="space-y-2.5 text-[12.5px]">
+          <div className="space-y-2.5 text-[13.5px]">
             <div className="grid gap-2 sm:grid-cols-2">
               {[
                 ['일자', detail.date],
@@ -379,7 +379,7 @@ export function DisasterPage() {
                 ['보고·연락', detail.report || '—'],
               ].map(([k, v]) => (
                 <div key={k} className="flex items-start justify-between gap-3 rounded-lg border border-ink-100 px-3 py-2">
-                  <span className="shrink-0 text-[11.5px] font-semibold text-ink-400">{k}</span>
+                  <span className="shrink-0 text-[12.5px] font-semibold text-ink-600">{k}</span>
                   <span className="text-right font-semibold text-ink-800">{v}</span>
                 </div>
               ))}
@@ -389,7 +389,7 @@ export function DisasterPage() {
               ['대응·조치', detail.action],
             ].map(([k, v]) => (
               <div key={k} className="rounded-lg border border-ink-100 px-3 py-2">
-                <div className="mb-1 text-[11.5px] font-semibold text-ink-400">{k}</div>
+                <div className="mb-1 text-[12.5px] font-semibold text-ink-600">{k}</div>
                 <p className="whitespace-pre-line leading-relaxed text-ink-700">{v || '—'}</p>
               </div>
             ))}
@@ -452,7 +452,7 @@ export function DisasterPage() {
               />
             </Field>
             <div className="sm:col-span-2 flex flex-wrap items-center gap-1.5 rounded-lg border border-ink-200 bg-ink-50/60 px-3 py-2">
-              <span className="text-[11.5px] font-semibold text-ink-500">이전 {form.type} 기록 불러오기</span>
+              <span className="text-[12.5px] font-semibold text-ink-700">이전 {form.type} 기록 불러오기</span>
               {logs
                 .filter((d) => d.type === form.type && d.id !== form.id)
                 .slice(0, 3)
@@ -461,12 +461,12 @@ export function DisasterPage() {
                     key={d.id}
                     type="button"
                     onClick={() => setForm({ ...form, content: d.content, action: d.action, participants: d.participants })}
-                    className="rounded-md border border-ink-200 bg-white px-2 py-[3px] text-[11px] font-semibold text-ink-600 hover:border-brand-300 hover:text-brand-700"
+                    className="rounded-md border border-ink-200 bg-white px-2 py-[3px] text-[12px] font-semibold text-ink-800 hover:border-brand-300 hover:text-brand-700"
                   >
                     {d.date.slice(5)} {d.kind}
                   </button>
                 ))}
-              {!logs.filter((d) => d.type === form.type && d.id !== form.id).length ? <span className="text-[11px] text-ink-400">이전 기록이 없습니다.</span> : null}
+              {!logs.filter((d) => d.type === form.type && d.id !== form.id).length ? <span className="text-[12px] text-ink-600">이전 기록이 없습니다.</span> : null}
             </div>
           </div>
         ) : null}

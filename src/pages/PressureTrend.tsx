@@ -99,7 +99,7 @@ export function PressureTrendPage() {
   const print = () =>
     printDoc(
       <PrintPage title="욕창예방·욕창간호 추이 보고서" sub={`${resident.name} (${resident.grade}) · 최근 8주 · ${fmtKo(weeks[0])} ~ ${fmtKo(today)}`} seal={['org']}>
-        <table className="w-full border-collapse text-[9px]">
+        <table className="w-full border-collapse text-[10px]">
           <tbody>
             <tr>
               <th className="w-[110px] border border-neutral-500 bg-neutral-100 px-1.5 py-1 text-left">욕창 위험도</th>
@@ -122,7 +122,7 @@ export function PressureTrendPage() {
           </tbody>
         </table>
         <div className="mt-2">
-          <table className="w-full border-collapse text-[9px]">
+          <table className="w-full border-collapse text-[10px]">
             <thead>
               <tr>
                 {['주간', '욕창 단계', '발생 부위', '방지 도구', '체위변경', '이행률'].map((h) => (
@@ -150,7 +150,7 @@ export function PressureTrendPage() {
             </tbody>
           </table>
         </div>
-        <div className="mt-2 text-[9px] leading-relaxed">
+        <div className="mt-2 text-[10px] leading-relaxed">
           · 체위변경은 2시간 간격(08~22시) 8회를 기준으로 이행률을 계산했습니다.
           <br />· 욕창 단계 변화와 이행률은 12-8 욕창예방 관리의 주간 기록을 그대로 모은 값입니다.
           <br />· 이 보고서는 시제품 화면의 가상 데이터로 출력되었습니다.
@@ -177,7 +177,7 @@ export function PressureTrendPage() {
       />
 
       <div className="mb-3 flex flex-wrap items-center gap-1.5 rounded-xl border border-ink-200 bg-white px-2 py-2">
-        <span className="px-1 text-[11.5px] font-semibold text-ink-400">수급자</span>
+        <span className="px-1 text-[12.5px] font-semibold text-ink-600">수급자</span>
         {state.residents
           .filter((r) => r.status !== '퇴소')
           .map((r) => (
@@ -185,15 +185,15 @@ export function PressureTrendPage() {
               key={r.id}
               onClick={() => setRid(r.id)}
               className={cn(
-                'rounded-md border px-2 py-[3px] text-[11.5px] font-semibold transition',
-                r.id === resident.id ? 'border-brand-500 bg-brand-50 text-brand-800' : 'border-ink-200 bg-white text-ink-500 hover:border-brand-300',
+                'rounded-md border px-2 py-[3px] text-[12.5px] font-semibold transition',
+                r.id === resident.id ? 'border-brand-500 bg-brand-50 text-brand-800' : 'border-ink-200 bg-white text-ink-700 hover:border-brand-300',
               )}
             >
               {r.name}
-              <span className="ml-1 text-[10px] font-normal text-ink-400">{r.grade}</span>
+              <span className="ml-1 text-[11px] font-normal text-ink-600">{r.grade}</span>
             </button>
           ))}
-        <span className="ml-auto pr-1 text-[11.5px] text-ink-400">{resident.name} · {resident.room} · {resident.posture}</span>
+        <span className="ml-auto pr-1 text-[12.5px] text-ink-600">{resident.name} · {resident.room} · {resident.posture}</span>
       </div>
 
       <div className="mb-3 grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
@@ -250,7 +250,7 @@ export function PressureTrendPage() {
                 </text>
               </svg>
               {noRecord ? (
-                <div className="mt-1 rounded-lg border border-dashed border-ink-200 bg-ink-50/60 px-3 py-2 text-[11.5px] leading-relaxed text-ink-500">
+                <div className="mt-1 rounded-lg border border-dashed border-ink-200 bg-ink-50/60 px-3 py-2 text-[12.5px] leading-relaxed text-ink-700">
                   이 수급자의 최근 8주 욕창·체위변경 기록이 없습니다. 12-8 욕창예방 관리에서 주간 기록을 남기면 여기에 추이가 그려집니다.
                   <button onClick={() => go('m-3-2')} className="ml-1 font-bold text-brand-700 underline decoration-dotted">
                     12-8로 가기
@@ -266,7 +266,7 @@ export function PressureTrendPage() {
               <div className="flex h-[132px] items-end gap-2">
                 {series.map((s) => (
                   <div key={s.week} className="group flex h-full min-w-0 flex-1 flex-col items-center gap-1">
-                    <span className={cn('num text-[10px] font-bold', s.has ? 'text-ink-500' : 'text-ink-300')}>{s.has ? `${s.rate}%` : '—'}</span>
+                    <span className={cn('num text-[11px] font-bold', s.has ? 'text-ink-700' : 'text-ink-500')}>{s.has ? `${s.rate}%` : '—'}</span>
                     <div className="relative w-full flex-1 overflow-hidden rounded-md bg-ink-100">
                       {s.has ? (
                         <div
@@ -278,11 +278,11 @@ export function PressureTrendPage() {
                         <div className="absolute inset-0 bg-[repeating-linear-gradient(135deg,#f1f5f9_0_6px,#e2e8f0_6px_7px)]" title={`${fmtKo(s.week)} 기록 없음`} />
                       )}
                     </div>
-                    <span className={cn('num text-[9.5px]', s.has ? 'text-ink-400' : 'text-ink-300')}>{s.week.slice(5).replace('-', '/')}</span>
+                    <span className={cn('num text-[10.5px]', s.has ? 'text-ink-600' : 'text-ink-500')}>{s.week.slice(5).replace('-', '/')}</span>
                   </div>
                 ))}
               </div>
-              <p className="mt-2 text-[11px] leading-relaxed text-ink-400">
+              <p className="mt-2 text-[12px] leading-relaxed text-ink-600">
                 체위변경 체크가 없는 날은 이행률이 낮게 나옵니다. 빗금은 그 주 기록이 없다는 뜻입니다 — 90% 미만인 주는 3-2에서 빠진 시간대를 확인하세요.
               </p>
             </div>
@@ -304,13 +304,13 @@ export function PressureTrendPage() {
                 ['평균 이행률', `${avgRate}%`, '2시간 간격 8회 기준'],
               ].map(([k, v, hint]) => (
                 <div key={k} className="rounded-lg border border-ink-100 bg-ink-50/40 px-2.5 py-2">
-                  <div className="text-[10.5px] font-semibold text-ink-400">{k}</div>
+                  <div className="text-[11.5px] font-semibold text-ink-600">{k}</div>
                   <div className="num mt-0.5 text-[15px] font-extrabold text-ink-800">{v}</div>
-                  <div className="mt-0.5 text-[10px] leading-snug text-ink-400">{hint}</div>
+                  <div className="mt-0.5 text-[11px] leading-snug text-ink-600">{hint}</div>
                 </div>
               ))}
             </div>
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-ink-100 px-3 py-2 text-[11px] text-ink-500">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-ink-100 px-3 py-2 text-[12px] text-ink-700">
               <span>
                 최근 기록 <b className="num text-ink-700">{fmtKo(latest.week)}</b> 주
               </span>
@@ -332,7 +332,7 @@ export function PressureTrendPage() {
         <div className="space-y-3">
           <Card>
             <CardHead title="현재 상태" sub={`${resident.name} · ${resident.grade}`} icon={<Icon.user />} />
-            <div className="space-y-2 p-4 text-[12px]">
+            <div className="space-y-2 p-4 text-[13px]">
               {[
                 ['인정등급', resident.grade],
                 ['욕창 위험도', `${risk}점 · ${riskLabel}`],
@@ -342,11 +342,11 @@ export function PressureTrendPage() {
                 ['자세', resident.posture],
               ].map(([k, v]) => (
                 <div key={k} className="flex items-start justify-between gap-2 border-b border-dashed border-ink-100 pb-1.5 last:border-0">
-                  <span className="text-ink-400">{k}</span>
+                  <span className="text-ink-600">{k}</span>
                   <b className="text-right text-ink-800">{v}</b>
                 </div>
               ))}
-              <p className="rounded-lg bg-ink-50 px-2.5 py-2 text-[11px] leading-relaxed text-ink-500">
+              <p className="rounded-lg bg-ink-50 px-2.5 py-2 text-[12px] leading-relaxed text-ink-700">
                 위험도는 기초평가(1-1-4) Braden 항목 합계입니다. 18점 이하는 2-7 욕창위험 수급자 명단에 함께 올라갑니다.
               </p>
             </div>
@@ -360,15 +360,15 @@ export function PressureTrendPage() {
                   {incidentWeeks.map((s) => (
                     <div key={s.week} className="flex items-center justify-between gap-2 rounded-lg border border-ink-100 px-2.5 py-1.5">
                       <div>
-                        <div className="num text-[11.5px] font-semibold text-ink-700">{fmtKo(s.week)} ~</div>
-                        <div className="text-[10.5px] text-ink-400">{s.site || '부위 미기록'} · {s.tool || '도구 없음'}</div>
+                        <div className="num text-[12.5px] font-semibold text-ink-700">{fmtKo(s.week)} ~</div>
+                        <div className="text-[11.5px] text-ink-600">{s.site || '부위 미기록'} · {s.tool || '도구 없음'}</div>
                       </div>
                       <Badge tone="warn">{s.stage}</Badge>
                     </div>
                   ))}
                 </div>
               ) : (
-                <div className="rounded-lg bg-brand-50 px-3 py-6 text-center text-[12px] font-semibold text-brand-700">
+                <div className="rounded-lg bg-brand-50 px-3 py-6 text-center text-[13px] font-semibold text-brand-700">
                   최근 8주 동안 욕창이 발생하지 않았습니다.
                 </div>
               )}

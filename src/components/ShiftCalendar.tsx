@@ -26,7 +26,7 @@ export const CHIP_STYLE: Record<ShiftSymbol, string> = {
   '◐': 'border-brand-300 bg-brand-100 text-brand-800',
   '△': 'border-warn-200 bg-warn-50 text-warn-800',
   'Ⅹ': 'border-danger-200 bg-danger-50 text-danger-700',
-  '―': 'border-ink-200 bg-ink-50 text-ink-400',
+  '―': 'border-ink-200 bg-ink-50 text-ink-600',
 }
 
 /** 일요일 시작 달력의 주 단위 묶음 (앞뒤 빈칸은 null) */
@@ -76,8 +76,8 @@ export function ShiftCalendar({
               <th
                 key={d}
                 className={cn(
-                  'border border-ink-200 bg-ink-50/80 py-1.5 text-center text-[11px] font-bold',
-                  i === 0 ? 'text-danger-600' : i === 6 ? 'text-accent-600' : 'text-ink-600',
+                  'border border-ink-200 bg-ink-50/80 py-1.5 text-center text-[12px] font-bold',
+                  i === 0 ? 'text-danger-600' : i === 6 ? 'text-accent-600' : 'text-ink-800',
                 )}
               >
                 {d}
@@ -115,7 +115,7 @@ export function ShiftCalendar({
                       >
                         <span
                           className={cn(
-                            'num text-[12.5px] font-bold leading-none',
+                            'num text-[13.5px] font-bold leading-none',
                             isToday
                               ? 'text-brand-700'
                               : di === 0
@@ -127,7 +127,7 @@ export function ShiftCalendar({
                         >
                           {Number(date.slice(8))}
                         </span>
-                        <span className="text-[9px] text-ink-300">{weekdayKo(date)}</span>
+                        <span className="text-[10px] text-ink-500">{weekdayKo(date)}</span>
                       </button>
                       {holiday ? (
                         <span className="max-w-[76px] truncate rounded bg-danger-100 px-1 py-[1px] text-[8.5px] font-bold leading-none text-danger-700" title={holiday}>
@@ -139,7 +139,7 @@ export function ShiftCalendar({
                           오늘
                         </span>
                       ) : null}
-                      <span className="num ml-auto text-[9.5px] font-semibold text-ink-300">
+                      <span className="num ml-auto text-[10.5px] font-semibold text-ink-500">
                         {workers.length ? `${workers.length}명` : ''}
                       </span>
                     </div>
@@ -156,13 +156,13 @@ export function ShiftCalendar({
                                 : `${s.name} · ${shiftMetaOf(s, sym).label}(${shiftMetaOf(s, sym).time}) — 누르면 그 날 근무를 자세히 봅니다`
                             }
                             className={cn(
-                              'flex items-center gap-[3px] rounded border px-1 py-[1px] text-[10px] font-semibold leading-[15px] transition',
+                              'flex items-center gap-[3px] rounded border px-1 py-[1px] text-[11px] font-semibold leading-[15px] transition',
                               CHIP_STYLE[sym],
                               editing ? 'hover:opacity-80' : 'cursor-pointer',
                               selected === s.id && 'ring-2 ring-brand-500 ring-offset-[1px]',
                             )}
                           >
-                            <span className="text-[9.5px] leading-none">{sym}</span>
+                            <span className="text-[10.5px] leading-none">{sym}</span>
                             {s.name}
                           </button>
                         )

@@ -51,10 +51,10 @@ const fmtShort = (iso: string) => {
 
 /** 운영사 알림 구분 꼬리표 — 연회색 카드 위에서도 튀지 않는 낮은 채도 */
 const NOTICE_TONE: Record<NoticeCat, string> = {
-  '고시·평가': 'border-ink-300 bg-white text-ink-600',
+  '고시·평가': 'border-ink-300 bg-white text-ink-800',
   업데이트: 'border-brand-200 bg-brand-50 text-brand-700',
   점검: 'border-warn-200 bg-warn-50 text-warn-700',
-  안내: 'border-ink-200 bg-white text-ink-500',
+  안내: 'border-ink-200 bg-white text-ink-700',
 }
 const NOTICE_READ_KEY = 'areumdaun-notice-read'
 
@@ -94,8 +94,8 @@ function Metric({
     <div className={cn(big ? 'px-2 py-2' : 'px-3 py-2', strong && 'rounded-lg bg-ink-50')}>
       <div
         className={cn(
-          'flex items-end font-medium leading-[1.3] text-ink-500',
-          big ? 'min-h-[18px] text-[11px] [overflow-wrap:anywhere]' : 'h-[28px] text-[10px]',
+          'flex items-end font-medium leading-[1.3] text-ink-700',
+          big ? 'min-h-[18px] text-[12px] [overflow-wrap:anywhere]' : 'h-[28px] text-[11px]',
         )}
       >
         {label}
@@ -110,8 +110,8 @@ function Metric({
         >
           {value}
         </span>
-        {tail ? <span className="num text-[12px] font-semibold text-ink-500">{tail}</span> : null}
-        {unit ? <span className="text-[11.5px] font-medium text-ink-500">{unit}</span> : null}
+        {tail ? <span className="num text-[13px] font-semibold text-ink-700">{tail}</span> : null}
+        {unit ? <span className="text-[12.5px] font-medium text-ink-700">{unit}</span> : null}
       </div>
     </div>
   )
@@ -121,7 +121,7 @@ function MoveBtn({ onClick }: { onClick: () => void }) {
   return (
     <button
       onClick={onClick}
-      className="rounded-full border border-ink-200 bg-white px-2.5 py-[3px] text-[11px] font-semibold text-ink-500 transition hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700"
+      className="rounded-full border border-ink-200 bg-white px-2.5 py-[3px] text-[12px] font-semibold text-ink-700 transition hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700"
     >
       메뉴이동
     </button>
@@ -152,7 +152,7 @@ function FirstRunNote() {
   return (
     <div
       className={cn(
-        'flex flex-wrap items-start gap-2 rounded-xl border px-3 py-2 text-[12px] leading-relaxed',
+        'flex flex-wrap items-start gap-2 rounded-xl border px-3 py-2 text-[13px] leading-relaxed',
         fresh ? 'border-warn-200 bg-warn-50 text-warn-900' : 'border-brand-200 bg-brand-50 text-brand-900',
       )}
     >
@@ -169,7 +169,7 @@ function FirstRunNote() {
           </>
         )}
       </span>
-      <button onClick={close} className="shrink-0 rounded-md border border-ink-200 bg-white px-2 py-0.5 text-[11px] font-bold text-ink-700 hover:bg-ink-50">
+      <button onClick={close} className="shrink-0 rounded-md border border-ink-200 bg-white px-2 py-0.5 text-[12px] font-bold text-ink-700 hover:bg-ink-50">
         확인
       </button>
     </div>
@@ -286,7 +286,7 @@ export function HomePage() {
   const handoverPrint = () =>
     (
       <PrintPage title="일일 인수인계 요약" sub={`${date} · 아름다운요양원`}>
-        <table className="w-full border-collapse text-[9.5px]">
+        <table className="w-full border-collapse text-[10.5px]">
           <thead>
             <tr>
               <th className="border border-neutral-500 bg-neutral-100 px-1.5 py-1 text-left" style={{ width: '54px' }}>수급자</th>
@@ -310,7 +310,7 @@ export function HomePage() {
             )}
           </tbody>
         </table>
-        <div className="mt-2 text-[9px] leading-relaxed text-neutral-600">
+        <div className="mt-2 text-[10px] leading-relaxed text-neutral-600">
           야간 근무자 인수인계용 요약입니다. 미복귀·응급·투약 관련 사항은 반드시 구두로 다시 확인하세요.
         </div>
       </PrintPage>
@@ -473,14 +473,14 @@ export function HomePage() {
       {/* ── 머리: 일일 현황 · 날짜 이동 · 기준시각 ── */}
       <div className="grid items-end gap-3 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
         <div className="min-w-0">
-          <div className="mb-1 flex items-center gap-1.5 text-[11.5px] text-ink-500">
+          <div className="mb-1 flex items-center gap-1.5 text-[12.5px] text-ink-700">
             <Icon.home className="h-3.5 w-3.5 text-brand-600" />
-            <span className="font-semibold text-ink-600">홈</span>
+            <span className="font-semibold text-ink-800">홈</span>
             <Icon.chevron className="h-3 w-3" />
-            <span className="font-semibold text-ink-600">일일 현황</span>
+            <span className="font-semibold text-ink-800">일일 현황</span>
           </div>
           <h1 className="text-[23px] font-extrabold tracking-tight text-ink-900">일일 현황</h1>
-          <p className="mt-1 text-[12.5px] text-ink-500">
+          <p className="mt-1 text-[13.5px] text-ink-700">
             아름다운요양원 · 수급자·직원·프로그램·일정을 한 화면에서 확인합니다.
           </p>
         </div>
@@ -490,7 +490,7 @@ export function HomePage() {
             <button
               onClick={() => shiftDate(-1)}
               title="이전 날짜"
-              className="grid h-7 w-7 place-items-center rounded-lg text-[17px] leading-none text-ink-400 transition hover:bg-ink-50 hover:text-ink-800"
+              className="grid h-7 w-7 place-items-center rounded-lg text-[17px] leading-none text-ink-600 transition hover:bg-ink-50 hover:text-ink-800"
             >
               ‹
             </button>
@@ -504,7 +504,7 @@ export function HomePage() {
             <button
               onClick={() => shiftDate(1)}
               title="다음 날짜"
-              className="grid h-7 w-7 place-items-center rounded-lg text-[17px] leading-none text-ink-400 transition hover:bg-ink-50 hover:text-ink-800"
+              className="grid h-7 w-7 place-items-center rounded-lg text-[17px] leading-none text-ink-600 transition hover:bg-ink-50 hover:text-ink-800"
             >
               ›
             </button>
@@ -512,7 +512,7 @@ export function HomePage() {
           {date !== today ? (
             <button
               onClick={() => pickDate(today)}
-              className="rounded-xl border border-brand-200 bg-brand-50 px-2.5 py-2 text-[12px] font-bold text-brand-700 hover:bg-brand-100"
+              className="rounded-xl border border-brand-200 bg-brand-50 px-2.5 py-2 text-[13px] font-bold text-brand-700 hover:bg-brand-100"
             >
               오늘
             </button>
@@ -520,14 +520,14 @@ export function HomePage() {
         </div>
 
         <div className="flex items-center gap-2 lg:justify-end">
-          <div className="flex items-center gap-2 rounded-xl border border-ink-200 bg-white px-3 py-[8px] text-[12px] font-medium text-ink-500 shadow-sm">
+          <div className="flex items-center gap-2 rounded-xl border border-ink-200 bg-white px-3 py-[8px] text-[13px] font-medium text-ink-700 shadow-sm">
             <Icon.clock className="h-3.5 w-3.5 text-brand-600" />
             <span className="num font-bold text-ink-800">{now}</span>
             <span>기준</span>
             <button
               onClick={() => setNow(nowTime())}
               title="새로고침"
-              className="grid h-6 w-6 place-items-center rounded-md text-ink-400 transition hover:bg-ink-50 hover:text-brand-700"
+              className="grid h-6 w-6 place-items-center rounded-md text-ink-600 transition hover:bg-ink-50 hover:text-brand-700"
             >
               <Icon.reset className="h-3.5 w-3.5" />
             </button>
@@ -541,11 +541,11 @@ export function HomePage() {
           <h2 className="flex items-center gap-1.5 text-[14.5px] font-bold tracking-tight text-ink-900">
             <Icon.check className="h-4 w-4 text-brand-600" /> 내 업무
           </h2>
-          <span className="text-[11.5px] text-ink-500">내가 검토·승인할 서류와 받은 요청, 마감할 기록입니다.</span>
+          <span className="text-[12.5px] text-ink-700">내가 검토·승인할 서류와 받은 요청, 마감할 기록입니다.</span>
           {canClose ? (
             <button
               onClick={() => go('closing')}
-              className="ml-auto rounded-lg border border-brand-200 bg-brand-50 px-2.5 py-1 text-[11.5px] font-bold text-brand-700 hover:bg-brand-100"
+              className="ml-auto rounded-lg border border-brand-200 bg-brand-50 px-2.5 py-1 text-[12.5px] font-bold text-brand-700 hover:bg-brand-100"
             >
               하루 마감 열기
             </button>
@@ -578,17 +578,17 @@ export function HomePage() {
               )}
             >
               <span className="min-w-0 flex-1">
-                <span className="block text-[11.5px] font-medium text-ink-500">{t.label}</span>
-                <span className="mt-0.5 block text-[11px] text-ink-500">{t.value ? '눌러서 바로가기' : '없음'}</span>
+                <span className="block text-[12.5px] font-medium text-ink-700">{t.label}</span>
+                <span className="mt-0.5 block text-[12px] text-ink-700">{t.value ? '눌러서 바로가기' : '없음'}</span>
               </span>
               <span
                 className={cn(
                   'num text-[22px] font-extrabold leading-none',
-                  t.tone === 'danger' ? 'text-danger-600' : t.tone === 'warn' ? 'text-warn-700' : t.tone === 'blue' ? 'text-accent-700' : 'text-ink-300',
+                  t.tone === 'danger' ? 'text-danger-600' : t.tone === 'warn' ? 'text-warn-700' : t.tone === 'blue' ? 'text-accent-700' : 'text-ink-500',
                 )}
               >
                 {t.value}
-                <span className="ml-0.5 text-[11px] font-bold text-ink-500">{t.unit}</span>
+                <span className="ml-0.5 text-[12px] font-bold text-ink-700">{t.unit}</span>
               </span>
             </button>
           ))}
@@ -602,9 +602,9 @@ export function HomePage() {
           <h2 className="flex items-center gap-1.5 text-[14.5px] font-bold tracking-tight text-ink-900">
             <Icon.alert className="h-4 w-4 text-warn-600" /> 평가 감점 방지 (킥)
           </h2>
-          <span className="rounded bg-ink-100 px-1.5 py-[1px] text-[10.5px] font-bold text-ink-600">{evalSet.label} {evalItems.length}지표</span>
-          <span className="text-[11.5px] text-ink-500">필수 요소가 하나라도 빠지면 그 지표는 충족이 아닙니다.</span>
-          <button onClick={() => go('evalPrep')} className="ml-auto rounded-lg border border-brand-200 bg-brand-50 px-2.5 py-1 text-[11.5px] font-bold text-brand-700 hover:bg-brand-100">
+          <span className="rounded bg-ink-100 px-1.5 py-[1px] text-[11.5px] font-bold text-ink-800">{evalSet.label} {evalItems.length}지표</span>
+          <span className="text-[12.5px] text-ink-700">필수 요소가 하나라도 빠지면 그 지표는 충족이 아닙니다.</span>
+          <button onClick={() => go('evalPrep')} className="ml-auto rounded-lg border border-brand-200 bg-brand-50 px-2.5 py-1 text-[12.5px] font-bold text-brand-700 hover:bg-brand-100">
             평가 서류 열기
           </button>
         </div>
@@ -622,8 +622,8 @@ export function HomePage() {
                 t.tone === 'danger' ? 'border-danger-200 bg-danger-50/40' : t.tone === 'brand' ? 'border-brand-200 bg-brand-50/40' : 'border-ink-200 bg-white',
               )}
             >
-              <div className="text-[10.5px] font-medium text-ink-500">{t.label}</div>
-              <div className={cn('num text-[20px] font-extrabold leading-tight', t.tone === 'danger' ? 'text-danger-600' : t.tone === 'brand' ? 'text-brand-700' : 'text-ink-400')}>{t.value}</div>
+              <div className="text-[11.5px] font-medium text-ink-700">{t.label}</div>
+              <div className={cn('num text-[20px] font-extrabold leading-tight', t.tone === 'danger' ? 'text-danger-600' : t.tone === 'brand' ? 'text-brand-700' : 'text-ink-600')}>{t.value}</div>
             </div>
           ))}
         </div>
@@ -638,20 +638,20 @@ export function HomePage() {
                 }}
                 className="flex w-full items-start gap-2 rounded-lg border border-danger-100 bg-danger-50/30 px-2 py-1.5 text-left transition hover:border-danger-300"
               >
-                <span className="num mt-[1px] grid h-5 w-5 shrink-0 place-items-center rounded bg-white text-[10.5px] font-extrabold text-danger-700 ring-1 ring-danger-200">{r.item}</span>
+                <span className="num mt-[1px] grid h-5 w-5 shrink-0 place-items-center rounded bg-white text-[11.5px] font-extrabold text-danger-700 ring-1 ring-danger-200">{r.item}</span>
                 <span className="min-w-0 flex-1">
-                  <span className="block text-[11.5px] font-bold text-ink-800">
-                    {r.title} <span className="text-[10px] font-bold text-ink-400">· {r.point}점</span>
+                  <span className="block text-[12.5px] font-bold text-ink-800">
+                    {r.title} <span className="text-[11px] font-bold text-ink-600">· {r.point}점</span>
                   </span>
-                  <span className="block break-keep text-[11px] text-danger-700">{r.reason}</span>
+                  <span className="block break-keep text-[12px] text-danger-700">{r.reason}</span>
                 </span>
-                <Icon.chevron className="mt-1 h-3.5 w-3.5 shrink-0 text-ink-300" />
+                <Icon.chevron className="mt-1 h-3.5 w-3.5 shrink-0 text-ink-500" />
               </button>
             ))}
-            {kicks.top.length > 3 ? <div className="text-[10.5px] text-ink-400">외 {kicks.top.length - 3}지표 — 평가 서류에서 확인</div> : null}
+            {kicks.top.length > 3 ? <div className="text-[11.5px] text-ink-600">외 {kicks.top.length - 3}지표 — 평가 서류에서 확인</div> : null}
           </div>
         ) : (
-          <div className="mt-2 rounded-lg border border-brand-100 bg-brand-50/40 px-2.5 py-1.5 text-[11.5px] font-semibold text-brand-700">
+          <div className="mt-2 rounded-lg border border-brand-100 bg-brand-50/40 px-2.5 py-1.5 text-[12.5px] font-semibold text-brand-700">
             충족을 막는 킥이 없습니다. 미확인 {kicks.openKicks}건만 눌러 확인하면 됩니다.
           </div>
         )}
@@ -667,7 +667,7 @@ export function HomePage() {
           <h2 className="flex items-center gap-1.5 text-[14.5px] font-bold tracking-tight text-ink-900">
             <Icon.alert className="h-4 w-4 text-warn-600" /> 오늘의 누락·미작성
           </h2>
-          <span className="text-[11.5px] text-ink-600">
+          <span className="text-[12.5px] text-ink-800">
             {date === today ? `${now} 기준` : `${date.slice(5).replace('-', '.')} 하루 마감 기준`} · 급여제공 시각이 지난 기록만 셉니다.
           </span>
           <span className="ml-auto flex flex-wrap items-center gap-1.5">
@@ -683,7 +683,7 @@ export function HomePage() {
               setRid(dateIssues[0].rid)
               go(dateIssues[0].screen as ScreenKey)
             }}
-            className="mt-2 flex w-full items-start gap-1.5 rounded-lg border border-danger-200 bg-danger-50 px-2 py-1.5 text-left text-[11px] font-semibold leading-relaxed text-danger-700"
+            className="mt-2 flex w-full items-start gap-1.5 rounded-lg border border-danger-200 bg-danger-50 px-2 py-1.5 text-left text-[12px] font-semibold leading-relaxed text-danger-700"
           >
             <Icon.alert className="mt-[1px] h-3.5 w-3.5 shrink-0" />
             <span>
@@ -696,7 +696,7 @@ export function HomePage() {
         {missingChips.length ? (
           <div className="mt-2 flex flex-wrap items-center gap-1">
             {missingChips.map((c) => (
-              <span key={c.label} className="rounded-md bg-ink-50 px-1.5 py-[2px] text-[10.5px] font-semibold text-ink-600">
+              <span key={c.label} className="rounded-md bg-ink-50 px-1.5 py-[2px] text-[11.5px] font-semibold text-ink-800">
                 {c.label} <b className="num text-ink-800">{c.n}</b>
               </span>
             ))}
@@ -717,32 +717,32 @@ export function HomePage() {
                 <span className="mt-[5px] h-1.5 w-1.5 shrink-0 self-start rounded-full bg-warn-500" />
                 <span className="min-w-0 flex-1">
                   <span className="flex items-center gap-1.5">
-                    {m.rid ? <b className="shrink-0 text-[12px] text-ink-800">{residentName(state, m.rid)}</b> : null}
-                    <span className="truncate text-[11.5px] font-medium text-ink-700">{m.label}</span>
+                    {m.rid ? <b className="shrink-0 text-[13px] text-ink-800">{residentName(state, m.rid)}</b> : null}
+                    <span className="truncate text-[12.5px] font-medium text-ink-700">{m.label}</span>
                   </span>
-                  <span className="block truncate text-[10.5px] text-ink-500">{m.desc}</span>
+                  <span className="block truncate text-[11.5px] text-ink-700">{m.desc}</span>
                 </span>
-                <Icon.chevron className="h-3 w-3 shrink-0 text-ink-400" />
+                <Icon.chevron className="h-3 w-3 shrink-0 text-ink-600" />
               </button>
             ))
           ) : (
-            <div className="grid h-[58px] place-items-center rounded-lg bg-brand-50/40 text-center text-[11.5px] font-semibold text-brand-700 sm:col-span-2 xl:col-span-3">
+            <div className="grid h-[58px] place-items-center rounded-lg bg-brand-50/40 text-center text-[12.5px] font-semibold text-brand-700 sm:col-span-2 xl:col-span-3">
               지금 시각 기준으로 밀린 기록이 없습니다.
             </div>
           )}
         </div>
         {missing.length > 9 ? (
-          <div className="mt-1 px-1 text-[10.5px] text-ink-500">외 {missing.length - 9}건 — 2-8 하루 마감에서 어르신별로 확인할 수 있습니다.</div>
+          <div className="mt-1 px-1 text-[11.5px] text-ink-700">외 {missing.length - 9}건 — 2-8 하루 마감에서 어르신별로 확인할 수 있습니다.</div>
         ) : null}
         {upcoming.length ? (
-          <p className="mt-2 rounded-lg bg-ink-50 px-2.5 py-1.5 text-[11px] leading-relaxed text-ink-600">
+          <p className="mt-2 rounded-lg bg-ink-50 px-2.5 py-1.5 text-[12px] leading-relaxed text-ink-800">
             <b className="font-bold text-ink-700">예정 {upcoming.length}건</b> ·{' '}
             {upcoming
               .slice(0, 4)
               .map((u) => `${u.rid ? `${u.rid} ` : ''}${u.label}`)
               .join(' / ')}
             {upcoming.length > 4 ? ` 외 ${upcoming.length - 4}건` : ''}
-            <span className="text-ink-500"> — 아직 시간이 되지 않아 누락으로 세지 않았습니다.</span>
+            <span className="text-ink-700"> — 아직 시간이 되지 않아 누락으로 세지 않았습니다.</span>
           </p>
         ) : null}
       </section>
@@ -766,7 +766,7 @@ export function HomePage() {
               <div className="mt-5">
                 <Bar pct={ratio} />
               </div>
-              <p className="mt-2 text-[11.5px] font-medium text-ink-600">
+              <p className="mt-2 text-[12.5px] font-medium text-ink-800">
                 현원 <span className="num font-bold text-ink-800">{admitted.length}/{capacity}</span>명 · 정원 대비 {ratio}%
               </p>
             </div>
@@ -788,7 +788,7 @@ export function HomePage() {
               <div className="mt-5">
                 <Bar pct={workPct} />
               </div>
-              <p className="mt-2 text-[11.5px] font-medium text-ink-600">
+              <p className="mt-2 text-[12.5px] font-medium text-ink-800">
                 전체 {staff.length}명 중 {working.length}명 근무
               </p>
             </div>
@@ -800,17 +800,17 @@ export function HomePage() {
           <div className="rounded-xl bg-ink-100 p-3">
             <div className="flex items-center justify-between">
               <h2 className="text-[13.5px] font-bold text-ink-800">목욕일정/야간 인수인계 업무현황</h2>
-              <Icon.grid className="h-3.5 w-3.5 text-ink-400" />
+              <Icon.grid className="h-3.5 w-3.5 text-ink-600" />
             </div>
             <div className="mt-2 grid grid-cols-2 gap-2">
               <button
                 onClick={() => go('m-2-3')}
                 className="rounded-lg border border-ink-200/70 bg-white px-2 py-2 text-center transition hover:border-brand-300 hover:bg-brand-50/40"
               >
-                <span className="block text-[11.5px] font-medium text-ink-500">목욕일정</span>
+                <span className="block text-[12.5px] font-medium text-ink-700">목욕일정</span>
                 <span className="mt-0.5 block text-[22px] font-extrabold leading-tight text-ink-900">
                   <span className="num">{bathList.length}</span>
-                  <span className="ml-0.5 text-[12px] font-bold text-ink-500">건</span>
+                  <span className="ml-0.5 text-[13px] font-bold text-ink-700">건</span>
                 </span>
               </button>
               {menuOn('facility') ? (
@@ -818,10 +818,10 @@ export function HomePage() {
                 onClick={() => go('facility')}
                 className="rounded-lg border border-ink-200/70 bg-white px-2 py-2 text-center transition hover:border-brand-300 hover:bg-brand-50/40"
               >
-                <span className="block text-[11.5px] font-medium text-ink-500">야간 인수인계</span>
+                <span className="block text-[12.5px] font-medium text-ink-700">야간 인수인계</span>
                 <span className="mt-0.5 block text-[22px] font-extrabold leading-tight text-ink-900">
                   <span className="num">{handover}</span>
-                  <span className="ml-0.5 text-[12px] font-bold text-ink-500">건</span>
+                  <span className="ml-0.5 text-[13px] font-bold text-ink-700">건</span>
                 </span>
               </button>
               ) : null}
@@ -833,7 +833,7 @@ export function HomePage() {
           <div className="flex flex-col rounded-xl border border-ink-200/80 bg-white p-3 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
             <div className="flex items-center justify-between">
               <h2 className="text-[13.5px] font-bold text-ink-800">면회일정</h2>
-              <button onClick={() => go('m-10-7')} className="text-[11.5px] font-semibold text-ink-500 hover:text-brand-700">
+              <button onClick={() => go('m-10-7')} className="text-[12.5px] font-semibold text-ink-700 hover:text-brand-700">
                 총 <span className="num font-bold text-ink-700">{visits.length}</span>건
               </button>
             </div>
@@ -846,18 +846,18 @@ export function HomePage() {
                       onClick={() => go('m-10-7')}
                       className="flex w-full items-center gap-2 rounded-lg px-1 py-1 text-left transition hover:bg-ink-50"
                     >
-                      <span className="num w-[38px] shrink-0 text-[11.5px] font-bold text-brand-700">{v.values.time}</span>
-                      <span className="min-w-0 flex-1 truncate text-[12px] font-semibold text-ink-800">
+                      <span className="num w-[38px] shrink-0 text-[12.5px] font-bold text-brand-700">{v.values.time}</span>
+                      <span className="min-w-0 flex-1 truncate text-[13px] font-semibold text-ink-800">
                         {v.values.name} · {v.values.visitor}
                       </span>
-                      <span className="rounded bg-ink-100 px-1.5 py-[1px] text-[10.5px] font-bold text-ink-600">
+                      <span className="rounded bg-ink-100 px-1.5 py-[1px] text-[11.5px] font-bold text-ink-800">
                         {v.values.state}
                       </span>
                     </button>
                   ))}
                 </div>
               ) : (
-                <p className="grid h-full min-h-[52px] place-items-center text-center text-[11.5px] text-ink-500">
+                <p className="grid h-full min-h-[52px] place-items-center text-center text-[12.5px] text-ink-700">
                   금일 면회일정이 없습니다.
                 </p>
               )}
@@ -885,7 +885,7 @@ export function HomePage() {
                       className="group flex items-center gap-2 text-left"
                       title={`${row.label} · ${row.done}/${row.planned}건`}
                     >
-                      <span className="w-[38px] shrink-0 text-[12px] font-semibold text-ink-600">{row.label}</span>
+                      <span className="w-[38px] shrink-0 text-[13px] font-semibold text-ink-800">{row.label}</span>
                       <span
                         className={cn(
                           'relative h-[19px] flex-1 overflow-hidden rounded-[5px] transition',
@@ -903,7 +903,7 @@ export function HomePage() {
                           <span
                             data-prog-time
                             className={cn(
-                              'num absolute inset-0 flex items-center justify-center text-[11.5px] font-bold',
+                              'num absolute inset-0 flex items-center justify-center text-[12.5px] font-bold',
                               pct >= 45 ? 'text-white' : 'text-ink-700',
                             )}
                           >
@@ -913,8 +913,8 @@ export function HomePage() {
                       </span>
                       <span
                         className={cn(
-                          'num w-[54px] shrink-0 whitespace-nowrap text-right text-[12px] font-bold',
-                          row.planned ? 'text-ink-800' : 'text-[11px] font-semibold text-ink-400',
+                          'num w-[54px] shrink-0 whitespace-nowrap text-right text-[13px] font-bold',
+                          row.planned ? 'text-ink-800' : 'text-[12px] font-semibold text-ink-600',
                         )}
                       >
                         {row.planned ? `${row.done}/${row.planned}건` : '일정 없음'}
@@ -940,7 +940,7 @@ export function HomePage() {
           <div className="mt-2 flex items-center justify-center gap-3">
             <button
               onClick={() => moveMonth(-1)}
-              className="grid h-7 w-7 place-items-center rounded-full bg-ink-100 text-[16px] leading-none text-ink-500 transition hover:bg-ink-200 hover:text-ink-800"
+              className="grid h-7 w-7 place-items-center rounded-full bg-ink-100 text-[16px] leading-none text-ink-700 transition hover:bg-ink-200 hover:text-ink-800"
               title="이전 달"
             >
               ‹
@@ -958,7 +958,7 @@ export function HomePage() {
             </button>
             <button
               onClick={() => moveMonth(1)}
-              className="grid h-7 w-7 place-items-center rounded-full bg-ink-100 text-[16px] leading-none text-ink-500 transition hover:bg-ink-200 hover:text-ink-800"
+              className="grid h-7 w-7 place-items-center rounded-full bg-ink-100 text-[16px] leading-none text-ink-700 transition hover:bg-ink-200 hover:text-ink-800"
               title="다음 달"
             >
               ›
@@ -970,8 +970,8 @@ export function HomePage() {
               <div
                 key={w}
                 className={cn(
-                  'py-1.5 text-[11.5px] font-bold',
-                  i === 0 ? 'text-danger-500' : i === 6 ? 'text-accent-600' : 'text-ink-500',
+                  'py-1.5 text-[12.5px] font-bold',
+                  i === 0 ? 'text-danger-500' : i === 6 ? 'text-accent-600' : 'text-ink-700',
                 )}
               >
                 {w}
@@ -990,14 +990,14 @@ export function HomePage() {
                   key={d}
                   onClick={() => pickDate(d)}
                   className={cn(
-                    'relative mx-auto mb-1 flex h-9 w-9 justify-self-center items-center justify-center rounded-full text-[12.5px] transition',
+                    'relative mx-auto mb-1 flex h-9 w-9 justify-self-center items-center justify-center rounded-full text-[13.5px] transition',
                     sel && !isToday ? 'ring-2 ring-brand-300' : '',
                     sel && !isToday ? 'bg-brand-50' : '',
                     isToday
                       ? 'bg-brand-500 font-extrabold text-white shadow-sm'
                       : cn(
                           'num font-semibold hover:bg-ink-50',
-                          past ? 'text-ink-400' : dow === 0 ? 'text-danger-500' : dow === 6 ? 'text-accent-600' : 'text-ink-700',
+                          past ? 'text-ink-600' : dow === 0 ? 'text-danger-500' : dow === 6 ? 'text-accent-600' : 'text-ink-700',
                         ),
                   )}
                   title={`${fmtLong(d)}${has ? ` · 일정 ${monthEvents[d]}건` : ''}`}
@@ -1013,19 +1013,19 @@ export function HomePage() {
 
           <div className="mt-2 flex-1 border-t border-ink-100 pt-2">
             <div className="flex items-center justify-between">
-              <span className="text-[11.5px] font-bold text-ink-600">
+              <span className="text-[12.5px] font-bold text-ink-800">
                 {fmtShort(date)} 일정 <span className="num text-brand-700">{shownEvents.length}</span>건
                 {dayCounsels ? (
-                  <span className="ml-1.5 font-medium text-ink-500">상담 <b className="num font-bold text-accent-700">{dayCounsels}</b>건</span>
+                  <span className="ml-1.5 font-medium text-ink-700">상담 <b className="num font-bold text-accent-700">{dayCounsels}</b>건</span>
                 ) : null}
               </span>
               {menuOn('counsel') ? (
               <button
                 onClick={() => go('counsel')}
                 title="1-4 상담일지로 이동"
-                className="flex shrink-0 items-center gap-0.5 rounded-md border border-ink-200 bg-white px-1.5 py-[1px] text-[10.5px] font-semibold text-ink-500 transition hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700"
+                className="flex shrink-0 items-center gap-0.5 rounded-md border border-ink-200 bg-white px-1.5 py-[1px] text-[11.5px] font-semibold text-ink-700 transition hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700"
               >
-                상담일지 <span className="text-[9.5px]">↗</span>
+                상담일지 <span className="text-[10.5px]">↗</span>
               </button>
               ) : null}
             </div>
@@ -1037,16 +1037,16 @@ export function HomePage() {
                     onClick={() => go(e.to)}
                     className="flex w-full items-center gap-2 rounded-lg px-1.5 py-[3px] text-left transition hover:bg-ink-50"
                   >
-                    <span className="num w-[38px] shrink-0 whitespace-nowrap text-[11px] font-bold text-ink-500">{e.time || '―'}</span>
+                    <span className="num w-[38px] shrink-0 whitespace-nowrap text-[12px] font-bold text-ink-700">{e.time || '―'}</span>
                     {e.tag ? (
-                      <span className="shrink-0 rounded bg-accent-50 px-1 py-[1px] text-[9.5px] font-bold text-accent-700">{e.tag}</span>
+                      <span className="shrink-0 rounded bg-accent-50 px-1 py-[1px] text-[10.5px] font-bold text-accent-700">{e.tag}</span>
                     ) : null}
-                    <span className="min-w-0 flex-1 truncate text-[12px] font-semibold text-ink-800">{e.title}</span>
-                    <span className="max-w-[110px] shrink-0 truncate text-[10.5px] text-ink-500">{e.sub}</span>
+                    <span className="min-w-0 flex-1 truncate text-[13px] font-semibold text-ink-800">{e.title}</span>
+                    <span className="max-w-[110px] shrink-0 truncate text-[11.5px] text-ink-700">{e.sub}</span>
                   </button>
                 ))
               ) : (
-                <div className="rounded-lg bg-ink-50 px-2 py-4 text-center text-[11.5px] text-ink-500">
+                <div className="rounded-lg bg-ink-50 px-2 py-4 text-center text-[12.5px] text-ink-700">
                   선택한 날짜의 일정이 없습니다.
                 </div>
               )}
@@ -1061,14 +1061,14 @@ export function HomePage() {
         >
             <div className="flex items-center justify-between">
               <h2 className="text-[14.5px] font-bold text-ink-900">인수인계 요약</h2>
-              <button onClick={() => printDoc(handoverPrint())} className="text-[11.5px] font-semibold text-ink-400 hover:text-brand-700">
+              <button onClick={() => printDoc(handoverPrint())} className="text-[12.5px] font-semibold text-ink-600 hover:text-brand-700">
                 출력
               </button>
             </div>
-            <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[10.5px] text-ink-500">
+            <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11.5px] text-ink-700">
               <span>요양·간호·외출·투약·고충·재난 특이사항</span>
               {nextShift.length ? (
-                <span className="text-ink-500">
+                <span className="text-ink-700">
                   · 내일 근무 <b className="font-semibold text-ink-700">{nextShift.map((s) => s.name).join('·')}</b>
                 </span>
               ) : null}
@@ -1087,15 +1087,15 @@ export function HomePage() {
                     <span className="mt-[3px] h-1.5 w-1.5 shrink-0 rounded-full bg-brand-400" />
                     <span className="min-w-0">
                       <span className="flex items-center gap-1.5">
-                        <b className="text-[11.5px] text-ink-800">{residentName(state, h.rid)}</b>
-                        <span className="rounded bg-ink-100 px-1 py-[1px] text-[9.5px] font-bold text-ink-500">{h.tag}</span>
+                        <b className="text-[12.5px] text-ink-800">{residentName(state, h.rid)}</b>
+                        <span className="rounded bg-ink-100 px-1 py-[1px] text-[10.5px] font-bold text-ink-700">{h.tag}</span>
                       </span>
-                      <span className="mt-[1px] block text-[11px] leading-snug text-ink-600">{h.text}</span>
+                      <span className="mt-[1px] block text-[12px] leading-snug text-ink-800">{h.text}</span>
                     </span>
                   </button>
                 ))
               ) : (
-                <div className="grid h-[120px] place-items-center rounded-lg bg-ink-50 text-center text-[11.5px] text-ink-500">
+                <div className="grid h-[120px] place-items-center rounded-lg bg-ink-50 text-center text-[12.5px] text-ink-700">
                   오늘 특이사항·외출·응급 기록이 없습니다.
                 </div>
               )}
@@ -1107,22 +1107,22 @@ export function HomePage() {
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
-                  <Icon.bell className="h-[15px] w-[15px] shrink-0 text-ink-400" />
-                  <h2 className="text-[13.5px] font-bold tracking-tight text-ink-600">알림센터</h2>
-                  <span className="shrink-0 rounded-[4px] border border-ink-200 bg-white px-1.5 py-[1px] text-[9.5px] font-bold text-ink-500">
+                  <Icon.bell className="h-[15px] w-[15px] shrink-0 text-ink-600" />
+                  <h2 className="text-[13.5px] font-bold tracking-tight text-ink-800">알림센터</h2>
+                  <span className="shrink-0 rounded-[4px] border border-ink-200 bg-white px-1.5 py-[1px] text-[10.5px] font-bold text-ink-700">
                     운영사 알림
                   </span>
                   {unread ? (
-                    <span className="shrink-0 rounded-full bg-brand-50 px-1.5 py-[1px] text-[9.5px] font-bold text-brand-700">
+                    <span className="shrink-0 rounded-full bg-brand-50 px-1.5 py-[1px] text-[10.5px] font-bold text-brand-700">
                       새 알림 <span className="num">{unread}</span>
                     </span>
                   ) : null}
                 </div>
-                <p className="mt-1 pl-[21px] text-[10.5px] text-ink-500">서비스 공지·고시·점검 안내</p>
+                <p className="mt-1 pl-[21px] text-[11.5px] text-ink-700">서비스 공지·고시·점검 안내</p>
               </div>
               <button
                 onClick={() => setNoticeOpen('list')}
-                className="shrink-0 rounded-md px-1 py-0.5 text-[10.5px] font-medium text-ink-400 transition hover:bg-white hover:text-ink-600"
+                className="shrink-0 rounded-md px-1 py-0.5 text-[11.5px] font-medium text-ink-600 transition hover:bg-white hover:text-ink-800"
               >
                 총 <span className="num font-bold">{notices.length}</span>건
               </button>
@@ -1130,12 +1130,12 @@ export function HomePage() {
             <div className="mt-1 flex flex-wrap items-center gap-1.5 pl-[21px]">
               <button
                 onClick={() => setNotifyOpen(true)}
-                className="rounded-md border border-ink-200 bg-white px-1.5 py-[2px] text-[10px] font-bold text-ink-600 transition hover:border-brand-300 hover:text-brand-700"
+                className="rounded-md border border-ink-200 bg-white px-1.5 py-[2px] text-[11px] font-bold text-ink-800 transition hover:border-brand-300 hover:text-brand-700"
                 title="보호자·직원에게 보내는 알림의 발송 내역과 수동 발송"
               >
                 발송 관리
               </button>
-              <span className="text-[10px] text-ink-500">보호자·직원 발송 내역</span>
+              <span className="text-[11px] text-ink-700">보호자·직원 발송 내역</span>
             </div>
             {/* 서식 교차점검 — 3-1·3-2·2-1이 서로 어긋난 건. 있으면 운영사 알림보다 위에 띄운다 */}
             <div
@@ -1147,26 +1147,26 @@ export function HomePage() {
               )}
             >
               <div className="flex flex-wrap items-center gap-1.5">
-                <Icon.alert className={cn('h-3.5 w-3.5', cross.week.length ? 'text-danger-600' : 'text-ink-300')} />
-                <b className="text-[11.5px] font-extrabold text-ink-800">서식 교차점검</b>
+                <Icon.alert className={cn('h-3.5 w-3.5', cross.week.length ? 'text-danger-600' : 'text-ink-500')} />
+                <b className="text-[12.5px] font-extrabold text-ink-800">서식 교차점검</b>
                 <span
                   className={cn(
-                    'rounded px-1.5 py-[1px] text-[9.5px] font-extrabold',
+                    'rounded px-1.5 py-[1px] text-[10.5px] font-extrabold',
                     cross.week.length ? 'bg-danger-600 text-white' : 'bg-brand-50 text-brand-700',
                   )}
                 >
                   {cross.week.length ? `불일치 ${cross.week.length}건` : '불일치 없음'}
                 </span>
                 {cross.week.length ? (
-                  <span className="num rounded bg-danger-50 px-1 py-[1px] text-[9.5px] font-bold text-danger-700">
+                  <span className="num rounded bg-danger-50 px-1 py-[1px] text-[10.5px] font-bold text-danger-700">
                     {crossGroupCount}묶음
                   </span>
                 ) : null}
-                {cross.today.length ? <span className="text-[9.5px] font-bold text-danger-600">오늘 {cross.today.length}건</span> : null}
-                <span className="hidden text-[9.5px] text-ink-400 sm:inline">3-1 ↔ 3-2 ↔ 2-1</span>
+                {cross.today.length ? <span className="text-[10.5px] font-bold text-danger-600">오늘 {cross.today.length}건</span> : null}
+                <span className="hidden text-[10.5px] text-ink-600 sm:inline">3-1 ↔ 3-2 ↔ 2-1</span>
                 <button
                   onClick={() => setCrossOpen(true)}
-                  className="ml-auto shrink-0 rounded px-1 py-[1px] text-[10px] font-semibold text-ink-400 transition hover:bg-ink-50 hover:text-ink-700"
+                  className="ml-auto shrink-0 rounded px-1 py-[1px] text-[11px] font-semibold text-ink-600 transition hover:bg-ink-50 hover:text-ink-700"
                 >
                   전체 <span className="num">{cross.week.length}</span>건
                 </button>
@@ -1201,32 +1201,32 @@ export function HomePage() {
                     />
                     <span
                       className={cn(
-                        'shrink-0 rounded-[3px] border px-1 py-[0.5px] text-[9.5px] font-semibold',
+                        'shrink-0 rounded-[3px] border px-1 py-[0.5px] text-[10.5px] font-semibold',
                         NOTICE_TONE[n.cat],
                       )}
                     >
                       [{n.cat}]
                     </span>
                     <span
-                      className={cn('min-w-0 flex-1 truncate text-[11px]', isRead ? 'text-ink-500' : 'font-medium text-ink-700')}
+                      className={cn('min-w-0 flex-1 truncate text-[12px]', isRead ? 'text-ink-700' : 'font-medium text-ink-700')}
                     >
                       {n.title}
                     </span>
-                    <span className="num shrink-0 whitespace-nowrap text-[10px] text-ink-500">{fmtShort(n.date)}</span>
+                    <span className="num shrink-0 whitespace-nowrap text-[11px] text-ink-700">{fmtShort(n.date)}</span>
                   </button>
                 )
               })}
             </div>
             <button
               onClick={() => setNoticeOpen('list')}
-              className="mt-auto flex items-center gap-1 pt-2 text-[10.5px] font-semibold text-ink-400 hover:text-ink-700"
+              className="mt-auto flex items-center gap-1 pt-2 text-[11.5px] font-semibold text-ink-600 hover:text-ink-700"
             >
               운영사 알림 전체 보기 <Icon.chevron className="h-3 w-3" />
             </button>
         </div>
       </section>
 
-      <p className="pt-1 text-[11px] text-ink-500">
+      <p className="pt-1 text-[12px] text-ink-700">
         케어온 일일현황판과 같은 구성입니다. 메뉴이동을 누르면 해당 업무 화면으로 바로 이동합니다. · 가상 데이터(어르신·직원 모두 가상 이름)로 동작합니다.
       </p>
 
@@ -1257,7 +1257,7 @@ export function HomePage() {
         title={
           selNotice ? (
             <span className="flex flex-wrap items-center gap-2">
-              <span className={cn('rounded-[4px] border px-1.5 py-[1px] text-[11px] font-bold', NOTICE_TONE[selNotice.cat])}>
+              <span className={cn('rounded-[4px] border px-1.5 py-[1px] text-[12px] font-bold', NOTICE_TONE[selNotice.cat])}>
                 [{selNotice.cat}]
               </span>
               <span>{selNotice.title}</span>
@@ -1296,15 +1296,15 @@ export function HomePage() {
         {selNotice ? (
           <>
             <div className="flex items-start gap-2 rounded-lg border border-ink-200/70 bg-ink-50 px-3 py-2">
-              <Icon.bell className="mt-[2px] h-3.5 w-3.5 shrink-0 text-ink-400" />
-              <p className="text-[12.5px] font-semibold leading-relaxed text-ink-700">{selNotice.summary}</p>
+              <Icon.bell className="mt-[2px] h-3.5 w-3.5 shrink-0 text-ink-600" />
+              <p className="text-[13.5px] font-semibold leading-relaxed text-ink-700">{selNotice.summary}</p>
             </div>
             <div className="mt-3 space-y-2.5 text-[13px] leading-[1.8] text-ink-700">
               {selNotice.body.map((p, i) => (
                 <p key={i}>{p}</p>
               ))}
             </div>
-            <p className="mt-4 border-t border-ink-100 pt-2.5 text-[11px] leading-relaxed text-ink-500">
+            <p className="mt-4 border-t border-ink-100 pt-2.5 text-[12px] leading-relaxed text-ink-700">
               이 알림은 운영사가 모든 고객 기관에 보내는 안내입니다. 기관에서 직접 등록한 공지·자료는 기관 공지·자료실에
               있습니다.
             </p>
@@ -1323,16 +1323,16 @@ export function HomePage() {
                     <span className="min-w-0 flex-1">
                       <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
                         <span
-                          className={cn('rounded-[3px] border px-1 py-[0.5px] text-[10px] font-semibold', NOTICE_TONE[n.cat])}
+                          className={cn('rounded-[3px] border px-1 py-[0.5px] text-[11px] font-semibold', NOTICE_TONE[n.cat])}
                         >
                           [{n.cat}]
                         </span>
-                        <b className={cn('text-[13px]', isRead ? 'font-semibold text-ink-600' : 'text-ink-900')}>{n.title}</b>
-                        <span className="num ml-auto whitespace-nowrap text-[11px] text-ink-500">{fmtKoFull(n.date)}</span>
+                        <b className={cn('text-[13px]', isRead ? 'font-semibold text-ink-800' : 'text-ink-900')}>{n.title}</b>
+                        <span className="num ml-auto whitespace-nowrap text-[12px] text-ink-700">{fmtKoFull(n.date)}</span>
                       </span>
-                      <span className="mt-1 block text-[12px] leading-snug text-ink-500">{n.summary}</span>
+                      <span className="mt-1 block text-[13px] leading-snug text-ink-700">{n.summary}</span>
                     </span>
-                    <Icon.chevron className="mt-1 h-3.5 w-3.5 shrink-0 text-ink-300" />
+                    <Icon.chevron className="mt-1 h-3.5 w-3.5 shrink-0 text-ink-500" />
                   </button>
                 </li>
               )
@@ -1369,7 +1369,7 @@ function SignTaskBanner({ staffId }: { staffId: string }) {
           <b className="text-[13.5px] font-extrabold text-brand-900">열람 및 서명 요청 {rows.length}건</b>
           <Badge tone="brand">내가 서명할 차례</Badge>
         </div>
-        <div className="mt-0.5 line-clamp-2 text-[11.5px] leading-snug text-ink-600">
+        <div className="mt-0.5 line-clamp-2 text-[12.5px] leading-snug text-ink-800">
           {rows.length > 1
             ? `${rows[0].task.title}(${SIGN_TASK_KIND_LABEL[rows[0].task.kind]}) 외 ${rows.length - 1}건`
             : `${rows[0].task.title} — ${SIGN_TASK_KIND_LABEL[rows[0].task.kind]}`}
@@ -1378,7 +1378,7 @@ function SignTaskBanner({ staffId }: { staffId: string }) {
       <button
         type="button"
         onClick={() => go('signreq')}
-        className="w-full shrink-0 rounded-xl bg-brand-600 px-3 py-2 text-[12.5px] font-bold text-white shadow-sm transition hover:bg-brand-700 sm:w-auto"
+        className="w-full shrink-0 rounded-xl bg-brand-600 px-3 py-2 text-[13.5px] font-bold text-white shadow-sm transition hover:bg-brand-700 sm:w-auto"
       >
         열람 및 서명 요청함 열기
       </button>

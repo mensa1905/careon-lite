@@ -29,7 +29,7 @@ export function WeekBar({
           type="button"
           onClick={() => onChange(addDays(weekStart, -7))}
           aria-label="이전 주"
-          className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-500 transition hover:bg-ink-50"
+          className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-700 transition hover:bg-ink-50"
         >
           <Icon.chevron className="h-3.5 w-3.5 rotate-180" />
         </button>
@@ -40,7 +40,7 @@ export function WeekBar({
           type="button"
           onClick={() => onChange(addDays(weekStart, 7))}
           aria-label="다음 주"
-          className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-500 transition hover:bg-ink-50"
+          className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-700 transition hover:bg-ink-50"
         >
           <Icon.chevron className="h-3.5 w-3.5" />
         </button>
@@ -60,10 +60,10 @@ export function DayHead({ date, today }: { date: string; today: string }) {
   const weekend = dowIdx(date) === 0 || dowIdx(date) === 6
   return (
     <div className={cn('text-center leading-tight', isToday && 'text-brand-700')}>
-      <div className={cn('text-[11.5px] font-bold', !isToday && weekend ? 'text-ink-500' : !isToday ? 'text-ink-700' : '')}>
+      <div className={cn('text-[12.5px] font-bold', !isToday && weekend ? 'text-ink-700' : !isToday ? 'text-ink-700' : '')}>
         {DOW[dowIdx(date)]}
       </div>
-      <div className={cn('num text-[10px]', isToday ? 'text-brand-600' : 'text-ink-400')}>
+      <div className={cn('num text-[11px]', isToday ? 'text-brand-600' : 'text-ink-600')}>
         {date.slice(5).replace('-', '.')}
         {isToday ? <span className="ml-[2px] text-[8px] font-bold">오늘</span> : null}
       </div>

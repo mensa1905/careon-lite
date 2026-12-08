@@ -42,14 +42,14 @@ export function MiniPick({
             aria-label={ariaLabel ? `${ariaLabel} ${o.label}` : o.label}
             onClick={() => onPick(on && !clear ? '' : o.value)}
             className={cn(
-              'grid h-[22px] min-w-[20px] select-none place-items-center rounded-[4px] border px-[2px] text-[10.5px] font-bold leading-none transition active:scale-[.95]',
+              'grid h-[22px] min-w-[20px] select-none place-items-center rounded-[4px] border px-[2px] text-[11.5px] font-bold leading-none transition active:scale-[.95]',
               on
                 ? bad
                   ? 'border-danger-500 bg-danger-50 text-danger-700'
                   : clear
-                    ? 'border-ink-300 bg-white text-ink-600'
+                    ? 'border-ink-300 bg-white text-ink-800'
                     : 'border-brand-500 bg-brand-50 text-brand-800'
-                : cn('border-ink-200 bg-white text-ink-400 hover:border-brand-300 hover:bg-brand-50/50 hover:text-brand-700', bad && 'hover:border-danger-300'),
+                : cn('border-ink-200 bg-white text-ink-600 hover:border-brand-300 hover:bg-brand-50/50 hover:text-brand-700', bad && 'hover:border-danger-300'),
             )}
           >
             {o.label}
@@ -90,7 +90,7 @@ export function TickCell({
         'grid h-[26px] w-full min-w-[28px] select-none place-items-center rounded-[5px] border text-[13px] font-bold leading-none transition active:scale-[.96]',
         on
           ? 'border-brand-500 bg-brand-50 text-brand-700'
-          : 'border-ink-200 bg-white text-ink-300 hover:border-brand-300 hover:bg-brand-50/50 hover:text-brand-600',
+          : 'border-ink-200 bg-white text-ink-500 hover:border-brand-300 hover:bg-brand-50/50 hover:text-brand-600',
         className,
       )}
     >
@@ -194,9 +194,9 @@ export function MinuteBox({
           if (e.key === 'Escape') setOpen(false)
         }}
         className={cn(
-          'num h-[24px] w-[30px] rounded-[4px] border bg-white text-center text-[11px] font-bold leading-none text-ink-800 focus:border-brand-400 focus:outline-none',
+          'num h-[24px] w-[30px] rounded-[4px] border bg-white text-center text-[12px] font-bold leading-none text-ink-800 focus:border-brand-400 focus:outline-none',
           value ? 'border-brand-300' : 'border-ink-300',
-          disabled && 'border-transparent bg-transparent text-ink-500',
+          disabled && 'border-transparent bg-transparent text-ink-700',
         )}
       />
       {open
@@ -209,7 +209,7 @@ export function MinuteBox({
               style={{ left: pos.left, top: pos.top, width: 176 }}
               className="fixed z-[90] rounded-xl border border-ink-200 bg-white p-1.5 shadow-lift"
             >
-              <div className="mb-1 flex items-center justify-between px-0.5 text-[10px] font-bold text-ink-400">
+              <div className="mb-1 flex items-center justify-between px-0.5 text-[11px] font-bold text-ink-600">
                 <span>분 선택 (00~60)</span>
                 <button
                   type="button"
@@ -217,7 +217,7 @@ export function MinuteBox({
                     onChange('')
                     setOpen(false)
                   }}
-                  className="rounded px-1 py-[1px] text-[10px] font-bold text-ink-400 hover:bg-ink-50 hover:text-danger-600"
+                  className="rounded px-1 py-[1px] text-[11px] font-bold text-ink-600 hover:bg-ink-50 hover:text-danger-600"
                 >
                   지우기
                 </button>
@@ -236,10 +236,10 @@ export function MinuteBox({
                         setOpen(false)
                       }}
                       className={cn(
-                        'num grid h-[20px] place-items-center rounded-[4px] border text-[10.5px] font-bold leading-none transition',
+                        'num grid h-[20px] place-items-center rounded-[4px] border text-[11.5px] font-bold leading-none transition',
                         on
                           ? 'border-brand-500 bg-brand-50 text-brand-800'
-                          : 'border-ink-100 bg-white text-ink-500 hover:border-brand-300 hover:bg-brand-50/60 hover:text-brand-700',
+                          : 'border-ink-100 bg-white text-ink-700 hover:border-brand-300 hover:bg-brand-50/60 hover:text-brand-700',
                       )}
                     >
                       {m}
@@ -257,4 +257,4 @@ export function MinuteBox({
 
 /** 기록지 칸 안 기본 입력칸 — 조회 모드에서는 테두리 없이 값만 보인다 */
 export const sheetInput =
-  'w-full rounded-[5px] border border-ink-200 bg-white px-1.5 text-[11px] text-ink-800 placeholder:text-ink-300 read-only:border-transparent read-only:bg-transparent focus:border-brand-400 focus:outline-none'
+  'w-full rounded-[5px] border border-ink-200 bg-white px-1.5 text-[12px] text-ink-800 placeholder:text-ink-400 read-only:border-transparent read-only:bg-transparent focus:border-brand-400 focus:outline-none'

@@ -98,26 +98,26 @@ export function CertFilePanel({ rid }: { rid: string }) {
         </div>
         <div className="grid gap-2 p-3 sm:grid-cols-2">
           <label className="grid gap-[3px]">
-            <span className="text-[10.5px] font-bold text-ink-500">인정번호</span>
+            <span className="text-[11.5px] font-bold text-ink-700">인정번호</span>
             <Inp value={num} onChange={setNum} placeholder="0000-00000" />
           </label>
           <label className="grid gap-[3px]">
-            <span className="text-[10.5px] font-bold text-ink-500">장기요양등급</span>
+            <span className="text-[11.5px] font-bold text-ink-700">장기요양등급</span>
             <Sel value={grade} onChange={setGrade} options={['1등급', '2등급', '3등급', '4등급', '5등급', '인지지원등급'].map((g) => ({ value: g, label: g }))} />
           </label>
           <label className="grid gap-[3px]">
-            <span className="text-[10.5px] font-bold text-ink-500">인정기간 시작</span>
+            <span className="text-[11.5px] font-bold text-ink-700">인정기간 시작</span>
             <Inp type="date" value={from} onChange={setFrom} />
           </label>
           <label className="grid gap-[3px]">
-            <span className="text-[10.5px] font-bold text-ink-500">인정기간 종료</span>
+            <span className="text-[11.5px] font-bold text-ink-700">인정기간 종료</span>
             <Inp type="date" value={to} onChange={setTo} />
           </label>
           <div className="flex items-center gap-2 sm:col-span-2">
             <Btn variant="primary" onClick={saveCert}>
               <Icon.save className="h-4 w-4" /> ① 인정서 저장
             </Btn>
-            <span className="text-[10.5px] text-ink-400">저장하면 1-1-2 본문·일괄 출력 1-1-2 장에 반영됩니다.</span>
+            <span className="text-[11.5px] text-ink-600">저장하면 1-1-2 본문·일괄 출력 1-1-2 장에 반영됩니다.</span>
           </div>
         </div>
       </Card>
@@ -135,24 +135,24 @@ export function CertFilePanel({ rid }: { rid: string }) {
         </div>
         <div className="grid gap-2 p-3">
           <label className="grid gap-[3px]">
-            <span className="text-[10.5px] font-bold text-ink-500">급여종류</span>
+            <span className="text-[11.5px] font-bold text-ink-700">급여종류</span>
             <Sel value={serviceType} onChange={setServiceType} options={[{ value: '', label: '선택' }, ...SERVICE_TYPES.map((s) => ({ value: s, label: s }))]} />
           </label>
           <label className="grid gap-[3px]">
-            <span className="text-[10.5px] font-bold text-ink-500">표준이용계획 핵심 내용(제공일정·횟수 포함)</span>
+            <span className="text-[11.5px] font-bold text-ink-700">표준이용계획 핵심 내용(제공일정·횟수 포함)</span>
             <textarea
               value={summary}
               onChange={(e) => setSummary(e.target.value)}
               rows={3}
               placeholder="예) 주 5일 시설급여, 신체활동 지원 주 3회, 인지활동 프로그램 주 2회, 목욕 주 1회"
-              className={cn('field min-h-[66px] resize-y text-[12px]')}
+              className={cn('field min-h-[66px] resize-y text-[13px]')}
             />
           </label>
           <div className="flex items-center gap-2">
             <Btn variant="primary" onClick={savePlan}>
               <Icon.save className="h-4 w-4" /> ② 이용계획서 저장
             </Btn>
-            <span className="text-[10.5px] text-ink-400">파일은 인정서와 별도로 보관됩니다.</span>
+            <span className="text-[11.5px] text-ink-600">파일은 인정서와 별도로 보관됩니다.</span>
           </div>
         </div>
       </Card>

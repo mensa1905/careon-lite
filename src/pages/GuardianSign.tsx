@@ -44,10 +44,10 @@ export function GuardianSignPage({ code }: { code: string }) {
         <div className="rounded-2xl border border-ink-200 bg-white p-6 text-center">
           <Icon.alert className="mx-auto h-8 w-8 text-warn-500" />
           <h1 className="mt-2 text-[17px] font-bold text-ink-900">서명 요청을 찾을 수 없습니다</h1>
-          <p className="mt-1 text-[12.5px] leading-relaxed text-ink-500">
+          <p className="mt-1 text-[13.5px] leading-relaxed text-ink-700">
             링크가 만료되었거나 잘못된 코드입니다. 기관에 다시 서명 요청을 부탁해 주세요.
           </p>
-          <p className="num mt-3 rounded-lg bg-ink-50 px-3 py-2 text-[12px] text-ink-500">코드 {code}</p>
+          <p className="num mt-3 rounded-lg bg-ink-50 px-3 py-2 text-[13px] text-ink-700">코드 {code}</p>
         </div>
       </Wrap>
     )
@@ -117,7 +117,7 @@ export function GuardianSignPage({ code }: { code: string }) {
   const printEvidence = () => {    const ev = req.evidence
     printDoc(
       <PrintPage title="전자서명 확인서" sub={`${req.docTitle} · ${resident?.name ?? req.rid}`}>
-        <table className="w-full border-collapse text-[9.5px]">
+        <table className="w-full border-collapse text-[10.5px]">
           <tbody>
             {[
               ['문서명', req.docTitle],
@@ -162,7 +162,7 @@ export function GuardianSignPage({ code }: { code: string }) {
         </span>
         <div>
           <div className="text-[14px] font-bold text-ink-900">아름다운요양원</div>
-          <div className="text-[10.5px] text-ink-400">보호자 전자서명</div>
+          <div className="text-[11.5px] text-ink-600">보호자 전자서명</div>
         </div>
         <Badge tone={signed ? 'brand' : 'warn'} className="ml-auto">
           {signed ? '서명 완료' : req.status === 'canceled' ? '요청 취소됨' : '서명 대기'}
@@ -172,27 +172,27 @@ export function GuardianSignPage({ code }: { code: string }) {
       <div className="overflow-hidden rounded-2xl border border-ink-200 bg-white shadow-card">
         <div className="border-b border-ink-100 bg-brand-50/50 px-4 py-3">
           <div className="text-[15px] font-bold text-ink-900">{req.docTitle}</div>
-          <div className="mt-0.5 text-[12px] text-ink-500">
+          <div className="mt-0.5 text-[13px] text-ink-700">
             {resident?.name ?? req.rid} 어르신 · 보호자 {req.guardianName}({req.relation}) · {req.phone}
           </div>
         </div>
 
         <div className="space-y-3 p-4">
           <div className="rounded-xl border border-ink-200 bg-ink-50/50 p-3">
-            <div className="mb-1 text-[11px] font-bold text-ink-500">문서 내용</div>
-            <p className="whitespace-pre-wrap text-[12.5px] leading-relaxed text-ink-700">{req.snapshot || '—'}</p>
+            <div className="mb-1 text-[12px] font-bold text-ink-700">문서 내용</div>
+            <p className="whitespace-pre-wrap text-[13.5px] leading-relaxed text-ink-700">{req.snapshot || '—'}</p>
           </div>
 
           {req.status === 'canceled' ? (
-            <div className="rounded-xl border border-danger-200 bg-danger-50 p-3 text-[12.5px] text-danger-700">
+            <div className="rounded-xl border border-danger-200 bg-danger-50 p-3 text-[13.5px] text-danger-700">
               이 서명 요청은 기관에서 취소되었습니다. 새 요청을 받아 주세요.
             </div>
           ) : signed ? (
             <>
               <div className="rounded-xl border border-brand-200 bg-brand-50/40 p-3">
-                <div className="mb-1.5 text-[12px] font-bold text-brand-800">서명이 완료되었습니다.</div>
+                <div className="mb-1.5 text-[13px] font-bold text-brand-800">서명이 완료되었습니다.</div>
                 <SigImage dataUrl={req.signature} height={56} />
-                <div className="mt-2 text-[11.5px] text-ink-600">
+                <div className="mt-2 text-[12.5px] text-ink-800">
                   {(req.signedAt ?? '').replace('T', ' ').slice(0, 19)} · {req.evidence?.device ?? ''}
                 </div>
               </div>
@@ -205,7 +205,7 @@ export function GuardianSignPage({ code }: { code: string }) {
             </>
           ) : (
             <>
-              <label className="flex cursor-pointer items-start gap-2 rounded-xl border border-ink-200 p-3 text-[12px] leading-relaxed text-ink-600">
+              <label className="flex cursor-pointer items-start gap-2 rounded-xl border border-ink-200 p-3 text-[13px] leading-relaxed text-ink-800">
                 <input
                   type="checkbox"
                   checked={agree}
@@ -217,20 +217,20 @@ export function GuardianSignPage({ code }: { code: string }) {
               {mobile ? (
                 <>
                   <div>
-                    <div className="mb-1 text-[11.5px] font-bold text-ink-500">보호자 서명 — 휴대폰 화면에 손가락으로</div>
+                    <div className="mb-1 text-[12.5px] font-bold text-ink-700">보호자 서명 — 휴대폰 화면에 손가락으로</div>
                     <SignaturePad onChange={setSig} hint="손가락으로 여기에 서명해 주세요." />
                   </div>
                   <Btn variant="primary" className="w-full py-3" onClick={submit} disabled={!agree || !sig}>
                     <Icon.check className="h-4 w-4" /> 서명 제출
                   </Btn>
-                  <p className="text-[10.5px] leading-relaxed text-ink-400">
+                  <p className="text-[11.5px] leading-relaxed text-ink-600">
                     제출 시 서명 이미지와 함께 기기(모바일 터치)·브라우저 정보, 발송·열람·서명 일시가 증빙으로 저장됩니다.
                   </p>
                 </>
               ) : (
                 <div data-sign-mode="desktop" className="rounded-xl border-2 border-warn-200 bg-warn-50/50 p-3 text-center">
                   <div className="text-[13px] font-extrabold text-warn-800">보호자 서명은 본인 휴대폰에서만 가능합니다</div>
-                  <p className="mt-1 text-[11.5px] leading-relaxed text-ink-600">
+                  <p className="mt-1 text-[12.5px] leading-relaxed text-ink-800">
                     PC에서는 서명할 수 없습니다(대신 찍는 것을 막기 위한 잠금입니다). 휴대폰 카메라로 아래 QR을 찍거나, 링크를 복사해 휴대폰에서 열어 주세요.
                   </p>
                   <div className="mt-2 flex justify-center">
@@ -256,8 +256,8 @@ export function GuardianSignPage({ code }: { code: string }) {
             </>
           )}
 
-          <div className="border-t border-ink-100 pt-2 text-[10.5px] leading-relaxed text-ink-400">
-            요청 코드 <b className="num text-ink-600">{req.code}</b> · 발송 {req.sentAt.replace('T', ' ').slice(0, 16)}
+          <div className="border-t border-ink-100 pt-2 text-[11.5px] leading-relaxed text-ink-600">
+            요청 코드 <b className="num text-ink-800">{req.code}</b> · 발송 {req.sentAt.replace('T', ' ').slice(0, 16)}
             {req.openedAt ? ` · 열람 ${req.openedAt.replace('T', ' ').slice(0, 16)}` : ''}
           </div>
         </div>
@@ -268,7 +268,7 @@ export function GuardianSignPage({ code }: { code: string }) {
           location.hash = ''
           location.reload()
         }}
-        className="mt-3 w-full rounded-xl border border-ink-200 bg-white py-2 text-[12px] font-semibold text-ink-500"
+        className="mt-3 w-full rounded-xl border border-ink-200 bg-white py-2 text-[13px] font-semibold text-ink-700"
       >
         기관 화면으로 돌아가기
       </button>

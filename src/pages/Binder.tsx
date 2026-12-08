@@ -181,7 +181,7 @@ interface Binder {
 const STATE_STYLE: Record<ItemState, { badge: string; dot: string; label: string }> = {
   완료: { badge: 'border-brand-200 bg-brand-50 text-brand-700', dot: 'bg-brand-500', label: '완료' },
   미비: { badge: 'border-warn-200 bg-warn-50 text-warn-800', dot: 'bg-warn-500', label: '미비' },
-  해당없음: { badge: 'border-ink-200 bg-ink-100 text-ink-500', dot: 'bg-ink-300', label: '해당없음' },
+  해당없음: { badge: 'border-ink-200 bg-ink-100 text-ink-700', dot: 'bg-ink-300', label: '해당없음' },
 }
 
 function sumOf(rec: Record<string, number> | undefined): number {
@@ -536,8 +536,8 @@ function FactList({ facts }: { facts: [string, string][] }) {
   return (
     <div className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1">
       {facts.map(([k, v]) => (
-        <span key={k} className="flex items-baseline gap-1 text-[11.5px] text-ink-500">
-          <span className="font-semibold text-ink-400">{k}</span>
+        <span key={k} className="flex items-baseline gap-1 text-[12.5px] text-ink-700">
+          <span className="font-semibold text-ink-600">{k}</span>
           <span className="num font-semibold text-ink-700">{v}</span>
         </span>
       ))}
@@ -597,7 +597,7 @@ function BinderTabs({
             <span className="flex items-center gap-1">
               <span
                 className={cn(
-                  'num rounded px-1 text-[10.5px] font-extrabold leading-4 tracking-tight',
+                  'num rounded px-1 text-[11.5px] font-extrabold leading-4 tracking-tight',
                   on ? 'bg-white/25 text-white' : 'bg-brand-100 text-brand-800',
                 )}
               >
@@ -617,7 +617,7 @@ function BinderTabs({
               ) : (
                 <span
                   className={cn(
-                    'num rounded px-1 text-[10px] font-extrabold leading-4',
+                    'num rounded px-1 text-[11px] font-extrabold leading-4',
                     on
                       ? 'bg-white text-brand-800'
                       : pct === 100
@@ -708,7 +708,7 @@ export function BinderPage({ part }: { part?: StepKey }) {
   /* 수급자 선택 줄 — 전체 편철과 단계 화면이 같이 쓴다 */
   const residentRow = (
     <div className="mb-3 flex flex-wrap items-center gap-1.5 rounded-xl border border-ink-200 bg-white px-2.5 py-2">
-      <span className="mr-0.5 flex items-center gap-1 text-[11.5px] font-bold text-ink-400">
+      <span className="mr-0.5 flex items-center gap-1 text-[12.5px] font-bold text-ink-600">
         <Icon.user className="h-3.5 w-3.5" /> 수급자
       </span>
       <div className="flex min-w-0 flex-1 gap-1.5 overflow-x-auto pb-0.5">
@@ -718,26 +718,26 @@ export function BinderPage({ part }: { part?: StepKey }) {
             onClick={() => setRid(c.id)}
             title={`${c.name} 개인 편철 — ${c.done}/${c.total} 항목 완료`}
             className={cn(
-              'flex shrink-0 items-center gap-1.5 rounded-lg border px-2 py-1 text-[12px] font-bold transition',
+              'flex shrink-0 items-center gap-1.5 rounded-lg border px-2 py-1 text-[13px] font-bold transition',
               c.id === r.id
                 ? 'border-brand-400 bg-brand-50 text-brand-800 shadow-[inset_0_0_0_1px_rgba(5,148,112,0.15)]'
-                : 'border-ink-200 bg-white text-ink-600 hover:border-brand-200 hover:bg-ink-50',
+                : 'border-ink-200 bg-white text-ink-800 hover:border-brand-200 hover:bg-ink-50',
             )}
           >
             {c.name}
             <span
               className={cn(
-                'num rounded px-1 text-[10px] font-extrabold',
+                'num rounded px-1 text-[11px] font-extrabold',
                 c.pct === 100 ? 'bg-brand-100 text-brand-700' : 'bg-warn-50 text-warn-700',
               )}
             >
               {c.done}/{c.total}
             </span>
-            <span className="text-[10px] font-semibold opacity-70">완료</span>
+            <span className="text-[11px] font-semibold opacity-70">완료</span>
           </button>
         ))}
       </div>
-      <span className="hidden shrink-0 text-[11px] text-ink-400 sm:inline">배지 숫자는 완료/대상 항목</span>
+      <span className="hidden shrink-0 text-[12px] text-ink-600 sm:inline">배지 숫자는 완료/대상 항목</span>
     </div>
   )
 
@@ -773,7 +773,7 @@ export function BinderPage({ part }: { part?: StepKey }) {
           <CardHead
             title={
               <span className="flex items-center gap-1.5">
-                <span className="num rounded bg-ink-100 px-1.5 py-[1px] text-[11px] font-bold text-ink-500">{step.no}</span>
+                <span className="num rounded bg-ink-100 px-1.5 py-[1px] text-[12px] font-bold text-ink-700">{step.no}</span>
                 {step.title}
                 <StateChip state={step.state} />
               </span>
@@ -789,28 +789,28 @@ export function BinderPage({ part }: { part?: StepKey }) {
             }
           />
           <div className="px-4 py-3">
-            <div className="text-[12px] leading-relaxed text-ink-500">{step.note}</div>
+            <div className="text-[13px] leading-relaxed text-ink-700">{step.note}</div>
             <FactList facts={step.facts} />
 
             {step.consent || step.key === 'cert' ? <StepDocCards step={step.key} state={state} r={r} open={tab === step.key} /> : null}
 
             {step.key === 'cert' ? (
               <div className="mt-3 rounded-xl border border-ink-200 bg-white">
-                <div className="border-b border-ink-100 px-3 py-2 text-[11.5px] font-bold text-ink-600">인정서 · 표준 이용계획</div>
-                <div className="grid gap-x-4 gap-y-1.5 px-3 py-2 text-[11.5px] sm:grid-cols-2">
-                  <span className="text-ink-500">
+                <div className="border-b border-ink-100 px-3 py-2 text-[12.5px] font-bold text-ink-800">인정서 · 표준 이용계획</div>
+                <div className="grid gap-x-4 gap-y-1.5 px-3 py-2 text-[12.5px] sm:grid-cols-2">
+                  <span className="text-ink-700">
                     <b className="text-ink-700">급여종류</b> {state.contracts?.[r.id]?.serviceType || '—'}
                   </span>
-                  <span className="text-ink-500">
+                  <span className="text-ink-700">
                     <b className="text-ink-700">제공일정</b>{' '}
                     {state.contracts?.[r.id]
                       ? `주 ${state.contracts[r.id].scheduleDays}일 · ${state.contracts[r.id].scheduleTimes}`
                       : '—'}
                   </span>
-                  <span className="text-ink-500">
+                  <span className="text-ink-700">
                     <b className="text-ink-700">납부</b> {state.contracts?.[r.id] ? `월 ${state.contracts[r.id].payDay}일 · ${state.contracts[r.id].payMethod}` : '—'}
                   </span>
-                  <span className="text-ink-500">
+                  <span className="text-ink-700">
                     <b className="text-ink-700">비급여</b>{' '}
                     {state.contracts?.[r.id]?.extraFee && state.contracts[r.id].extraFee !== '0'
                       ? `${Number(state.contracts[r.id].extraFee).toLocaleString('ko-KR')}원`
@@ -822,9 +822,9 @@ export function BinderPage({ part }: { part?: StepKey }) {
 
             {step.key === 'pledges' ? (
               <div className="mt-3 overflow-x-auto rounded-xl border border-ink-200 bg-white">
-                <table className="w-full text-[11.5px]">
+                <table className="w-full text-[12.5px]">
                   <thead>
-                    <tr className="bg-ink-50 text-ink-500">
+                    <tr className="bg-ink-50 text-ink-700">
                       <th className="px-2.5 py-1.5 text-left font-bold">문서</th>
                       <th className="px-2.5 py-1.5 text-left font-bold">수령·서명</th>
                       <th className="px-2.5 py-1.5 text-left font-bold">확인</th>
@@ -837,12 +837,12 @@ export function BinderPage({ part }: { part?: StepKey }) {
                         <td className="px-2.5 py-1.5">
                           <Badge tone={d.state === '제공' ? 'brand' : 'warn'}>{d.state}</Badge>
                         </td>
-                        <td className="px-2.5 py-1.5 text-ink-500">{d.state === '제공' ? `확인 ${r.admitDate}` : '미확인'}</td>
+                        <td className="px-2.5 py-1.5 text-ink-700">{d.state === '제공' ? `확인 ${r.admitDate}` : '미확인'}</td>
                       </tr>
                     ))}
                     {!(r.docs ?? []).length ? (
                       <tr>
-                        <td colSpan={3} className="px-2.5 py-3 text-ink-400">
+                        <td colSpan={3} className="px-2.5 py-3 text-ink-600">
                           등록된 제공문서가 없습니다 — 1-1 제공문서 탭에서 등록합니다.
                         </td>
                       </tr>
@@ -855,14 +855,14 @@ export function BinderPage({ part }: { part?: StepKey }) {
             {step.key === 'plan' ? (
               <div className="mt-3 rounded-xl border border-ink-200 bg-white">
                 <div className="flex items-center justify-between border-b border-ink-100 px-3 py-2">
-                  <span className="text-[11.5px] font-bold text-ink-600">급여제공 변경내역</span>
+                  <span className="text-[12.5px] font-bold text-ink-800">급여제공 변경내역</span>
                   <Badge tone={planChanges.length ? 'warn' : 'gray'}>{planChanges.length}건</Badge>
                 </div>
                 {planChanges.length ? (
                   <div className="overflow-x-auto">
-                    <table className="w-full text-[11.5px]">
+                    <table className="w-full text-[12.5px]">
                       <thead>
-                        <tr className="bg-ink-50 text-ink-500">
+                        <tr className="bg-ink-50 text-ink-700">
                           <th className="px-2.5 py-1.5 text-left font-bold">변경일</th>
                           <th className="px-2.5 py-1.5 text-left font-bold">사유</th>
                           <th className="px-2.5 py-1.5 text-left font-bold">항목</th>
@@ -872,10 +872,10 @@ export function BinderPage({ part }: { part?: StepKey }) {
                       <tbody>
                         {planChanges.slice(-5).map((c) => (
                           <tr key={c.id} className="border-t border-ink-100">
-                            <td className="num px-2.5 py-1.5 text-ink-600">{c.date}</td>
-                            <td className="px-2.5 py-1.5 text-ink-600">{c.reason}</td>
+                            <td className="num px-2.5 py-1.5 text-ink-800">{c.date}</td>
+                            <td className="px-2.5 py-1.5 text-ink-800">{c.reason}</td>
                             <td className="px-2.5 py-1.5 text-ink-700">{c.target}</td>
-                            <td className="px-2.5 py-1.5 text-ink-500">
+                            <td className="px-2.5 py-1.5 text-ink-700">
                               {c.before} → <b className="text-ink-700">{c.after}</b>
                             </td>
                           </tr>
@@ -884,14 +884,14 @@ export function BinderPage({ part }: { part?: StepKey }) {
                     </table>
                   </div>
                 ) : (
-                  <div className="px-3 py-2 text-[11.5px] text-ink-400">아직 변경된 내역이 없습니다.</div>
+                  <div className="px-3 py-2 text-[12.5px] text-ink-600">아직 변경된 내역이 없습니다.</div>
                 )}
               </div>
             ) : null}
 
             {editorOn(step.key) && !step.consent ? (
               <div className="mt-3 rounded-xl border border-brand-200 bg-white p-2.5">
-                <div className="mb-2 flex items-center gap-1.5 text-[11px] font-bold text-brand-700">
+                <div className="mb-2 flex items-center gap-1.5 text-[12px] font-bold text-brand-700">
                   <Icon.pen className="h-3.5 w-3.5" /> 이 자리에서 작성·수정 — [수정]을 누르면 칸이 열리고, [저장]하면 바로 반영됩니다.
                 </div>
                 <StepEditor step={step.key} rid={r.id} />
@@ -899,7 +899,7 @@ export function BinderPage({ part }: { part?: StepKey }) {
             ) : null}
           </div>
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-ink-100 bg-ink-50/50 px-4 py-2">
-            <span className="text-[11px] text-ink-400">
+            <span className="text-[12px] text-ink-600">
               편철 완비율 {binder.done}/{binder.applicable} ({binder.pct}%) · 보호자 동의 {binder.consentDone}/
               {binder.consentNeed} 완료
             </span>
@@ -927,7 +927,7 @@ export function BinderPage({ part }: { part?: StepKey }) {
           </span>
           <span className="text-[13px] font-extrabold text-ink-900">수급자 기본정보</span>
           <Badge tone="gray">1-1 정보관리 통합</Badge>
-          <span className="text-[11px] text-ink-400">인적사항 · 인정기간 · 보호자 · 입소 계약서 · 제공문서</span>
+          <span className="text-[12px] text-ink-600">인적사항 · 인정기간 · 보호자 · 입소 계약서 · 제공문서</span>
           <span className="ml-auto flex flex-wrap items-center gap-1.5">
             <Btn size="sm" variant={basicOpen ? 'soft' : 'ghost'} onClick={() => setBasicOpen((v) => !v)} title="인적사항·인정기간·입소 계약서·제공문서를 이 자리에서 고칩니다">
               <Icon.pen className="h-3.5 w-3.5" /> {basicOpen ? '기본정보 접기' : '기본정보 수정'}
@@ -937,7 +937,7 @@ export function BinderPage({ part }: { part?: StepKey }) {
             </Btn>
           </span>
         </div>
-        <div className="grid gap-x-4 gap-y-1.5 px-4 py-2.5 text-[11.5px] text-ink-500 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-x-4 gap-y-1.5 px-4 py-2.5 text-[12.5px] text-ink-700 sm:grid-cols-2 lg:grid-cols-4">
           <span><b className="text-ink-700">성명</b> {r.name} · {r.gender}</span>
           <span><b className="text-ink-700">생년월일</b> {r.birth} (만 {ageOf(r.birth)}세)</span>
           <span><b className="text-ink-700">등급·인정번호</b> {r.grade} · {r.certNo || '—'}</span>
@@ -968,19 +968,19 @@ export function BinderPage({ part }: { part?: StepKey }) {
                   <Badge tone="blue">{r.grade}</Badge>
                   <Badge tone={r.status === '입소중' ? 'brand' : r.status === '외출중' ? 'warn' : 'gray'}>{r.status}</Badge>
                 </div>
-                <div className="mt-0.5 text-[12px] text-ink-500">
+                <div className="mt-0.5 text-[13px] text-ink-700">
                   {r.birth} (만 {ageOf(r.birth)}세) · {r.gender} · {r.room} · 담당{' '}
                   {state.staff.find((s) => s.id === r.staffId)?.name ?? r.staffId}
                 </div>
               </div>
               <div className="ml-auto flex flex-wrap items-center gap-1.5">
-                <span className="chip border-ink-200 bg-white text-ink-600">인정 {r.certFrom} ~ {r.certTo}</span>
-                <span className="chip border-ink-200 bg-white text-ink-600">입소 {r.admitDate}</span>
+                <span className="chip border-ink-200 bg-white text-ink-800">인정 {r.certFrom} ~ {r.certTo}</span>
+                <span className="chip border-ink-200 bg-white text-ink-800">입소 {r.admitDate}</span>
               </div>
             </div>
 
             <div className="mt-3 rounded-xl border border-ink-200 bg-ink-50/60 px-3 py-2.5">
-              <div className="mb-1.5 flex items-center gap-1.5 text-[11.5px] font-bold text-ink-500">
+              <div className="mb-1.5 flex items-center gap-1.5 text-[12.5px] font-bold text-ink-700">
                 <Icon.alert className="h-3.5 w-3.5 text-warn-500" /> 주요 주의사항
               </div>
               <div className="flex flex-wrap gap-1.5">
@@ -991,10 +991,10 @@ export function BinderPage({ part }: { part?: StepKey }) {
                     </span>
                   ))
                 ) : (
-                  <span className="text-[11.5px] text-ink-400">특이 주의사항 없음</span>
+                  <span className="text-[12.5px] text-ink-600">특이 주의사항 없음</span>
                 )}
               </div>
-              <div className="mt-2 text-[11.5px] leading-relaxed text-ink-500">
+              <div className="mt-2 text-[12.5px] leading-relaxed text-ink-700">
                 <b className="text-ink-700">질환</b> {r.disease || '—'}
                 {r.note ? (
                   <>
@@ -1008,7 +1008,7 @@ export function BinderPage({ part }: { part?: StepKey }) {
 
           <div className="border-t border-ink-200 bg-brand-50/40 p-4 sm:p-5 lg:border-l lg:border-t-0">
             <div className="flex items-baseline justify-between">
-              <span className="text-[12px] font-bold text-ink-600">편철 완비율</span>
+              <span className="text-[13px] font-bold text-ink-800">편철 완비율</span>
               <span className="num text-[24px] font-extrabold leading-none text-brand-700">{binder.pct}%</span>
             </div>
             <div className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-white ring-1 ring-ink-200">
@@ -1017,7 +1017,7 @@ export function BinderPage({ part }: { part?: StepKey }) {
                 style={{ width: `${binder.pct}%` }}
               />
             </div>
-            <div className="mt-2 text-[12.5px] font-bold text-ink-800">
+            <div className="mt-2 text-[13.5px] font-bold text-ink-800">
               {binder.done}/{binder.applicable} 항목 완료
               {binder.done < binder.applicable ? (
                 <span className="ml-1 font-semibold text-warn-700">· {binder.applicable - binder.done}건 보완 필요</span>
@@ -1025,7 +1025,7 @@ export function BinderPage({ part }: { part?: StepKey }) {
                 <span className="ml-1 font-semibold text-brand-700">· 평가 제출 가능</span>
               )}
             </div>
-            <div className="mt-1 text-[11px] text-ink-400">
+            <div className="mt-1 text-[12px] text-ink-600">
               대상 항목 {binder.applicable}개 기준 · 외출·외박처럼 기록이 없어 해당 없는 항목은 빼고 셉니다.
             </div>
             <div className="mt-3 grid grid-cols-3 gap-1.5">
@@ -1034,13 +1034,13 @@ export function BinderPage({ part }: { part?: StepKey }) {
                   <div className="num text-[15px] font-extrabold text-ink-800">
                     {binder.items.filter((i) => i.state === s).length}
                   </div>
-                  <div className="text-[10.5px] font-semibold text-ink-400">{s}</div>
+                  <div className="text-[11.5px] font-semibold text-ink-600">{s}</div>
                 </div>
               ))}
             </div>
-            <div className="mt-2 rounded-lg border border-brand-200 bg-white px-2 py-1.5 text-[11.5px] text-ink-600">
+            <div className="mt-2 rounded-lg border border-brand-200 bg-white px-2 py-1.5 text-[12.5px] text-ink-800">
               보호자 동의 <b className="num text-brand-700">{binder.consentDone}/{binder.consentNeed}</b> 완료
-              <div className="text-[10.5px] text-ink-400">1-1-1 계약서 · 1-1-3 서약·동의서 · 1-1-5 급여제공계획</div>
+              <div className="text-[11.5px] text-ink-600">1-1-1 계약서 · 1-1-3 서약·동의서 · 1-1-5 급여제공계획</div>
             </div>
           </div>
         </div>
@@ -1053,7 +1053,7 @@ export function BinderPage({ part }: { part?: StepKey }) {
           sub={`${r.name} · ①~⑥ 순서 그대로 · 부록 ${binder.appendix.length}종`}
           icon={<Icon.grid />}
           right={
-            <span className="text-[11.5px] font-semibold text-ink-400">
+            <span className="text-[12.5px] font-semibold text-ink-600">
               {binder.done}/{binder.applicable} 완료 · {fmtKoFull(today)} 기준
             </span>
           }
@@ -1061,22 +1061,22 @@ export function BinderPage({ part }: { part?: StepKey }) {
         <div className="divide-y divide-ink-100">
           {binder.steps.map((s, i) => (
             <div key={s.key} className="flex items-center gap-2 px-4 py-1.5">
-              <span className="num grid h-5 w-5 shrink-0 place-items-center rounded bg-ink-100 text-[10.5px] font-extrabold text-ink-500">
+              <span className="num grid h-5 w-5 shrink-0 place-items-center rounded bg-ink-100 text-[11.5px] font-extrabold text-ink-700">
                 {i + 1}
               </span>
-              <span className="num w-[42px] shrink-0 text-[10.5px] font-bold text-ink-400">{s.no}</span>
+              <span className="num w-[42px] shrink-0 text-[11.5px] font-bold text-ink-600">{s.no}</span>
               <button
                 onClick={() => scrollTo(`s${i + 1}`)}
-                className="min-w-0 flex-1 truncate text-left text-[12.5px] font-semibold text-ink-700 hover:text-brand-700"
+                className="min-w-0 flex-1 truncate text-left text-[13.5px] font-semibold text-ink-700 hover:text-brand-700"
                 title={`${s.title} — ${s.note}`}
               >
                 {s.title}
-                {s.consent ? <span className="ml-1 rounded bg-brand-50 px-1 text-[9.5px] font-bold text-brand-700">보호자 동의</span> : null}
+                {s.consent ? <span className="ml-1 rounded bg-brand-50 px-1 text-[10.5px] font-bold text-brand-700">보호자 동의</span> : null}
               </button>
               <StateChip state={s.state} />
               <button
                 onClick={() => openStep(s.key)}
-                className="shrink-0 rounded px-1.5 py-0.5 text-[10.5px] font-bold text-ink-400 hover:bg-ink-50 hover:text-brand-700"
+                className="shrink-0 rounded px-1.5 py-0.5 text-[11.5px] font-bold text-ink-600 hover:bg-ink-50 hover:text-brand-700"
                 title="이 단계만 열기"
               >
                 열기 <Icon.chevron className="inline h-3 w-3" />
@@ -1088,12 +1088,12 @@ export function BinderPage({ part }: { part?: StepKey }) {
             className="flex w-full items-center gap-2 px-4 py-1.5 text-left hover:bg-ink-50"
             title="상담·외출·가정통신문·연간현황"
           >
-            <span className="grid h-5 w-5 shrink-0 place-items-center rounded bg-ink-100 text-[10.5px] font-extrabold text-ink-400">＋</span>
-            <span className="num w-[42px] shrink-0 text-[10.5px] font-bold text-ink-400">부록</span>
-            <span className="min-w-0 flex-1 truncate text-[12.5px] font-semibold text-ink-700">
+            <span className="grid h-5 w-5 shrink-0 place-items-center rounded bg-ink-100 text-[11.5px] font-extrabold text-ink-600">＋</span>
+            <span className="num w-[42px] shrink-0 text-[11.5px] font-bold text-ink-600">부록</span>
+            <span className="min-w-0 flex-1 truncate text-[13.5px] font-semibold text-ink-700">
               상담 · 외출·외박 · 가정통신문 · 연간현황
             </span>
-            <span className="shrink-0 rounded bg-ink-100 px-1 text-[10px] font-bold text-ink-500">{binder.appendix.length}종</span>
+            <span className="shrink-0 rounded bg-ink-100 px-1 text-[11px] font-bold text-ink-700">{binder.appendix.length}종</span>
           </button>
           <button
             onClick={() => scrollTo('s7')}
@@ -1101,11 +1101,11 @@ export function BinderPage({ part }: { part?: StepKey }) {
             title="요양·간호·프로그램 제공 현황"
           >
             <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent-500" />
-            <span className="num w-[42px] shrink-0 text-[10.5px] font-bold text-ink-400">2-1~</span>
-            <span className="min-w-0 flex-1 truncate text-[12.5px] font-semibold text-ink-700">
+            <span className="num w-[42px] shrink-0 text-[11.5px] font-bold text-ink-600">2-1~</span>
+            <span className="min-w-0 flex-1 truncate text-[13.5px] font-semibold text-ink-700">
               요양·간호·치료·프로그램 제공 현황
             </span>
-            <span className="shrink-0 rounded bg-ink-100 px-1 text-[10px] font-bold text-ink-500">연동</span>
+            <span className="shrink-0 rounded bg-ink-100 px-1 text-[11px] font-bold text-ink-700">연동</span>
           </button>
         </div>
       </Card>
@@ -1119,7 +1119,7 @@ export function BinderPage({ part }: { part?: StepKey }) {
               title={
                 <span className="flex items-center gap-1.5">
                   <span className="text-[13px] text-brand-600">{['①', '②', '③', '④', '⑤', '⑥'][i]}</span>
-                  <span className="num rounded bg-ink-100 px-1.5 py-[1px] text-[10.5px] font-bold text-ink-500">{s.no}</span>
+                  <span className="num rounded bg-ink-100 px-1.5 py-[1px] text-[11.5px] font-bold text-ink-700">{s.no}</span>
                   {s.title}
                   <StateChip state={s.state} />
                 </span>
@@ -1140,7 +1140,7 @@ export function BinderPage({ part }: { part?: StepKey }) {
               }
             />
             <div className="px-4 py-3">
-              <div className="text-[11.5px] leading-relaxed text-ink-500">{s.note}</div>
+              <div className="text-[12.5px] leading-relaxed text-ink-700">{s.note}</div>
               <FactList facts={s.facts} />
               {s.consent || s.key === 'cert' ? <StepDocCards step={s.key} state={state} r={r} open={false} /> : null}
               {editorOn(s.key) && !s.consent ? (
@@ -1158,7 +1158,7 @@ export function BinderPage({ part }: { part?: StepKey }) {
           <CardHead
             title={
               <span className="flex items-center gap-1.5">
-                <span className="text-[13px] text-ink-400">＋</span>
+                <span className="text-[13px] text-ink-600">＋</span>
                 부록 — 상담 · 외출 · 가정통신문 · 연간 현황
               </span>
             }
@@ -1170,11 +1170,11 @@ export function BinderPage({ part }: { part?: StepKey }) {
               <div key={it.key} className="grid gap-2 px-4 py-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                    <span className="num rounded bg-ink-100 px-1.5 py-[1px] text-[10.5px] font-bold text-ink-500">{it.no}</span>
+                    <span className="num rounded bg-ink-100 px-1.5 py-[1px] text-[11.5px] font-bold text-ink-700">{it.no}</span>
                     <span className="text-[13.5px] font-bold text-ink-900">{it.title}</span>
                     <StateChip state={it.state} />
                   </div>
-                  <div className="mt-0.5 text-[11.5px] leading-relaxed text-ink-500">{it.note}</div>
+                  <div className="mt-0.5 text-[12.5px] leading-relaxed text-ink-700">{it.note}</div>
                   <FactList facts={it.facts} />
                 </div>
                 <Btn
@@ -1204,44 +1204,44 @@ export function BinderPage({ part }: { part?: StepKey }) {
             }
             sub="2-1 · 3-1 · 5-2 기록 연동 · 이번 달 기준"
             icon={<Icon.history />}
-            right={<span className="text-[11.5px] font-semibold text-ink-400">{today.slice(0, 7)}</span>}
+            right={<span className="text-[12.5px] font-semibold text-ink-600">{today.slice(0, 7)}</span>}
           />
           <div className="grid gap-2 p-4 sm:grid-cols-2 xl:grid-cols-4">
             {binder.supply.map((s) => (
               <div key={s.key} className="rounded-xl border border-ink-200 bg-white p-3">
                 <div className="flex items-center justify-between">
-                  <span className="num rounded bg-ink-100 px-1.5 py-[1px] text-[10.5px] font-bold text-ink-500">{s.no}</span>
+                  <span className="num rounded bg-ink-100 px-1.5 py-[1px] text-[11.5px] font-bold text-ink-700">{s.no}</span>
                   <span
                     className={cn(
-                      'rounded px-1 py-[1px] text-[10px] font-bold',
+                      'rounded px-1 py-[1px] text-[11px] font-bold',
                       s.count ? 'bg-brand-50 text-brand-700' : 'bg-warn-50 text-warn-700',
                     )}
                   >
                     {s.count ? '기록 있음' : '기록 없음'}
                   </span>
                 </div>
-                <div className="mt-1.5 text-[12.5px] font-bold text-ink-800">{s.title}</div>
+                <div className="mt-1.5 text-[13.5px] font-bold text-ink-800">{s.title}</div>
                 <div className="mt-1 flex items-baseline gap-1">
                   <span className="num text-[21px] font-extrabold leading-none text-ink-900">{s.count}</span>
-                  <span className="text-[11.5px] font-semibold text-ink-400">{s.unit} / 이번 달</span>
+                  <span className="text-[12.5px] font-semibold text-ink-600">{s.unit} / 이번 달</span>
                 </div>
-                <div className="mt-1 text-[11px] text-ink-500">{s.detail}</div>
-                <div className="mt-1 text-[11px] text-ink-400">최근 {s.last || '—'}</div>
+                <div className="mt-1 text-[12px] text-ink-700">{s.detail}</div>
+                <div className="mt-1 text-[12px] text-ink-600">최근 {s.last || '—'}</div>
                 <button
                   onClick={() => {
                     setRid(r.id)
                     go(s.screen)
                   }}
-                  className="mt-2 flex w-full items-center justify-center gap-1 rounded-lg border border-ink-200 px-2 py-1 text-[11.5px] font-bold text-ink-600 transition hover:border-brand-300 hover:text-brand-700"
+                  className="mt-2 flex w-full items-center justify-center gap-1 rounded-lg border border-ink-200 px-2 py-1 text-[12.5px] font-bold text-ink-800 transition hover:border-brand-300 hover:text-brand-700"
                 >
                   기록 열기 <Icon.chevron className="h-3 w-3" />
                 </button>
               </div>
             ))}
           </div>
-          <div className="border-t border-ink-100 px-4 py-2.5 text-[11.5px] leading-relaxed text-ink-400">
+          <div className="border-t border-ink-100 px-4 py-2.5 text-[12.5px] leading-relaxed text-ink-600">
             제공 기록은 날마다 쌓이는 대장이라 편철 완비율에는 넣지 않고, 이번 달 기록이 있는지만 보여 줍니다.
-            평가 때는 <b className="text-ink-600">[개인 편철 일괄 출력]</b>으로 표지와 함께 한 번에 인쇄합니다.
+            평가 때는 <b className="text-ink-800">[개인 편철 일괄 출력]</b>으로 표지와 함께 한 번에 인쇄합니다.
           </div>
         </Card>
       </div>
@@ -1286,7 +1286,7 @@ function StepDocCards({ step, state, r, open }: { step: StepKey; state: AppState
           editor={<BasicPage key={`c-${r.id}`} embedded initialTab="contract" />}
         />
         {!contract ? (
-          <div className="mt-1.5 text-[11px] text-warn-700">아직 계약서가 없습니다 — [작성]을 눌러 계약 조건을 입력하세요.</div>
+          <div className="mt-1.5 text-[12px] text-warn-700">아직 계약서가 없습니다 — [작성]을 눌러 계약 조건을 입력하세요.</div>
         ) : null}
       </div>
     )
@@ -1363,7 +1363,7 @@ function ContractBody({ state, r }: { state: AppState; r: Resident }) {
         수급자 <b>{r.name}</b>({r.birth}, {r.gender}·{r.grade})와 아름다운요양원은 장기요양급여 이용에 관하여 아래와 같이
         계약을 체결합니다.
       </p>
-      <table className="w-full border-collapse text-[10.5px]">
+      <table className="w-full border-collapse text-[11.5px]">
         <tbody>
           {rows.map(([k, v]) => (
             <tr key={k}>
@@ -1379,8 +1379,8 @@ function ContractBody({ state, r }: { state: AppState; r: Resident }) {
         동의합니다.
       </p>
       <div className="rounded-md border border-ink-200 bg-ink-50/60 px-2 py-1.5">
-        <div className="mb-1 text-[10.5px] font-bold text-ink-700">이 계약서에 붙는 표준약관(제10068호) 조문</div>
-        <ol className="grid grid-cols-2 gap-x-3 gap-y-[1px] text-[9.5px] leading-snug text-ink-600">
+        <div className="mb-1 text-[11.5px] font-bold text-ink-700">이 계약서에 붙는 표준약관(제10068호) 조문</div>
+        <ol className="grid grid-cols-2 gap-x-3 gap-y-[1px] text-[10.5px] leading-snug text-ink-800">
           {STANDARD_TERMS.flatMap((ch) => ch.articles).map((a) => (
             <li key={a.no} className="truncate" title={`${a.no} ${a.title}`}>
               <b className="text-ink-700">{a.no}</b> {a.title}
@@ -1389,11 +1389,11 @@ function ContractBody({ state, r }: { state: AppState; r: Resident }) {
         </ol>
       </div>
       <details className="rounded-md border border-ink-200 bg-white px-2 py-1.5">
-        <summary className="cursor-pointer text-[10.5px] font-bold text-brand-700">
+        <summary className="cursor-pointer text-[11.5px] font-bold text-brand-700">
           약관 전문 보기 — {TERMS_TITLE} (제1조 ~ 제{STANDARD_TERMS.flatMap((c) => c.articles).length}조)
         </summary>
-        <div className="mt-2 space-y-1.5 text-[10px] leading-relaxed text-ink-700">
-          <div className="text-center text-[11px] font-bold">{TERMS_TITLE}</div>
+        <div className="mt-2 space-y-1.5 text-[11px] leading-relaxed text-ink-700">
+          <div className="text-center text-[12px] font-bold">{TERMS_TITLE}</div>
           {TERMS_PREFIX.map((t) => (
             <p key={t.slice(0, 20)} className="whitespace-pre-wrap">
               {t}
@@ -1401,7 +1401,7 @@ function ContractBody({ state, r }: { state: AppState; r: Resident }) {
           ))}
           {STANDARD_TERMS.map((ch) => (
             <div key={ch.title} className="space-y-1">
-              <div className="mt-1 border-t border-ink-100 pt-1 text-[10.5px] font-bold text-ink-800">{ch.title}</div>
+              <div className="mt-1 border-t border-ink-100 pt-1 text-[11.5px] font-bold text-ink-800">{ch.title}</div>
               {ch.articles.map((a) => (
                 <div key={a.no}>
                   <div className="font-semibold text-ink-800">
@@ -1427,7 +1427,7 @@ function ContractBody({ state, r }: { state: AppState; r: Resident }) {
 /** 급여제공계획서 본문 */
 function PlanBody({ state, r }: { state: AppState; r: Resident }) {
   const p = state.plans?.[r.id]
-  if (!p) return <p className="text-[11px]">아직 급여제공계획서가 없습니다.</p>
+  if (!p) return <p className="text-[12px]">아직 급여제공계획서가 없습니다.</p>
   return (
     <div className="space-y-2">
       <div className="text-center text-[13px] font-bold">장기요양급여 제공계획서</div>
@@ -1441,7 +1441,7 @@ function PlanBody({ state, r }: { state: AppState; r: Resident }) {
         <b>종합의견</b> {p.opinion || '—'}
       </p>
       {(p.items ?? []).length ? (
-        <table className="w-full border-collapse text-[10.5px]">
+        <table className="w-full border-collapse text-[11.5px]">
           <thead>
             <tr>
               {['필요영역', '급여항목', '세부제공내용', '주기', '횟수'].map((h) => (
@@ -1479,7 +1479,7 @@ function PledgeBody({ spec, state, r }: { spec: (typeof DOC_SPECS)[number]; stat
   return (
     <div className="space-y-1.5">
       <div className="text-center text-[13px] font-bold">{spec.label}</div>
-      <p className="text-[10.5px] text-ink-500">{spec.purpose}</p>
+      <p className="text-[11.5px] text-ink-700">{spec.purpose}</p>
       {spec.paragraphs?.map((p, i) => (
         <p key={i} className="whitespace-pre-wrap">
           {p}
@@ -1487,7 +1487,7 @@ function PledgeBody({ spec, state, r }: { spec: (typeof DOC_SPECS)[number]; stat
       ))}
       {/* 급여제공 안내문 — 1-1-1 계약서·1-1-3 보호자 정보에서 그대로 채운다 */}
       {spec.key === 'guide' && r ? (
-        <table className="w-full border-collapse text-[10.5px]">
+        <table className="w-full border-collapse text-[11.5px]">
           <tbody>
             {guideRows(state, r).map(([k, v]) => (
               <tr key={k}>
@@ -1500,7 +1500,7 @@ function PledgeBody({ spec, state, r }: { spec: (typeof DOC_SPECS)[number]; stat
       ) : null}
       {/* 응급연락 안내문 — 보호자·기관·119 연락 체계 */}
       {spec.key === 'emergency' && r ? (
-        <table className="w-full border-collapse text-[10.5px]">
+        <table className="w-full border-collapse text-[11.5px]">
           <thead>
             <tr>
               {['구분', '연락처', '연락 순서·내용'].map((h) => (
@@ -1522,8 +1522,8 @@ function PledgeBody({ spec, state, r }: { spec: (typeof DOC_SPECS)[number]; stat
       {spec.sections?.map((sec) => (
         <div key={sec.title} className="mt-1 space-y-1">
           <div className="mt-2 flex items-center gap-2">
-            <span className="grid h-4 w-4 shrink-0 place-items-center bg-ink-800 text-[9px] font-bold text-white">■</span>
-            <span className="border-b border-ink-400 pb-0.5 text-[11.5px] font-extrabold text-ink-900">{sec.title}</span>
+            <span className="grid h-4 w-4 shrink-0 place-items-center bg-ink-800 text-[10px] font-bold text-white">■</span>
+            <span className="border-b border-ink-400 pb-0.5 text-[12.5px] font-extrabold text-ink-900">{sec.title}</span>
           </div>
           {sec.paragraphs?.map((p, i) => (
             <p key={i} className="whitespace-pre-wrap font-semibold">
@@ -1541,7 +1541,7 @@ function PledgeBody({ spec, state, r }: { spec: (typeof DOC_SPECS)[number]; stat
           ) : null}
           {sec.note ? <p className="font-semibold">■ {sec.note}</p> : null}
           {sec.table?.length ? (
-            <table className="w-full border-collapse text-[10.5px]">
+            <table className="w-full border-collapse text-[11.5px]">
               <tbody>
                 {sec.table.map(([k, v]) => (
                   <tr key={k}>
@@ -1553,7 +1553,7 @@ function PledgeBody({ spec, state, r }: { spec: (typeof DOC_SPECS)[number]; stat
             </table>
           ) : null}
           {sec.law ? (
-            <div className="whitespace-pre-wrap border border-ink-700 bg-white px-2 py-1.5 text-[10px] leading-relaxed text-ink-800">{sec.law}</div>
+            <div className="whitespace-pre-wrap border border-ink-700 bg-white px-2 py-1.5 text-[11px] leading-relaxed text-ink-800">{sec.law}</div>
           ) : null}
         </div>
       ))}
@@ -1579,7 +1579,7 @@ function PledgeBody({ spec, state, r }: { spec: (typeof DOC_SPECS)[number]; stat
       <p className="font-semibold">· {spec.statement}</p>
       <p>· 동의자는 언제든지 동의를 철회할 수 있으며, 철회 시에도 이미 제공한 급여에는 영향을 주지 않습니다.</p>
       {spec.signatures?.length ? (
-        <div className="mt-2 grid grid-cols-2 gap-x-6 gap-y-3 border-t border-ink-300 pt-2 text-[10.5px]">
+        <div className="mt-2 grid grid-cols-2 gap-x-6 gap-y-3 border-t border-ink-300 pt-2 text-[11.5px]">
           {spec.signatures.map((sg) => {
             /* 보호자·수급자란 → 보호자 서명, 확인자(시설장)·기관란 → 시설장 서명 */
             const isGuardian = sg.includes('보호자') || sg.includes('수급자')
@@ -1592,14 +1592,14 @@ function PledgeBody({ spec, state, r }: { spec: (typeof DOC_SPECS)[number]; stat
                 {sig?.dataUrl ? (
                   <span className="flex min-w-0 items-end gap-1">
                     <img src={sig.dataUrl} alt={`${sg} 서명`} style={{ height: 26 }} className="rounded border border-ink-200 bg-white object-contain px-1" />
-                    <span className="shrink-0 text-[9px] text-ink-500">{sig.signedAt.slice(0, 10).replace(/-/g, '.')}</span>
+                    <span className="shrink-0 text-[10px] text-ink-700">{sig.signedAt.slice(0, 10).replace(/-/g, '.')}</span>
                   </span>
                 ) : (
                   <>
                     <span className="min-w-[70px] flex-1 border-b border-ink-500">
-                      {signerName ? <span className="text-[9.5px] text-ink-600">{signerName}</span> : null}
+                      {signerName ? <span className="text-[10.5px] text-ink-800">{signerName}</span> : null}
                     </span>
-                    <span className="shrink-0 text-ink-500">(서명)</span>
+                    <span className="shrink-0 text-ink-700">(서명)</span>
                   </>
                 )}
               </div>
@@ -1608,12 +1608,12 @@ function PledgeBody({ spec, state, r }: { spec: (typeof DOC_SPECS)[number]; stat
         </div>
       ) : null}
       <div className="flex items-end justify-between pt-1">
-        <span className="text-[10px] text-ink-500">
+        <span className="text-[11px] text-ink-700">
           장기요양기관명(기관기호): {state?.orgInfo.name ?? '아름다운요양원'}
           {state?.orgInfo.orgNo && !/^0+$/.test(state.orgInfo.orgNo) ? (
             ` (${state.orgInfo.orgNo})`
           ) : (
-            <span className="text-ink-400"> · 기관기호 미등록 — 7-1 시설정보에서 입력</span>
+            <span className="text-ink-600"> · 기관기호 미등록 — 7-1 시설정보에서 입력</span>
           )}
         </span>
         <span>아름다운요양원장</span>
@@ -1816,7 +1816,7 @@ function PrintPledgeBody({ spec, state, r }: { spec: (typeof DOC_SPECS)[number];
       ) : null}
       {spec.sections?.map((sec) => (
         <div key={sec.title} className="mt-1.5">
-          <div className="border-b border-neutral-400 pb-0.5 text-[9px] font-bold">■ {sec.title}</div>
+          <div className="border-b border-neutral-400 pb-0.5 text-[10px] font-bold">■ {sec.title}</div>
           {sec.paragraphs?.map((p, i) => (
             <p key={i} className="mt-0.5 whitespace-pre-wrap font-semibold">
               {p}
@@ -1948,9 +1948,9 @@ function printDocs(state: AppState, b: Binder, today: string): PreviewDoc[] {
     <PrintPage title="수급자 개인 편철" sub={`${b.done}/${b.applicable} 항목 완료 · 기준일 ${today}`} seal={['org']} sign={false}>
       <div className="rounded border-2 border-black px-4 py-3">
         <div className="text-center">
-          <div className="text-[9px] tracking-[0.4em] text-neutral-600">개 인 편 철</div>
+          <div className="text-[10px] tracking-[0.4em] text-neutral-600">개 인 편 철</div>
           <div className="mt-1 text-[26px] font-bold leading-tight">{r.name}</div>
-          <div className="mt-0.5 text-[10px] text-neutral-600">
+          <div className="mt-0.5 text-[11px] text-neutral-600">
             {r.grade} · {r.room} · {r.status}
           </div>
         </div>
@@ -1977,13 +1977,13 @@ function printDocs(state: AppState, b: Binder, today: string): PreviewDoc[] {
         <div className="mt-1.5">
           <PrintTable head={['주요질환', '주의사항']} rows={[[r.disease || '—', b.caution.join(' · ') || '없음']]} />
         </div>
-        <div className="mb-1 mt-4 text-[11px] font-bold">편철 목차 (표준 6단계)</div>
+        <div className="mb-1 mt-4 text-[12px] font-bold">편철 목차 (표준 6단계)</div>
         <PrintTable
           head={['번호', '편철 항목', '연결 서식', '상태', '보호자 동의', '확인']}
           widths={['12%', '38%', '12%', '12%', '12%', '14%']}
           rows={b.steps.map((s) => [s.no, s.title, s.link, s.state, s.consent ? '동의란' : '해당 없음', ''])}
         />
-        <div className="mb-1 mt-2 text-[11px] font-bold">부록</div>
+        <div className="mb-1 mt-2 text-[12px] font-bold">부록</div>
         <PrintTable
           head={['번호', '편철 항목', '상태', '확인']}
           widths={['12%', '56%', '12%', '20%']}
@@ -1996,12 +1996,12 @@ function printDocs(state: AppState, b: Binder, today: string): PreviewDoc[] {
           />
         </div>
         <div className="mt-3 flex items-end justify-between">
-          <div className="text-[10px] leading-relaxed">
+          <div className="text-[11px] leading-relaxed">
             편철 완비율 <b>{b.done}/{b.applicable}</b> 항목 완료 ({b.pct}%) · 보호자 동의 {b.consentDone}/{b.consentNeed}
             <br />
             작성일 {today} · 아름다운요양원
           </div>
-          <div className="text-[10px]">
+          <div className="text-[11px]">
             <div className="flex gap-8 border-b border-black pb-6">담당자 서명</div>
             <div className="mt-1 text-center text-[8.5px] text-neutral-500">시설장 확인</div>
           </div>
@@ -2056,7 +2056,7 @@ function printDocs(state: AppState, b: Binder, today: string): PreviewDoc[] {
         {contract?.special ? <p className="mt-1 whitespace-pre-wrap">특약: {contract.special}</p> : null}
       </PrintSection>
       <PrintConsentBlock rid={r.id} doc="contract" />
-      <p className="mt-1 text-[9px] leading-relaxed text-neutral-600">
+      <p className="mt-1 text-[10px] leading-relaxed text-neutral-600">
         ※ 위 계약 내용을 설명받고 이에 동의하며, 서명 원본은 10-12 전자서명·보호자 서명에 보관되어 있습니다.
       </p>
     </PrintPage>
@@ -2070,7 +2070,7 @@ function printDocs(state: AppState, b: Binder, today: string): PreviewDoc[] {
           head={['인정번호', '인정등급', '인정기간', '인정일', '신청 구분']}
           rows={[[r.certNo, r.grade, `${r.certFrom} ~ ${r.certTo}`, r.certFrom, '시설급여(노인요양시설)']]}
         />
-        <div className="mt-1 text-[9px] text-neutral-600">첨부: {state.certDocs?.[r.id]?.name ?? '인정서 스캔본·PDF 없음'}</div>
+        <div className="mt-1 text-[10px] text-neutral-600">첨부: {state.certDocs?.[r.id]?.name ?? '인정서 스캔본·PDF 없음'}</div>
       </PrintSection>
       <PrintSection title="② 표준장기요양이용계획서">
         <PrintTable
@@ -2098,7 +2098,7 @@ function printDocs(state: AppState, b: Binder, today: string): PreviewDoc[] {
             ]}
           />
         </div>
-        <div className="mt-1 text-[9px] text-neutral-600">
+        <div className="mt-1 text-[10px] text-neutral-600">
           핵심 내용: {state.certDocs?.[r.id]?.summary || '—'} · 첨부: {state.planDocs?.[r.id]?.name ?? '이용계획서 스캔본·PDF 없음'}
         </div>
       </PrintSection>
@@ -2145,7 +2145,7 @@ function printDocs(state: AppState, b: Binder, today: string): PreviewDoc[] {
             <p className="text-[8.5px] leading-relaxed text-neutral-700">{coop.paragraphs?.[0]}</p>
             {coop.sections?.map((sec) => (
               <div key={sec.title} className="mt-1.5">
-                <div className="border-b border-neutral-400 pb-0.5 text-[9px] font-bold">■ {sec.title}</div>
+                <div className="border-b border-neutral-400 pb-0.5 text-[10px] font-bold">■ {sec.title}</div>
                 {sec.paragraphs?.map((p, i) => (
                   <p key={i} className="mt-0.5 text-[8.5px] font-semibold leading-relaxed">
                     {p}
@@ -2197,7 +2197,7 @@ function printDocs(state: AppState, b: Binder, today: string): PreviewDoc[] {
           </PrintSection>
         )
       })()}
-      <p className="mt-2 text-[9px] leading-relaxed text-neutral-600">
+      <p className="mt-2 text-[10px] leading-relaxed text-neutral-600">
         ※ 서명 원본은 10-12 전자서명·보호자 서명에 보관되어 있으며, 이 장은 편철 확인용 요약입니다. 서류 본문은 1-1-3 화면에서 눌러 확인합니다.
       </p>
     </PrintPage>
@@ -2233,7 +2233,7 @@ function printDocs(state: AppState, b: Binder, today: string): PreviewDoc[] {
           {assess.summary ? <PrintSection title="종합 소견">{assess.summary}</PrintSection> : null}
         </>
       ) : (
-        <p className="text-[11px]">기초평가 기록이 없습니다.</p>
+        <p className="text-[12px]">기초평가 기록이 없습니다.</p>
       )}
     </PrintPage>
   )
@@ -2271,7 +2271,7 @@ function printDocs(state: AppState, b: Binder, today: string): PreviewDoc[] {
           <PrintConsentBlock rid={r.id} doc="plan" />
         </>
       ) : (
-        <p className="text-[11px]">급여제공계획서가 없습니다.</p>
+        <p className="text-[12px]">급여제공계획서가 없습니다.</p>
       )}
     </PrintPage>
   )
@@ -2303,7 +2303,7 @@ function printDocs(state: AppState, b: Binder, today: string): PreviewDoc[] {
           </PrintSection>
         </>
       ) : (
-        <p className="text-[11px]">급여제공결과평가 기록이 없습니다.</p>
+        <p className="text-[12px]">급여제공결과평가 기록이 없습니다.</p>
       )}
     </PrintPage>
   )
@@ -2324,8 +2324,8 @@ function printDocs(state: AppState, b: Binder, today: string): PreviewDoc[] {
           c.reflected ? '반영' : '—',
         ])}
       />
-      {!counsel.length ? <p className="mt-2 text-[11px]">상담 기록이 없습니다.</p> : null}
-      <p className="mt-2 text-[9px] text-neutral-600">※ 최근 20건까지 수록. 전체 기록은 1-4 상담일지에서 확인합니다.</p>
+      {!counsel.length ? <p className="mt-2 text-[12px]">상담 기록이 없습니다.</p> : null}
+      <p className="mt-2 text-[10px] text-neutral-600">※ 최근 20건까지 수록. 전체 기록은 1-4 상담일지에서 확인합니다.</p>
     </PrintPage>
   )
 
@@ -2345,7 +2345,7 @@ function printDocs(state: AppState, b: Binder, today: string): PreviewDoc[] {
           o.values.agree ?? '—',
         ])}
       />
-      {!outings.length ? <p className="mt-2 text-[11px]">외출·외박 기록이 없습니다(대장 해당 없음).</p> : null}
+      {!outings.length ? <p className="mt-2 text-[12px]">외출·외박 기록이 없습니다(대장 해당 없음).</p> : null}
     </PrintPage>
   )
 
@@ -2366,7 +2366,7 @@ function printDocs(state: AppState, b: Binder, today: string): PreviewDoc[] {
           ]
         })}
       />
-      {!letters.length ? <p className="mt-2 text-[11px]">가정통신문 기록이 없습니다.</p> : null}
+      {!letters.length ? <p className="mt-2 text-[12px]">가정통신문 기록이 없습니다.</p> : null}
     </PrintPage>
   )
 
@@ -2387,8 +2387,8 @@ function printDocs(state: AppState, b: Binder, today: string): PreviewDoc[] {
           ],
         ]}
       />
-      {annual?.memo ? <p className="mt-2 text-[10px]">비고: {annual.memo}</p> : null}
-      <p className="mt-2 text-[9px] text-neutral-600">※ 검진 결과지는 1-7 수급자 연간 현황에 원본이 보관되어 있습니다.</p>
+      {annual?.memo ? <p className="mt-2 text-[11px]">비고: {annual.memo}</p> : null}
+      <p className="mt-2 text-[10px] text-neutral-600">※ 검진 결과지는 1-7 수급자 연간 현황에 원본이 보관되어 있습니다.</p>
     </PrintPage>
   )
 
@@ -2399,7 +2399,7 @@ function printDocs(state: AppState, b: Binder, today: string): PreviewDoc[] {
         widths={['24%', '12%', '14%', '16%', '34%']}
         rows={b.supply.map((s) => [s.title, s.no, `${s.count}${s.unit}`, s.last || '—', s.detail])}
       />
-      <p className="mt-2 text-[9px] leading-relaxed text-neutral-600">
+      <p className="mt-2 text-[10px] leading-relaxed text-neutral-600">
         ※ 제공 기록은 일자별 대장으로, 상세 내용은 2-1 요양급여제공 기록·3-1 간호급여 제공기록·5-2 프로그램
         제공기록에서 확인합니다.
       </p>

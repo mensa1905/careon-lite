@@ -44,11 +44,11 @@ export function CheckTableGrid({
         return (
           <div key={ti} className="overflow-hidden rounded-xl border border-ink-200 bg-white" data-check-table={ti}>
             <div className="flex flex-wrap items-center gap-2 border-b border-ink-100 bg-ink-50/70 px-3 py-1.5">
-              <span className="text-[12px] font-bold text-ink-800">{t.title ?? '점검표'}</span>
-              <span className="num rounded bg-white px-1.5 py-[1px] text-[10px] font-bold text-ink-600 ring-1 ring-ink-200">
+              <span className="text-[13px] font-bold text-ink-800">{t.title ?? '점검표'}</span>
+              <span className="num rounded bg-white px-1.5 py-[1px] text-[11px] font-bold text-ink-800 ring-1 ring-ink-200">
                 {done}/{total}
               </span>
-              <span className="hidden text-[10px] text-ink-400 sm:inline">줄마다 네모 칸을 눌러 고릅니다 — 다시 누르면 해제</span>
+              <span className="hidden text-[11px] text-ink-600 sm:inline">줄마다 네모 칸을 눌러 고릅니다 — 다시 누르면 해제</span>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full min-w-[580px] table-fixed border-collapse text-left">
@@ -59,7 +59,7 @@ export function CheckTableGrid({
                   {t.memo ? <col className="w-[132px]" /> : null}
                 </colgroup>
                 <thead>
-                  <tr className="border-b border-ink-200 bg-white text-[10.5px] font-bold text-ink-500">
+                  <tr className="border-b border-ink-200 bg-white text-[11.5px] font-bold text-ink-700">
                     {t.groupHead ? <th className="px-2 py-1.5">{t.groupHead}</th> : null}
                     <th className="px-2 py-1.5">{t.itemHead}</th>
                     <th className="px-2 py-1.5">{t.resultHead ?? '점검 결과'}</th>
@@ -76,12 +76,12 @@ export function CheckTableGrid({
                     return (
                       <tr key={ri} className="border-b border-ink-100 last:border-b-0">
                         {t.groupHead ? (
-                          <td className="px-2 py-1.5 align-top text-[11px] font-bold text-ink-700">
+                          <td className="px-2 py-1.5 align-top text-[12px] font-bold text-ink-700">
                             {sameGroup ? '' : r.group ?? ''}
                           </td>
                         ) : null}
-                        <td className="px-2 py-1.5 align-top text-[11.5px] leading-snug text-ink-800">
-                          <span className="num mr-1 text-[10px] font-bold text-ink-300">{ri + 1}</span>
+                        <td className="px-2 py-1.5 align-top text-[12.5px] leading-snug text-ink-800">
+                          <span className="num mr-1 text-[11px] font-bold text-ink-500">{ri + 1}</span>
                           {r.item}
                         </td>
                         <td className="px-2 py-1.5 align-top">
@@ -95,12 +95,12 @@ export function CheckTableGrid({
                                   onClick={() => onChange(checkKey(ti, ri), on ? '' : o)}
                                   title={`${r.item} — ${o}`}
                                   className={cn(
-                                    'inline-flex shrink-0 items-center gap-px whitespace-nowrap rounded-md border px-1 py-[3px] text-[9.5px] font-bold leading-tight transition',
+                                    'inline-flex shrink-0 items-center gap-px whitespace-nowrap rounded-md border px-1 py-[3px] text-[10.5px] font-bold leading-tight transition',
                                     on
                                       ? o === '불량' || o === '미흡' || o === 'X'
                                         ? 'border-danger-500 bg-danger-500 text-white'
                                         : 'border-brand-600 bg-brand-600 text-white'
-                                      : 'border-ink-200 bg-white text-ink-600 hover:border-brand-300',
+                                      : 'border-ink-200 bg-white text-ink-800 hover:border-brand-300',
                                   )}
                                 >
                                   <span className={cn('grid h-2.5 w-2.5 place-items-center rounded-[2px] border text-[7px] leading-none', on ? 'border-white bg-white text-brand-700' : 'border-ink-300')}>
@@ -118,7 +118,7 @@ export function CheckTableGrid({
                               value={values[memoKey(ti, ri)] ?? ''}
                               onChange={(e) => onMemo?.(memoKey(ti, ri), e.target.value)}
                               placeholder="조치·비고"
-                              className="h-7 w-full rounded-md border border-ink-200 px-1.5 text-[11px] focus:border-brand-400 focus:outline-none"
+                              className="h-7 w-full rounded-md border border-ink-200 px-1.5 text-[12px] focus:border-brand-400 focus:outline-none"
                             />
                           </td>
                         ) : null}
@@ -141,8 +141,8 @@ export function CheckTablePaper({ tables, values }: { tables: FormCheckTable[]; 
     <div className="mt-3 space-y-2">
       {tables.map((t, ti) => (
         <div key={ti} style={{ breakInside: 'avoid' }}>
-          {t.title ? <div className="mb-1 text-[10px] font-bold">{t.title}</div> : null}
-          <table className="w-full table-fixed border-collapse text-[9.5px]">
+          {t.title ? <div className="mb-1 text-[11px] font-bold">{t.title}</div> : null}
+          <table className="w-full table-fixed border-collapse text-[10.5px]">
             <thead>
               <tr>
                 {t.groupHead ? <th className="w-[70px] border border-neutral-500 bg-neutral-100 px-1 py-[3px] text-center font-semibold">{t.groupHead}</th> : null}
@@ -190,7 +190,7 @@ export function CheckTablePaper({ tables, values }: { tables: FormCheckTable[]; 
 export function CheckTableHead({ tables, values }: { tables: FormCheckTable[]; values: Record<string, string> }) {
   const { total, done } = checkCount(tables, values)
   return (
-    <div className="flex flex-wrap items-center gap-2 rounded-lg border border-brand-200 bg-brand-50/60 px-2.5 py-1.5 text-[11.5px] text-brand-900">
+    <div className="flex flex-wrap items-center gap-2 rounded-lg border border-brand-200 bg-brand-50/60 px-2.5 py-1.5 text-[12.5px] text-brand-900">
       <Icon.check className="h-3.5 w-3.5 shrink-0" />
       <span>
         점검표 <b className="num">{done}/{total}</b>줄 선택 — 원본 양식지 그대로, 줄마다 [양호]·[불량]을 눌러 고릅니다

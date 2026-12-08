@@ -118,15 +118,15 @@ export function EvalPhotoField({
     <div data-photo-field={label} className={cn('rounded-xl border border-ink-200 bg-white', compact ? 'p-1.5' : 'p-2')}>
       <div className="flex flex-wrap items-center gap-1.5">
         <Icon.camera className="h-3.5 w-3.5 shrink-0 text-brand-600" />
-        <span className="text-[11.5px] font-bold text-ink-800">{label}</span>
-        <span className="num rounded bg-ink-100 px-1 text-[10px] font-bold text-ink-500">{files.length}장</span>
-        {hint ? <span className="hidden min-w-0 flex-1 truncate text-[10px] text-ink-400 sm:block">{hint}</span> : null}
+        <span className="text-[12.5px] font-bold text-ink-800">{label}</span>
+        <span className="num rounded bg-ink-100 px-1 text-[11px] font-bold text-ink-700">{files.length}장</span>
+        {hint ? <span className="hidden min-w-0 flex-1 truncate text-[11px] text-ink-600 sm:block">{hint}</span> : null}
         <button
           type="button"
           onClick={() => input.current?.click()}
           disabled={busy}
           title="휴대폰·PC에서 사진을 고릅니다(여러 장 한 번에)"
-          className="ml-auto inline-flex shrink-0 items-center gap-0.5 rounded-lg border border-brand-300 bg-brand-50 px-2 py-[3px] text-[11px] font-bold text-brand-700 transition hover:bg-brand-100 disabled:opacity-60"
+          className="ml-auto inline-flex shrink-0 items-center gap-0.5 rounded-lg border border-brand-300 bg-brand-50 px-2 py-[3px] text-[12px] font-bold text-brand-700 transition hover:bg-brand-100 disabled:opacity-60"
         >
           <Icon.plus className="h-3 w-3" /> 사진 {busy ? '올리는 중…' : '추가'}
         </button>
@@ -152,7 +152,7 @@ export function EvalPhotoField({
           ))}
         </div>
       ) : (
-        <div className="mt-1.5 rounded-lg border border-dashed border-ink-200 bg-ink-50/50 py-2 text-center text-[10.5px] text-ink-400">
+        <div className="mt-1.5 rounded-lg border border-dashed border-ink-200 bg-ink-50/50 py-2 text-center text-[11.5px] text-ink-600">
           아직 사진이 없습니다 — [사진 추가]로 여러 장을 한 번에 올릴 수 있어요
         </div>
       )}
@@ -168,10 +168,10 @@ function PhotoCell({ file, onRemove }: { file: EvalFile; onRemove?: (f: EvalFile
         {src ? (
           <img src={src} alt={file.name} className="h-full w-full object-cover" />
         ) : (
-          <Icon.doc className="h-5 w-5 text-ink-300" />
+          <Icon.doc className="h-5 w-5 text-ink-500" />
         )}
       </div>
-      <div className="truncate bg-white/90 px-1 py-[1px] text-[9px] font-semibold text-ink-600" title={file.name}>
+      <div className="truncate bg-white/90 px-1 py-[1px] text-[10px] font-semibold text-ink-800" title={file.name}>
         {file.name}
       </div>
       {onRemove ? (
@@ -180,7 +180,7 @@ function PhotoCell({ file, onRemove }: { file: EvalFile; onRemove?: (f: EvalFile
           onClick={() => onRemove(file)}
           title="이 사진 빼기"
           aria-label={`${file.name} 빼기`}
-          className="absolute right-0.5 top-0.5 grid h-4 w-4 place-items-center rounded-full bg-black/55 text-[9px] font-bold text-white opacity-0 transition group-hover:opacity-100 focus:opacity-100"
+          className="absolute right-0.5 top-0.5 grid h-4 w-4 place-items-center rounded-full bg-black/55 text-[10px] font-bold text-white opacity-0 transition group-hover:opacity-100 focus:opacity-100"
         >
           ✕
         </button>

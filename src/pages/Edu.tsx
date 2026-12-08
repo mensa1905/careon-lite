@@ -103,13 +103,13 @@ ${latestEdu?.content || '  (교육일지에 적힌 교육 내용을 읽고 이�
         <PrintPage title="교육 참석자 서명목록" sub={`${new Date().getFullYear()}년 ${state.orgInfo.name}`} seal={['org']}>
           {state.educations.slice(0, 12).map((e) => (
             <div key={e.id} className="mb-3">
-              <div className="mb-1 flex items-center justify-between border-b border-neutral-400 pb-0.5 text-[9.5px] font-bold">
+              <div className="mb-1 flex items-center justify-between border-b border-neutral-400 pb-0.5 text-[10.5px] font-bold">
                 <span>{e.kind}</span>
                 <span className="font-normal text-neutral-600">
                   {e.date} · {e.instructor} · {e.method}
                 </span>
               </div>
-              <table className="w-full border-collapse text-[9px]">
+              <table className="w-full border-collapse text-[10px]">
                 <tbody>
                   <tr>
                     {e.attendees.map((id) => {
@@ -133,7 +133,7 @@ ${latestEdu?.content || '  (교육일지에 적힌 교육 내용을 읽고 이�
               </table>
             </div>
           ))}
-          {!state.educations.length ? <div className="py-6 text-center text-[10px] text-neutral-500">교육일지가 없습니다.</div> : null}
+          {!state.educations.length ? <div className="py-6 text-center text-[11px] text-neutral-500">교육일지가 없습니다.</div> : null}
           <div className="mt-2 text-[8.5px] leading-relaxed text-neutral-600">
             전자서명이 등록되지 않은 직원은 출력 후 자필 서명을 받아 보관합니다. 서명은 10-12 전자서명에서 등록할 수 있습니다.
           </div>
@@ -192,7 +192,7 @@ ${latestEdu?.content || '  (교육일지에 적힌 교육 내용을 읽고 이�
             <div key={r.kind} className="flex flex-wrap items-center gap-3 px-4 py-2.5">
               <div className="min-w-[180px] flex-1">
                 <div className="text-[13px] font-bold text-ink-800">{r.kind}</div>
-                <div className="text-[11px] text-ink-400">{r.freq}</div>
+                <div className="text-[12px] text-ink-600">{r.freq}</div>
               </div>
               <div className="flex items-center gap-1">
                 {Array.from({ length: r.need }).map((_, i) => (
@@ -202,11 +202,11 @@ ${latestEdu?.content || '  (교육일지에 적힌 교육 내용을 읽고 이�
                     title={i < r.logs.length ? '실시' : '미실시'}
                   />
                 ))}
-                <span className="num ml-1 text-[11.5px] font-semibold text-ink-500">
+                <span className="num ml-1 text-[12.5px] font-semibold text-ink-700">
                   {r.logs.length}/{r.need}
                 </span>
               </div>
-              <span className="text-[11.5px] text-ink-500">서명 {r.signed}명</span>
+              <span className="text-[12.5px] text-ink-700">서명 {r.signed}명</span>
               <Badge tone={r.done ? 'brand' : 'warn'}>{r.done ? '완료' : '부족'}</Badge>
               <Btn size="xs" onClick={() => setForm({ ...blank(), kind: r.kind })}>
                 작성
@@ -221,7 +221,7 @@ ${latestEdu?.content || '  (교육일지에 적힌 교육 내용을 읽고 이�
         <div className="overflow-x-auto">
           <table className="w-full min-w-[820px] border-collapse">
             <thead>
-              <tr className="border-b border-ink-200 text-left text-[11.5px] text-ink-500">
+              <tr className="border-b border-ink-200 text-left text-[12.5px] text-ink-700">
                 <th className="w-[96px] px-3 py-2 font-semibold">교육일</th>
                 <th className="px-2 py-2 font-semibold">교육명</th>
                 <th className="w-[100px] px-2 py-2 font-semibold">강사</th>
@@ -234,11 +234,11 @@ ${latestEdu?.content || '  (교육일지에 적힌 교육 내용을 읽고 이�
             <tbody>
               {state.educations.map((e) => (
                 <tr key={e.id} className="border-b border-ink-100 hover:bg-ink-50/40">
-                  <td className="num px-3 py-2 text-[12.5px] font-semibold text-ink-800">{e.date}</td>
-                  <td className="px-2 py-2 text-[12.5px] text-ink-700">{e.kind}</td>
-                  <td className="px-2 py-2 text-[12px] text-ink-600">{e.instructor}</td>
-                  <td className="px-2 py-2 text-[12px] text-ink-600">{e.method}</td>
-                  <td className="px-2 py-2 text-[12px] text-ink-600">{e.attendees.length}명</td>
+                  <td className="num px-3 py-2 text-[13.5px] font-semibold text-ink-800">{e.date}</td>
+                  <td className="px-2 py-2 text-[13.5px] text-ink-700">{e.kind}</td>
+                  <td className="px-2 py-2 text-[13px] text-ink-800">{e.instructor}</td>
+                  <td className="px-2 py-2 text-[13px] text-ink-800">{e.method}</td>
+                  <td className="px-2 py-2 text-[13px] text-ink-800">{e.attendees.length}명</td>
                   <td className="px-2 py-2">
                     <Badge tone={signedOf(e) >= e.attendees.length ? 'brand' : 'warn'}>
                       서명 {signedOf(e)}/{e.attendees.length}
@@ -309,18 +309,18 @@ ${latestEdu?.content || '  (교육일지에 적힌 교육 내용을 읽고 이�
                   return (
                     <span
                       key={id}
-                      className={`inline-flex items-center gap-1 rounded-md border px-1.5 py-[2px] text-[10.5px] font-semibold ${ev ? 'border-brand-200 bg-brand-50 text-brand-700' : 'border-warn-200 bg-warn-50 text-warn-800'}`}
+                      className={`inline-flex items-center gap-1 rounded-md border px-1.5 py-[2px] text-[11.5px] font-semibold ${ev ? 'border-brand-200 bg-brand-50 text-brand-700' : 'border-warn-200 bg-warn-50 text-warn-800'}`}
                     >
                       {state.staff.find((s) => s.id === id)?.name ?? id}
-                      {ev ? <span className="text-[9.5px] font-normal text-ink-500">{stampKo(ev.signedAt).slice(0, 10)} 서명</span> : <StaffSignButton staffId={id} label="서명 등록" />}
+                      {ev ? <span className="text-[10.5px] font-normal text-ink-700">{stampKo(ev.signedAt).slice(0, 10)} 서명</span> : <StaffSignButton staffId={id} label="서명 등록" />}
                     </span>
                   )
                 })}
-                {!form.attendees.length ? <span className="text-[11px] text-ink-400">참석자를 먼저 선택하세요.</span> : null}
+                {!form.attendees.length ? <span className="text-[12px] text-ink-600">참석자를 먼저 선택하세요.</span> : null}
               </div>
               <div className="flex items-center gap-2">
                 <Badge tone={sigCount(form) ? 'brand' : 'gray'}>전자서명 {sigCount(form)}명 자동 집계</Badge>
-                <span className="text-[11px] text-ink-400">아래는 종이에 받은 서면 서명 인원입니다.</span>
+                <span className="text-[12px] text-ink-600">아래는 종이에 받은 서면 서명 인원입니다.</span>
               </div>
               <div className="flex items-center gap-2">
                 <input
@@ -331,14 +331,14 @@ ${latestEdu?.content || '  (교육일지에 적힌 교육 내용을 읽고 이�
                   onChange={(e) => setForm({ ...form, signed: Number(e.target.value) })}
                   className="h-1.5 flex-1 accent-brand-600"
                 />
-                <span className="num text-[12.5px] font-bold text-ink-700">{form.signed}명</span>
+                <span className="num text-[13.5px] font-bold text-ink-700">{form.signed}명</span>
               </div>
             </Field>
             <Field label="교육내용" className="sm:col-span-2" right={<AIBtn label="AI 다듬기" onClick={() => setAi(true)} />}>
               <Area value={form.content} onChange={(v) => setForm({ ...form, content: v })} rows={4 as number} />
             </Field>
             <div className="sm:col-span-2 flex flex-wrap items-center gap-1.5 rounded-lg border border-ink-200 bg-ink-50/60 px-3 py-2">
-              <span className="text-[11.5px] font-semibold text-ink-500">이전 교육 불러오기</span>
+              <span className="text-[12.5px] font-semibold text-ink-700">이전 교육 불러오기</span>
               {state.educations
                 .filter((e) => e.kind === form.kind && e.id !== form.id)
                 .slice(0, 2)
@@ -347,13 +347,13 @@ ${latestEdu?.content || '  (교육일지에 적힌 교육 내용을 읽고 이�
                     key={e.id}
                     type="button"
                     onClick={() => setForm({ ...form, content: e.content, instructor: e.instructor, method: e.method, attendees: e.attendees, signed: e.signed })}
-                    className="rounded-md border border-ink-200 bg-white px-2 py-[3px] text-[11px] font-semibold text-ink-600 hover:border-brand-300 hover:text-brand-700"
+                    className="rounded-md border border-ink-200 bg-white px-2 py-[3px] text-[12px] font-semibold text-ink-800 hover:border-brand-300 hover:text-brand-700"
                   >
                     {e.date.slice(5)} {e.kind}
                   </button>
                 ))}
               {!state.educations.filter((e) => e.kind === form.kind && e.id !== form.id).length ? (
-                <span className="text-[11px] text-ink-400">같은 교육의 이전 기록이 없습니다.</span>
+                <span className="text-[12px] text-ink-600">같은 교육의 이전 기록이 없습니다.</span>
               ) : null}
             </div>
             <div className="sm:col-span-2">

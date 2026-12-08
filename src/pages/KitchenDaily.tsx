@@ -288,17 +288,17 @@ export function KitchenDailyPage() {
           <Badge tone="gray">보통 {stat.mid}</Badge>
         </WeekBar>
 
-        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 border-b border-brand-100 bg-brand-50/40 px-3 py-1.5 text-[11px] font-semibold text-brand-800 sm:px-4">
+        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 border-b border-brand-100 bg-brand-50/40 px-3 py-1.5 text-[12px] font-semibold text-brand-800 sm:px-4">
           <Icon.pen className="h-3 w-3" />
           <span>양호 ○ · 보통 △ · 불량 × — 칸을 누를 때마다 ○ → △ → × → 비우기로 바뀝니다.</span>
-          <span className="ml-auto text-[10.5px] font-medium text-ink-500">담당 {state.staff.find((s) => s.id === state.session?.userId)?.name ?? '—'}</span>
+          <span className="ml-auto text-[11.5px] font-medium text-ink-700">담당 {state.staff.find((s) => s.id === state.session?.userId)?.name ?? '—'}</span>
         </div>
 
         <FormGate editing={editing} hint={false}>
           <div className="freeze-tbl hidden overflow-x-auto md:block">
-            <table className="w-full min-w-[720px] table-fixed border-collapse text-[11px]">
+            <table className="w-full min-w-[720px] table-fixed border-collapse text-[12px]">
               <thead>
-                <tr className="bg-ink-50 text-ink-500">
+                <tr className="bg-ink-50 text-ink-700">
                   <th className="w-[74px] border border-ink-200 px-1 py-1.5 text-center font-bold">구분</th>
                   <th className="border border-ink-200 px-2 py-1.5 text-left font-bold">세부 점검사항</th>
                   {days.map((d) => (
@@ -309,8 +309,8 @@ export function KitchenDailyPage() {
                         d === todayISO() && 'bg-brand-50 text-brand-700',
                       )}
                     >
-                      <span className="block text-[11px] leading-[13px]">{DOW[dowIdx(d)]}</span>
-                      <span className="num block text-[9.5px] font-medium leading-[11px] text-ink-400">{Number(d.slice(8))}</span>
+                      <span className="block text-[12px] leading-[13px]">{DOW[dowIdx(d)]}</span>
+                      <span className="num block text-[10.5px] font-medium leading-[11px] text-ink-600">{Number(d.slice(8))}</span>
                     </th>
                   ))}
                 </tr>
@@ -320,11 +320,11 @@ export function KitchenDailyPage() {
                   g.items.map((it, i) => (
                     <tr key={`p-${g.key}-${it.key}`} className={i === 0 ? 'border-t-2 border-ink-200' : undefined}>
                       {i === 0 ? (
-                        <td rowSpan={g.items.length} className="border border-ink-200 bg-ink-50/70 px-1 py-1 text-center text-[10.5px] font-bold leading-tight text-ink-600">
+                        <td rowSpan={g.items.length} className="border border-ink-200 bg-ink-50/70 px-1 py-1 text-center text-[11.5px] font-bold leading-tight text-ink-800">
                           {g.label}
                         </td>
                       ) : null}
-                      <td className="border border-ink-200 px-2 py-[5px] text-[11px] text-ink-700">{it.label}</td>
+                      <td className="border border-ink-200 px-2 py-[5px] text-[12px] text-ink-700">{it.label}</td>
                       {days.map((d, dow) => {
                         const v = cellOf(it.key, dow)
                         return (
@@ -335,7 +335,7 @@ export function KitchenDailyPage() {
                               aria-label={`${DOW[dow]}요일 ${it.label} 점검`}
                               className={cn(
                                 'grid h-[26px] w-full place-items-center text-[13px] font-bold transition',
-                                v === '○' ? 'text-brand-700' : v === '△' ? 'text-warn-600' : v === '×' ? 'text-danger-600' : 'text-ink-300 hover:bg-brand-50',
+                                v === '○' ? 'text-brand-700' : v === '△' ? 'text-warn-600' : v === '×' ? 'text-danger-600' : 'text-ink-500 hover:bg-brand-50',
                               )}
                             >
                               {v || '·'}
@@ -347,8 +347,8 @@ export function KitchenDailyPage() {
                   )),
                 )}
                 <tr className="border-t-2 border-ink-200">
-                  <th rowSpan={2} className="border border-ink-200 bg-ink-50/70 px-1 py-1 text-center text-[10.5px] font-bold text-ink-600">비고</th>
-                  <th className="border border-ink-200 bg-ink-50/40 px-2 py-1 text-left text-[10.5px] font-bold text-ink-600">조치사항</th>
+                  <th rowSpan={2} className="border border-ink-200 bg-ink-50/70 px-1 py-1 text-center text-[11.5px] font-bold text-ink-800">비고</th>
+                  <th className="border border-ink-200 bg-ink-50/40 px-2 py-1 text-left text-[11.5px] font-bold text-ink-800">조치사항</th>
                   {days.map((d, dow) => (
                     <td key={`a-${d}`} className="border border-ink-200 px-0.5 py-0.5">
                       <input
@@ -357,13 +357,13 @@ export function KitchenDailyPage() {
                         onChange={(e) => setNote(dow, e.target.value)}
                         aria-label={`${DOW[dow]}요일 조치사항`}
                         placeholder=""
-                        className="h-[26px] w-full rounded-[5px] border border-transparent bg-transparent px-1 text-center text-[10px] text-ink-800 placeholder:text-ink-300 focus:border-brand-400 focus:bg-white focus:outline-none"
+                        className="h-[26px] w-full rounded-[5px] border border-transparent bg-transparent px-1 text-center text-[11px] text-ink-800 placeholder:text-ink-400 focus:border-brand-400 focus:bg-white focus:outline-none"
                       />
                     </td>
                   ))}
                 </tr>
                 <tr>
-                  <th className="border border-ink-200 bg-ink-50/40 px-2 py-1 text-left text-[10.5px] font-bold text-ink-600">서명</th>
+                  <th className="border border-ink-200 bg-ink-50/40 px-2 py-1 text-left text-[11.5px] font-bold text-ink-800">서명</th>
                   {days.map((d, dow) => (
                     <td key={`s-${d}`} className="border border-ink-200 px-0 py-0.5 text-center align-middle">
                       <RecordSign
@@ -392,15 +392,15 @@ export function KitchenDailyPage() {
                   onClick={() => setMDow(dow)}
                   className={cn(
                     'flex min-w-[46px] shrink-0 flex-col items-center rounded-lg border px-2 py-1',
-                    dow === mDow ? 'border-brand-500 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-600',
+                    dow === mDow ? 'border-brand-500 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-800',
                   )}
                 >
-                  <span className="text-[11px] font-bold">{DOW[dow]}</span>
-                  <span className="num text-[9.5px] font-medium text-ink-400">{Number(d.slice(8))}</span>
+                  <span className="text-[12px] font-bold">{DOW[dow]}</span>
+                  <span className="num text-[10.5px] font-medium text-ink-600">{Number(d.slice(8))}</span>
                 </button>
               ))}
             </div>
-            <div className="flex items-center justify-between bg-brand-50/40 px-2.5 py-1.5 text-[10.5px] font-semibold text-brand-800">
+            <div className="flex items-center justify-between bg-brand-50/40 px-2.5 py-1.5 text-[11.5px] font-semibold text-brand-800">
               <span>{DOW[mDow]}요일 점검</span>
               <span className="num">
                 {ALL_ITEMS.filter((it) => cellOf(it.key, mDow)).length}/{ALL_ITEMS.length}칸
@@ -408,7 +408,7 @@ export function KitchenDailyPage() {
             </div>
             {KITCHEN_GROUPS.map((g) => (
               <div key={`mg-${g.key}`} className="border-b border-ink-100 last:border-0">
-                <div className="bg-ink-50/70 px-2.5 py-1 text-[10.5px] font-bold text-ink-600">{g.label}</div>
+                <div className="bg-ink-50/70 px-2.5 py-1 text-[11.5px] font-bold text-ink-800">{g.label}</div>
                 {g.items.map((it) => {
                   const v = cellOf(it.key, mDow)
                   return (
@@ -419,7 +419,7 @@ export function KitchenDailyPage() {
                       aria-label={`${DOW[mDow]}요일 ${it.label} 점검 — 지금 ${v || '미기록'}`}
                       className="flex w-full items-center gap-2 border-b border-ink-100 px-2.5 py-2 text-left last:border-0 hover:bg-ink-50"
                     >
-                      <span className="min-w-0 flex-1 text-[11.5px] leading-snug text-ink-700">{it.label}</span>
+                      <span className="min-w-0 flex-1 text-[12.5px] leading-snug text-ink-700">{it.label}</span>
                       <span
                         className={cn(
                           'grid h-10 w-12 shrink-0 place-items-center rounded-lg border text-[16px] font-bold',
@@ -429,7 +429,7 @@ export function KitchenDailyPage() {
                               ? 'border-warn-300 bg-warn-50 text-warn-700'
                               : v === '×'
                                 ? 'border-danger-300 bg-danger-50 text-danger-600'
-                                : 'border-ink-200 bg-white text-ink-300',
+                                : 'border-ink-200 bg-white text-ink-500',
                         )}
                       >
                         {v || '·'}
@@ -440,18 +440,18 @@ export function KitchenDailyPage() {
               </div>
             ))}
             <div className="border-t border-ink-100 px-2.5 py-2">
-              <div className="mb-1 text-[10.5px] font-bold text-ink-600">조치사항</div>
+              <div className="mb-1 text-[11.5px] font-bold text-ink-800">조치사항</div>
               <input
                 value={sheet[`action|${mDow}`] ?? ''}
                 readOnly={!editing}
                 onChange={(e) => setNote(mDow, e.target.value)}
                 aria-label={`${DOW[mDow]}요일 조치사항`}
                 placeholder="불량(×) 원인과 조치를 적습니다"
-                className="h-9 w-full rounded-lg border border-ink-200 px-2 text-[11.5px] read-only:border-transparent read-only:bg-ink-50/50"
+                className="h-9 w-full rounded-lg border border-ink-200 px-2 text-[12.5px] read-only:border-transparent read-only:bg-ink-50/50"
               />
             </div>
             <div className="flex items-center justify-between gap-2 border-t border-ink-100 px-2.5 py-2">
-              <span className="text-[10.5px] font-bold text-ink-600">{DOW[mDow]}요일 서명</span>
+              <span className="text-[11.5px] font-bold text-ink-800">{DOW[mDow]}요일 서명</span>
               <RecordSign
                 screen="kitchen-daily"
                 docKey="kitchen-daily"
@@ -471,7 +471,7 @@ export function KitchenDailyPage() {
           <Stat label="보통" value={stat.mid} unit="칸" tone={stat.mid ? 'warn' : 'gray'} />
           <Stat label="불량" value={stat.bad} unit="칸" tone={stat.bad ? 'danger' : 'gray'} />
         </div>
-        <div className="border-t border-ink-100 px-3 py-2 text-[11px] leading-relaxed text-ink-400">
+        <div className="border-t border-ink-100 px-3 py-2 text-[12px] leading-relaxed text-ink-600">
           · 불량(×)은 조치사항에 원인과 조치를 남기고, 다음 점검에서 확인합니다. 조리원 계정으로도 이 화면을 작성·서명할 수 있습니다.
         </div>
       </Card>

@@ -93,7 +93,7 @@ export function AttachThumb({ file, size = 'sm' }: { file: NurseFile; size?: 'sm
   if (file.type === 'application/pdf') {
     return (
       <span className={`${box} grid place-items-center overflow-hidden rounded-md border border-ink-200 bg-ink-50`}>
-        <Icon.doc className={size === 'lg' ? 'h-7 w-7 text-ink-400' : 'h-5 w-5 text-ink-400'} />
+        <Icon.doc className={size === 'lg' ? 'h-7 w-7 text-ink-600' : 'h-5 w-5 text-ink-600'} />
       </span>
     )
   }
@@ -102,7 +102,7 @@ export function AttachThumb({ file, size = 'sm' }: { file: NurseFile; size?: 'sm
       {src ? (
         <img src={src} alt={file.name} className={size === 'lg' ? 'h-full w-full object-contain' : 'h-full w-full object-cover'} />
       ) : (
-        <Icon.doc className={size === 'lg' ? 'h-7 w-7 text-ink-300' : 'h-5 w-5 text-ink-300'} />
+        <Icon.doc className={size === 'lg' ? 'h-7 w-7 text-ink-500' : 'h-5 w-5 text-ink-500'} />
       )}
     </span>
   )
@@ -155,7 +155,7 @@ export function MultiAttach({
       {title ? (
         <div className="mb-2 flex flex-wrap items-center gap-2">
           <Icon.doc className="h-4 w-4 text-brand-600" />
-          <span className="text-[12.5px] font-bold text-ink-800">{title}</span>
+          <span className="text-[13.5px] font-bold text-ink-800">{title}</span>
           <Badge tone={files.length ? 'brand' : 'warn'}>{files.length ? `${files.length}장 첨부` : '첨부 없음'}</Badge>
           <input
             ref={ref}
@@ -203,18 +203,18 @@ export function MultiAttach({
                   <AttachThumb file={f} />
                 </button>
                 <span className="min-w-0 flex-1 leading-tight">
-                  <span className="block truncate text-[11px] font-bold text-ink-800">{f.name}</span>
-                  <span className="block text-[9.5px] text-ink-400">
+                  <span className="block truncate text-[12px] font-bold text-ink-800">{f.name}</span>
+                  <span className="block text-[10.5px] text-ink-600">
                     {f.type === 'application/pdf' ? 'PDF' : '사진'} · {Math.max(1, Math.round(f.size / 1024))}KB · {f.at}
                   </span>
-                  {f.memo ? <span className="mt-0.5 block truncate text-[9.5px] text-ink-600">메모 · {f.memo}</span> : null}
+                  {f.memo ? <span className="mt-0.5 block truncate text-[10.5px] text-ink-800">메모 · {f.memo}</span> : null}
                 </span>
                 <button
                   type="button"
                   onClick={() => void openAttach(f)}
                   title="원본 보기·인쇄"
                   aria-label={`${f.name} 열기`}
-                  className="grid h-7 w-7 shrink-0 place-items-center rounded text-ink-400 hover:bg-ink-100 hover:text-ink-700"
+                  className="grid h-7 w-7 shrink-0 place-items-center rounded text-ink-600 hover:bg-ink-100 hover:text-ink-700"
                 >
                   <Icon.print className="h-3.5 w-3.5" />
                 </button>
@@ -223,7 +223,7 @@ export function MultiAttach({
                   onClick={() => void downloadAttach(f)}
                   title="이 첨부 내려받기"
                   aria-label={`${f.name} 내려받기`}
-                  className="grid h-7 w-7 shrink-0 place-items-center rounded text-ink-400 hover:bg-ink-100 hover:text-ink-700"
+                  className="grid h-7 w-7 shrink-0 place-items-center rounded text-ink-600 hover:bg-ink-100 hover:text-ink-700"
                 >
                   <Icon.download className="h-3.5 w-3.5" />
                 </button>
@@ -233,7 +233,7 @@ export function MultiAttach({
                     onClick={() => setMemoAt(memoAt === i ? null : i)}
                     title="메모 달기"
                     aria-label={`${f.name} 메모`}
-                    className="grid h-7 w-7 shrink-0 place-items-center rounded text-ink-400 hover:bg-ink-100 hover:text-ink-700"
+                    className="grid h-7 w-7 shrink-0 place-items-center rounded text-ink-600 hover:bg-ink-100 hover:text-ink-700"
                   >
                     <Icon.pen className="h-3.5 w-3.5" />
                   </button>
@@ -248,7 +248,7 @@ export function MultiAttach({
                     }}
                     title="이 첨부 삭제"
                     aria-label={`${f.name} 삭제`}
-                    className="grid h-7 w-7 shrink-0 place-items-center rounded text-ink-400 hover:bg-danger-50 hover:text-danger-600"
+                    className="grid h-7 w-7 shrink-0 place-items-center rounded text-ink-600 hover:bg-danger-50 hover:text-danger-600"
                   >
                     <Icon.close className="h-3.5 w-3.5" />
                   </button>
@@ -262,7 +262,7 @@ export function MultiAttach({
                   autoFocus
                   placeholder="메모 — 예) 2026.12.03 발급, 원본 보관"
                   aria-label={`${f.name} 메모 입력`}
-                  className="mt-1 h-[26px] w-full rounded-md border border-ink-200 px-1.5 text-[10.5px] focus:border-brand-400 focus:outline-none"
+                  className="mt-1 h-[26px] w-full rounded-md border border-ink-200 px-1.5 text-[11.5px] focus:border-brand-400 focus:outline-none"
                 />
               ) : null}
             </li>
@@ -272,21 +272,21 @@ export function MultiAttach({
         <button
           disabled={!editing}
           onClick={() => ref.current?.click()}
-          className="flex w-full flex-col items-center gap-1 rounded-xl border-2 border-dashed border-ink-200 bg-ink-50/60 px-3 py-5 text-ink-500 enabled:hover:border-brand-300 enabled:hover:bg-brand-50/40 disabled:opacity-70"
+          className="flex w-full flex-col items-center gap-1 rounded-xl border-2 border-dashed border-ink-200 bg-ink-50/60 px-3 py-5 text-ink-700 enabled:hover:border-brand-300 enabled:hover:bg-brand-50/40 disabled:opacity-70"
         >
           <Icon.plus className="h-5 w-5" />
-          <span className="text-[12px] font-bold">{emptyLabel}</span>
-          <span className="text-center text-[10.5px]">{hint ?? HINT}</span>
+          <span className="text-[13px] font-bold">{emptyLabel}</span>
+          <span className="text-center text-[11.5px]">{hint ?? HINT}</span>
         </button>
       ) : (
         <button
           disabled={!editing}
           onClick={() => ref.current?.click()}
-          className="flex w-full flex-col items-center gap-1 rounded-xl border-2 border-dashed border-ink-200 bg-ink-50/60 px-3 py-3 text-ink-500 enabled:hover:border-brand-300 enabled:hover:bg-brand-50/40 disabled:opacity-70"
+          className="flex w-full flex-col items-center gap-1 rounded-xl border-2 border-dashed border-ink-200 bg-ink-50/60 px-3 py-3 text-ink-700 enabled:hover:border-brand-300 enabled:hover:bg-brand-50/40 disabled:opacity-70"
         >
           <Icon.plus className="h-4 w-4" />
-          <span className="text-[11.5px] font-bold">{emptyLabel}</span>
-          <span className="text-center text-[10px]">{hint ?? HINT}</span>
+          <span className="text-[12.5px] font-bold">{emptyLabel}</span>
+          <span className="text-center text-[11px]">{hint ?? HINT}</span>
         </button>
       )}
       {files.length ? (
@@ -296,7 +296,7 @@ export function MultiAttach({
               <Icon.plus className="h-3.5 w-3.5" /> 사진·파일 추가
             </Btn>
           ) : null}
-          <span className={compact ? 'text-[9.5px] text-ink-400' : 'text-[10.5px] text-ink-400'}>
+          <span className={compact ? 'text-[10.5px] text-ink-600' : 'text-[11.5px] text-ink-600'}>
             {files.length}장 · 항목을 눌러 크게 보거나, ✎로 메모, ↓로 내려받기, ✕로 지웁니다.
           </span>
         </div>
