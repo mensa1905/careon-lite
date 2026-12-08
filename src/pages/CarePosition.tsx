@@ -17,7 +17,8 @@ import type { CareSheet } from '../lib/types'
 /* ────────────────────────────────────────────────────────────
  * 2-6 월별 체위변경기록 — 요양기록지(2026) 앞면「(월) 체위변경기록」
  *  · 한 달을 전반부(1~15일) · 후반부(16~31일) 두 장으로 나눠 원본처럼 적는다.
- *  · 시간(01~24시) × 일자 칸에 체위 ①~⑥ 과 작성자(서명)를 함께 남긴다.
+ *  · 시간(01~24시) × 일자 칸에 체위 ①~⑥ 을 남기고, 서명 칸에는 그 시간대의 제공자 실서명을
+ *    따로 남긴다(누가 했는지 이름을 적는 칸이 아니라 서명 칸 — 시간마다 눌러 서명·취소).
  *  · 3-1 간호기록지 「체위변경 관리 = 변경 확인」이 찍힌 수급자는 그날부터 대상자가 되고,
  *    2시간 간격 회차가 비면 일일 현황판·교차점검에 즉시 알람이 뜬다(작성하면 그 자리에서 해소).
  * ──────────────────────────────────────────────────────────── */
@@ -103,6 +104,8 @@ export function CarePositionPage() {
   }, [state, rid, all, today, since])
 
   const writerName = (id?: string) => state.staff.find((s) => s.id === id)?.name ?? ''
+  /** 그 시간대(01~24시) 서명 — 시간마다 따로 남긴다(누가 했는지 이름이 아니라 실서명) */
+  const hourSigners = (d: string, hh: string) => recordSigners(state, 'care-position', `${rid}|${d}|${hh}`)
 
   const doPrint = () => {
     const halves: { from: number; to: number; dates: string[] }[] = [
@@ -156,8 +159,8 @@ export function CarePositionPage() {
                 <tr>
                   {h.dates.map((d) => (
                     <Fragment key={`pd-${d}`}>
-                      <th className="w-[14px] border border-neutral-500 bg-neutral-100 px-0 py-[1px] text-center text-[5.5px] font-medium">체위</th>
-                      <th className="w-[22px] border border-neutral-500 bg-neutral-100 px-0 py-[1px] text-center text-[5.5px] font-medium">서명</th>
+                      <th className="w-[15px] border border-neutral-500 bg-neutral-100 px-0 py-[1px] text-center text-[5.5px] font-medium">체위</th>
+                      <th className="w-[30px] border border-neutral-500 bg-neutral-100 px-0 py-[1px] text-center text-[5.5px] font-medium">서명</th>
                     </Fragment>
                   ))}
                 </tr>
@@ -175,24 +178,13 @@ export function CarePositionPage() {
                             <span className="font-bold">{posShort(code)}</span>
                           </td>
                           <td className="border border-neutral-500 px-0 py-0 text-center text-[5px] leading-[1.05] text-neutral-600">
-                            {code ? writerName(sh[`w${hh}`]).slice(-2) : ''}
+                            {hourSigners(d, hh).length ? <SignerMarks signers={hourSigners(d, hh)} height={8} showName={false} /> : null}
                           </td>
                         </Fragment>
                       )
                     })}
                   </tr>
                 ))}
-                <tr>
-                  <th className="border border-neutral-500 bg-neutral-100 px-0 py-[1px] text-center text-[6.5px] font-medium">서명</th>
-                  {h.dates.map((d) => {
-                    const sigs = recordSigners(state, 'care-position', `${rid}|${d}`)
-                    return (
-                      <td key={`ps-${d}`} colSpan={2} className="h-[16px] border border-neutral-500 px-0 py-[1px] text-center align-middle">
-                        <SignerMarks signers={sigs} height={10} showName={false} />
-                      </td>
-                    )
-                  })}
-                </tr>
               </tbody>
             </table>
             <div className="mt-1 flex justify-between text-[7px] text-neutral-500">
@@ -211,7 +203,7 @@ export function CarePositionPage() {
         no="2-6"
         title="체위변경기록"
         sign={false}
-        desc="요양기록지(2026) 앞면 「(월) 체위변경기록」 그대로입니다 — 01~24시 × 일자 칸에 체위 ①~⑥ 과 작성자를 남기고, 15일·16일 두 장으로 나누어 인쇄합니다. 간호기록지 「체위변경 관리 = 변경 확인」 대상자는 2시간 간격 회차가 비면 아래에 즉시 경고가 뜹니다."
+        desc="요양기록지(2026) 앞면 「(월) 체위변경기록」 그대로입니다 — 01~24시 × 일자 칸에 체위 ①~⑥ 을 찍고, 서명 칸에는 그 시간의 제공자 서명을 시간마다 따로 남깁니다. 15일·16일 두 장으로 나누어 인쇄합니다. 간호기록지 「체위변경 관리 = 변경 확인」 대상자는 2시간 간격 회차가 비면 아래에 즉시 경고가 뜹니다."
         actions={
           <Btn onClick={doPrint}>
             <Icon.print className="h-4 w-4" /> 기록지 2장 출력
@@ -384,7 +376,7 @@ export function CarePositionPage() {
                   {days.map((d) => (
                     <Fragment key={`sub-${d}`}>
                       <th className="w-[20px] whitespace-nowrap border border-ink-200 px-0 py-[1px] text-center text-[8px] font-semibold">체위</th>
-                      <th className="w-[34px] whitespace-nowrap border border-ink-200 px-0 py-[1px] text-center text-[8px] font-semibold">서명</th>
+                      <th className="w-[46px] whitespace-nowrap border border-ink-200 px-0 py-[1px] text-center text-[8px] font-semibold">서명</th>
                     </Fragment>
                   ))}
                 </tr>
@@ -412,45 +404,26 @@ export function CarePositionPage() {
                               {posShort(code) || '·'}
                             </button>
                           </td>
-                          <td className={cn('border border-ink-200 px-0 py-0 text-center', d === today && 'bg-brand-50/40')}>
-                            <button
-                              type="button"
-                              onClick={() => stamp(d, hh)}
-                              title={code ? `${writerName(sh[`w${hh}`])} 작성` : '미기록'}
-                              aria-label={`${Number(d.slice(8))}일 ${hh}시 서명`}
-                              className={cn(
-                                'flex h-[26px] w-full items-center justify-center leading-none transition',
-                                code ? 'text-ink-500' : 'text-ink-200 hover:bg-brand-50',
-                              )}
-                            >
-                              <span className="max-w-full truncate px-[1px] text-[7px]">
-                                {code ? (writerName(sh[`w${hh}`]) || '✓') : ''}
-                              </span>
-                            </button>
+                          <td className={cn('border border-ink-200 p-0 align-middle', d === today && 'bg-brand-50/40')}>
+                            <RecordSign
+                              screen="care-position"
+                              docKey="care-position"
+                              docNo="2-6"
+                              docTitle="체위변경기록"
+                              scope={`${rid}|${d}|${hh}`}
+                              date={d}
+                              snapshot={`체위변경기록 · ${resident.name} · ${d.replace(/-/g, '.')} · ${hh}시`}
+                              narrow
+                              multiple
+                              label="서명"
+                              className="py-[1px]"
+                            />
                           </td>
                         </Fragment>
                       )
                     })}
                   </tr>
                 ))}
-                <tr>
-                  <th className="border border-ink-200 bg-ink-50/60 px-0 py-1 text-center text-[9.5px] font-semibold text-ink-500">서명</th>
-                  {days.map((d) => (
-                    <td key={`sg-${d}`} colSpan={2} className={cn('border border-ink-200 px-0 py-0.5 text-center align-middle', d === today && 'bg-brand-50/40')}>
-                      <RecordSign
-                        screen="care-position"
-                        docKey="care-position"
-                        docNo="2-6"
-                        docTitle="체위변경기록"
-                        scope={`${rid}|${d}`}
-                        date={d}
-                        snapshot={`체위변경기록 · ${resident.name} · ${d.replace(/-/g, '.')}`}
-                        compact
-                        multiple
-                      />
-                    </td>
-                  ))}
-                </tr>
               </tbody>
             </table>
           </div>
@@ -478,35 +451,42 @@ export function CarePositionPage() {
                 const sh = sheetOf(d)
                 const code = sh[`h${hh}`] ?? ''
                 return (
-                  <button
+                  <div
                     key={`mc-${hh}`}
-                    type="button"
-                    onClick={() => stamp(d, hh)}
                     className={cn(
-                      'flex min-h-[44px] items-center gap-1.5 rounded-lg border px-2 py-2 text-left',
+                      'rounded-lg border px-2 py-1.5',
                       code ? 'border-brand-200 bg-brand-50/50' : 'border-ink-200 bg-white',
                     )}
                   >
-                    <span className="num w-[26px] text-[10.5px] font-bold text-ink-500">{hh}시</span>
-                    <span className="text-[15px] font-bold text-ink-900">{posShort(code) || '·'}</span>
-                    <span className="min-w-0 flex-1 truncate text-[9.5px] text-ink-400">{code ? writerName(sh[`w${hh}`]) : '미기록'}</span>
-                  </button>
+                    <button
+                      type="button"
+                      onClick={() => stamp(d, hh)}
+                      title={code ? `${writerName(sh[`w${hh}`])} 기록 · ${posLabel(code)}` : '미기록'}
+                      aria-label={`${Number(d.slice(8))}일 ${hh}시 체위`}
+                      className="flex min-h-[30px] w-full items-center gap-1.5 text-left"
+                    >
+                      <span className="num w-[26px] text-[10.5px] font-bold text-ink-500">{hh}시</span>
+                      <span className="text-[15px] font-bold text-ink-900">{posShort(code) || '·'}</span>
+                      <span className="min-w-0 flex-1 truncate text-[9.5px] text-ink-400">{code ? posLabel(code) : '미기록'}</span>
+                    </button>
+                    <div className="mt-1 flex items-center justify-between gap-1 border-t border-ink-100 pt-1">
+                      <span className="text-[9px] font-semibold text-ink-400">서명</span>
+                      <RecordSign
+                        screen="care-position"
+                        docKey="care-position"
+                        docNo="2-6"
+                        docTitle="체위변경기록"
+                        scope={`${rid}|${d}|${hh}`}
+                        date={d}
+                        snapshot={`체위변경기록 · ${resident.name} · ${d.replace(/-/g, '.')} · ${hh}시`}
+                        micro
+                        multiple
+                        label="서명"
+                      />
+                    </div>
+                  </div>
                 )
               })}
-            </div>
-            <div className="flex items-center justify-between gap-2 border-t border-ink-100 px-2 py-2">
-              <span className="text-[10.5px] font-bold text-ink-600">{Number((days.includes(mDay) ? mDay : days[0]).slice(8))}일 작성자 서명</span>
-              <RecordSign
-                screen="care-position"
-                docKey="care-position"
-                docNo="2-6"
-                docTitle="체위변경기록"
-                scope={`${rid}|${days.includes(mDay) ? mDay : days[0]}`}
-                date={days.includes(mDay) ? mDay : days[0]}
-                snapshot={`체위변경기록 · ${resident.name} · ${(days.includes(mDay) ? mDay : days[0]).replace(/-/g, '.')}`}
-                compact
-                multiple
-              />
             </div>
           </div>
         </FormGate>
@@ -520,7 +500,7 @@ export function CarePositionPage() {
         </div>
         <div className="border-t border-ink-100 px-3 py-2 text-[11px] leading-relaxed text-ink-400">
           · 2시간 간격({POS_HOURS.map((h) => `${h}시`).join('·')}) 회차를 기준으로 오늘 빠진 회차를 셉니다. 체위를 찍으면 알람이 바로 해소됩니다.
-          <br />· 작성자 서명은 5-1에 등록한 서명으로 한 번에 날인되고(미등록 시 휴대폰 서명·PC QR), 10-12 전자서명 관리에 기록됩니다.
+          <br />· 서명 칸은 시간(01~24시)마다 따로입니다 — 그 시간의 서명 칸을 눌러 서명하면 그 칸에만 실서명이 찍히고, 다시 눌러 취소할 수 있습니다(5-1 등록 서명은 한 번에 날인, 미등록 시 휴대폰 서명·PC QR·10-12 전자서명 관리에 기록).
         </div>
       </Card>
 

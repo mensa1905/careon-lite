@@ -99,6 +99,9 @@ export function RecordSign({
   snapshot,
   compact = false,
   micro = false,
+  /** 아주 좁은 표 칸(체위변경기록 시간 칸 등) — 서명 이미지와 작은 [취소]만,
+   *  이름·날짜는 적지 않는다(서명 칸이지 '누가 했는지' 적는 칸이 아니다). */
+  narrow = false,
   className,
   multiple = false,
   label,
@@ -120,6 +123,7 @@ export function RecordSign({
   compact?: boolean
   /** 좁은 표 칸용 — 서명 이미지만 작게, 추가는 [＋] 동그라미 */
   micro?: boolean
+  narrow?: boolean
   className?: string
   /** 한 기록에 여러 제공자가 함께 서명한다 */
   multiple?: boolean
@@ -322,10 +326,13 @@ export function RecordSign({
   const padBtn = compact ? 'text-[9.5px]' : 'text-[10.5px]'
   /* 서명은 한 줄에 한 명씩 위아래로 쌓는다(가로 나열하지 않는다).
    * 세로로 쌓이면 가로 폭에 여유가 생기므로 서명 이미지·이름을 한 단계 크게 쓴다. */
-  const signH = micro ? 29 : compact ? 36 : 48
+  const signH = narrow ? 14 : micro ? 29 : compact ? 36 : 48
   /* 칸이 좁으면 칸 폭 안에서만 줄어든다 — 서명이 잘리지 않게(min(설계폭, 100%)) */
-  const signW = micro ? 96 : compact ? 132 : 172
+  const signW = narrow ? 46 : micro ? 96 : compact ? 132 : 172
   const signName = micro ? 'text-[8.5px]' : compact ? 'text-[10px]' : 'text-[11px]'
+  /* 좁은 칸의 빈 서명 — 초록 버튼 대신 옅은 점선 글자로 둔다(표가 딱지처럼 덮이지 않게) */
+  const narrowIdle =
+    'cursor-pointer rounded-[3px] border-b border-dotted border-ink-200 bg-transparent px-[2px] py-[1px] text-[7.5px] font-semibold leading-none text-ink-300 transition hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700'
 
   /** 서명이 있는 칸에서 지금 눌러야 할 동작 (그날 휴무인 일반 직원·직책이 맞지 않는 직원은 아무것도 띄우지 않는다) */
   const action = offDuty || roleBlocked ? null : signers.length ? (
@@ -342,11 +349,11 @@ export function RecordSign({
             data-add-sign
             title="이 기록을 함께 제공한 직원을 골라 서명합니다(2인·3인 공동 제공)"
             className={cn(
-              'cursor-pointer rounded-[5px] border border-dashed border-brand-400/70 bg-white text-center font-bold leading-none text-brand-700 transition hover:bg-brand-50',
-              micro ? 'px-1.5 py-[3px] text-[9px]' : cn('px-1.5 py-[3px]', padBtn),
+              narrow ? narrowIdle : 'cursor-pointer rounded-[5px] border border-dashed border-brand-400/70 bg-white text-center font-bold leading-none text-brand-700 transition hover:bg-brand-50',
+              !narrow && (micro ? 'px-1.5 py-[3px] text-[9px]' : cn('px-1.5 py-[3px]', padBtn)),
             )}
           >
-            {micro ? '+' : '+ 서명 추가'}
+            {micro || narrow ? '+' : '+ 서명 추가'}
           </span>
         ) : (
           <span
@@ -389,8 +396,8 @@ export function RecordSign({
           }}
           title={mine?.dataUrl ? `${me?.name ?? ''} 님의 등록 서명으로 바로 날인합니다` : '처음 한 번은 본인 휴대폰에서 서명을 등록합니다'}
           className={cn(
-            'cursor-pointer rounded-[5px] border border-brand-400/70 bg-white text-center font-bold leading-none text-brand-700 shadow-[0_1px_0_rgba(3,199,90,0.15)] transition hover:bg-brand-50',
-            micro ? 'px-1.5 py-[3px] text-[8.5px]' : compact ? 'px-2 py-[4px] text-[10px]' : 'px-2.5 py-[6px] text-[11px]',
+            narrow ? narrowIdle : 'cursor-pointer rounded-[5px] border border-brand-400/70 bg-white text-center font-bold leading-none text-brand-700 shadow-[0_1px_0_rgba(3,199,90,0.15)] transition hover:bg-brand-50',
+            !narrow && (micro ? 'px-1.5 py-[3px] text-[8.5px]' : compact ? 'px-2 py-[4px] text-[10px]' : 'px-2.5 py-[6px] text-[11px]'),
           )}
         >
           서명
@@ -414,8 +421,8 @@ export function RecordSign({
             : '처음 한 번은 본인 휴대폰에서 서명을 등록합니다'
       }
       className={cn(
-        'cursor-pointer rounded-[5px] border border-brand-400/70 bg-white text-center font-bold leading-none text-brand-700 shadow-[0_1px_0_rgba(3,199,90,0.15)] transition hover:bg-brand-50',
-        micro ? 'px-1.5 py-[3px] text-[8.5px]' : compact ? 'px-2 py-[5px] text-[10px]' : 'px-2.5 py-[7px] text-[11px]',
+        narrow ? narrowIdle : 'cursor-pointer rounded-[5px] border border-brand-400/70 bg-white text-center font-bold leading-none text-brand-700 shadow-[0_1px_0_rgba(3,199,90,0.15)] transition hover:bg-brand-50',
+        !narrow && (micro ? 'px-1.5 py-[3px] text-[8.5px]' : compact ? 'px-2 py-[5px] text-[10px]' : 'px-2.5 py-[7px] text-[11px]'),
       )}
     >
       {label ?? '서명하기'}
@@ -429,10 +436,10 @@ export function RecordSign({
       <div
         data-rec-sign={base}
         data-signers={signers.length}
-        className={cn('flex flex-col items-center justify-center gap-y-[3px]', className)}
+        className={cn('flex flex-col items-center justify-center', narrow ? 'relative gap-y-[1px]' : 'gap-y-[3px]', className)}
       >
         {signers.map((s) => (
-          <span key={s.key} className="group flex w-full flex-col items-center leading-none">
+          <span key={s.key} className={cn('group flex w-full flex-col items-center leading-none', narrow && 'relative')}>
             <img
               src={s.dataUrl}
               alt={`${s.name} 서명`}
@@ -440,7 +447,20 @@ export function RecordSign({
               style={{ height: signH, maxWidth: `min(${signW}px, 100%)` }}
               className="w-auto max-w-full object-contain"
             />
-            <span className={cn('mt-[1px] flex max-w-full items-center gap-[3px] leading-none', signName)}>
+            {narrow ? (
+              /* 좁은 칸 — 이름·날짜 없이 서명만, 취소는 모서리의 작은 ✕ */
+              canRemoveSigner(s) ? (
+                <span className="absolute -right-[3px] -top-[5px] leading-none opacity-0 transition group-hover:opacity-100 focus-within:opacity-100">
+                  <SignCancelButton
+                    size="micro"
+                    kind="sign"
+                    onCancel={() => remove(s)}
+                    title={`${s.name} 님의 서명 취소${s.staffId === me?.id ? '' : ' (관리자 권한)'}`}
+                  />
+                </span>
+              ) : null
+            ) : (
+              <span className={cn('mt-[1px] flex max-w-full items-center gap-[3px] leading-none', signName)}>
               <span className="num truncate text-ink-500">
                 {s.name}
                 {micro ? '' : ` ${s.signedAt.slice(5, 10).replace('-', '.')}`}
@@ -455,6 +475,7 @@ export function RecordSign({
                 />
               ) : null}
             </span>
+            )}
           </span>
         ))}
 
