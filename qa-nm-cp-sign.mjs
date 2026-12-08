@@ -28,10 +28,10 @@ const server = createServer(async (req, res) => {
     res.end('nf')
   }
 })
-const LIVE = !!process.env.LIVE
+const LIVE = process.env.LIVE === '1'
 if (LIVE) server.close()
 else await new Promise((r) => server.listen(PORT, '127.0.0.1', r))
-const BASE = LIVE ? 'https://mensa1905.github.io/careon/' : `http://127.0.0.1:${PORT}/careon/`
+const BASE = LIVE ? (process.env.LIVE_BASE ?? 'https://mensa1905.github.io/careon/') : `http://127.0.0.1:${PORT}/careon/`
 
 let pass = 0
 let fail = 0
