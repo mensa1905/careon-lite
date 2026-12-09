@@ -11,7 +11,7 @@ import {  access, rolesTextOf } from '../lib/permissions'
 import { polish } from '../lib/ai'
 import { ageOf, fmtKo } from '../lib/date'
 import { STAFF_ROLES } from '../data/catalog'
-import { extraTotalOf, feeOfGrade } from '../data/fees'
+import { extraTotalOf, feeOfGrade, copayLabel } from '../data/fees'
 import type { Resident } from '../lib/types'
 import { useDraft } from '../lib/useDraft'
 import { ContractPanel, ChangePanel, DocsPanel } from './BasicContract'
@@ -191,7 +191,7 @@ export function BasicPage({
                 <>
                   <Badge tone={draft.status === '입소중' ? 'brand' : draft.status === '외출중' ? 'warn' : 'gray'}>{draft.status}</Badge>
                   <Badge tone="blue">{draft.grade}</Badge>
-                  <Badge tone="gray">본인부담 {draft.copayRate ?? 20}%</Badge>
+                  <Badge tone="gray">본인부담 {copayLabel(draft.copayRate ?? 20)}</Badge>
                 </>
               }
             />
@@ -239,10 +239,10 @@ export function BasicPage({
               </Field>
               <Field label="인정기간" required className="sm:col-span-2">
                 {editing ? (
-                  <div className="flex items-center gap-2">
-                    <Inp type="date" value={draft.certFrom} onChange={(v) => patch({ certFrom: v })} />
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Inp type="date" value={draft.certFrom} onChange={(v) => patch({ certFrom: v })} className="min-w-0 flex-1" />
                     <span className="text-ink-600">~</span>
-                    <Inp type="date" value={draft.certTo} onChange={(v) => patch({ certTo: v })} />
+                    <Inp type="date" value={draft.certTo} onChange={(v) => patch({ certTo: v })} className="min-w-0 flex-1" />
                   </div>
                 ) : (
                   <span className="num text-[13px] font-semibold text-ink-800">
@@ -251,20 +251,22 @@ export function BasicPage({
                 )}
               </Field>
 
-              <Field label="본인부담률" hint="급여비용 중 어르신이 부담하는 비율 — 일반 20% · 감경 12%·8% · 기초 0%">
+              <Field label="본인부담률" className="sm:col-span-2" hint="급여비용 중 어르신이 부담하는 비율 — 일반 20% · 감경 12%·8% · 기초 0%. 저장하면 입소 계약서(1-1-1)·본인부담금(6번)에 같이 반영됩니다">
                 {editing ? (
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <Choice
-                      options={[
-                        { value: '20', label: '일반 20%' },
-                        { value: '12', label: '감경 12%' },
-                        { value: '8', label: '감경 8%' },
-                        { value: '0', label: '기초 0%' },
-                      ]}
-                      value={String(draft.copayRate ?? 20)}
-                      onChange={(v) => patch({ copayRate: Number(v) })}
-                      size="sm"
-                    />
+                    <div className="[&>div]:grid [&>div]:grid-cols-2 [&>div]:gap-1.5">
+                      <Choice
+                        options={[
+                          { value: '20', label: '일반 20%' },
+                          { value: '12', label: '감경 12%' },
+                          { value: '8', label: '감경 8%' },
+                          { value: '0', label: '기초 0%' },
+                        ]}
+                        value={String(draft.copayRate ?? 20)}
+                        onChange={(v) => patch({ copayRate: Number(v) })}
+                        size="sm"
+                      />
+                    </div>
                     <div className="flex items-center gap-1">
                       <Inp
                         value={String(draft.copayRate ?? '')}
@@ -275,7 +277,10 @@ export function BasicPage({
                     </div>
                   </div>
                 ) : (
-                  <span className="num text-[13px] font-semibold text-ink-800">{draft.copayRate ?? 20}%</span>
+                  <span className="flex flex-wrap items-center gap-2">
+                    <span className="num rounded bg-brand-50 px-1.5 py-[1px] text-[12.5px] font-extrabold text-brand-800">{copayLabel(draft.copayRate ?? 20)}</span>
+                    <span className="text-[12px] text-ink-600">입소 계약서(1-1-1)·6번 본인부담금에 같은 값으로 적용</span>
+                  </span>
                 )}
               </Field>
 

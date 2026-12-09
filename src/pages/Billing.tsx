@@ -12,7 +12,7 @@ import type { AppState, BillRow, CmsAccount, Resident } from '../lib/types'
 
 /* ────────────────────────────────────────────────────────────
  * 9 본인부담금관리 — 청구 → 수납 → 미납·독촉 → CMS → 결산 자료
- *  · 입소 계약서(1-1)의 일일 수가·일수·본인부담률·비급여로 그 달 청구액을 계산한다.
+ *  · 1-1 수급자 기본정보의 본인부담률(없으면 입소 계약서 값)·일일 수가·일수·비급여로 그 달 청구액을 계산한다.
  *  · 청구서를 발행하면 그 달 금액을 원장(state.billing)에 고정해 두고,
  *    수납·독촉·자동이체는 그 원장 한 장을 계속 고쳐 쓴다.
  *  · 7-2~7-7 화면은 모두 이 원장을 같은 기준으로 본다.
@@ -71,7 +71,7 @@ const TAB_OF: Record<string, Tab> = {
 }
 
 export function BillingPage({ screen = 'm-7-1' }: { screen?: string }) {
-  const { state, update, setFlash, printDoc, go, setRid } = useStore()
+  const { state, update, setFlash, printDoc, go, setRid, setTabHint } = useStore()
   const { item } = navOf(screen)
   const today = todayISO()
   const [tab, setTab] = useState<Tab>(TAB_OF[screen] ?? 'bill')
@@ -90,7 +90,13 @@ export function BillingPage({ screen = 'm-7-1' }: { screen?: string }) {
   }
   const rowOf = (rid: string, m = month) => billing[billKey(m, rid)]
   const nameOf = (rid: string) => state.residents.find((r) => r.id === rid)?.name ?? rid
-  /* 계약서(1-1-1)로 바로 이동 — 본인부담률·비급여를 고치고 돌아오면 이 화면 금액이 그대로 바뀐다 */
+  /* 1-1 수급자 기본정보로 바로 이동 — 본인부담률을 고치고 돌아오면 이 화면 금액이 그대로 바뀐다 */
+  const openBasic = (rid: string) => {
+    setRid(rid)
+    setTabHint('basic')
+    go('binder')
+  }
+  /* 계약서(1-1-1)로 바로 이동 — 비급여·수가를 고치고 돌아오면 이 화면 금액이 그대로 바뀐다 */
   const openContract = (rid: string) => {
     setRid(rid)
     go('binder-1')
@@ -377,7 +383,7 @@ export function BillingPage({ screen = 'm-7-1' }: { screen?: string }) {
       <PageHead
         no={item.no}
         title={item.label}
-        desc="입소 계약서(1-1-1)의 본인부담률과 비급여(식사재료비·상급침실료·이·미용비·간식비·기타)를 자동으로 불러와 이달 청구액을 만들고, 수납·미납·자동이체를 한 원장에서 관리합니다. 청구서는 [별지 제24호서식] 장기요양급여비용 명세서 구조로 출력합니다."
+        desc="1-1 수급자 기본정보의 본인부담률(일반 20%·감경 12%·8%·기초 0%)과 입소 계약서의 비급여(식사재료비·상급침실료·이·미용비·간식비·기타)를 자동으로 불러와 이달 청구액을 만들고, 수납·미납·자동이체를 한 원장에서 관리합니다. 청구서는 [별지 제24호서식] 장기요양급여비용 명세서 구조로 출력합니다."
         actions={
           <>
             <Btn onClick={() => setMonth(shiftMonth(month, -1))} title="이전 달">
@@ -424,7 +430,7 @@ export function BillingPage({ screen = 'm-7-1' }: { screen?: string }) {
           <Card>
             <CardHead
               title={`${monthLabel(month)} 수급자별 청구·수납`}
-              sub="계약(1-1)의 수가·일수·본인부담률로 계산합니다. 청구서를 발행하면 그 달 금액이 고정됩니다."
+              sub="1-1 기본정보의 본인부담률과 계약(1-1-1)의 수가·일수로 계산합니다. 청구서를 발행하면 그 달 금액이 고정됩니다."
               icon={<Icon.doc />}
               right={
                 <div className="flex items-center gap-1.5">
@@ -555,7 +561,7 @@ export function BillingPage({ screen = 'm-7-1' }: { screen?: string }) {
             </div>
             <div className="border-t border-ink-100 bg-ink-50/60 px-4 py-2 text-[12px] leading-relaxed text-ink-700">
               · <b>청구액 ⑩</b> = 급여 본인부담 ①(일일수가 × 급여일수 × 본인부담률) + 비급여 ⑧(④ 식사재료비 + ⑤ 상급침실료 + ⑥ 이·미용비 + ⑦
-              간식비·기타). 수급자의 감경(0·8·12%)은 입소 계약서의 본인부담률을 따릅니다.<br />· 청구서를 발행하기 전에는 계약서에서 비급여·본인부담률을 고쳐
+              간식비·기타). 수급자의 감경(0·8·12%)은 1-1 수급자 기본정보의 본인부담률을 따릅니다.<br />· 청구서를 발행하기 전에는 기본정보·계약서에서 본인부담률·비급여를 고쳐
               저장하면 이 화면의 예상액과 새로 발행하는 청구서에 바로 반영되고, 이미 발행한 달은 원장에 남은 금액을 그대로 청구합니다.
             </div>
           </Card>
@@ -943,7 +949,7 @@ export function BillingPage({ screen = 'm-7-1' }: { screen?: string }) {
 
           <Banner tone="blue">
             <b>마감 순서</b> — ① 이달 청구 일괄 발행 → ② 입금·카드 수납 확인 → ③ 미납 독촉 기록 → ④ 청구대장·수납대장 출력·보관. 청구액은
-            입소 계약서(1-1)이 바뀌면 다음 달부터 새 계약으로 계산되고, 이미 발행한 달은 그대로 남습니다.
+            입소 계약서(1-1-1)나 1-1 기본정보의 본인부담률이 바뀌면 다음 달부터 새 값으로 계산되고, 이미 발행한 달은 그대로 남습니다.
           </Banner>
         </div>
       ) : null}
@@ -953,13 +959,18 @@ export function BillingPage({ screen = 'm-7-1' }: { screen?: string }) {
         open={!!detail}
         onClose={() => setDetail(null)}
         title={`${detail ? nameOf(detail.rid) : ''} 본인부담금 산출 내역`}
-        sub={detail ? `${monthLabel(detail.month)} · 입소 계약서(1-1-1)의 본인부담률·비급여에서 자동 계산` : ''}
+        sub={detail ? `${monthLabel(detail.month)} · 1-1 기본정보의 본인부담률 + 계약서 비급여로 자동 계산` : ''}
         size="md"
         footer={
           <>
             <Btn onClick={() => setDetail(null)}>닫기</Btn>
             {detail ? (
-              <Btn onClick={() => openContract(detail.rid)} title="입소 계약서에서 본인부담률·비급여 수정">
+              <Btn onClick={() => openBasic(detail.rid)} title="1-1 수급자 기본정보에서 본인부담률 수정">
+                <Icon.pen className="h-3.5 w-3.5" /> 본인부담률 수정
+              </Btn>
+            ) : null}
+            {detail ? (
+              <Btn onClick={() => openContract(detail.rid)} title="입소 계약서에서 수가·비급여 수정">
                 <Icon.pen className="h-3.5 w-3.5" /> 계약서 수정
               </Btn>
             ) : null}
@@ -1044,8 +1055,8 @@ export function BillingPage({ screen = 'm-7-1' }: { screen?: string }) {
                   </div>
 
                   <p className="text-[11.5px] leading-relaxed text-ink-600">
-                    본인부담률·등급은 1-1 수급자 정보와 계약서가 같은 값을 씁니다. [계약서 수정]에서 비급여 칸을 고쳐 저장하면 이 화면의 예상 청구액과 새로
-                    발행하는 청구서에 바로 반영됩니다. 이미 발행한 달은 원장에 남은 금액을 그대로 청구합니다.
+                    본인부담률·등급은 1-1 수급자 기본정보와 계약서가 같은 값을 씁니다. [본인부담률 수정]에서 어르신의 감경 구분을 고치거나 [계약서 수정]에서 비급여 칸을 고쳐 저장하면 이 화면의 예상
+                    청구액과 새로 발행하는 청구서에 바로 반영됩니다. 이미 발행한 달은 원장에 남은 금액을 그대로 청구합니다.
                   </p>
                 </div>
               )
@@ -1179,7 +1190,7 @@ export function BillingPage({ screen = 'm-7-1' }: { screen?: string }) {
       </Modal>
 
       <p className="mt-3 text-[12px] text-ink-600">
-        기준일 {fmtKo(today)} · 청구액은 입소 계약서(1-1)의 수가·일수·본인부담률과 비급여(④ 식사재료비·⑤ 상급침실료·⑥ 이·미용비·⑦ 간식비·기타)로
+        기준일 {fmtKo(today)} · 청구액은 1-1 수급자 기본정보의 본인부담률과 입소 계약서의 수가·일수·비급여(④ 식사재료비·⑤ 상급침실료·⑥ 이·미용비·⑦ 간식비·기타)로
         계산한 참고 금액입니다. 실제 청구는 공단 청구 결과와 보호자 감경 확인 후 확정됩니다. · 납부기한 매월 5일
       </p>
     </>

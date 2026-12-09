@@ -10,6 +10,7 @@ import { BINDER_DOC_ORDER, DOC_SPECS } from '../data/consentDocs'
 import { CertFilePanel } from '../components/CertFile'
 import { STANDARD_TERMS, TERMS_PREFIX, TERMS_TITLE } from '../data/contractTerms'
 import { copayLabel, extraMonthlyOf, won } from '../data/fees'
+import { copayRateOf } from '../data/billing'
 import { BasicPage } from './Basic'
 import { AssessPage, assessDone } from './Assess'
 import { PlanPage } from './Plan'
@@ -260,7 +261,7 @@ function binderOf(state: AppState, rid: string, today: string): Binder {
         ['계약번호', contract?.no ?? '—'],
         ['계약기간', contract ? `${contract.from} ~ ${contract.to}` : '—'],
         ['급여종류', contract?.serviceType ?? '—'],
-        ['본인부담률', contract ? `${contract.copayRate}%` : '—'],
+        ['본인부담률', copayLabel(copayRateOf(state, r.id))],
         ['서명', contract ? `수급자 ${contract.residentSigned ? '완료' : '대기'} · 보호자 ${contract.guardianSigned ? '완료' : '대기'}` : '—'],
         ['제공문서', docsTotal ? `${docsOk}/${docsTotal}종` : '—'],
       ],
@@ -274,6 +275,7 @@ function binderOf(state: AppState, rid: string, today: string): Binder {
         ['인정등급', r.grade],
         ['인정번호', r.certNo || '—'],
         ['인정기간', `${r.certFrom || '—'} ~ ${r.certTo || '—'}`],
+        ['본인부담률', copayLabel(copayRateOf(state, r.id))],
         ['입소일', r.admitDate || '—'],
         ['일일수가', contract?.dailyFee ? `${Number(contract.dailyFee).toLocaleString('ko-KR')}원` : '—'],
         ['월 급여일수', contract?.daysPerMonth ? `${contract.daysPerMonth}일` : '—'],
@@ -639,6 +641,14 @@ function BinderTabs({
   )
 }
 
+/** 납부일 표시 — 계약서에 「매월 5일」처럼 적혀 있어도 「5」처럼 적혀 있어도 한 번만 붙인다 */
+function payDayText(c?: { payDay?: string }): string {
+  const v = (c?.payDay ?? '').trim()
+  if (!v) return '—'
+  if (v.includes('일')) return v
+  return v.includes('월') ? `${v} 일` : `매월 ${v}일`
+}
+
 /* ───────── 화면 ───────── */
 
 export function BinderPage({ part }: { part?: StepKey }) {
@@ -808,7 +818,7 @@ export function BinderPage({ part }: { part?: StepKey }) {
                       : '—'}
                   </span>
                   <span className="text-ink-700">
-                    <b className="text-ink-700">납부</b> {state.contracts?.[r.id] ? `월 ${state.contracts[r.id].payDay}일 · ${state.contracts[r.id].payMethod}` : '—'}
+                    <b className="text-ink-700">납부</b> {state.contracts?.[r.id] ? `${payDayText(state.contracts[r.id])} · ${state.contracts[r.id].payMethod}` : '—'}
                   </span>
                   <span className="text-ink-700">
                     <b className="text-ink-700">비급여</b>{' '}
@@ -937,11 +947,18 @@ export function BinderPage({ part }: { part?: StepKey }) {
             </Btn>
           </span>
         </div>
-        <div className="grid gap-x-4 gap-y-1.5 px-4 py-2.5 text-[12.5px] text-ink-700 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-x-4 gap-y-1.5 px-4 py-2.5 text-[12.5px] text-ink-700 sm:grid-cols-2 lg:grid-cols-3">
           <span><b className="text-ink-700">성명</b> {r.name} · {r.gender}</span>
           <span><b className="text-ink-700">생년월일</b> {r.birth} (만 {ageOf(r.birth)}세)</span>
           <span><b className="text-ink-700">등급·인정번호</b> {r.grade} · {r.certNo || '—'}</span>
           <span><b className="text-ink-700">인정기간</b> {r.certFrom} ~ {r.certTo}</span>
+          <span>
+            <b className="text-ink-700">본인부담률</b>{' '}
+            <span className="num rounded bg-brand-50 px-1.5 py-[1px] text-[12px] font-extrabold text-brand-800">
+              {copayLabel(copayRateOf(state, r.id))}
+            </span>
+            <span className="ml-1 text-[11.5px] text-ink-600"> · 6번 본인부담금 청구에 적용</span>
+          </span>
           <span><b className="text-ink-700">입소일·생활실</b> {r.admitDate} · {r.room}</span>
           <span><b className="text-ink-700">보호자</b> {r.guardian?.name || '—'}({r.guardian?.relation || '—'}) {r.guardian?.phone || ''}</span>
           <span><b className="text-ink-700">담당</b> {state.staff.find((s) => s.id === r.staffId)?.name ?? r.staffId}</span>
@@ -975,6 +992,7 @@ export function BinderPage({ part }: { part?: StepKey }) {
               </div>
               <div className="ml-auto flex flex-wrap items-center gap-1.5">
                 <span className="chip border-ink-200 bg-white text-ink-800">인정 {r.certFrom} ~ {r.certTo}</span>
+                <span className="chip border-brand-200 bg-brand-50 text-brand-800">본인부담 {copayLabel(copayRateOf(state, r.id))}</span>
                 <span className="chip border-ink-200 bg-white text-ink-800">입소 {r.admitDate}</span>
               </div>
             </div>
@@ -1351,9 +1369,9 @@ function ContractBody({ state, r }: { state: AppState; r: Resident }) {
     ['급여종류', c?.serviceType ?? '시설급여(노인요양시설)'],
     ['일일수가', c?.dailyFee ? `${Number(c.dailyFee).toLocaleString('ko-KR')}원` : '—'],
     ['월 급여일수', c?.daysPerMonth ? `${c.daysPerMonth}일` : '—'],
-    ['본인부담률', c ? copayLabel(c.copayRate) : '—'],
+    ['본인부담률', copayLabel(copayRateOf(state, r.id))],
     ['비급여(월)', extraText],
-    ['납부', c ? `매월 ${c.payDay}일 · ${c.payMethod}` : '—'],
+    ['납부', c ? `${payDayText(c)} · ${c.payMethod}` : '—'],
     ['제공일정', c ? `주 ${c.scheduleDays}일 · ${c.scheduleTimes}${c.scheduleNote ? ` · ${c.scheduleNote}` : ''}` : '—'],
   ]
   return (
@@ -1643,6 +1661,7 @@ const EMPTY_NEW = {
   certNo: '',
   certFrom: '',
   certTo: '',
+  copayRate: '20',
   admitDate: '',
   room: '',
   gName: '',
@@ -1671,6 +1690,7 @@ function NewResidentModal({ open, onClose }: { open: boolean; onClose: () => voi
       certNo: f.certNo,
       certFrom: f.certFrom,
       certTo: f.certTo,
+      copayRate: Math.min(100, Number(f.copayRate) || 0),
       admitDate: f.admitDate || todayISO(),
       room: f.room || '미배정',
       status: '입소중',
@@ -1750,6 +1770,30 @@ function NewResidentModal({ open, onClose }: { open: boolean; onClose: () => voi
         </Field>
         <Field label="인정 종료일">
           <Inp type="date" value={f.certTo} onChange={(v) => set({ certTo: v })} />
+        </Field>
+        <Field label="본인부담률" className="sm:col-span-2" hint="급여비용 중 어르신이 부담하는 비율 — 일반 20% · 감경 12%·8% · 기초 0%">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <Pick
+              value={f.copayRate}
+              ariaLabel="본인부담률"
+              size="sm"
+              onPick={(v) => set({ copayRate: v })}
+              options={[
+                { value: '20', label: '일반 20%' },
+                { value: '12', label: '감경 12%' },
+                { value: '8', label: '감경 8%' },
+                { value: '0', label: '기초 0%' },
+              ]}
+            />
+            <span className="flex items-center gap-1">
+              <Inp
+                value={f.copayRate}
+                onChange={(v) => set({ copayRate: v.replace(/[^0-9]/g, '').slice(0, 2) })}
+                className="w-[52px] text-center"
+              />
+              <span className="text-[13px] font-semibold text-ink-600">%</span>
+            </span>
+          </div>
         </Field>
         <Field label="생활실">
           <Inp value={f.room} onChange={(v) => set({ room: v })} placeholder="예: 203호 2인실" />
@@ -2034,7 +2078,7 @@ function printDocs(state: AppState, b: Binder, today: string): PreviewDoc[] {
               contract ? `${contract.from} ~ ${contract.to}` : '—',
               contract?.serviceType ?? '—',
               contract?.dailyFee ? `${Number(contract.dailyFee).toLocaleString('ko-KR')}원` : '—',
-              contract ? `${contract.copayRate}%` : '—',
+              copayLabel(copayRateOf(state, r.id)),
               contract?.extraFee && contract.extraFee !== '0' ? `${Number(contract.extraFee).toLocaleString('ko-KR')}원` : '없음',
             ],
           ]}
@@ -2045,7 +2089,7 @@ function printDocs(state: AppState, b: Binder, today: string): PreviewDoc[] {
             rows={[
               [
                 contract ? `주 ${contract.scheduleDays}일 · ${contract.scheduleTimes}` : '—',
-                contract?.payDay ? `매월 ${contract.payDay}일` : '—',
+                contract?.payDay ? payDayText(contract) : '—',
                 contract?.payMethod ?? '—',
                 contract ? (contract.residentSigned ? '서명 완료' : '미서명') : '—',
                 contract ? (contract.guardianSigned ? '서명 완료' : '미서명') : '—',
@@ -2067,8 +2111,8 @@ function printDocs(state: AppState, b: Binder, today: string): PreviewDoc[] {
     <PrintPage title="장기요양인정서 · 표준장기요양이용계획서" sub={`1-1-2 · ${head}`} sign={false}>
       <PrintSection title="① 장기요양인정서">
         <PrintTable
-          head={['인정번호', '인정등급', '인정기간', '인정일', '신청 구분']}
-          rows={[[r.certNo, r.grade, `${r.certFrom} ~ ${r.certTo}`, r.certFrom, '시설급여(노인요양시설)']]}
+          head={['인정번호', '인정등급', '인정기간', '본인부담률', '인정일', '신청 구분']}
+          rows={[[r.certNo, r.grade, `${r.certFrom} ~ ${r.certTo}`, copayLabel(copayRateOf(state, r.id)), r.certFrom, '시설급여(노인요양시설)']]}
         />
         <div className="mt-1 text-[10px] text-neutral-600">첨부: {state.certDocs?.[r.id]?.name ?? '인정서 스캔본·PDF 없음'}</div>
       </PrintSection>
@@ -2080,7 +2124,7 @@ function printDocs(state: AppState, b: Binder, today: string): PreviewDoc[] {
               state.certDocs?.[r.id]?.serviceType || contract?.serviceType || '시설급여',
               contract?.dailyFee ? `${Number(contract.dailyFee).toLocaleString('ko-KR')}원` : '—',
               contract?.daysPerMonth ? `${contract.daysPerMonth}일` : '—',
-              contract ? `${contract.copayRate}%` : '—',
+              copayLabel(copayRateOf(state, r.id)),
               contract?.extraFee && contract.extraFee !== '0' ? `${Number(contract.extraFee).toLocaleString('ko-KR')}원` : '없음',
             ],
           ]}
@@ -2107,7 +2151,7 @@ function printDocs(state: AppState, b: Binder, today: string): PreviewDoc[] {
           head={['항목', '내용']}
           rows={[
             ['급여제공 원칙', '수급자의 욕구와 기능상태에 맞추어 급여제공계획에 따라 제공하며, 변경 시 보호자에게 알리고 동의를 받습니다.'],
-            ['본인부담금', contract ? `급여비용의 ${contract.copayRate}% (매월 ${contract.payDay}일 납부, ${contract.payMethod})` : '—'],
+            ['본인부담금', `급여비용의 ${copayRateOf(state, r.id)}% (${payDayText(contract)} 납부, ${contract?.payMethod ?? '—'})`],
             ['상담·불만', '기관 담당자 및 보호자 상담(1-4 상담일지)을 통해 접수·처리합니다.'],
           ]}
         />

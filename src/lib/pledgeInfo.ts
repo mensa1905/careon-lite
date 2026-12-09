@@ -1,5 +1,6 @@
 import type { AppState, Resident } from './types'
 import { copayLabel } from '../data/fees'
+import { copayRateOf } from '../data/billing'
 
 /* ────────────────────────────────────────────────────────────
  * 1-1-3 안내문 두 종 — 계약서·보호자 정보에서 그대로 채운다.
@@ -14,8 +15,8 @@ export function guideRows(state: AppState | undefined, r: Resident): [string, st
     ['급여종류', c?.serviceType ?? '시설급여(노인요양공동생활가정)'],
     ['제공 내용', '신체활동 지원(식사·배설·목욕·이동·체위변경), 간호·건강관리(활력·투약·욕창), 인지·신체기능 향상 훈련, 프로그램·상담'],
     ['제공 일정', c ? `${c.scheduleDays} · ${c.scheduleTimes}${c.scheduleNote ? ` · ${c.scheduleNote}` : ''}` : '1-1-1 입소 계약서에서 입력'],
-    ['납부일·방법', c ? `매월 ${c.payDay} · ${c.payMethod}` : '—'],
-    ['본인부담률', c ? copayLabel(c.copayRate) : '—'],
+    ['납부일·방법', c ? `${c.payDay} · ${c.payMethod}` : '—'],
+    ['본인부담률', c ? copayLabel(state ? copayRateOf(state, r.id) : Number(c.copayRate) || 20) : '—'],
     ['상담·불만 접수', '담당 사회복지사·시설장 상담(상담일지 기록), 접수 즉시 처리 결과를 보호자에게 알림'],
     ['보호자 연락처', r.guardian ? `${r.guardian.name}(${r.guardian.relation}) · ${r.guardian.phone}` : '—'],
   ]
