@@ -20,6 +20,8 @@ import { dutyOf } from '../lib/roster'
  *  · 요일(월~일) × 시간(01: ~ 24:) 24행
  *  · 요일마다 [시간(분)] [소변 ○/△] [대변 ○/△/□] [교환 ✓]
  *  · 분 칸은 네모 칸에 직접 치거나(00~60) 칸을 눌러 00~60에서 바로 고른다.
+ *  · 2026-12-09 사용자 지시 — 소변·대변을 찍으면 같은 시간대 교환이 비어 있을 때 ✓를 함께 찍는다
+ *    (교환만 빼려면 ✓를 한 번 더 눌러 끈다).
  *  · 저장: state.careExcretion[`${rid}|${date}`]['01'] = '분|소변|대변|교환'
  * ──────────────────────────────────────────────────────────── */
 
@@ -98,6 +100,10 @@ export function CareExcretionPage() {
     patchDay(date, (o) => {
       const a = partsOf(o[hour] ?? '')
       a[idx] = val
+      /* 2026-12-09 사용자 지시 — 소변·대변을 찍으면 그 시간대 교환(✓)도 함께 찍는다.
+       *  이미 교환을 찍어 둔 칸은 건드리지 않고, 소변·대변을 끌 때 교환까지 지우지도 않는다.
+       *  교환만 따로 빼려면 교환 칸(✓)을 한 번 더 누른다. */
+      if ((idx === 1 || idx === 2) && val && !a[3]) a[3] = '✓'
       if (!a.some(Boolean)) delete o[hour]
       else o[hour] = a.join('|')
     })
@@ -377,7 +383,7 @@ export function CareExcretionPage() {
 
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1 border-b border-brand-100 bg-brand-50/40 px-3 py-1.5 text-[12px] font-semibold text-brand-800 sm:px-4">
           <Icon.pen className="h-3 w-3" />
-          <span>분 칸을 누르면 00~60을 한 번에 고르는 판이 뜹니다 — 직접 숫자를 쳐도 됩니다. 조회 중에도 칸을 누르면 수정 모드로 바뀝니다.</span>
+          <span>분 칸을 누르면 00~60을 한 번에 고르는 판이 뜹니다 — 직접 숫자를 쳐도 됩니다. 소변·대변을 찍으면 그 시간대 교환(✓)도 함께 찍힙니다 — 교환만 빼려면 ✓를 한 번 더 누릅니다.</span>
         </div>
 
         <FormGate editing={editing} hint={false} className="freeze-tbl overflow-x-auto">

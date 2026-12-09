@@ -290,6 +290,8 @@ export function nurseWeekSpecial(
   week: { cells: Record<string, Record<string, string>> },
   resident: Resident,
   dates: string[],
+  /** 2-4 배설관찰기록에서 센 날짜별 대변 횟수 — 넘기면 3-1 손 기록 대신 이 값으로 센다 */
+  stoolPerDay?: number[],
 ): string {
   const filled = dates.map((d) => week.cells[d]).filter(Boolean)
   if (!filled.length) return '이번 주 건강관리 기록이 아직 없습니다. 활력징후·피부·배설·통증 항목을 먼저 기록해 주세요.'
@@ -320,7 +322,7 @@ export function nurseWeekSpecial(
 
   const bowel = uniq(collect('bowel'))
   if (bowel.length) lines.push(`배변양상은 ${bowel.join('·')}로 기록되었으며 배설량과 피부 상태를 함께 관찰함.`)
-  const stool = count(filled.filter((c) => c.stool))
+  const stool = stoolPerDay ? stoolPerDay.filter((n) => n > 0).length : count(filled.filter((c) => c.stool))
   if (stool) lines.push(`주간 배변 ${stool}회 확인됨.`)
 
   const pain = collect('painSite')

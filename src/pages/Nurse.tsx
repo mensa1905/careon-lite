@@ -16,6 +16,7 @@ import {   docAction, roleLabel, rolesTextOf } from '../lib/permissions'
 import { staffName } from '../lib/office'
 import { cn } from '../lib/cn'
 import { crossCheckWeek } from '../lib/crossCheck'
+import { excretionTally, type ExcretionTally } from '../lib/excretion'
 import { TierDocsForScreen } from '../components/TierDocs'
 import { CrossBanner } from '../components/CrossBanner'
 import { VitalPage } from './Vital'
@@ -112,6 +113,13 @@ export function NursePage() {
   const logPage = (ds: string[], ws: string, key?: string) => {
     const w = state.nurseWeek[`${rid}|${ws}`] ?? EMPTY_WEEK
     const cellOf = (d: string, k: string) => w.cells[d]?.[k] ?? ''
+    /* 소변·대변은 2-4 배설관찰기록에서 센 횟수로 찍는다 — 3-1 화면과 같은 값이 나가야 한다.
+     *  2-4 기록이 없는 날은 예전에 손으로 적어 둔 값을 그대로 쓴다. */
+    const autoText = (d: string, k: string, unit?: string) => {
+      const t = excretionTally(state, rid, d)
+      if (t.slots > 0) return `${k === 'urine' ? t.urine : t.stool}${unit ?? ''}`
+      return cellOf(d, k)
+    }
     return (
       <PrintPage
         key={key ?? ws}
@@ -164,7 +172,7 @@ export function NursePage() {
                       </th>
                       {ds.map((d) => (
                         <td key={d} className="border border-neutral-500 px-1 py-0.5 text-center">
-                          {cellOf(d, row.key)}
+                          {row.key === 'urine' || row.key === 'stool' ? autoText(d, row.key, row.unit) : cellOf(d, row.key)}
                         </td>
                       ))}
                     </tr>
@@ -406,7 +414,17 @@ export function NursePage() {
                                 isToday && 'bg-brand-50/30',
                               )}
                             >
-                              {row.kind === 'text' ? (
+                              {(row.key === 'urine' || row.key === 'stool') ? (
+                                /* 2-4 배설관찰기록 자동 연동 — 손 입력 대신 2-4에서 센 횟수를 보여 준다 */
+                                <ExcretionLinkCell
+                                  tally={excretionTally(state, rid, date)}
+                                  kind={row.key}
+                                  unit={row.unit}
+                                  legacy={cell(date, row.key)}
+                                  label={row.label}
+                                  onGo={() => go('care-excretion')}
+                                />
+                              ) : row.kind === 'text' ? (
                                 <input
                                   value={cell(date, row.key)}
                                   readOnly={!editing}
@@ -692,7 +710,15 @@ export function NursePage() {
         title="건강관리 기록 기반 특이사항 작성"
         label="기록 종합 생성"
         before={week.special}
-        after={nurseWeekSpecial(week, resident, days)}
+        after={nurseWeekSpecial(
+          week,
+          resident,
+          days,
+          days.map((d) => {
+            const t = excretionTally(state, rid, d)
+            return t.slots > 0 ? t.stool : Number((week.cells[d]?.stool ?? '').trim()) || 0
+          }),
+        )}
         onApply={(v) => {
           patch((w) => (w.special = v))
           setAi(null)
@@ -700,6 +726,64 @@ export function NursePage() {
         onClose={() => setAi(null)}
       />
     </>
+  )
+}
+
+/* ────────────────────────────────────────────────────────────
+ * 3-1 「소변」「대변」 칸 — 2026-12-09 사용자 지시로 손으로 적던 칸을 없애고
+ *  2-4 배설관찰기록에서 센 횟수를 그대로 가져와 보여 준다(2-1 화장실이용하기와 같은 흐름).
+ *   · 2-4 기록이 있으면(slots>0) 소변·대변 횟수와 「2-4 자동」 배지를 보인다 — 0회도 그대로 보인다.
+ *   · 2-4 기록이 없으면 예전에 손으로 적어 둔 값을 「이전 기록」으로, 그것도 없으면 「2-4에 기록」으로 안내한다.
+ *   · 칸을 누르면 2-4 배설관찰기록으로 바로 간다.
+ * ──────────────────────────────────────────────────────────── */
+function ExcretionLinkCell({
+  tally,
+  kind,
+  unit,
+  legacy,
+  label,
+  onGo,
+}: {
+  tally: ExcretionTally
+  kind: 'urine' | 'stool'
+  unit?: string
+  legacy: string
+  label: string
+  onGo: () => void
+}) {
+  const auto = tally.slots > 0
+  const old = Number((legacy ?? '').trim())
+  const n = auto ? tally[kind] : old > 0 ? old : 0
+  const name = kind === 'urine' ? '소변' : '대변'
+  return (
+    <button
+      type="button"
+      onClick={onGo}
+      aria-label={`${name} ${n}회 — 2-4 배설관찰기록에서 자동으로 가져옵니다. 누르면 2-4로 이동합니다.`}
+      title={
+        auto
+          ? `2-4 배설관찰기록 자동 집계 — 소변 ${tally.urine} · 대변 ${tally.stool} · 교환 ${tally.change}. 누르면 2-4로 이동합니다.`
+          : n
+            ? '2-4에 기록하기 전에 손으로 적어 둔 값입니다 — 2-4에 기록하면 그 값으로 바뀝니다.'
+            : '2-4 배설관찰기록에 이 날짜 기록이 없습니다 — 누르면 2-4로 이동합니다.'
+      }
+      className="grid w-full justify-items-center gap-[1px] rounded-[6px] px-[1px] py-[2px] transition hover:bg-brand-50/70 active:scale-[.98]"
+    >
+      <span className="flex items-baseline justify-center gap-[2px] leading-none">
+        <b className="num text-[15px] font-extrabold text-ink-900">{n || '–'}</b>
+        {n ? <span className="text-[10.5px] font-semibold text-ink-600">{unit ?? '회'}</span> : null}
+      </span>
+      {auto ? (
+        <>
+          <span className="num block w-full text-center text-[9.5px] font-semibold leading-none text-ink-700">
+            소변{tally.urine}·대변{tally.stool}·교환{tally.change}
+          </span>
+          <span className="block text-[9px] font-bold leading-none text-brand-700">2-4 자동</span>
+        </>
+      ) : (
+        <span className="text-[10px] leading-none text-ink-500">{n ? '이전 기록' : '2-4에 기록'}</span>
+      )}
+    </button>
   )
 }
 
