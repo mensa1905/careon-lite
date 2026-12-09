@@ -430,7 +430,13 @@ export function CarePage() {
                       } else if (row.kind === 'mark') val = day.marks[row.key] ?? ''
                       else if (row.kind === 'count') val = day.texts[row.key] ? `${day.texts[row.key]}${row.unit ?? ''}` : ''
                       else if (row.kind === 'text') val = day.texts[row.key] ?? ''
-                      else if (row.key === 'mealKind') val = (day.texts.mealKind ?? '').replace(/^\d+\s*/, '')
+                      else if (row.key === 'mealKind')
+                        /* 복수 선택 — 「1 일반식, 4 보충식」의 앞 번호를 떼고 「일반식, 보충식」으로 */
+                        val = (day.texts.mealKind ?? '')
+                          .split(',')
+                          .map((s) => s.trim().replace(/^\d+\s*/, ''))
+                          .filter(Boolean)
+                          .join(', ')
                       else if (row.key === 'intake') val = day.texts.intake === '1' ? '전량' : day.texts.intake ?? ''
                       else if (row.key === 'walk') val = day.texts.walk ?? ''
                       else if (row.key === 'vitals')
@@ -925,6 +931,10 @@ export function CarePage() {
                         >
                           {row.label}
                           {row.key === 'bath' ? <span className="ml-1 text-[11px] text-ink-600">(요일 {resident.bathDay})</span> : null}
+                          {/* 2026-12-09 — 식사 종류는 둘 이상을 함께 고를 수 있다는 것을 라벨에서 일려 준다 */}
+                          {row.key === 'mealKind' ? (
+                            <span className="ml-1 whitespace-nowrap text-[10.5px] font-bold text-brand-700">(복수 선택)</span>
+                          ) : null}
                         </td>
                         {days.map((date) => {
                           const day = getDay(date)
@@ -1303,6 +1313,14 @@ function MealTab({
     const day = state.care[`${id}|${d}`] ?? EMPTY
     return { kind: day.texts.mealKind ?? '', intake: day.texts.intake ?? '' }
   }
+  /* 식사 종류는 복수 선택(2026-12-09) — 「1 일반식, 4 보충식」
+   *  앞 번호를 떼고 「·」로 이어 좁은 요일 칸에서도 두 중짜라도 읽힌다. */
+  const kindText = (v: string) =>
+    v
+      .split(',')
+      .map((s) => s.trim().replace(/^\d+\s*/, ''))
+      .filter(Boolean)
+      .join(' · ')
   /* 예전 2-1-1 기록(수급자·일자별 도움 정도) — 남아 있으면 함께 보여 준다 */
   const helpOf = (id: string, d: string) =>
     (state.records['m-2-1-1'] ?? []).find((r) => r.rid === id && r.values.date === d)?.values.help ?? ''
@@ -1350,7 +1368,7 @@ function MealTab({
               이번 주
             </Btn>
           </div>
-          <span className="text-[12px] text-ink-600">식사 종류는 1 일반식 · 2 죽 · 3 유동식 · 4 보충식, 섭취량은 전량 · 1/2 이상 · 1/2 미만 · 기타(사유는 특이사항)입니다.</span>
+          <span className="text-[12px] text-ink-600">식사 종류는 1 일반식 · 2 죽 · 3 유동식 · 4 보충식이며 <b className="text-ink-800">여러 개를 함께 고를 수 있습니다</b>(예: 일반식+보충식). 섭취량은 전량 · 1/2 이상 · 1/2 미만 · 기타(사유는 특이사항)입니다.</span>
         </div>
         <div className="freeze-tbl overflow-x-auto">
           <table className="grid-table min-w-[760px]">
@@ -1385,8 +1403,8 @@ function MealTab({
                           <span className="text-[12px] text-ink-500">미입력</span>
                         ) : (
                           <div className="leading-tight">
-                            <div className="num text-[12.5px] font-semibold text-ink-800">
-                              {c.kind ? c.kind.replace(/^\d+\s*/, '') : '—'}
+                            <div className="num text-[12.5px] font-semibold text-ink-800" title={kindText(c.kind)}>
+                              {kindText(c.kind) || '—'}
                             </div>
                             <div className="text-[11.5px] text-ink-700">{c.intake ? (c.intake === '1' ? '전량' : c.intake) : ''}</div>
                           </div>
@@ -1663,9 +1681,20 @@ function DayCell({
       />
     )
 
-  /* 식사 종류 — 한 줄을 차지하던 때와 달리 이제 제 줄을 갖는다. 요일 칸 안 라벨(식사/섭취)은 지우고 2열로 펼친다. */
+  /* 식사 종류 — 한 끼에 둘 이상(일반식+보충식)을 함께 고를 수 있다(2026-12-09 사용자 지시).
+   *  저장 값은 예전 단일 선택 그대로 쉼포로 잇는 문자열이라 기존 저장본·2-2·2-8과 계속 맞는다. */
   if (row.key === 'mealKind')
-    return <InlinePick ariaLabel="식사 종류" options={MEAL_OPTS} value={day.texts.mealKind ?? ''} onPick={(v) => onPick('mealKind', v)} cols={2} dense />
+    return (
+      <InlinePick
+        multiple
+        ariaLabel="식사 종류 (여러 개 선택 가능)"
+        options={MEAL_OPTS}
+        value={day.texts.mealKind ?? ''}
+        onPick={(v) => onPick('mealKind', v)}
+        cols={2}
+        dense
+      />
+    )
 
   if (row.key === 'intake')
     return <InlinePick ariaLabel="섭취량" options={INTAKE_OPTS} value={day.texts.intake ?? ''} onPick={(v) => onPick('intake', v)} cols={2} dense />

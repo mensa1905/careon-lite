@@ -19,6 +19,9 @@ export type InlineOpt = {
  * 2026-12-08 시인성 강화 — 50대 후반~70대 직원·어르신이 한눈에 보도록
  *  · 미선택: 흐린 연회색(ink-200) 1px → 진한 슬레이트(#64748b) 1.5px, 글씨도 진하게
  *  · 선택  : 테두리·바탕·글씨 대비를 한 단계 더 올린다(제공=초록, 미제공=빨강, 미기록=회색)
+ *
+ * 2026-12-09 복수 선택(`multiple`) — 식사 종류처럼 한 끼에 둘 이상(일반식+보충식)을 함께 고른다.
+ *  버튼 하나를 누르면 그 값만 켜고 끄고, 생김새·2열 배치는 단일 선택과 똑같이 둔다.
  * ──────────────────────────────────────────────────────────── */
 export function InlinePick({
   options,
@@ -29,6 +32,7 @@ export function InlinePick({
   tap,
   cols = 1,
   dense = false,
+  multiple = false,
 }: {
   options: InlineOpt[]
   value: string
@@ -41,13 +45,20 @@ export function InlinePick({
   cols?: 1 | 2
   /** 글자를 한 단계 줄이고 좌우 여백을 좁혀 좁은 칸에서도 두 열이 들어오게 */
   dense?: boolean
+  /** 2026-12-09 식사 종류처럼 여러 개를 함께 고를 수 있는 칸.
+   *  저장 값은 예전 단일 선택과 똑같이 문자열 하나 — 여러 개면 `일반식, 보충식`처럼 쉼표로 잇는다. */
+  multiple?: boolean
 }) {
   const gid = useId()
+  /* multiple — 「1 일반식」처럼 한 값만 있던 예전 저장본도 그대로 읽힌다 */
+  const picked = multiple ? value.split(',').map((s) => s.trim()).filter(Boolean) : []
   return (
     <div
-      role="radiogroup"
+      role={multiple ? 'group' : 'radiogroup'}
       aria-label={ariaLabel}
+      aria-multiselectable={multiple || undefined}
       data-pickgrp={gid}
+      data-multi={multiple || undefined}
       data-cols={cols}
       className={cn(
         'items-stretch gap-[3px]',
@@ -56,22 +67,33 @@ export function InlinePick({
       )}
     >
       {options.map((o) => {
-        const on = o.value === value
+        const on = multiple ? picked.includes(o.value) : o.value === value
         const bad = o.tone === 'off'
         const clear = o.tone === 'clear'
         return (
           <button
             key={o.value || '_none'}
             type="button"
-            role="radio"
-            aria-checked={on}
+            role={multiple ? undefined : 'radio'}
+            aria-checked={multiple ? undefined : on}
+            aria-pressed={multiple ? on : undefined}
             data-pickv={o.value}
             title={o.hint}
             aria-label={ariaLabel ? `${ariaLabel} ${o.label}` : o.label}
             onClick={() => {
               tap?.()
-              /* 고른 것을 한 번 더 누르면 비운다 — 잘못 찍었을 때 한 번에 되돌린다 */
-              onPick(on && !clear ? '' : o.value)
+              if (multiple) {
+                /* 여러 개 — 누른 것만 켜고 끈다. 값은 options 순서대로 정렬해 잇는다 */
+                const next = on ? picked.filter((v) => v !== o.value) : [...picked, o.value]
+                const ordered = options
+                  .map((x) => x.value)
+                  .filter((v) => next.includes(v))
+                  .concat(next.filter((v) => !options.some((x) => x.value === v)))
+                onPick(ordered.join(', '))
+              } else {
+                /* 고른 것을 한 번 더 누르면 비운다 — 잘못 찍었을 때 한 번에 되돌린다 */
+                onPick(on && !clear ? '' : o.value)
+              }
             }}
             className={cn(
               'inline-flex min-h-[30px] min-w-[30px] select-none items-center justify-center rounded-[7px] border-2 px-[5px] text-[11.5px] font-bold leading-none transition active:scale-[.96] sm:min-h-[27px]',
