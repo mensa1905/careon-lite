@@ -41,7 +41,7 @@ const VISIBLE_COUNT = ALL_ITEMS.filter((i) => !i.hidden && menuOn(i.key)).length
 
 /* ───────── 상단 얇은 헤더: 로고·시설명·현황·계정 ───────── */
 function Header({ onOpenMenu, onOpenRail }: { onOpenMenu: () => void; onOpenRail: () => void }) {
-  const { state, lastSaved, railOpen, setRailOpen, today, go, screen } = useStore()
+  const { state, railOpen, setRailOpen, today, go, screen } = useStore()
   const [storageOpen, setStorageOpen] = useState(false)
   const out = state.residents.filter((r) => r.status === '외출중').length
   const prep = useMemo(() => summarize(computeEvalStatus(state), activeEvalItems(state)), [state])
@@ -117,10 +117,7 @@ function Header({ onOpenMenu, onOpenRail }: { onOpenMenu: () => void; onOpenRail
           ) : null}
         </button>
         ) : null}
-        <span className="hidden shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-white/10 px-2.5 py-1 text-[12.5px] font-medium text-hq-200 min-[1600px]:flex">
-          <span className="h-1.5 w-1.5 rounded-full bg-brand-400" />
-          자동 저장 {lastSaved ? lastSaved.slice(11) : '—'}
-        </span>
+        {/* 1600px 이상에서 '자동 저장' 배지가 헤더를 넘쳐 우측 직원 칸·로그아웃이 잘렸다 → 배지는 [저장본 관리] 창에만 둔다 */}
         <button
           onClick={onOpenRail}
           title="수급자 패널"          className={cn(
@@ -129,13 +126,13 @@ function Header({ onOpenMenu, onOpenRail }: { onOpenMenu: () => void; onOpenRail
           )}
         >
           <Icon.user className="h-3.5 w-3.5" />
-          <span className="hidden sm:inline">수급자</span>
+          <span className="hidden lg:inline">수급자</span>
         </button>
         <TabletButton />
         <button
           onClick={() => setStorageOpen(true)}
           title="저장본 관리 — 이 브라우저 저장본·이전 판 불러오기·JSON 내려받기·초기화"
-          className="hidden h-8 w-8 place-items-center rounded-lg border border-white/15 bg-transparent text-hq-300 transition hover:bg-white/10 hover:text-white sm:grid"
+          className="hidden h-8 w-8 place-items-center rounded-lg border border-white/15 bg-transparent text-hq-300 transition hover:bg-white/10 hover:text-white lg:grid"
         >
           <Icon.reset className="h-4 w-4" />
         </button>
@@ -273,7 +270,7 @@ function UserSwitcher() {
     {/* 휴대폰: [직] 배지를 눌러 직원 목록(바텀시트)에서 고른다 — 어르신 선택과 같은 결 */}
     <StaffPickerButton />
     <label
-      className="ml-0 hidden cursor-pointer items-center gap-1 rounded-lg border border-white/15 bg-white/5 py-1 pl-0.5 pr-1.5 transition hover:border-brand-400/70 hover:bg-white/10 md:ml-1 md:flex md:gap-2 md:pl-1 md:pr-2"
+      className="ml-0 hidden shrink-0 cursor-pointer items-center gap-1 rounded-lg border border-white/15 bg-white/5 py-1 pl-0.5 pr-1.5 transition hover:border-brand-400/70 hover:bg-white/10 md:ml-1 md:flex md:gap-2 md:pl-1 md:pr-2"
       title="접속 직원·직책을 바꿔 권한을 테스트합니다"
     >
       <span className={cn('grid h-6 w-6 place-items-center rounded-md text-[12px] font-bold', roles.includes('대표') ? 'bg-brand-400 text-hq-900' : 'bg-white/15 text-hq-100')}>
@@ -291,7 +288,8 @@ function UserSwitcher() {
             d.session = { userId: e.target.value, at: new Date().toISOString(), phone: s.phone }
           })
         }}
-        className="block max-w-[132px] cursor-pointer truncate bg-transparent text-[12.5px] font-semibold text-white outline-none xl:max-w-[150px]"
+        /* 이름 + 직책이 오른쪽에서 잘리지 않게 — 칸 폭은 글자 길이에 맞춰 늘리고(max-w는 넉넉히), 글자는 12px */
+        className="block w-auto max-w-[176px] cursor-pointer bg-transparent pr-0.5 text-[12px] font-semibold text-white outline-none lg:max-w-[210px] xl:max-w-[240px]"
         aria-label="접속 직원·직책 전환"
         title="접속 직원·직책 전환 (같은 휴대폰 로그인으로 다시 들어갑니다)"
       >
