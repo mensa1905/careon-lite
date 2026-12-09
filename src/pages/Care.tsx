@@ -21,6 +21,11 @@ import { CrossBanner } from '../components/CrossBanner'
 
 const EMPTY: CareDay = { marks: {}, texts: {}, notes: {} }
 const AREAS = CARE_SECTIONS.map((s) => ({ key: s.key, label: s.label }))
+/** 건강관리·간호관리 시간 — 2026-12-09 사용자 지시 「10분을 고정값으로 하고 거기서 더하기 빼기」.
+ *  · 화면: 저장된 적이 없는 날은 기본 10분을 연한 글씨로 보여 주고, −/+가 이 10분에서 오르내린다.
+ *  · 저장: −/+나 숫자 입력으로 실제로 손댄 날에만 값이 남는다(0까지 내리면 '0'으로 남는다).
+ *  · 인쇄: 저장된 값만 찍는다 — 적지 않은 날에 10분이 저절로 찍히면 서명 없는 시간이 되기 때문이다. */
+const DEFAULT_MIN: Record<string, number> = { healthMin: 10, nurseMin: 10 }
 /** 표 칸 안 선택 버튼 — 제공 / 미제공 (2026-12-09 「미기록」은 없앴다) */
 /* ── 목욕 제공 기록 — 아름다운요양원 요양기록지(2026) TABLE 3 r41~r44 그대로 ──
  *  날짜(월/일·요일) | 상태관찰(목욕 전·후: 혈압·체온·얼굴·입술·손톱색깔·피부손상·인지상태)
@@ -267,8 +272,11 @@ export function CarePage() {
   const stepCount = (date: string, key: string, delta: number) =>
     stamp(() =>
       patch(date, (x) => {
-        const n = Math.max(0, (Number(x.texts[key] ?? 0) || 0) + delta)
-        x.texts[key] = n ? String(n) : ''
+        const cur = x.texts[key] ?? ''
+        const base = cur === '' ? (DEFAULT_MIN[key] ?? 0) : Number(cur) || 0
+        const n = Math.max(0, base + delta)
+        /* 기본 10분이 있는 칸은 0도 '0'으로 남긴다 — 지운 빈칸과 0분을 구분해야 화면에 0이 유지된다 */
+        x.texts[key] = n ? String(n) : DEFAULT_MIN[key] !== undefined ? '0' : ''
       }),
     )
   /** 작성자 지정 — 당일 근무자 버튼 한 번이면 수정 모드로 바뀌면서 그 사람이 찍힌다.
@@ -1104,6 +1112,11 @@ export function CarePage() {
             </tbody>
           </table>
         </div>
+        {/* 2026-12-09 — 기본 10분이 무엇을 뜻하는지 표 아래에 한 줄로 밝힌다 */}
+        <div className="border-t border-ink-100 bg-ink-50/60 px-3 py-1.5 text-[11.5px] leading-relaxed text-ink-700">
+          · <b>건강관리·간호관리 시간</b>은 <b>기본 10분</b>입니다 — 연한 글씨의 10은 아직 기록 전이라는 뜻이고,{' '}
+          <b>−</b>/<b>+</b>를 누르거나 숫자를 적으면 그 날짜 기록이 되어 인쇄물에도 찍힙니다(기록 전 날은 인쇄에서 빈칸).
+        </div>
       </Card>
 
       {/* ── 주간 특이사항 및 조치사항 — 원본 요양기록지 TABLE 3 r45~r48 ── */}
@@ -1647,19 +1660,34 @@ function DayCell({
   }
 
   if (row.kind === 'count') {
+    /* 건강관리·간호관리 — 저장된 적이 없으면 기본 10분을 연하게 보여 준다 */
+    const raw = day.texts[row.key]
+    const def = DEFAULT_MIN[row.key]
+    const isDefault = raw === undefined && def !== undefined
     return (
       <div className="grid justify-items-center gap-[1px]">
         <div className="flex items-center justify-center gap-[2px]">
           <StepBtn dir="-" label={`${row.label} 줄이기`} onClick={() => onStep(row.key, -1)} />
           <input
-            value={day.texts[row.key] ?? ''}
+            value={isDefault ? String(def) : raw ?? ''}
             readOnly={ro}
+            data-default={isDefault ? '1' : undefined}
             onFocus={onFocus}
             onChange={(e) => onType(row.key, e.target.value.replace(/[^0-9.]/g, ''))}
             inputMode="numeric"
-            placeholder="0"
-            aria-label={row.label}
-            className="num h-[30px] w-[38px] rounded-[6px] border border-ink-200 bg-white text-center text-[12.5px] font-bold text-ink-800 placeholder:text-ink-400 focus:border-brand-400 focus:outline-none sm:h-[28px]"
+            placeholder={def !== undefined ? String(def) : '0'}
+            aria-label={def !== undefined ? `${row.label} (기본 ${def}분)` : row.label}
+            title={
+              def !== undefined
+                ? isDefault
+                  ? `기본 ${def}분 — −/+를 누르거나 숫자를 적으면 이 날짜 기록이 됩니다.`
+                  : `${row.label} ${raw || '0'}분 — −/+로 고칩니다.`
+                : undefined
+            }
+            className={cn(
+              'num h-[30px] w-[38px] rounded-[6px] border border-ink-200 bg-white text-center text-[12.5px] placeholder:text-ink-400 focus:border-brand-400 focus:outline-none sm:h-[28px]',
+              isDefault ? 'font-semibold text-ink-400' : 'font-bold text-ink-800',
+            )}
           />
           <StepBtn dir="+" label={`${row.label} 늘리기`} onClick={() => onStep(row.key, 1)} />
         </div>

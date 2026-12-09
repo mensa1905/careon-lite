@@ -553,6 +553,13 @@ input[type='radio'] {
   color: transparent !important;
   -webkit-text-fill-color: transparent;
 }
+/* 2026-12-09 — 건강관리·간호관리 시간의 「기본 10분」은 아직 기록 전이라는 뜻이라
+ *  조회 모드에서도 연한 글씨로 둔다(혈압·체온 칸의 회색 안내와 같은 결).
+ *  −/+나 숫자 입력으로 실제 기록이 되면 진한 글씨로 바뀐다. */
+[data-ro] .care-matrix input[data-default='1'][readonly] {
+  color: #a3adb8 !important;
+  -webkit-text-fill-color: #a3adb8 !important;
+}
 [data-ro] :is(input, textarea)[readonly]:focus {
   outline: none !important;
 }
