@@ -16,6 +16,7 @@ import { importPlan, medText, vitalText, weekLinks, type DayLink } from '../lib/
 import { rosterLine, rosterOf, suggestWriter, workingOn, writerNote } from '../lib/roster'
 import { cn } from '../lib/cn'
 import { crossCheckWeek, pressureOf } from '../lib/crossCheck'
+import { excretionCount, type ExcretionTally } from '../lib/excretion'
 import { CrossBanner } from '../components/CrossBanner'
 
 const EMPTY: CareDay = { marks: {}, texts: {}, notes: {} }
@@ -61,10 +62,11 @@ const bathRowDays = (days: string[], bathDay: string, getDay: (d: string) => Car
     return m === '✓' || m === '●' || DOW[dowIdx(d)] === bathDay || bathHasDetail(getDay(d))
   })
 
+/* 2026-12-09 사용자 지시 — 「미기록」 선택지는 없앴다. 미기록은 기록이 없는 것 자체로 드러나고,
+ *  고른 버튼을 한 번 더 누르면 값이 비워지는 동작(InlinePick)으로 잘못 찍은 것을 되돌린다. */
 const MARK_OPTS: InlineOpt[] = [
   { value: '✓', label: '✓제공' },
   { value: '●', label: '●미제공', tone: 'off' },
-  { value: '', label: '미기록', tone: 'clear' },
 ]
 /** 식사 종류 — 저장 값은 그대로 두고 버튼 글자만 짧게 */
 const MEAL_OPTS: InlineOpt[] = MEAL_KINDS.map((k) => ({
@@ -73,8 +75,8 @@ const MEAL_OPTS: InlineOpt[] = MEAL_KINDS.map((k) => ({
 }))
 /** 섭취량 — 전량 / 1/2이상 / 1/2미만 */
 const INTAKE_OPTS: InlineOpt[] = INTAKE_LEVELS.map((k) => ({ value: k, label: k === '1' ? '전량' : k.replace(/\s/g, '') }))
-/** 산책(외출) 동행 */
-const WALK_OPTS: InlineOpt[] = [...WALK_KINDS.map((k) => ({ value: k, label: k })), { value: '', label: '없음', tone: 'clear' as const }]
+/** 산책(외출) 동행 — 「없음」은 없앴다(2026-12-09). 안 나간 날은 빈칸으로 두고, 고른 값을 한 번 더 누르면 지워진다. */
+const WALK_OPTS: InlineOpt[] = WALK_KINDS.map((k) => ({ value: k, label: k }))
 /** 왼쪽 구분 열(좁은 칸)에 넣을 줄 나눔 — 50px 폭에서도 단어가 쪼개지지 않게 */
 const SEC_LINES: Record<string, string[]> = {
   '신체활동 지원': ['신체활동', '지원'],
@@ -411,10 +413,15 @@ export function CarePage() {
                       if (row.key === 'bath') {
                         /* 원본 서식의 「목욕」 칸은 제공 여부만 — 방법·시간은 원본에 없는 항목이라 적지 않는다 */
                         val = day.marks.bath ?? ''
+                      } else if (row.key === 'toilet') {
+                        /* 화장실이용 · 기저귀 교환 — 2-4 배설관찰기록에서 자동 집계(손으로 적지 않는다) */
+                        const c = excretionCount(state, rid, d, day.texts.toilet)
+                        val = c.n ? `${c.n}${row.unit ?? ''}` : ''
                       } else if (row.kind === 'mark') val = day.marks[row.key] ?? ''
                       else if (row.kind === 'count') val = day.texts[row.key] ? `${day.texts[row.key]}${row.unit ?? ''}` : ''
                       else if (row.kind === 'text') val = day.texts[row.key] ?? ''
-                      else if (row.key === 'meal') val = [day.texts.mealKind, day.texts.intake].filter(Boolean).join(' / ')
+                      else if (row.key === 'mealKind') val = (day.texts.mealKind ?? '').replace(/^\d+\s*/, '')
+                      else if (row.key === 'intake') val = day.texts.intake === '1' ? '전량' : day.texts.intake ?? ''
                       else if (row.key === 'walk') val = day.texts.walk ?? ''
                       else if (row.key === 'vitals')
                         val = [day.texts.bp, day.texts.temp ? `${day.texts.temp}℃` : ''].filter(Boolean).join(' / ')
@@ -770,7 +777,7 @@ export function CarePage() {
               미제공 <b className="num text-danger-600">{counts.off}</b>
             </span>
             <span className="font-semibold text-ink-700">
-              미기록 <b className={cn('num', counts.missing ? 'text-warn-700' : 'text-brand-700')}>{counts.missing}</b>
+              미입력 <b className={cn('num', counts.missing ? 'text-warn-700' : 'text-brand-700')}>{counts.missing}</b>
             </span>
             <span className="hidden font-semibold text-ink-700 sm:inline">
               오늘 근무 <b className="text-accent-700">{workingToday.join('·') || '없음'}</b>
@@ -784,10 +791,6 @@ export function CarePage() {
             <span className="inline-flex items-center gap-1">
               <span className="grid h-5 w-5 place-items-center rounded-md border border-danger-200 bg-danger-50 text-[12px] font-bold text-danger-600">●</span>
               미제공
-            </span>
-            <span className="inline-flex items-center gap-1">
-              <span className="grid h-5 w-5 place-items-center rounded-md border border-ink-200 bg-white text-[12px] text-ink-500">–</span>
-              미기록
             </span>
           </div>
         </div>
@@ -920,7 +923,7 @@ export function CarePage() {
                             <td
                               key={date}
                               className={cn(
-                                'c-day border-b border-l border-ink-100 align-top',
+                                'c-day border-b border-l border-ink-100 align-middle',
                                 isWeekend(date) && 'bg-ink-50/40',
                                 isToday && 'bg-brand-50/30',
                               )}
@@ -928,6 +931,7 @@ export function CarePage() {
                               <DayCell
                                 row={row}
                                 day={day}
+                                date={date}
                                 editing={editing}
                                 link={links.find((l) => l.date === date)}
                                 onMark={(v) => pickMark(date, row.key, v)}
@@ -935,6 +939,7 @@ export function CarePage() {
                                 onType={(key, v) => setText(date, key, v)}
                                 onStep={(key, delta) => stepCount(date, row.key, delta)}
                                 onFocus={touch}
+                                onGo={() => go('care-excretion')}
                               />
                             </td>
                           )
@@ -944,7 +949,7 @@ export function CarePage() {
 
                     {/* 특이사항 — 원본 서식처럼 그 영역의 마지막 항목 줄 */}
                     <TextRow
-                      label={`${sec.label} 특이사항`}
+                      label="특이사항"
                       noSec
                       days={days}
                       editing={editing}
@@ -1193,7 +1198,7 @@ export function CarePage() {
           setFlash('급여기록을 저장했습니다.')
         }}
         onCancel={() => gate.cancel()}
-        summary={<>{resident.name} · 제공 {counts.on} · 미기록 {counts.missing}</>}
+        summary={<>{resident.name} · 제공 {counts.on} · 미입력 {counts.missing}</>}
       />
 
 
@@ -1367,7 +1372,7 @@ function MealTab({
                     return (
                       <td key={d} className="text-center align-top">
                         {empty ? (
-                          <span className="text-[12px] text-ink-500">미기록</span>
+                          <span className="text-[12px] text-ink-500">미입력</span>
                         ) : (
                           <div className="leading-tight">
                             <div className="num text-[12.5px] font-semibold text-ink-800">
@@ -1528,6 +1533,7 @@ function SpecialTab({
 function DayCell({
   row,
   day,
+  date,
   editing,
   link,
   onMark,
@@ -1535,9 +1541,12 @@ function DayCell({
   onType,
   onStep,
   onFocus,
+  onGo,
 }: {
   row: (typeof CARE_ROWS)[number]
   day: CareDay
+  /** 이 칸의 날짜 — 화장실이용 칸이 2-4 배설관찰기록을 그날짜로 세는 데 쓴다 */
+  date: string
   editing: boolean
   link?: DayLink
   onMark: (v: string) => void
@@ -1545,7 +1554,10 @@ function DayCell({
   onType: (key: string, v: string) => void
   onStep: (key: string, delta: number) => void
   onFocus: () => void
+  /** 화장실이용 칸을 눌렀을 때 2-4 배설관찰기록으로 간다 */
+  onGo: () => void
 }) {
+  const { state, rid } = useStore()
   const ro = !editing
   const inputCls =
     'num w-full rounded-[6px] border border-ink-200 bg-white px-1 text-center text-[11.5px] text-ink-800 placeholder:text-ink-400 focus:border-brand-400 focus:outline-none'
@@ -1568,6 +1580,43 @@ function DayCell({
 
   if (row.kind === 'mark')
     return <InlinePick ariaLabel={row.label} options={MARK_OPTS} value={day.marks[row.key] ?? ''} onPick={onMark} />
+
+  /* 화장실이용하기 (기저귀 교환) — 2026-12-09 사용자 지시로 − / + 를 없애고 2-4 배설관찰기록에서 자동으로 센다.
+   *  두 서식이 서로 다른 횟수를 보이면 평가(기록의 일관성)에서 바로 문제가 되기 때문이다. */
+  if (row.key === 'toilet') {
+    const c = excretionCount(state, rid, date, day.texts.toilet)
+    const t: ExcretionTally = c.tally
+    return (
+      <button
+        type="button"
+        onClick={onGo}
+        aria-label={`${row.label} ${c.n}회 — 2-4 배설관찰기록에서 자동으로 가져옵니다. 누르면 2-4로 이동합니다.`}
+        title={
+          c.auto
+            ? `2-4 배설관찰기록 자동 집계 — 소변 ${t.urine} · 대변 ${t.stool} · 교환 ${t.change}. 누르면 2-4로 이동합니다.`
+            : c.n
+              ? '2-4에 기록하기 전에 손으로 적어 둔 값입니다 — 2-4에 기록하면 그 값으로 바뀝니다.'
+              : '2-4 배설관찰기록에 오늘 기록이 없습니다 — 누르면 2-4로 이동합니다.'
+        }
+        className="grid w-full justify-items-center gap-[1px] rounded-[6px] px-[1px] py-[2px] transition hover:bg-brand-50/70 active:scale-[.98]"
+      >
+        <span className="flex items-baseline justify-center gap-[2px] leading-none">
+          <b className="num text-[14px] font-extrabold text-ink-900">{c.n || '–'}</b>
+          {c.n ? <span className="text-[10px] font-semibold text-ink-600">{row.unit ?? '회'}</span> : null}
+        </span>
+        {c.auto ? (
+          <>
+            <span className="num block w-full text-center text-[8.5px] font-semibold leading-none text-ink-700">
+              소변{t.urine}·대변{t.stool}·교환{t.change}
+            </span>
+            <span className="block text-[7.5px] font-bold leading-none text-brand-700">2-4 자동</span>
+          </>
+        ) : (
+          <span className="text-[8.5px] leading-none text-ink-500">{c.n ? '이전 기록' : '2-4에 기록'}</span>
+        )}
+      </button>
+    )
+  }
 
   if (row.kind === 'count') {
     return (
@@ -1604,15 +1653,12 @@ function DayCell({
       />
     )
 
-  if (row.key === 'meal')
-    return (
-      <div className="grid grid-cols-[15px_minmax(0,1fr)] items-center gap-x-[3px] gap-y-[3px]">
-        <span className="text-[9.5px] font-bold leading-none text-ink-700">식사</span>
-        <InlinePick ariaLabel="식사 종류" options={MEAL_OPTS} value={day.texts.mealKind ?? ''} onPick={(v) => onPick('mealKind', v)} />
-        <span className="text-[9.5px] font-bold leading-none text-ink-700">섭취</span>
-        <InlinePick ariaLabel="섭취량" options={INTAKE_OPTS} value={day.texts.intake ?? ''} onPick={(v) => onPick('intake', v)} />
-      </div>
-    )
+  /* 식사 종류 — 한 줄을 차지하던 때와 달리 이제 제 줄을 갖는다. 요일 칸 안 라벨(식사/섭취)은 지우고 2열로 펼친다. */
+  if (row.key === 'mealKind')
+    return <InlinePick ariaLabel="식사 종류" options={MEAL_OPTS} value={day.texts.mealKind ?? ''} onPick={(v) => onPick('mealKind', v)} cols={2} dense />
+
+  if (row.key === 'intake')
+    return <InlinePick ariaLabel="섭취량" options={INTAKE_OPTS} value={day.texts.intake ?? ''} onPick={(v) => onPick('intake', v)} cols={2} dense />
 
   if (row.key === 'walk')
     return <InlinePick ariaLabel="산책(외출) 동행" options={WALK_OPTS} value={day.texts.walk ?? ''} onPick={(v) => onPick('walk', v)} />
@@ -1754,22 +1800,18 @@ function WeeklyCareNoteCard({
         icon={<Icon.alert />}
         right={<Badge tone={val.trim() ? 'brand' : 'gray'}>{val.trim() ? '기록됨' : '미기록'}</Badge>}
       />
-      <div className="p-3">
-        <div className="mb-1 text-[11.5px] font-semibold text-ink-600">
-          주간 특이사항 및 조치사항 (목욕/배설/식이/수면/욕창/어르신교육-낙상예방,욕창예방,관절구축예방,노인학대예방)
-        </div>
+      <div className="p-2.5">
         <textarea
           value={val}
           readOnly={!editing}
           onFocus={onFocus}
           onChange={(e) => save(e.target.value)}
-          rows={4}
+          rows={3}
           placeholder="예) 12/01 목욕 후 어지럼 호소 — 30분 휴식, 활력 안정 확인 / 12/02 저녁 식사량 감소 — 죽으로 변경 제공"
           aria-label="주간 특이사항 및 조치사항"
           className="w-full resize-y rounded-lg border border-ink-200 bg-white px-2.5 py-2 text-[13px] leading-relaxed text-ink-800 placeholder:text-ink-400 read-only:bg-ink-50/40 focus:border-brand-400 focus:outline-none"
         />
-        <div className="mt-1 text-[11.5px] text-ink-600">적은 내용은 [주간 기록지] 인쇄물 맨 아래 같은 칸에 그대로 함께 인쇄됩니다.</div>
-      </div>
+        <div className="mt-1 text-[11.5px] text-ink-600">적은 내용은 [주간 기록지] 인쇄물 맨 아래 같은 칸에 그대로 함께 인쇄됩니다.</div>      </div>
     </Card>
   )
 }

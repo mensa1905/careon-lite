@@ -351,7 +351,9 @@ input[type='radio'] {
  * 요일 칸 안에 선택 버튼(제공/미제공/미기록 · 식사·섭취량 · 스테퍼)이 직접 들어간다.
  * 칸 폭은 화면이 준 만큼 7요일이 똑같이 나눠 갖고(table-layout: fixed + width 100%),
  * 너무 좁아지지 않도록 min-width에서 바닥을 잡는다. 왼쪽 구분·항목명 열은 sticky.
- * · 데스크톱: 구분 44px + 항목명 152px + 요일 7칸이 남는 폭을 균등 분배(최소 900px)
+ * · 데스크톱: 구분 44px + 항목명 132px + 요일 7칸이 남는 폭을 균등 분배(최소 900px)
+ *   (2026-12-09 — 항목명 열을 152 → 132px로 당겨 그 20px을 요일 7칸에 나눠 줬다.
+ *    미기록·없음 버튼을 없애 칸 안 내용이 줄어든 만큼 요일 칸이 더 여유로워졌다.)
  * · 모바일  : 구분 열은 섹션 머리줄로 옮기고, 항목명 100px + 요일 146px×7
  * ──────────────────────────────────────────────────────────── */
 .care-matrix {
@@ -359,7 +361,7 @@ input[type='radio'] {
   min-width: 900px;
   table-layout: fixed;
   --care-sec: 44px;
-  --care-svc: 152px;
+  --care-svc: 132px;
 }
 .care-matrix .c-sec {
   width: var(--care-sec);
@@ -374,6 +376,20 @@ input[type='radio'] {
 }
 .care-matrix .c-day {
   padding: 2px;
+}
+
+/* 칸 안 내용(버튼·입력칸·자동 집계)은 가로·세로 모두 가운데 — 2026-12-09 */
+.care-matrix .c-day {
+  text-align: center;
+  vertical-align: middle;
+}
+.care-matrix .c-day > * {
+  margin-left: auto;
+  margin-right: auto;
+}
+/* 글은 왼쪽부터 — 특이사항 칸의 긴 문장이 가운데로 몰리지 않게 */
+.care-matrix .c-day textarea {
+  text-align: left;
 }
 
 /* 서비스명은 단어 중간에서 끊지 않는다 */

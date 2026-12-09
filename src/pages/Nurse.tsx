@@ -12,7 +12,7 @@ import { PrintPage } from '../components/PrintDocs'
 import { DocToolbar } from '../components/DocMode'
 import { EditFooterBar, FormGate, useEditGate, useResetEditOn } from '../components/EditGate'
 import { RecordSign, SignerMarks, recordSigners } from '../components/RecordSign'
-import {   docAction, roleLabel, rolesTextOf, hasRole } from '../lib/permissions'
+import {   docAction, roleLabel, rolesTextOf } from '../lib/permissions'
 import { staffName } from '../lib/office'
 import { cn } from '../lib/cn'
 import { crossCheckWeek } from '../lib/crossCheck'
@@ -35,11 +35,10 @@ const NURSE_SHORT: Record<string, string> = {
   '파스부착·도포': '파스',
   '설사/묽은 변': '설사',
 }
-/** 선택 항목 버튼 — 값은 기존 저장 값 그대로, 끝에 '미기록'만 비우기 버튼으로 붙인다 */
-const optList = (options: string[]): InlineOpt[] => [
-  ...options.map((o) => ({ value: o, label: NURSE_SHORT[o] ?? o, tone: o === '유' ? ('off' as const) : undefined })),
-  { value: '', label: '미기록', tone: 'clear' as const },
-]
+/** 선택 항목 버튼 — 값은 기존 저장 값 그대로. 2026-12-09 사용자 지시로 끝에 붙이던 「미기록」 버튼은 없앴다
+ *  (고른 버튼을 한 번 더 누르면 값이 비워진다). */
+const optList = (options: string[]): InlineOpt[] =>
+  options.map((o) => ({ value: o, label: NURSE_SHORT[o] ?? o, tone: o === '유' ? ('off' as const) : undefined }))
 
 export function NursePage() {
   const { state, rid, update, setFlash, printDoc, today, go } = useStore()
@@ -65,11 +64,6 @@ export function NursePage() {
   const key = `${rid}|${weekStart}`
   const week = state.nurseWeek[key] ?? EMPTY_WEEK
   const days = useMemo(() => weekDates(weekStart), [weekStart])
-  /* 주간 기록 담당자 서명 — 이 주에 찍은 서명이 우선, 없으면 5-1에 등록된 그 사람 서명 */
-  const weekSigns = recordSigners(state, 'nurse', `${rid}|${weekStart}`)
-  const weekSign = weekSigns[0]
-  const authorSign = weekSign ?? state.signatures['staff:' + week.author]
-
   const cell = (date: string, rowKey: string) => week.cells[date]?.[rowKey] ?? ''
   /* 저장된 기록이 있는 주인가 — 없으면 [작성], 있으면 [수정] */
   const hasWeekData = Object.values(week.cells).some((row) => Object.values(row).some((v) => (v ?? '').trim())) || !!week.special.trim()
@@ -111,10 +105,6 @@ export function NursePage() {
   /* 한 주치 인쇄 — 간호기록 + 투약기록 + 주간 욕창 기록을 한 세트로 */
   const logPage = (ds: string[], ws: string, key?: string) => {
     const w = state.nurseWeek[`${rid}|${ws}`] ?? EMPTY_WEEK
-    const wSigns = recordSigners(state, 'nurse', `${rid}|${ws}`)
-    const wAuthorSign = wSigns[0] ?? state.signatures['staff:' + w.author]
-    const headSigns = recordSigners(state, 'nurse', `${rid}|${ws}`, 'head')
-    const headSign = headSigns[0]
     const cellOf = (d: string, k: string) => w.cells[d]?.[k] ?? ''
     return (
       <PrintPage
@@ -187,42 +177,14 @@ export function NursePage() {
           </tbody>
         </table>
 
+        {/* 주간 특이사항 및 조치사항 — 화면과 같게 박스 하나만(담당자·확인자 서명 줄은 2026-12-09 사용자 지시로 뻐다).
+         *  날짜별 서명은 위 표의 「날짜별 서명」 줄에 이미 찍힌다. */}
         <table className="mt-1 w-full border-collapse text-[8.5px]">
           <tbody>
             <tr>
               <th className="w-[148px] border border-neutral-500 px-1 py-0.5 text-left font-bold">주간 특이사항 및 조치사항</th>
-              <td className="border border-neutral-500 px-1 py-0.5 align-top leading-snug" colSpan={7}>
+              <td className="h-[46px] border border-neutral-500 px-1 py-0.5 align-top leading-snug" colSpan={7}>
                 {w.special || ''}
-              </td>
-            </tr>
-            <tr>
-              <th className="border border-neutral-500 px-1 py-0.5 text-left font-bold">담당자 서명</th>
-              <td className="border border-neutral-500 px-1 py-0.5 text-center" colSpan={7}>
-                <span className="inline-flex flex-wrap items-center justify-center gap-2">
-                  {wAuthorSign ? (
-                    <>
-                      <SignerMarks signers={wSigns} height={22} showName={false} />
-                      {wSigns.length ? null : wAuthorSign.name ? <span className="text-[7.5px] text-neutral-600">{wAuthorSign.name}</span> : null}
-                    </>
-                  ) : (
-                    state.staff.find((x) => x.id === w.author)?.name ?? ''
-                  )}
-                  {wSigns[0] ? (
-                    <span style={{ fontSize: 7.5, color: '#777' }}>{wSigns[0].signedAt.slice(0, 10).replace(/-/g, '.')}</span>
-                  ) : null}
-                </span>
-              </td>
-            </tr>
-            <tr>
-              <th className="border border-neutral-500 px-1 py-0.5 text-left font-bold">확인자(시설장) 서명</th>
-              <td className="border border-neutral-500 px-1 py-0.5 text-center" colSpan={7}>
-                <span className="inline-flex items-center gap-2">
-                  {headSign ? headSign.name : ''}
-                  {headSign ? <img src={headSign.dataUrl} alt="확인자 서명" style={{ height: 22 }} /> : null}
-                  {headSign ? (
-                    <span style={{ fontSize: 7.5, color: '#777' }}>{headSign.signedAt.slice(0, 10).replace(/-/g, '.')}</span>
-                  ) : null}
-                </span>
               </td>
             </tr>
           </tbody>
@@ -429,7 +391,7 @@ export function NursePage() {
                             <td
                               key={date}
                               className={cn(
-                                'n-day border-b border-l border-ink-100 align-top',
+                                'n-day border-b border-l border-ink-100 align-middle',
                                 isWeekend(date) && 'bg-ink-50/40',
                                 isToday && 'bg-brand-50/30',
                               )}
@@ -503,6 +465,8 @@ export function NursePage() {
           </Card>
 
           {/* 투약기록은 3-2로 분리(사용자 지시) — 3-1에는 간호일지와 주간 욕창 기록만 남긴다 */}
+          {/* 주간 특이사항 및 조치사항 — 2026-12-09 사용자 지시로 오른쪽 칸(담당자 서명 선택·서명함·확인자 서명·수급자 상태 요약)을
+           *  모두 없애고 특이사항 박스 하나만 전체 폭으로 남겼다. 서명은 위 표의 「날짜별 서명」 줄에서 한다. */}
           <Card>
             <CardHead
               title="주간 특이사항 및 조치사항"
@@ -510,62 +474,15 @@ export function NursePage() {
               icon={<Icon.doc />}
               right={editing ? <AIBtn label="기록으로 작성" kind="nurse" onClick={() => setAi('special')} size="xs" /> : <Badge tone="gray">조회 전용</Badge>}
             />
-            <div className="grid gap-3 p-4 lg:grid-cols-[minmax(0,1fr)_280px]">
+            <div className="p-2.5">
               <FormGate editing={editing} className="block">
                 <Area
                   value={week.special}
                   onChange={(v) => patch((w) => (w.special = v))}
-                  rows={5}
+                  rows={3}
                   placeholder="예) 주간 혈압 118/74~120/76mmHg로 안정, 욕창 없음. 배변 1회/일 양호, 통증 호소 없음."
                 />
               </FormGate>
-              <div className="space-y-3">
-                <FormGate editing={editing} className="block">
-                  <Field label="담당자 서명">
-                    <Sel
-                      value={week.author}
-                      onChange={(v) => patch((w) => (w.author = v))}
-                      options={state.staff.filter((s) => ['간호조무사', '시설장', '대표'].some((r) => hasRole(s, r))).map((s) => ({ value: s.id, label: `${s.name} (${rolesTextOf(s)})` }))}
-                    />
-                  </Field>
-                </FormGate>
-                <div className="grid gap-2">
-                  <div className="rounded-[10px] border border-ink-200 bg-ink-50/60 px-2.5 py-2.5">
-                    <p className="text-[12px] font-bold leading-tight text-ink-700">담당자 서명</p>
-                    <p className="mb-2 mt-0.5 text-[11px] leading-snug text-ink-600">5-1에 등록한 서명으로 한 번에 날인되고, 서명 일시·직책·기기가 함께 남습니다.</p>
-                    <RecordSign
-                      screen="nurse"
-                      docKey="nurse"
-                      docNo="3-1"
-                      docTitle="간호급여 제공기록"
-                      scope={rid + '|' + weekStart}
-                      snapshot={`간호급여 제공기록 · ${resident.name} · ${fmtKo(days[0])} ~ ${fmtKo(days[6])}`}
-                      multiple
-                    />
-                  </div>
-                  <div className="rounded-[10px] border border-ink-200 bg-white px-2.5 py-2.5">
-                    <p className="text-[12px] font-bold leading-tight text-ink-700">확인자(시설장) 서명</p>
-                    <p className="mb-2 mt-0.5 text-[11px] leading-snug text-ink-600">주간 기록을 확인한 시설장이 서명합니다. 서명 기록은 10-12 전자서명 관리에 함께 남습니다.</p>
-                    <RecordSign
-                      screen="nurse"
-                      docKey="nurse"
-                      docNo="3-1"
-                      docTitle="간호급여 제공기록(확인)"
-                      scope={rid + '|' + weekStart + '|head'}
-                      snapshot={`간호급여 제공기록 확인 · ${resident.name} · ${fmtKo(days[0])} ~ ${fmtKo(days[6])}`}
-                    />
-                  </div>
-                </div>
-                <Field label="수급자 상태 요약">
-                  <div className="flex flex-wrap gap-1.5">
-                    <Badge tone="gray">{resident.posture}</Badge>
-                    {resident.foley ? <Badge tone="blue">도뇨</Badge> : null}
-                    {resident.ltube ? <Badge tone="violet">L-tube</Badge> : null}
-                    <Badge tone="warn">욕창 {Object.values(state.assessments[rid]?.[0]?.pressure ?? {}).reduce((a, b) => a + b, 0)}점</Badge>
-                  </div>
-                  <p className="mt-2 text-[12.5px] leading-relaxed text-ink-700">{resident.disease}</p>
-                </Field>
-              </div>
             </div>
           </Card>
 

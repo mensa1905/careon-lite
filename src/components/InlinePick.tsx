@@ -27,6 +27,8 @@ export function InlinePick({
   ariaLabel,
   className,
   tap,
+  cols = 1,
+  dense = false,
 }: {
   options: InlineOpt[]
   value: string
@@ -35,10 +37,24 @@ export function InlinePick({
   className?: string
   /** 누르기 전에 골라 두는 동작(조회 모드 → 수정 모드 전환 등) */
   tap?: () => void
+  /** 2면 버튼을 양쪽 두 열로 반듯하게 놓는다(식사 종류·섭취량) — 칸 폭을 꽉 채운다 */
+  cols?: 1 | 2
+  /** 글자를 한 단계 줄이고 좌우 여백을 좁혀 좁은 칸에서도 두 열이 들어오게 */
+  dense?: boolean
 }) {
   const gid = useId()
   return (
-    <div role="radiogroup" aria-label={ariaLabel} data-pickgrp={gid} className={cn('flex flex-wrap items-stretch justify-center gap-[3px]', className)}>
+    <div
+      role="radiogroup"
+      aria-label={ariaLabel}
+      data-pickgrp={gid}
+      data-cols={cols}
+      className={cn(
+        'items-stretch gap-[3px]',
+        cols === 2 ? 'grid grid-cols-2 justify-items-stretch' : 'flex flex-wrap justify-center',
+        className,
+      )}
+    >
       {options.map((o) => {
         const on = o.value === value
         const bad = o.tone === 'off'
@@ -59,6 +75,8 @@ export function InlinePick({
             }}
             className={cn(
               'inline-flex min-h-[30px] min-w-[30px] select-none items-center justify-center rounded-[7px] border-2 px-[5px] text-[11.5px] font-bold leading-none transition active:scale-[.96] sm:min-h-[27px]',
+              cols === 2 && 'w-full min-w-0 px-[2px]',
+              dense && 'px-[2px] text-[11px]',
               on
                 ? bad
                   ? 'border-danger-600 bg-danger-100 text-danger-800 shadow-[inset_0_0_0_1px_rgba(225,29,49,.45)]'

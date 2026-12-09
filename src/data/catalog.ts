@@ -742,7 +742,10 @@ export interface CareRow {
 export const CARE_ROWS: CareRow[] = [
   { key: 'body', label: '세면, 구강청결, 머리감기, 몸단장, 옷 갈아입기 도움 등', section: '신체활동 지원', kind: 'mark' },
   { key: 'bath', label: '목   욕', section: '신체활동 지원', kind: 'mark' },
-  { key: 'meal', label: '식사 종류 / 섭취량', section: '신체활동 지원', kind: 'special' },
+  /* 2026-12-09 — 한 줄에 묶여 있던 「식사 종류 / 섭취량」을 두 줄로 나눴다.
+   *  저장 키는 그대로 texts.mealKind · texts.intake라 예전 저장본·2-2·2-8과 계속 맞는다. */
+  { key: 'mealKind', label: '식사 종류', section: '신체활동 지원', kind: 'special' },
+  { key: 'intake', label: '섭취량', section: '신체활동 지원', kind: 'special' },
   { key: 'position', label: '체위변경 (2시간마다)', section: '신체활동 지원', kind: 'mark' },
   { key: 'toilet', label: '화장실이용하기 (기저귀 교환)', section: '신체활동 지원', kind: 'count', unit: '회' },
   { key: 'move', label: '이동도움 및 신체기능유지·증진', section: '신체활동 지원', kind: 'mark' },

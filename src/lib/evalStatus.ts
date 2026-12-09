@@ -7,6 +7,7 @@ import { kickSummary, type KickItemSummary } from './evalKicks'
 import { addDays, parseISO, startOfWeek, todayISO, toISO } from './date'
 import { consentOf } from './guardian'
 import { healSummary, residentVac, vaccineTally, weightLoss, woundCases } from './careStats'
+import { excretionTally } from './excretion'
 
 export type Verdict = '충족' | '진행 중' | '주의' | '부족' | '현장 확인'
 
@@ -676,7 +677,11 @@ export function computeEvalStatus(
         for (const r of admitted) {
           const careDone = days.some((d) => {
             const day = s.care[`${r.id}|${d}`]
-            return !!day && (Number(day.texts.toilet ?? '') > 0 || day.marks.toilet === '✓')
+            /* 2026-12-09 — 2-1 화장실이용 칸은 2-4 배설관찰기록에서 자동으로 센다. 둘 다 본다. */
+            return (
+              (!!day && (Number(day.texts.toilet ?? '') > 0 || day.marks.toilet === '✓')) ||
+              excretionTally(s, r.id, d).slots > 0
+            )
           })
           const tubeDone = (s.tubes ?? []).some((t) => t.rid === r.id && t.kind === '도뇨관')
           per[r.id] = careDone || tubeDone || r.foley
@@ -687,7 +692,7 @@ export function computeEvalStatus(
           need: admitted.length,
           note: `배설 도움·기록 ${admitted.length - miss.length}/${admitted.length}명${miss.length ? ` · 미기록 ${miss.join(', ')}` : ''}`,
           per,
-          formula: '2-1 화장실이용·기저귀 교환 + 3-1 배설 기록',
+          formula: '2-1 화장실이용(2-4 자동) + 3-1 배설 기록',
         }
       }
 
