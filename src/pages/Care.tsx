@@ -73,8 +73,12 @@ const MEAL_OPTS: InlineOpt[] = MEAL_KINDS.map((k) => ({
   value: k,
   label: k.replace(/^\d+\s*/, '').replace(/\s*\(.*\)$/, ''),
 }))
-/** 섭취량 — 전량 / 1/2이상 / 1/2미만 */
-const INTAKE_OPTS: InlineOpt[] = INTAKE_LEVELS.map((k) => ({ value: k, label: k === '1' ? '전량' : k.replace(/\s/g, '') }))
+/** 섭취량 — 전량 / 1/2이상 / 1/2미만 / 기타(거부·금식 등은 특이사항에 사유를 적는다) */
+const INTAKE_OPTS: InlineOpt[] = INTAKE_LEVELS.map((k) => ({
+  value: k,
+  label: k === '1' ? '전량' : k.replace(/\s/g, ''),
+  hint: k === '기타' ? '거부·금식 등 못 드신 사유는 이 영역 「특이사항」 칸에 적습니다' : undefined,
+}))
 /** 산책(외출) 동행 — 「없음」은 없앴다(2026-12-09). 안 나간 날은 빈칸으로 두고, 고른 값을 한 번 더 누르면 지워진다. */
 const WALK_OPTS: InlineOpt[] = WALK_KINDS.map((k) => ({ value: k, label: k }))
 /** 왼쪽 구분 열(좁은 칸)에 넣을 줄 나눔 — 50px 폭에서도 단어가 쪼개지지 않게 */
@@ -254,6 +258,12 @@ export function CarePage() {
       )
     })()
   const pickText = (date: string, key: string, v: string) => stamp(() => setText(date, key, v))
+  /* 섭취량 「기타」 — 거부·금식 등 못 먹은 사유는 같은 영역 「특이사항」 칸에 적도록 안내한다 */
+  const pickIntake = (date: string, v: string) => {
+    const was = getDay(date).texts.intake ?? ''
+    pickText(date, 'intake', v)
+    if (v === '기타' && was !== '기타') setFlash('섭취량 「기타」 — 거부·금식 등 사유는 이 영역 「특이사항」 칸에 적어 주세요.')
+  }
   const stepCount = (date: string, key: string, delta: number) =>
     stamp(() =>
       patch(date, (x) => {
@@ -935,7 +945,7 @@ export function CarePage() {
                                 editing={editing}
                                 link={links.find((l) => l.date === date)}
                                 onMark={(v) => pickMark(date, row.key, v)}
-                                onPick={(key, v) => pickText(date, key, v)}
+                                onPick={(key, v) => (key === 'intake' ? pickIntake(date, v) : pickText(date, key, v))}
                                 onType={(key, v) => setText(date, key, v)}
                                 onStep={(key, delta) => stepCount(date, row.key, delta)}
                                 onFocus={touch}
@@ -1340,7 +1350,7 @@ function MealTab({
               이번 주
             </Btn>
           </div>
-          <span className="text-[12px] text-ink-600">식사 종류는 1 일반식 · 2 죽 · 3 유동식 · 4 보충식, 섭취량은 전량 · 1/2 이상 · 1/2 미만입니다.</span>
+          <span className="text-[12px] text-ink-600">식사 종류는 1 일반식 · 2 죽 · 3 유동식 · 4 보충식, 섭취량은 전량 · 1/2 이상 · 1/2 미만 · 기타(사유는 특이사항)입니다.</span>
         </div>
         <div className="freeze-tbl overflow-x-auto">
           <table className="grid-table min-w-[760px]">

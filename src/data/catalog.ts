@@ -762,9 +762,11 @@ export const CARE_ROWS: CareRow[] = [
   { key: 'therapy', label: '물리(작업)치료', section: '기능회복훈련', kind: 'mark' },
 ]
 
-/** 식사 종류·섭취량 (기록지 상단 식이형태 및 섭취량) */
+/** 식사 종류·섭취량 (기록지 상단 식이형태 및 섭취량)
+ *  2026-12-09 사용자 지시 — 법정 서식의 네 번째 칸 X(미섭취) 대신 「기타」를 둔다.
+ *  거부·금식처럼 못 먹은 사유는 같은 영역 「특이사항」 칸에 적는다. */
 export const MEAL_KINDS = ['1 일반식', '2 죽', '3 유동식(튜브양공급식)', '4 보충식']
-export const INTAKE_LEVELS = ['1', '1/2 이상', '1/2 미만']
+export const INTAKE_LEVELS = ['1', '1/2 이상', '1/2 미만', '기타']
 /** 산책(외출) 동행 구분 */
 export const WALK_KINDS = ['산책', '외출']
 
