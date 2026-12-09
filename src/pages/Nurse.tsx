@@ -38,7 +38,13 @@ const NURSE_SHORT: Record<string, string> = {
 /** 선택 항목 버튼 — 값은 기존 저장 값 그대로. 2026-12-09 사용자 지시로 끝에 붙이던 「미기록」 버튼은 없앴다
  *  (고른 버튼을 한 번 더 누르면 값이 비워진다). */
 const optList = (options: string[]): InlineOpt[] =>
-  options.map((o) => ({ value: o, label: NURSE_SHORT[o] ?? o, tone: o === '유' ? ('off' as const) : undefined }))
+  options.map((o) => ({
+    value: o,
+    label: NURSE_SHORT[o] ?? o,
+    /* 버튼에는 「연고」처럼 줄여 쓰고, 마우스를 올리면 원래 이름을 보여 준다 */
+    hint: NURSE_SHORT[o] ? o : undefined,
+    tone: o === '유' ? ('off' as const) : undefined,
+  }))
 
 export function NursePage() {
   const { state, rid, update, setFlash, printDoc, today, go } = useStore()
@@ -384,6 +390,10 @@ export function NursePage() {
                         >
                           {row.label}
                           {row.unit ? <span className="ml-1 text-[11px] text-ink-600">({row.unit})</span> : null}
+                          {/* 2026-12-09 — 외상 처치 방법은 소독·연고 도포처럼 둘 이상을 함께 찍을 수 있다 */}
+                          {row.key === 'woundCare' ? (
+                            <span className="mt-0.5 block text-[10.5px] font-bold leading-tight text-brand-700">(복수 선택)</span>
+                          ) : null}
                         </td>
                         {days.map((date) => {
                           const isToday = date === todayISO()
@@ -409,7 +419,10 @@ export function NursePage() {
                                 />
                               ) : (
                                 <InlinePick
-                                  ariaLabel={`${row.label} ${date.slice(5).replace('-', '.')}`}
+                                  /* 외상 처치 방법은 소독하면서 연고도 바르는 식으로 둘 이상을 함께 찍는다 —
+                                   *  저장 값은 예전 단일 선택과 같은 문자열(「소독, 연고 도포」)이라 기존 기록도 그대로 읽힌다 */
+                                  multiple={row.key === 'woundCare'}
+                                  ariaLabel={`${row.label}${row.key === 'woundCare' ? ' (여러 개 선택 가능)' : ''} ${date.slice(5).replace('-', '.')}`}
                                   options={optList(row.options ?? [])}
                                   value={cell(date, row.key)}
                                   onPick={(v) => stamp(() => setCell(date, row.key, v))}
