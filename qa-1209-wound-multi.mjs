@@ -32,6 +32,11 @@ const page = await browser.newPage({
 })
 const errors = []
 page.on('pageerror', (e) => errors.push(String(e).slice(0, 160)))
+/* 헤드리스에서는 window.print() 가 인쇄 대화상자를 열지 못하고 printToPDF 를 막는다 —
+ *  인쇄물 자체는 .print-page 컨테이너로 확인하므로 print() 만 비켜 둔다 */
+await page.addInitScript(() => {
+  window.print = () => {}
+})
 await page.goto(BASE + '?cache=' + Date.now(), { waitUntil: 'domcontentloaded' })
 await page.waitForTimeout(2300)
 
@@ -170,13 +175,15 @@ const clickOpt = async (value, dayIdx = 0) =>
 let st = await snap(0)
 console.log(TAG, 'INIT', JSON.stringify(st))
 
-/* 3) 소독 + 연고 도포 동시 선택 */
+/* 3) 소독 + 연고 도포 동시 선택 — 이미 찍혀 있으면 그대로 둔다 */
 if (!st.picked.includes('소독')) {
   await clickOpt('소독')
   await page.waitForTimeout(350)
 }
-await clickOpt('연고 도포')
-await page.waitForTimeout(500)
+if (!st.picked.includes('연고')) {
+  await clickOpt('연고 도포')
+  await page.waitForTimeout(500)
+}
 st = await snap(0)
 console.log(TAG, 'MULTI', JSON.stringify(st))
 console.log(TAG, 'CHECK multi-picked', st.picked.join('|') === '소독|연고' ? 'PASS' : 'FAIL')
@@ -248,23 +255,12 @@ console.log(
     }),
   ),
 )
-/* 인쇄 미리보기에서 그 줄 캡처 */
-const pbox = await page.evaluate(() => {
-  const tr = [...document.querySelectorAll('.print-page tr')].find((r) =>
-    (r.textContent || '').trim().startsWith('외상 처치 방법'),
-  )
-  tr?.scrollIntoView({ block: 'center' })
-  const b = tr?.getBoundingClientRect()
-  return b ? { x: b.x, y: b.y, w: b.width, h: b.height } : null
-})
-if (pbox && clickedPrint) {
-  await page.waitForTimeout(400)
+/* 인쇄물 자체 — window.print() 대신 PDF 로 떨군다(화면용 컨테이너는 print 에서만 보인다) */
+if (clickedPrint) {
+  await page.waitForTimeout(500)
   await page
-    .screenshot({
-      path: `${SHOT}/wound-print-${TAG}-${W}.png`,
-      clip: { x: Math.max(0, pbox.x - 4), y: Math.max(0, pbox.y - 40), width: Math.min(W - pbox.x + 4, pbox.w + 8), height: pbox.h + 60 },
-    })
-    .catch((e) => console.log(TAG, 'print shot fail', String(e).slice(0, 80)))
+    .pdf({ path: `${SHOT}/wound-print-${TAG}-${W}.pdf`, format: 'A4', landscape: true, printBackground: true })
+    .catch((e) => console.log(TAG, 'print pdf fail', String(e).slice(0, 80)))
 }
 await page.keyboard.press('Escape').catch(() => {})
 await page.waitForTimeout(500)
