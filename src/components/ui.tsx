@@ -477,7 +477,7 @@ export function DateInp({
       role="group"
       aria-label={ariaLabel}
       className={cn(
-        'field @container relative flex min-w-0 max-w-[196px] items-center gap-px px-1 py-1 focus-within:border-brand-500 focus-within:ring-2 focus-within:ring-brand-200',
+        'field relative flex min-w-0 max-w-[196px] items-center gap-px px-1 py-1 focus-within:border-brand-500 focus-within:ring-2 focus-within:ring-brand-200',
         disabled && 'bg-ink-50 text-ink-700',
         className,
       )}
@@ -542,7 +542,7 @@ export function DateInp({
           onClick={openCalendar}
           aria-label={ariaLabel ? `${ariaLabel} — 달력에서 고르기` : '달력에서 고르기'}
           title="달력에서 고르기"
-          className="hidden shrink-0 rounded p-0 text-ink-500 transition hover:text-brand-600 @[112px]:block"
+          className="shrink-0 rounded p-0 text-ink-500 transition hover:text-brand-600"
         >
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="h-3 w-3" aria-hidden="true">
             <rect x="3" y="5" width="18" height="16" rx="2.5" />
