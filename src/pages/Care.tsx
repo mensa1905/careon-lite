@@ -21,7 +21,7 @@ import { CrossBanner } from '../components/CrossBanner'
 
 const EMPTY: CareDay = { marks: {}, texts: {}, notes: {} }
 const AREAS = CARE_SECTIONS.map((s) => ({ key: s.key, label: s.label }))
-/** 표 칸 안 선택 버튼 — 제공 / 미제공 / 미기록 */
+/** 표 칸 안 선택 버튼 — 제공 / 미제공 (2026-12-09 「미기록」은 없앴다) */
 /* ── 목욕 제공 기록 — 아름다운요양원 요양기록지(2026) TABLE 3 r41~r44 그대로 ──
  *  날짜(월/일·요일) | 상태관찰(목욕 전·후: 혈압·체온·얼굴·입술·손톱색깔·피부손상·인지상태)
  *  | 특이사항(목욕 불가 사유) | 제공자 서명
@@ -1798,7 +1798,7 @@ function WeeklyCareNoteCard({
         title="주간 특이사항 및 조치사항"
         sub="원본 요양기록지 맨 아래 칸 그대로 — 목욕·배설·식이·수면·욕창·어르신교육(낙상예방·욕창예방·관절구축예방·노인학대예방) 가운데 이번 주에 있었던 일과 조치를 적습니다."
         icon={<Icon.alert />}
-        right={<Badge tone={val.trim() ? 'brand' : 'gray'}>{val.trim() ? '기록됨' : '미기록'}</Badge>}
+        right={<Badge tone={val.trim() ? 'brand' : 'gray'}>{val.trim() ? '기록됨' : '미입력'}</Badge>}
       />
       <div className="p-2.5">
         <textarea

@@ -158,7 +158,7 @@ export function CareBathPage() {
                             {Number(d.slice(5, 7))}.{d.slice(8)} ({DOW[dowIdx(d)]})
                           </div>
                           <div className="text-[7px] text-neutral-600">
-                            {day.marks.bath === '✓' ? '☑ 제공' : day.marks.bath === '●' ? '☑ 미제공' : '□ 미기록'}
+                            {day.marks.bath === '✓' ? '☑ 제공' : day.marks.bath === '●' ? '☑ 미제공' : ''}
                           </div>
                         </>
                       ) : (
@@ -325,7 +325,6 @@ export function CareBathPage() {
                                 options={[
                                   { value: '✓', label: '제공' },
                                   { value: '●', label: '미제공', tone: 'off' },
-                                  { value: '', label: '미기록', tone: 'clear' },
                                 ]}
                                 value={day.marks.bath ?? ''}
                                 onPick={(v) => pickBath(d, v)}
@@ -417,7 +416,6 @@ export function CareBathPage() {
                           options={[
                             { value: '✓', label: '제공' },
                             { value: '●', label: '미제공', tone: 'off' },
-                            { value: '', label: '미기록', tone: 'clear' },
                           ]}
                           value={day.marks.bath ?? ''}
                           onPick={(v) => pickBath(d, v)}
