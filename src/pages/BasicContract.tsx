@@ -42,7 +42,7 @@ export const blankContract = (r: Resident): CareContract => {
     grade: r.grade,
     dailyFee: String(fee.daily),
     daysPerMonth: String(fee.days),
-    copayRate: '20',
+    copayRate: String(r.copayRate ?? 20),
     extraFee: String(extraFee),
     roomType,
     roomFee: String(roomFee),
