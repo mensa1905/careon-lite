@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from 'react'
 import { useStore } from '../lib/store'
 import { PageHead } from '../components/PageHead'
-import { Badge, Btn, Card, CardHead, Icon, Stat } from '../components/ui'
+import { Badge, Btn, Card, CardHead, Icon, Inp, Stat } from '../components/ui'
 import { DocToolbar } from '../components/DocMode'
 import { EditFooterBar, FormGate, useEditGate, useResetEditOn } from '../components/EditGate'
 import { docAction } from '../lib/permissions'
@@ -504,13 +504,13 @@ export function NurseMedPage() {
                             />
                             <label className="flex items-center gap-1 text-[11px] text-ink-700">
                               시작일
-                              <input
+                              <Inp
                                 type="date"
                                 value={r.startDate}
                                 readOnly={!editing}
-                                onChange={(e) => patchRow(r.id, { startDate: e.target.value })}
-                                aria-label={`${r.dept || g.label} 시작일`}
-                                className="num h-[26px] rounded-md border border-ink-200 px-1 text-[11.5px] read-only:border-transparent read-only:bg-transparent"
+                                onChange={(v) => patchRow(r.id, { startDate: v })}
+                                ariaLabel={`${r.dept || g.label} 시작일`}
+                                className="num w-[128px] shrink-0 px-1 py-0 text-[11.5px]"
                               />
                             </label>
                             <label className="flex items-center gap-1 text-[11px] text-ink-700">
@@ -550,20 +550,20 @@ export function NurseMedPage() {
               <div className="flex flex-wrap items-center gap-1.5">
                 <b className="text-[12px] text-ink-700">자동 차감 중지</b>
                 <span className="text-[11px] text-ink-600">병원입원 등 — 중지 기간은 개수가 줄지 않습니다.</span>
-                <input
+                <Inp
                   type="date"
                   value={stopFrom}
-                  onChange={(e) => setStopFrom(e.target.value)}
-                  aria-label="중지 시작일"
-                  className="num h-[26px] rounded-md border border-ink-200 px-1 text-[11.5px]"
+                  onChange={setStopFrom}
+                  ariaLabel="중지 시작일"
+                  className="num w-[128px] shrink-0 px-1 py-0 text-[11.5px]"
                 />
                 <span className="text-[11px] text-ink-600">~</span>
-                <input
+                <Inp
                   type="date"
                   value={stopTo}
-                  onChange={(e) => setStopTo(e.target.value)}
-                  aria-label="중지 종료일"
-                  className="num h-[26px] rounded-md border border-ink-200 px-1 text-[11.5px]"
+                  onChange={setStopTo}
+                  ariaLabel="중지 종료일"
+                  className="num w-[128px] shrink-0 px-1 py-0 text-[11.5px]"
                 />
                 <input
                   value={stopReason}

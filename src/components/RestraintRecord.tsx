@@ -9,7 +9,7 @@ import { askConfirm } from '../lib/askConfirm'
 /* ────────────────────────────────────────────────────────────
  * 수급자 제재 기록 (1-1-3 각종 서약서 및 동의서 안)
  *  · MYBOX 「2026 개인편철」 원본 서식(014) 문구 그대로 — 사유 ①~⑦ · 방법 ①~⑧
- *  · 표 열: 일시 | 제재사유 | 제재방법 | 제재자 | 통지대상자 | 통지일시 | 통지방법
+ *  · 표 열: 일시 | 제재사유 | 제재방법 | 제재자 | 통지대상자 | 통지일시(제재일시) | 통지방법
  *  · 기록은 화면 키 m-2-4(좌측 메뉴에서 내린 2-2 신체제재 기록)의 저장본을 그대로 쓴다.
  * ──────────────────────────────────────────────────────────── */
 
@@ -60,7 +60,7 @@ export function normRecord(v: Record<string, string>) {
   }
 }
 
-/** 표에 넣을 값 — 열 순서(일시·사유·방법·제재자·통지대상자·통지일시·통지방법) 그대로 */
+/** 표에 넣을 값 — 열 순서(일시·사유·방법·제재자·통지대상자·통지일시(제재일시)·통지방법) 그대로 */
 function recRow(v: ReturnType<typeof normRecord>): string[] {
   return [v.at, v.reason, v.method, v.by, v.notifyTo, v.notifyAt, v.notifyWay]
 }
@@ -182,6 +182,7 @@ export function RestraintRecord({ rid }: { rid: string }) {
       <PrintPage title="수급자 제재 기록" sub={`1-1-3 각종 서약서 및 동의서 · ${r?.name ?? ''} (${r?.grade ?? ''})`} sign={false}>
         <PrintSection title="수급자">
           <PrintTable
+            center
             head={['수급자 명', '성별', '생년월일', '등급']}
             widths={['40%', '15%', '25%', '20%']}
             rows={[[r?.name ?? '', r?.gender ?? '', r?.birth ?? '', r?.grade ?? '']]}
@@ -208,7 +209,8 @@ export function RestraintRecord({ rid }: { rid: string }) {
         </PrintSection>
         <PrintSection title="제재 기록">
           <PrintTable
-            head={['일시', '제재사유', '제재방법', '제재자', '통지대상자', '통지일시', '통지방법']}
+            center
+            head={['일시', '제재사유', '제재방법', '제재자', '통지대상자', '통지일시(제재일시)', '통지방법']}
             widths={['14%', '22%', '22%', '10%', '14%', '14%', '8%']}
             rows={rows.length ? rows.map((x) => recRow(normRecord(x.values))) : [['기록 없음', '', '', '', '', '', '']]}
           />
@@ -287,8 +289,8 @@ export function RestraintRecord({ rid }: { rid: string }) {
           <table className="w-full min-w-[820px] border-collapse text-[12px]">
             <thead>
               <tr className="bg-ink-50 text-[11.5px] text-ink-800">
-                {['일시', '제재사유', '제재방법', '제재자', '통지대상자', '통지일시', '통지방법', ''].map((h) => (
-                  <th key={h} className="border border-ink-200 px-1.5 py-1 text-left font-bold">
+                {['일시', '제재사유', '제재방법', '제재자', '통지대상자', '통지일시(제재일시)', '통지방법', ''].map((h) => (
+                  <th key={h} className="border border-ink-200 px-1.5 py-1 text-center font-bold">
                     {h}
                   </th>
                 ))}
@@ -299,19 +301,19 @@ export function RestraintRecord({ rid }: { rid: string }) {
                 rows.map((x) => {
                   const v = normRecord(x.values)
                   return (
-                  <tr key={x.id} className="align-top">
-                    <td className="num whitespace-nowrap border border-ink-200 px-1.5 py-1">{v.at || '—'}</td>
-                    <td className="border border-ink-200 px-1.5 py-1" title={restraintText(v.reason, 'reason')}>
+                  <tr key={x.id} className="align-middle">
+                    <td className="num whitespace-nowrap border border-ink-200 px-1.5 py-1 text-center">{v.at || '—'}</td>
+                    <td className="border border-ink-200 px-1.5 py-1 text-center" title={restraintText(v.reason, 'reason')}>
                       {v.reason || '—'}
                     </td>
-                    <td className="border border-ink-200 px-1.5 py-1" title={restraintText(v.method, 'method')}>
+                    <td className="border border-ink-200 px-1.5 py-1 text-center" title={restraintText(v.method, 'method')}>
                       {v.method || '—'}
                     </td>
-                    <td className="whitespace-nowrap border border-ink-200 px-1.5 py-1">{state.staff.find((s) => s.id === v.by)?.name ?? (v.by || '—')}</td>
-                    <td className="border border-ink-200 px-1.5 py-1">{v.notifyTo || '—'}</td>
-                    <td className="num whitespace-nowrap border border-ink-200 px-1.5 py-1">{v.notifyAt || '—'}</td>
-                    <td className="whitespace-nowrap border border-ink-200 px-1.5 py-1">{v.notifyWay || '—'}</td>
-                    <td className="whitespace-nowrap border border-ink-200 px-1 py-1 text-right">
+                    <td className="whitespace-nowrap border border-ink-200 px-1.5 py-1 text-center">{state.staff.find((s) => s.id === v.by)?.name ?? (v.by || '—')}</td>
+                    <td className="border border-ink-200 px-1.5 py-1 text-center">{v.notifyTo || '—'}</td>
+                    <td className="num whitespace-nowrap border border-ink-200 px-1.5 py-1 text-center">{v.notifyAt || '—'}</td>
+                    <td className="whitespace-nowrap border border-ink-200 px-1.5 py-1 text-center">{v.notifyWay || '—'}</td>
+                    <td className="whitespace-nowrap border border-ink-200 px-1 py-1 text-center">
                       <button
                         onClick={() => setDraft(toDraft(x))}
                         className="rounded px-1 py-0.5 text-[11.5px] font-bold text-brand-700 hover:bg-brand-50"
@@ -429,7 +431,7 @@ export function RestraintRecord({ rid }: { rid: string }) {
                   ) : null}
                 </div>
               </Field>
-              <Field label="통지일시">
+              <Field label="통지일시(제재일시)">
                 <div className="flex gap-1">
                   <Inp type="date" value={draft.notifyAtDate} onChange={(v) => setDraft({ ...draft, notifyAtDate: v })} />
                   <Inp type="time" value={draft.notifyAtTime} onChange={(v) => setDraft({ ...draft, notifyAtTime: v })} className="w-[96px]" />
@@ -471,7 +473,8 @@ export function RestraintPrintSection({ rid }: { rid: string }) {
         {r?.name ?? ''} · {r?.gender ?? ''} · {r?.birth ?? ''} · {r?.grade ?? ''}
       </div>
       <PrintTable
-        head={['일시', '제재사유', '제재방법', '제재자', '통지대상자', '통지일시', '통지방법']}
+        center
+        head={['일시', '제재사유', '제재방법', '제재자', '통지대상자', '통지일시(제재일시)', '통지방법']}
         widths={['14%', '22%', '22%', '10%', '14%', '14%', '8%']}
         rows={rows.map((x) => recRow(normRecord(x.values)))}
       />

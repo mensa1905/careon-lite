@@ -6,7 +6,7 @@ import { DocPreviewModal, type PreviewDoc } from '../components/DocPreview'
 import { PrintPage, PrintSection, PrintTable } from '../components/PrintDocs'
 import { DocConsentCard, PrintConsentBlock } from '../components/GuardianConsent'
 import { RestraintPrintSection, RestraintRecord } from '../components/RestraintRecord'
-import { BINDER_DOC_ORDER, DOC_SPECS } from '../data/consentDocs'
+import { BINDER_DOC_ORDER, DOC_SPECS, choiceGroupsOf, choiceLabelOf } from '../data/consentDocs'
 import { CertFilePanel } from '../components/CertFile'
 import { STANDARD_TERMS, TERMS_PREFIX, TERMS_TITLE } from '../data/contractTerms'
 import { copayLabel, extraMonthlyOf, won } from '../data/fees'
@@ -1494,6 +1494,28 @@ function PledgeBody({ spec, state, r }: { spec: (typeof DOC_SPECS)[number]; stat
   const head = state?.staff.find((s) => s.roles.includes('시설장'))
   const headSig = state && head ? state.signatures?.[`staff:${head.id}`] : undefined
   const contract = state && r ? state.contracts?.[r.id] : undefined
+  const { update, setFlash } = useStore()
+  /* 이 서류에서 고른 항목 — 응급이송 기도삽관·심폐소생술 실시/미실시 등 */
+  const chosen = (r?.docs ?? []).find((d) => d.key === spec.key)?.choices ?? []
+  /* 한 묶음(기도삽관 / 심폐소생술) 안에서는 하나만 고른다 — 고른 것을 다시 누르면 비운다 */
+  const pickChoice = (options: string[], option: string) => {
+    if (!r) return
+    const was = chosen.includes(option)
+    update((d) => {
+      const res = d.residents.find((x) => x.id === r.id)
+      if (!res) return
+      res.docs = res.docs ?? []
+      let it = res.docs.find((x) => x.key === spec.key)
+      if (!it) {
+        it = { key: spec.key, label: spec.label, state: '미작성' }
+        res.docs.push(it)
+      }
+      const cur = it.choices ?? []
+      const others = cur.filter((c) => !options.includes(c))
+      it.choices = was ? others : [...others, option]
+    })
+    setFlash(was ? `${spec.label} — ‘${option}’ 선택을 지웠습니다.` : `${spec.label} — ‘${option}’ 로 저장했습니다.`)
+  }
   return (
     <div className="space-y-1.5">
       <div className="text-center text-[13px] font-bold">{spec.label}</div>
@@ -1576,12 +1598,35 @@ function PledgeBody({ spec, state, r }: { spec: (typeof DOC_SPECS)[number]; stat
         </div>
       ))}
       {spec.choices?.length ? (
-        <div className="flex flex-wrap gap-x-4 gap-y-1">
-          {spec.choices.map((c) => (
-            <span key={c} className="whitespace-nowrap">
-              □ {c}
-            </span>
-          ))}
+        <div className="mt-1 space-y-1 rounded-lg border border-ink-200 bg-ink-50/40 px-2.5 py-2">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span className="text-[12px] font-bold text-ink-700">선택 항목</span>
+            <span className="text-[11.5px] text-ink-600">누르면 바로 저장되고 인쇄에도 ☑ 로 찍힙니다. 한 묶음에서는 하나만 골라집니다.</span>
+            {r ? null : <span className="text-[11.5px] text-warn-700">어르신을 먼저 골라 주세요.</span>}
+          </div>
+          {choiceGroupsOf(spec).map((g) => {
+            const picked = g.options.filter((o) => chosen.includes(o))
+            return (
+              <div key={g.label || '기본'} className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                {g.label ? <span className="w-[86px] shrink-0 text-[12px] font-bold text-ink-800">{g.label}</span> : null}
+                <Pick
+                  size="sm"
+                  ariaLabel={g.label ? `${spec.label} ${g.label}` : spec.label}
+                  options={g.options.map((o) => ({
+                    value: o,
+                    label: (
+                      <span className="inline-flex items-center gap-1">
+                        <span>{chosen.includes(o) ? '☑' : '□'}</span>
+                        {choiceLabelOf(g.label, o)}
+                      </span>
+                    ),
+                  }))}
+                  value={picked[0] ?? ''}
+                  onPick={(v) => pickChoice(g.options, v)}
+                />
+              </div>
+            )
+          })}
         </div>
       ) : null}
       {spec.bullets?.length ? (
@@ -1816,6 +1861,7 @@ function NewResidentModal({ open, onClose }: { open: boolean; onClose: () => voi
 
 /** 1-1-3 서류 본문 인쇄 — 서약·동의서를 서류별 한 장으로 인쇄한다(손으로 서명받는 원본) */
 function PrintPledgeBody({ spec, state, r }: { spec: (typeof DOC_SPECS)[number]; state: AppState; r: Resident }) {
+  const chosen = (r.docs ?? []).find((d) => d.key === spec.key)?.choices ?? []
   return (
     <div className="text-[8.8px] leading-relaxed">
       {spec.purpose ? <p className="text-[8px] text-neutral-600">{spec.purpose}</p> : null}
@@ -1890,9 +1936,16 @@ function PrintPledgeBody({ spec, state, r }: { spec: (typeof DOC_SPECS)[number];
         </div>
       ))}
       {spec.choices?.length ? (
-        <div className="mt-1.5 flex flex-wrap gap-x-4 gap-y-[1px]">
-          {spec.choices.map((c) => (
-            <span key={c} className="whitespace-nowrap">□ {c}</span>
+        <div className="mt-1.5 space-y-[2px]">
+          {choiceGroupsOf(spec).map((g) => (
+            <div key={g.label || '기본'} className="flex flex-wrap gap-x-3 gap-y-[1px]">
+              {g.label ? <span className="font-semibold">{g.label}:</span> : null}
+              {g.options.map((o) => (
+                <span key={o} className="whitespace-nowrap">
+                  {chosen.includes(o) ? '☑' : '□'} {choiceLabelOf(g.label, o)}
+                </span>
+              ))}
+            </div>
           ))}
         </div>
       ) : null}

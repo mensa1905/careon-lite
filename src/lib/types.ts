@@ -40,7 +40,7 @@ export interface Resident {
   staffId: string
   /** 본인부담률(%) — 일반 20 · 감경 12/8 · 기초 0. 없으면 계약서 값을 쓴다 */
   copayRate?: number
-  docs: { key: string; label: string; state: '제공' | '미작성' | '필요시 안내' }[]
+  docs: { key: string; label: string; state: '제공' | '미작성' | '필요시 안내'; /** 서류 안에서 고른 선택 항목(응급이송 기도삽관 실시/미실시 등) */ choices?: string[] }[]
 }
 
 export interface Staff {

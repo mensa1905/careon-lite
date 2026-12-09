@@ -17,6 +17,8 @@ export interface DocSpec {
   paragraphs?: string[]
   /** □ 로 표시하는 선택 항목 */
   choices?: string[]
+  /** 선택 항목을 묶어서 고를 때 — 한 묶음 안에서는 하나만 고른다(예: 기도삽관 실시/미실시) */
+  choiceGroups?: { label: string; options: string[] }[]
   /** · 목록 항목 */
   bullets?: string[]
   /** 보유·이용 기간 */
@@ -98,6 +100,10 @@ export const DOC_SPECS: DocSpec[] = [
     ],
     retention: '노인장기요양보험 시행규칙에 따라 개인정보 문서는 5년간 보존하며, 이용기간은 인정서 계약기간 내로 함',
     choices: ['개인정보 수집 및 이용에 동의함', '동의하지 않음', '개인정보 제3자 제공에 동의함', '제3자 제공에 동의하지 않음'],
+    choiceGroups: [
+      { label: '개인정보 수집·이용', options: ['개인정보 수집 및 이용에 동의함', '동의하지 않음'] },
+      { label: '개인정보 제3자 제공', options: ['개인정보 제3자 제공에 동의함', '제3자 제공에 동의하지 않음'] },
+    ],
     statement: '위 내용을 설명받고 개인정보 수집·이용 및 제3자 제공에 동의합니다. 동의를 거부할 권리가 있으며, 거부 시 일부 서비스 제공이 제한될 수 있음을 확인했습니다.',
   },
   {
@@ -109,6 +115,10 @@ export const DOC_SPECS: DocSpec[] = [
       '위 수급자(본인 또는 보호자)는 아름다운요양원의 시설장 또는 대표(대리인)가 병원 진료기록 및 처방전 등을 수령하도록 위임합니다.',
     ],
     choices: ['위임 사유: 거동불편', '위임 사유: 기타', '수급자의 신체·인지기능 저하로 보호자가 수급자를 대신하여 서명함'],
+    choiceGroups: [
+      { label: '위임 사유', options: ['위임 사유: 거동불편', '위임 사유: 기타'] },
+      { label: '서명 사유', options: ['수급자의 신체·인지기능 저하로 보호자가 수급자를 대신하여 서명함'] },
+    ],
     statement: '위 위임 내용을 확인하며, 수령한 진료기록·처방전은 급여 제공 목적으로만 사용하는 데 동의합니다.',
   },
   {
@@ -122,6 +132,10 @@ export const DOC_SPECS: DocSpec[] = [
       '침실을 포함한 원내 8대의 CCTV 촬영(미촬영)에 대한 동의 여부를 해당 항목에 √로 표시하시고, 확인란에 서명을 부탁드립니다.',
     ],
     choices: ['네트워크 카메라 CCTV 촬영에 동의합니다', '폐쇄회로 CCTV 촬영에 동의합니다', 'CCTV 촬영에 동의하지 않습니다', '동의합니다', '반대합니다'],
+    choiceGroups: [
+      { label: 'CCTV 촬영', options: ['네트워크 카메라 CCTV 촬영에 동의합니다', '폐쇄회로 CCTV 촬영에 동의합니다', 'CCTV 촬영에 동의하지 않습니다'] },
+      { label: '동의 여부', options: ['동의합니다', '반대합니다'] },
+    ],
     retention: '동의 기간: 해당 연도 1. 1. ~ 12. 31. (입소 생활 중 동의·반대 내용은 언제든지 변경 가능)',
     statement: '영상정보처리기기의 설치 목적·촬영 범위·보관 및 열람 절차를 설명받고 위와 같이 동의(또는 반대)합니다.',
   },
@@ -302,6 +316,31 @@ export const DOC_SPECS: DocSpec[] = [
 ]
 
 export const DOC_SPEC_MAP: Record<string, DocSpec> = Object.fromEntries(DOC_SPECS.map((d) => [d.key, d]))
+
+/**
+ * 서류의 선택 항목을 고르는 묶음으로 나눈다.
+ *  · choiceGroups 가 있으면 그대로, 없으면 '라벨: 값' 형태의 선택 항목을 라벨별로 묶는다.
+ *    예) '기도삽관: 실시' · '기도삽관: 미실시' → { label: '기도삽관', options: [...] }
+ *  · 묶음 하나 안에서는 하나만 고른다(실시/미실시처럼 서로 반대되는 항목).
+ */
+export function choiceGroupsOf(spec: DocSpec): { label: string; options: string[] }[] {
+  if (spec.choiceGroups?.length) return spec.choiceGroups
+  const list = spec.choices ?? []
+  if (!list.length) return []
+  const byLabel = new Map<string, string[]>()
+  list.forEach((c) => {
+    const i = c.indexOf(':')
+    const label = i > 0 ? c.slice(0, i).trim() : ''
+    byLabel.set(label, [...(byLabel.get(label) ?? []), c])
+  })
+  return [...byLabel.entries()].map(([label, options]) => ({ label, options }))
+}
+
+/** 묶음 이름이 붙은 선택 항목에서 앞의 '기도삽관:' 을 떼어 단추에 보일 글자만 남긴다 */
+export function choiceLabelOf(groupLabel: string, option: string): string {
+  const head = `${groupLabel}:`
+  return groupLabel && option.startsWith(head) ? option.slice(head.length).trim() : option
+}
 
 /** 「2026 개인편철.hwp」의 서류 순서 — 계약서 다음에 오는 서약·동의서 순서 그대로 */
 export const BINDER_DOC_ORDER = ['pledge', 'safety', 'privacy', 'proxy', 'cctv', 'portrait', 'emergencyCare', 'restraint', 'coop', 'staffNotice', 'rights', 'guide', 'emergency', 'std']

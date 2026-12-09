@@ -286,11 +286,11 @@ export function ClosingPage() {
             >
               ‹
             </button>
-            <input
+            <Inp
               type="date"
               value={date}
-              onChange={(e) => setDate(e.target.value || today)}
-              className="num rounded-lg border border-ink-200 px-2 py-1 text-[13px] font-bold text-ink-800 outline-none focus:border-brand-400"
+              onChange={(v) => setDate(v || today)}
+              className="num w-[128px] px-1.5 py-1 text-[13px] font-bold"
             />
             <button
               onClick={() => setDate(addDays(date, 1))}

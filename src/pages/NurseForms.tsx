@@ -1359,7 +1359,7 @@ export function FoleyPage() {
                   return (
                     <tr key={w}>
                       <th className="border border-ink-200 bg-ink-50/40 px-1 py-1 text-center font-semibold">{w}</th>
-                      <td className="border border-ink-200 p-0"><input type="date" value={values[k('date')] ?? ''} onChange={(e) => set(k('date'), e.target.value)} className="h-full min-h-[26px] w-full bg-transparent px-1 text-[11px]" /></td>
+                      <td className="border border-ink-200 p-0"><Inp type="date" value={values[k('date')] ?? ''} onChange={(v) => set(k('date'), v)} className="h-full min-h-[26px] w-full rounded-none border-0 px-0.5 py-0 text-[11px]" /></td>
                       <td className="border border-ink-200 p-1">
                         <div className="flex flex-col gap-[2px]">
                           {FOLEY_CLEAN.map((o) => (

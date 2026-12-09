@@ -87,10 +87,13 @@ export function PrintTable({
   head,
   rows,
   widths,
+  center,
 }: {
   head: string[]
   rows: ReactNode[][]
   widths?: string[]
+  /** 셀을 가운데 정렬한다(대장·기록 표처럼 번호·일시를 나란히 볼 때) */
+  center?: boolean
 }) {
   return (
     <table className="w-full border-collapse text-[11px]">
@@ -100,7 +103,7 @@ export function PrintTable({
             <th
               key={h + i}
               style={widths ? { width: widths[i] } : undefined}
-              className="border border-neutral-400 bg-neutral-100 px-1.5 py-1 text-left font-bold"
+              className={`border border-neutral-400 bg-neutral-100 px-1.5 py-1 font-bold ${center ? 'text-center' : 'text-left'}`}
             >
               {h}
             </th>
@@ -111,7 +114,10 @@ export function PrintTable({
         {rows.map((r, i) => (
           <tr key={i}>
             {r.map((c, j) => (
-              <td key={j} className="border border-neutral-400 px-1.5 py-1 align-top leading-snug">
+              <td
+                key={j}
+                className={`border border-neutral-400 px-1.5 py-1 align-top leading-snug ${center ? 'text-center' : ''}`}
+              >
                 {c}
               </td>
             ))}

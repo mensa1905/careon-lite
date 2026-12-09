@@ -1,4 +1,4 @@
-import { useEffect, useId, useState, type ReactNode } from 'react'
+import { useEffect, useId, useRef, useState, type ChangeEvent, type ClipboardEvent, type FocusEvent, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { cn } from '../lib/cn'
 import { useBackClose } from '../lib/historyNav'
@@ -264,6 +264,314 @@ export function Field({
   )
 }
 
+/* ───────────── 날짜 칸 — 연·월·일 자동 커서 이동 ─────────────
+ *  · 19200810 처럼 이어서 치면 연(1920)이 차는 순간 월로, 월(08)이 차는 순간 일로 커서가 넘어간다.
+ *  · 저장 형식은 예전과 똑같다 — value 'YYYY-MM-DD'(또는 '') · onChange('YYYY-MM-DD').
+ *    그래서 type="date"를 쓰던 자리는 아무것도 고치지 않아도 그대로 동작한다.
+ *  · 숫자만 받고, 월은 01~12·일은 01~31로 보정한다. 8·9처럼 한 자리로 눌러도 08·09로 채워 준다.
+ *  · 월·일 칸이 빈 상태에서 Backspace를 누르면 앞 칸으로 돌아간다.
+ *  · 붙여넣기(19200810 · 1920-08-10)와 오른쪽 작은 달력 단추(원할 때 달력에서 고르기)도 된다.
+ * ──────────────────────────────────────────────────────────── */
+const onlyDigits = (s: string) => (s ?? '').replace(/[^0-9]/g, '')
+
+/** 'YYYY-MM-DD' · 'YYYYMMDD' → ['YYYY','MM','DD'] (비었으면 빈 문자열 셋) */
+function splitISODate(v: string): [string, string, string] {
+  const t = (v ?? '').trim()
+  const m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(t)
+  if (m) return [m[1], m[2].padStart(2, '0'), m[3].padStart(2, '0')]
+  const d = onlyDigits(t)
+  if (d.length === 8) return [d.slice(0, 4), d.slice(4, 6), d.slice(6, 8)]
+  return ['', '', '']
+}
+
+function clampMonth(v: string) {
+  if (v.length === 1 && Number(v) > 1) return `0${v}`
+  if (v.length === 2) {
+    const n = Number(v)
+    if (n === 0) return '01'
+    if (n > 12) return '12'
+  }
+  return v
+}
+
+function clampDay(v: string) {
+  if (v.length === 1 && Number(v) > 3) return `0${v}`
+  if (v.length === 2) {
+    const n = Number(v)
+    if (n === 0) return '01'
+    if (n > 31) return '31'
+  }
+  return v
+}
+
+export function DateInp({
+  value,
+  onChange,
+  className,
+  disabled,
+  readOnly,
+  ariaLabel,
+}: {
+  value: string
+  onChange: (v: string) => void
+  className?: string
+  disabled?: boolean
+  readOnly?: boolean
+  ariaLabel?: string
+}) {
+  const [yy, setYy] = useState(() => splitISODate(value)[0])
+  const [mm, setMm] = useState(() => splitISODate(value)[1])
+  const [dd, setDd] = useState(() => splitISODate(value)[2])
+  const yRef = useRef<HTMLInputElement>(null)
+  const mRef = useRef<HTMLInputElement>(null)
+  const dRef = useRef<HTMLInputElement>(null)
+  const calRef = useRef<HTMLInputElement>(null)
+  /* 마지막으로 내보낸(또는 밖에서 받은) 값 — 내가 보낸 값이 그대로 돌아올 때 초안을 지우지 않는다 */
+  const lastRef = useRef(value ?? '')
+
+  useEffect(() => {
+    if (value === lastRef.current) return
+    lastRef.current = value ?? ''
+    const [y, m, d] = splitISODate(value ?? '')
+    setYy(y)
+    setMm(m)
+    setDd(d)
+  }, [value])
+
+  const emit = (y: string, m: string, d: string) => {
+    const next = y.length === 4 && m.length === 2 && d.length === 2 ? `${y}-${m}-${d}` : ''
+    if (next === lastRef.current) return
+    lastRef.current = next
+    onChange(next)
+  }
+
+  const focusSel = (el: HTMLInputElement | null) => {
+    if (!el) return
+    el.focus()
+    el.select()
+  }
+  const focusEnd = (el: HTMLInputElement | null) => {
+    if (!el) return
+    el.focus()
+    const n = el.value.length
+    el.setSelectionRange(n, n)
+  }
+
+  const onYear = (raw: string) => {
+    const v = onlyDigits(raw).slice(0, 4)
+    setYy(v)
+    if (v.length === 4) {
+      if (mm.length === 0 || dd.length === 0) focusSel(mm.length === 2 ? dRef.current : mRef.current)
+    }
+    emit(v, mm, dd)
+  }
+  /* 숫자가 아닌 글자를 쳐도 칸에는 숫자만 남는다(상태가 그대로면 화면이 안 바뀌므로 DOM 값도 되돌린다) */
+  const typed = (fn: (v: string) => void, max: number) => (e: React.ChangeEvent<HTMLInputElement>) => {
+    const el = e.currentTarget
+    const v = onlyDigits(el.value).slice(0, max)
+    if (el.value !== v) el.value = v
+    fn(v)
+  }
+  const onMonth = (raw: string) => {
+    let v = clampMonth(onlyDigits(raw).slice(0, 2))
+    /* 유효 범위를 넘긴 값은 12로 붙잡아 둔다 */
+    if (v.length === 2) v = clampMonth(v)
+    setMm(v)
+    if (v.length === 2) focusSel(dRef.current)
+    emit(yy, v, dd)
+  }
+  const onDay = (raw: string) => {
+    const v = clampDay(onlyDigits(raw).slice(0, 2))
+    setDd(v)
+    emit(yy, mm, v)
+  }
+
+  const keyNav = (seg: 'y' | 'm' | 'd') => (e: ReactKeyboardEvent<HTMLInputElement>) => {
+    const el = e.currentTarget
+    if (e.key === 'Backspace' && el.value === '') {
+      e.preventDefault()
+      if (seg === 'm') focusEnd(yRef.current)
+      if (seg === 'd') focusEnd(mRef.current)
+      return
+    }
+    if (e.key === 'ArrowLeft' && (el.selectionStart ?? 0) === 0) {
+      e.preventDefault()
+      if (seg === 'm') focusEnd(yRef.current)
+      if (seg === 'd') focusEnd(mRef.current)
+    }
+    if (e.key === 'ArrowRight' && (el.selectionStart ?? 0) === el.value.length) {
+      e.preventDefault()
+      if (seg === 'y') focusEnd(mRef.current)
+      if (seg === 'm') focusEnd(dRef.current)
+    }
+  }
+
+  const onPaste = (seg: 'y' | 'm' | 'd') => (e: ClipboardEvent<HTMLInputElement>) => {
+    const text = e.clipboardData.getData('text')
+    if (!/[0-9]/.test(text)) return
+    e.preventDefault()
+    const iso = /(\d{4})\D+(\d{1,2})\D+(\d{1,2})/.exec(text)
+    const dg = onlyDigits(text)
+    let y = '', m = '', d = ''
+    if (iso) {
+      y = iso[1]
+      m = iso[2].padStart(2, '0')
+      d = iso[3].padStart(2, '0')
+    } else if (dg.length >= 8) {
+      y = dg.slice(0, 4)
+      m = dg.slice(4, 6)
+      d = dg.slice(6, 8)
+    } else {
+      /* 8자리가 아닌 붙여넣기는 지금 칸부터 차례로 채운다 */
+      const parts: [string, string][] = [
+        ['y', y],
+        ['m', m],
+        ['d', d],
+      ]
+      const seq = seg === 'y' ? 0 : seg === 'm' ? 1 : 2
+      let rest = dg
+      for (let i = seq; i < 3 && rest; i += 1) {
+        const take = i === 0 ? 4 : 2
+        parts[i][1] = rest.slice(0, take)
+        rest = rest.slice(take)
+      }
+      y = parts[0][1]
+      m = parts[1][1]
+      d = parts[2][1]
+    }
+    const ny = y.slice(0, 4)
+    const nm = clampMonth(m.slice(0, 2))
+    const nd = clampDay(d.slice(0, 2))
+    setYy(ny)
+    setMm(nm)
+    setDd(nd)
+    emit(ny, nm, nd)
+    if (ny.length < 4) focusSel(yRef.current)
+    else if (nm.length < 2) focusSel(mRef.current)
+    else if (nd.length < 2) focusSel(dRef.current)
+  }
+
+  /* 칸을 누르면 들어 있는 숫자가 통째로 잡혀, 바로 다시 칠 수 있다 */
+  const selectOnFocus = (e: FocusEvent<HTMLInputElement>) => e.currentTarget.select()
+
+  const openCalendar = () => {
+    const el = calRef.current
+    if (!el) return
+    type PickerEl = HTMLInputElement & { showPicker?: () => void }
+    const p = el as PickerEl
+    if (typeof p.showPicker === 'function') {
+      try {
+        p.showPicker()
+        return
+      } catch {
+        /* 달력 띄우기가 막히면 아래로 넘어간다 */
+      }
+    }
+    el.focus()
+    el.click()
+  }
+
+  const segCls = 'num min-w-0 rounded-none border-0 bg-transparent p-0 text-center font-semibold tabular-nums outline-none placeholder:font-normal placeholder:text-ink-400 focus:bg-brand-50/40 focus:ring-0'
+
+  return (
+    <div
+      role="group"
+      aria-label={ariaLabel}
+      className={cn(
+        'field relative flex items-center gap-0.5 px-1.5 py-1 focus-within:border-brand-500 focus-within:ring-2 focus-within:ring-brand-200',
+        disabled && 'bg-ink-50 text-ink-700',
+        className,
+      )}
+    >
+      <input
+        ref={yRef}
+        type="text"
+        inputMode="numeric"
+        autoComplete="off"
+        disabled={disabled}
+        readOnly={readOnly}
+        aria-label={ariaLabel ? `${ariaLabel}(연도)` : '연도'}
+        placeholder="YYYY"
+        maxLength={4}
+        value={yy}
+        onChange={typed(onYear, 4)}
+        onKeyDown={keyNav('y')}
+        onPaste={onPaste('y')}
+        onFocus={selectOnFocus}
+        className={cn(segCls, 'basis-[40%]')}
+      />
+      <span className="shrink-0 select-none text-ink-400">-</span>
+      <input
+        ref={mRef}
+        type="text"
+        inputMode="numeric"
+        autoComplete="off"
+        disabled={disabled}
+        readOnly={readOnly}
+        aria-label={ariaLabel ? `${ariaLabel}(월)` : '월'}
+        placeholder="MM"
+        maxLength={2}
+        value={mm}
+        onChange={typed(onMonth, 2)}
+        onKeyDown={keyNav('m')}
+        onPaste={onPaste('m')}
+        onFocus={selectOnFocus}
+        className={cn(segCls, 'basis-[24%]')}
+      />
+      <span className="shrink-0 select-none text-ink-400">-</span>
+      <input
+        ref={dRef}
+        type="text"
+        inputMode="numeric"
+        autoComplete="off"
+        disabled={disabled}
+        readOnly={readOnly}
+        aria-label={ariaLabel ? `${ariaLabel}(일)` : '일'}
+        placeholder="DD"
+        maxLength={2}
+        value={dd}
+        onChange={typed(onDay, 2)}
+        onKeyDown={keyNav('d')}
+        onPaste={onPaste('d')}
+        onFocus={selectOnFocus}
+        className={cn(segCls, 'basis-[24%]')}
+      />
+      {!disabled && !readOnly ? (
+        <button
+          type="button"
+          tabIndex={-1}
+          onClick={openCalendar}
+          aria-label={ariaLabel ? `${ariaLabel} — 달력에서 고르기` : '달력에서 고르기'}
+          title="달력에서 고르기"
+          className="shrink-0 rounded px-0.5 text-ink-500 transition hover:text-brand-600"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="h-3.5 w-3.5" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="16" rx="2.5" />
+            <path d="M8 3v4M16 3v4M3 10h18" />
+          </svg>
+        </button>
+      ) : null}
+      <input
+        ref={calRef}
+        type="date"
+        tabIndex={-1}
+        aria-hidden="true"
+        value={value && /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : ''}
+        onChange={(e) => {
+          const v = e.target.value
+          lastRef.current = v
+          const [y, m, d] = splitISODate(v)
+          setYy(y)
+          setMm(m)
+          setDd(d)
+          onChange(v)
+        }}
+        className="pointer-events-none absolute bottom-0 right-1 h-0 w-0 border-0 p-0 opacity-0"
+      />
+    </div>
+  )
+}
+
 export function Inp({
   value,
   onChange,
@@ -276,6 +584,7 @@ export function Inp({
   ariaLabel,
   inputMode,
   autoComplete,
+  readOnly,
 }: {
   value: string
   onChange: (v: string) => void
@@ -291,12 +600,28 @@ export function Inp({
   /** 휴대폰 번호처럼 숫자 자리에서 숫자 키패드를 띄운다 */
   inputMode?: 'text' | 'numeric' | 'tel' | 'email'
   autoComplete?: string
+  /** 조회 전용 — 값을 보기만 하고 고칠 수 없다 */
+  readOnly?: boolean
 }) {
+  /* 날짜는 연·월·일 칸으로 나눠 1920 → 08 → 10 으로 저절로 넘어가게 한다 */
+  if (type === 'date') {
+    return (
+      <DateInp
+        value={value}
+        onChange={onChange}
+        className={className}
+        disabled={disabled}
+        readOnly={readOnly}
+        ariaLabel={ariaLabel}
+      />
+    )
+  }
   return (
     <input
       type={type}
       value={value}
       disabled={disabled}
+      readOnly={readOnly}
       maxLength={maxLength}
       aria-label={ariaLabel}
       placeholder={placeholder}
