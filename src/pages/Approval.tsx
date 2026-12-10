@@ -23,7 +23,7 @@ import type { ApprovalDoc, ApprovalState } from '../lib/types'
 import { askConfirm } from '../lib/askConfirm'
 
 /* ────────────────────────────────────────────────────────────
- * 7-9 전자결재 — 기안(작성) → 검토 → 승인 / 반려
+ * 7-5 전자결재 — 기안(작성) → 검토 → 승인 / 반려
  *  · 각 화면의 내부결재 3단(계획 기안문·실행 결과·결과 보고)에서 [결재 요청]한 문서가
  *    이 결재함에 그대로 올라온다. [원문 열기]로 그 화면의 기안으로 돌아간다.
  *  · 작성자가 [검토 요청]을 누르면 결재선의 검토 직책 사람에게 간다.
@@ -73,7 +73,7 @@ export function ApprovalPage() {
       if (reason) {
         logEdit(d, {
           by: me,
-          target: `7-9 전자결재 · ${doc.no} ${doc.title}`,
+          target: `7-5 전자결재 · ${doc.no} ${doc.title}`,
           rid: doc.rid,
           action: '반려',
           reason,
@@ -260,7 +260,7 @@ export function ApprovalPage() {
   return (
     <div className="animate-in space-y-3">
       <PageHead
-        no="7-9"
+        no="7-5"
         title="전자결재"
         desc="기안문을 작성해 결재를 올리면, 결재선의 검토자가 확인한 뒤 대표가 승인하거나 반려합니다. 반려 사유는 작성자에게 그대로 전달되고, 각 화면의 계획·결과 기안도 이곳으로 모입니다."
         actions={
@@ -381,7 +381,7 @@ export function ApprovalPage() {
             <div className="rounded-xl border border-ink-200 bg-ink-50 px-3 py-2.5 text-[13px] leading-relaxed text-ink-800">
               지금 결재선 — <b className="text-ink-800">작성 → {line.reviewRoles.length ? `${rolesText(line.reviewRoles)} 검토 → ` : ''}{rolesText(line.approveRoles)} 승인</b>
               <br />
-              승인 직책 사람: {managersOf(state).map((s) => `${s.name}(${rolesTextOf(s)})`).join(' · ') || '없음 — 7-9에서 승인 직책을 골라 주세요.'}
+              승인 직책 사람: {managersOf(state).map((s) => `${s.name}(${rolesTextOf(s)})`).join(' · ') || '없음 — 7-5에서 승인 직책을 골라 주세요.'}
               {managersOf(state).length === 1 ? ' · 관리자가 한 명뿐이라 자기 승인을 허용하고 「자기 승인」으로 표시합니다.' : ''}
             </div>
             {!canLine ? <p className="text-[12.5px] text-ink-600">결재선은 대표(원장)·시설장만 바꿀 수 있습니다.</p> : null}

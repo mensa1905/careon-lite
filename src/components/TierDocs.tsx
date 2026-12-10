@@ -419,8 +419,8 @@ function TierDocsView({
           <span className="text-danger-700">반려 사유 — {ap.rejectReason}</span>
         ) : null}
         <span className="ml-auto flex items-center gap-1.5">
-          <Btn size="xs" variant="soft" onClick={() => go('approval')} title="7-9 전자결재 — 검토·승인함">
-            <Icon.doc className="h-3 w-3" /> 7-9 결재함
+          <Btn size="xs" variant="soft" onClick={() => go('approval')} title="7-5 전자결재 — 검토·승인함">
+            <Icon.doc className="h-3 w-3" /> 7-5 결재함
           </Btn>
           {!pending ? (
             <Btn size="xs" variant="primary" onClick={() => requestApproval(tab)} title="이 장을 결재선(검토 → 승인)에 올립니다">

@@ -176,18 +176,20 @@ export const NAV: NavGroup[] = [
     id: '7',
     label: '7.기초설정 및 운영관리',
     full: '기초설정 및 운영관리',
+    /* 2026-12-10 사용자 지시 — "7-1에 1 살려놓고 7-2와 7-3 바꿔놓고, 7-4·7-5·7-6·7-7은 삭제, 7-8·7-9는 살려라"
+     *  · 7-1 시설정보설정(+7-1-1 기초작업 및 기초설정) 유지
+     *  · 7-2 ↔ 7-3 순서 교환 — 7-2 요양급여 수가설정 · 7-3 건물 및 생활실 설정
+     *  · 구 7-4 이용요금 결제·연장 · 구 7-5 운영관리 · 구 7-6 연간 부담금현황 · 구 7-7 시설운영일지 → 좌측 메뉴에서 내림
+     *    (NAV_RETIRED '7-set-ret' 로 옮겨 화면·go()·평가 서류 [메뉴 열기]는 그대로 열린다)
+     *  · 구 7-8 기관 공지사항·자료실 → 7-4 · 구 7-9 전자결재 → 7-5 로 번호를 당김 */
     items: [
       { key: 'm-9-1', no: '7-1', label: '시설정보설정', desc: '기관 정보·대표자·시설장·직인', resident: false, section: 'plan' },
       { key: 'm-9-1-1', no: '7-1-1', label: '기초작업 및 기초설정', desc: '기초 코드·항목 설정', resident: false, section: 'plan' },
-      { key: 'm-9-2', no: '7-2', label: '건물 및 생활실 설정', desc: '생활실·침실 구성·정원', resident: false, section: 'plan' },
-      { key: 'm-9-3', no: '7-3', label: '요양급여 수가설정', desc: '급여 수가·비급여 항목', resident: false, section: 'plan' },
-      { key: 'm-9-4', no: '7-4', label: '이용요금 결제 및 연장', desc: '이용요금·연장', resident: false, section: 'run' },
-      { key: 'm-9-5', no: '7-5', label: '운영관리 (CCTV/차량/비품/고충/특별침실)', desc: 'CCTV·차량·비품·고충', resident: false, section: 'run' },
-      { key: 'm-9-6', no: '7-6', label: '연간 부담금현황', desc: '연간 부담금 현황', resident: false, section: 'report' },
-      { key: 'facility', no: '7-7', label: '시설운영일지(집계·결과)', desc: '식단·프로그램·근무·목욕 자동 집계 (구 7-5)', resident: false, section: 'report' },
-      { key: 'm-10-4', no: '7-8', label: '기관 공지사항·자료실', desc: '기관 게시판 — 비급여비용·식단표·직원배치·프로그램 일정 게시 (구 12-16)', resident: false, section: 'report' },
+      { key: 'm-9-3', no: '7-2', label: '요양급여 수가설정', desc: '급여 수가·비급여 항목', resident: false, section: 'plan' },
+      { key: 'm-9-2', no: '7-3', label: '건물 및 생활실 설정', desc: '생활실·침실 구성·정원', resident: false, section: 'plan' },
+      { key: 'm-10-4', no: '7-4', label: '기관 공지사항·자료실', desc: '기관 게시판 — 비급여비용·식단표·직원배치·프로그램 일정 게시 (구 7-8)', resident: false, section: 'report' },
       /* 전자결재 — 작성 → 검토 → 승인/반려 + 결재선(검토·승인 직책) */
-      { key: 'approval', no: '7-9', label: '전자결재(작성→검토→승인)', desc: '결재함(검토·승인) · 내 서류(임시저장·반려) · 결재선 설정 · 반려 사유 · 단계별 이력', resident: false, section: 'sign' },
+      { key: 'approval', no: '7-5', label: '전자결재(작성→검토→승인)', desc: '결재함(검토·승인) · 내 서류(임시저장·반려) · 결재선 설정 · 반려 사유 · 단계별 이력', resident: false, section: 'sign' },
     ],
   },
   {
@@ -208,6 +210,20 @@ export const NAV: NavGroup[] = [
  *  메뉴에는 그리지 않지만, 예전 링크(go('m-3-3') 등)와 평가 서류의 [메뉴 열기]가 오면 그 화면은 그대로 열린다.
  *  번호는 옮기기 전 번호를 그대로 둔다(인쇄 양식·평가 서류·스크린샷과 맞추기 위해). */
 export const NAV_RETIRED: NavGroup[] = [
+  {
+    /* 2026-12-10 사용자 지시 — 7번 기초설정·운영관리에서 내린 4개 화면(삭제 아님, 보관).
+     *  좌측 메뉴에는 그리지 않고, 평가 서류·홈 [내 업무]·시설운영일지 링크가 와도 그대로 열린다.
+     *  번호는 옮기기 전 번호를 그대로 둔다(이미 만든 기안문·인쇄물과 맞추기 위해). */
+    id: '7-set-ret',
+    label: '기초설정 및 운영관리',
+    full: '기초설정 및 운영관리',
+    items: [
+      { key: 'm-9-4', no: '7-4', label: '이용요금 결제 및 연장', desc: '이용요금·연장 (구 7-4 · 메뉴에서 내림)', resident: false, section: 'run', hidden: true },
+      { key: 'm-9-5', no: '7-5', label: '운영관리 (CCTV/차량/비품/고충/특별침실)', desc: 'CCTV·차량·비품·고충 (구 7-5 · 메뉴에서 내림)', resident: false, section: 'run', hidden: true },
+      { key: 'm-9-6', no: '7-6', label: '연간 부담금현황', desc: '연간 부담금 현황 (구 7-6 · 메뉴에서 내림)', resident: false, section: 'report', hidden: true },
+      { key: 'facility', no: '7-7', label: '시설운영일지(집계·결과)', desc: '식단·프로그램·근무·목욕 자동 집계 (구 7-7 · 메뉴에서 내림)', resident: false, section: 'report', hidden: true },
+    ],
+  },
   {
     id: '5-ret',
     label: '프로그램(보관)',

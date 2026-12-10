@@ -18,6 +18,7 @@ import { cn } from '../lib/cn'
 import { crossCheckWeek, pressureOf } from '../lib/crossCheck'
 import { excretionCount, type ExcretionTally } from '../lib/excretion'
 import { CrossBanner } from '../components/CrossBanner'
+import { PeriodBar, PeriodNav } from '../components/PeriodBar'
 
 const EMPTY: CareDay = { marks: {}, texts: {}, notes: {} }
 const AREAS = CARE_SECTIONS.map((s) => ({ key: s.key, label: s.label }))
@@ -47,9 +48,10 @@ const BATH_OBS: {
 }[] = [
   { key: 'Bp', label: '혈압', kind: 'text', placeholder: '120/80' },
   { key: 'Temp', label: '체온(℃)', kind: 'text', placeholder: '36.5' },
-  { key: 'Face', label: '얼굴', kind: 'pick', opts: ['정상', '양호', '창백', '홍조'] },
-  { key: 'Lip', label: '입술', kind: 'pick', opts: ['정상', '양호', '청색증', '건조'] },
-  { key: 'Nail', label: '손톱색깔', kind: 'pick', opts: ['정상', '양호', '청색증'] },
+  /* 2026-12-10 사용자 지시 — 「정상」과 「양호」는 같은 뜻이라 한 가지만 남긴다(양호). */
+  { key: 'Face', label: '얼굴', kind: 'pick', opts: ['양호', '창백', '홍조'] },
+  { key: 'Lip', label: '입술', kind: 'pick', opts: ['양호', '청색증', '건조'] },
+  { key: 'Nail', label: '손톱색깔', kind: 'pick', opts: ['양호', '청색증'] },
   { key: 'Skin', label: '피부손상', kind: 'pick', opts: ['없음', '발적', '찰과상'] },
   { key: 'Mind', label: '인지상태', kind: 'pick', opts: ['양호', '명료', '혼돈'] },
 ]
@@ -68,11 +70,11 @@ const bathRowDays = (days: string[], bathDay: string, getDay: (d: string) => Car
   })
 
 /* 2026-12-09 사용자 지시 — 「미기록」 선택지는 없앴다. 미기록은 기록이 없는 것 자체로 드러나고,
- *  고른 버튼을 한 번 더 누르면 값이 비워지는 동작(InlinePick)으로 잘못 찍은 것을 되돌린다. */
-const MARK_OPTS: InlineOpt[] = [
-  { value: '✓', label: '✓제공' },
-  { value: '●', label: '●미제공', tone: 'off' },
-]
+ *  고른 버튼을 한 번 더 누르면 값이 비워지는 동작(InlinePick)으로 잘못 찍은 것을 되돌린다.
+ *  2026-12-10 사용자 지시 — 「미제공」도 없앴다. 제공을 했으면 ✓제공을 찍고, 제공하지 않은 날은
+ *  빈칸으로 둔다(제공하지 않았다는 낱말 자체가 어르신을 부정하는 것처럼 읽힌다는 지적).
+ *  예전 저장본의 ● 값은 지우지 않고 그대로 읽어 인쇄·교차점검에만 쓴다. */
+const MARK_OPTS: InlineOpt[] = [{ value: '✓', label: '✓제공' }]
 /** 식사 종류 — 저장 값은 그대로 두고 버튼 글자만 짧게 */
 const MEAL_OPTS: InlineOpt[] = MEAL_KINDS.map((k) => ({
   value: k,
@@ -149,7 +151,6 @@ export function CarePage() {
 
   const counts = useMemo(() => {
     let on = 0
-    let off = 0
     let missing = 0
     days.forEach((date) => {
       const d = getDay(date)
@@ -157,11 +158,10 @@ export function CarePage() {
         if (r.kind !== 'mark') return
         const v = d.marks[r.key]
         if (v === '✓') on++
-        else if (v === '●') off++
         else missing++
       })
     })
-    return { on, off, missing }
+    return { on, missing }
   }, [days, state.care, rid])
 
   const patch = (date: string, fn: (d: CareDay) => void) =>
@@ -430,13 +430,17 @@ export function CarePage() {
                       let val = ''
                       if (row.key === 'bath') {
                         /* 원본 서식의 「목욕」 칸은 제공 여부만 — 방법·시간은 원본에 없는 항목이라 적지 않는다 */
-                        val = day.marks.bath ?? ''
+                        const bv = day.marks.bath ?? ''
+                        val = bv === '●' ? '' : bv
                       } else if (row.key === 'toilet') {
                         /* 화장실이용 · 기저귀 교환 — 2-4 배설관찰기록에서 자동 집계(손으로 적지 않는다) */
                         const c = excretionCount(state, rid, d, day.texts.toilet)
                         val = c.n ? `${c.n}${row.unit ?? ''}` : ''
-                      } else if (row.kind === 'mark') val = day.marks[row.key] ?? ''
-                      else if (row.kind === 'count') val = day.texts[row.key] ? `${day.texts[row.key]}${row.unit ?? ''}` : ''
+                      } else if (row.kind === 'mark') {
+                        /* 예전 저장본의 ●(미제공) 표시는 인쇄에는 찍지 않는다 — 2026-12-10 지시로 미제공은 없앴다 */
+                        const mv = day.marks[row.key] ?? ''
+                        val = mv === '●' ? '' : mv
+                      } else if (row.kind === 'count') val = day.texts[row.key] ? `${day.texts[row.key]}${row.unit ?? ''}` : ''
                       else if (row.kind === 'text') val = day.texts[row.key] ?? ''
                       else if (row.key === 'mealKind')
                         /* 복수 선택 — 「1 일반식, 4 보충식」의 앞 번호를 떼고 「일반식, 보충식」으로 */
@@ -569,30 +573,84 @@ export function CarePage() {
         }
       />
 
-      {/* ── 통합 탭 — 2-1-1·2-1-3은 따로 들어가지 않고 이 화면 안에서 본다 ── */}
+      {/* 기간 이동 줄 — 2·3번 모든 화면에서 PageHead 바로 아래 같은 자리(2026-12-10) */}
+      <PeriodBar
+        label="주간"
+        right={<Badge tone="brand">{resident.name} · {resident.grade}</Badge>}
+      >
+        <PeriodNav
+          text={`${days[0].replace(/-/g, '.')} ~ ${days[6].replace(/-/g, '.')}`}
+          onPrev={() => setWeekStart(addDays(weekStart, -7))}
+          onNext={() => setWeekStart(addDays(weekStart, 7))}
+          onCurrent={() => setWeekStart(startOfWeek(todayISO()))}
+          currentLabel="이번 주"
+          isCurrent={weekStart === startOfWeek(todayISO())}
+          prevLabel="이전 주"
+          nextLabel="다음 주"
+          currentTitle="이번 주로 이동"
+        />
+        <span className="flex items-center gap-2 text-[12.5px]">
+          <span className="font-semibold text-ink-700">제공 <b className="num text-brand-700">{counts.on}</b></span>
+          <span className="font-semibold text-ink-700">
+            미입력 <b className={cn('num', counts.missing ? 'text-warn-700' : 'text-brand-700')}>{counts.missing}</b>
+          </span>
+        </span>
+      </PeriodBar>
+
+      {/* ── 통합 탭 — 2-1-1·2-1-3은 따로 들어가지 않고 이 화면 안에서 본다.
+          2026-12-10 사용자 지시 — 1-1 수급자 개인편철 상단 탭처럼 «누를 수 있는 버튼»으로 보이게.
+          색은 1-1(진한 초록)과 구분해 인디고로 둔다. ── */}
       <div className="mb-3 flex flex-wrap items-center gap-2">
-        <div className="flex items-center gap-1 rounded-xl bg-ink-100 p-1">
+        <div
+          role="tablist"
+          aria-label="2-1 요양급여 기록 탭"
+          data-care-tabs="1"
+          className="flex items-stretch gap-1.5 overflow-x-auto rounded-2xl border border-indigo-200 bg-indigo-100/70 p-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.7)]"
+        >
           {(
             [
-              ['sheet', '주간 기록지', '별지 제16호서식 · 7일 전체'],
-              ['meal', '식사 도움', '2-1-1 통합'],
-              ['special', '특이사항', '2-1-3 통합'],
+              ['sheet', '2-1', '주간 기록지', '별지 제16호서식 · 7일 전체'],
+              ['meal', '2-1-1', '식사 도움', '통합 · 어르신 × 요일'],
+              ['special', '2-1-3', '특이사항', '통합 · 주간 모아보기'],
             ] as const
-          ).map(([k, label, hint]) => (
-            <button
-              key={k}
-              onClick={() => setTab(k)}
-              title={hint}
-              className={cn('tab flex items-center gap-1.5', tab === k && 'tab-active')}
-            >
-              {label}
-              {k !== 'sheet' ? <span className="rounded bg-ink-100 px-1 py-[1px] text-[10.5px] font-bold text-ink-700">통합</span> : null}
-            </button>
-          ))}
+          ).map(([k, no, label, hint]) => {
+            const on = tab === k
+            return (
+              <button
+                key={k}
+                type="button"
+                role="tab"
+                aria-selected={on}
+                aria-current={on ? 'page' : undefined}
+                data-on={on ? '1' : undefined}
+                onClick={() => setTab(k)}
+                title={hint}
+                className={cn(
+                  'flex min-h-[48px] shrink-0 grow flex-col items-start justify-center gap-[2px] rounded-xl border px-3 py-1.5 text-left transition',
+                  on
+                    ? 'border-indigo-800 bg-gradient-to-b from-indigo-600 to-indigo-800 text-white shadow-[0_6px_16px_-6px_rgba(49,46,129,0.75)] ring-2 ring-indigo-300'
+                    : 'border-indigo-200 bg-gradient-to-b from-white to-indigo-50 text-ink-800 hover:-translate-y-px hover:border-indigo-400 hover:from-white hover:to-indigo-100 hover:text-indigo-900 hover:shadow-[0_3px_10px_-6px_rgba(49,46,129,0.55)]',
+                )}
+              >
+                <span className="flex items-center gap-1.5">
+                  <span
+                    className={cn(
+                      'num rounded px-1 text-[11px] font-extrabold leading-4 tracking-tight',
+                      on ? 'bg-white/25 text-white' : 'bg-indigo-100 text-indigo-800',
+                    )}
+                  >
+                    {no}
+                  </span>
+                  <span className="whitespace-nowrap text-[13.5px] font-bold">{label}</span>
+                </span>
+                <span className={cn('whitespace-nowrap text-[11px] font-semibold leading-tight', on ? 'text-indigo-100' : 'text-ink-600')}>
+                  {hint}
+                </span>
+              </button>
+            )
+          })}
         </div>
-        <span className="text-[12px] text-ink-600">
-          예전 2-1-1·2-1-3 메뉴는 이 화면의 탭으로 합쳤습니다 — 같은 내용을 두 번 적지 않습니다.
-        </span>
+        <span className="text-[12px] text-ink-600">예전 2-1-1·2-1-3 메뉴는 이 화면의 탭으로 합쳤습니다 — 같은 내용을 두 번 적지 않습니다.</span>
       </div>
 
       {/* 2026-12-03 — 뒷면 4개 기록지는 2-2~2-5 화면으로 나갔다(원본 양식 그대로) */}
@@ -766,26 +824,6 @@ export function CarePage() {
       {/* ━━ 주간 표 — 요일 칸 안에 선택 버튼이 직접 들어 있어 일지에서 바로 찍는다 ━━ */}
       <Card>
         <div className="flex flex-wrap items-center gap-2 border-b border-ink-100 px-4 py-3">
-          <div className="flex items-center gap-1">
-            <button
-              onClick={() => setWeekStart(addDays(weekStart, -7))}
-              className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-700 hover:bg-ink-50"
-            >
-              <Icon.chevron className="h-3.5 w-3.5 rotate-180" />
-            </button>
-            <span className="num px-1 text-[13px] font-bold text-ink-900">
-              {days[0].replace(/-/g, '.')} ~ {days[6].replace(/-/g, '.')}
-            </span>
-            <button
-              onClick={() => setWeekStart(addDays(weekStart, 7))}
-              className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-700 hover:bg-ink-50"
-            >
-              <Icon.chevron className="h-3.5 w-3.5" />
-            </button>
-            <Btn size="sm" className="ml-1" onClick={() => setWeekStart(startOfWeek(todayISO()))}>
-              이번 주
-            </Btn>
-          </div>
           <Badge tone="brand">
             {resident.name} · {resident.grade}
           </Badge>
@@ -796,9 +834,6 @@ export function CarePage() {
           <span className="flex items-center gap-2 text-[12.5px]">
             <span className="font-semibold text-ink-700">
               제공 <b className="num text-brand-700">{counts.on}</b>
-            </span>
-            <span className="font-semibold text-ink-700">
-              미제공 <b className="num text-danger-600">{counts.off}</b>
             </span>
             <span className="font-semibold text-ink-700">
               미입력 <b className={cn('num', counts.missing ? 'text-warn-700' : 'text-brand-700')}>{counts.missing}</b>
@@ -812,10 +847,7 @@ export function CarePage() {
               <span className="grid h-5 w-5 place-items-center rounded-md border border-brand-200 bg-brand-50 text-[12px] font-bold text-brand-700">✓</span>
               제공
             </span>
-            <span className="inline-flex items-center gap-1">
-              <span className="grid h-5 w-5 place-items-center rounded-md border border-danger-200 bg-danger-50 text-[12px] font-bold text-danger-600">●</span>
-              미제공
-            </span>
+            <span className="inline-flex items-center gap-1 text-[12px] text-ink-600">누른 값을 한 번 더 누르면 지워집니다</span>
           </div>
         </div>
 
@@ -867,7 +899,7 @@ export function CarePage() {
         {/* 모바일: 어느 칸부터 손대야 하는지 바로 보이게 */}
         <div className="flex items-center justify-between gap-2 border-b border-ink-100 bg-white px-3 py-1.5 text-[12px] font-semibold text-ink-700 sm:hidden">
           <span>옆으로 밀면 나머지 요일 · 칸 안 버튼을 그냥 누르세요</span>
-          <span className="shrink-0 text-[11px] text-ink-600">✓제공 · ●미제공</span>
+          <span className="shrink-0 text-[11px] text-ink-600">✓제공</span>
         </div>
 
         {/* 표 칸 안 버튼 — 조회 모드에서 한 번 누르면 수정 모드로 바뀌며 그 값이 찍힌다. */}
@@ -887,13 +919,14 @@ export function CarePage() {
                       className={cn(
                         'c-day-h sticky top-0 z-20 border-b border-l border-ink-100 text-center',
                         'tbl-head',
-                        isToday && 'bg-brand-50',
+                        /* 오늘 날짜 열 — 2026-12-10 사용자 지시로 한 단계 진하게(모든 주간 표 공통) */
+                        isToday && 'bg-brand-100',
                       )}
                     >
-                      <div className={cn('text-[13px] font-bold leading-tight', isToday ? 'text-brand-700' : isWeekend(date) ? 'text-ink-700' : 'text-ink-700')}>
+                      <div className={cn('text-[13px] font-bold leading-tight', isToday ? 'text-brand-900' : isWeekend(date) ? 'text-ink-700' : 'text-ink-700')}>
                         {DOW[dowIdx(date)]}
                       </div>
-                      <div className={cn('num flex items-baseline justify-center gap-[2px] whitespace-nowrap text-[11.5px] leading-tight', isToday ? 'text-brand-600' : 'text-ink-600')}>
+                      <div className={cn('num flex items-baseline justify-center gap-[2px] whitespace-nowrap text-[11.5px] leading-tight', isToday ? 'text-brand-800' : 'text-ink-600')}>
                         {date.slice(5).replace('-', '.')}
                         {isToday ? <span className="text-[8.5px] font-bold">오늘</span> : null}
                       </div>
@@ -953,7 +986,7 @@ export function CarePage() {
                               className={cn(
                                 'c-day border-b border-l border-ink-100 align-middle',
                                 isWeekend(date) && 'bg-ink-50/40',
-                                isToday && 'bg-brand-50/30',
+                                isToday && 'bg-brand-50/80',
                               )}
                             >
                               <DayCell
@@ -1039,7 +1072,7 @@ export function CarePage() {
                             key={`${sec.key}-${d}`}
                             className={cn(
                               'c-day c-writer border-b border-l border-ink-100 px-1 py-1',
-                              off && isManager ? 'bg-danger-50/60' : 'bg-ink-50/60',
+                              d === todayISO() ? 'bg-brand-50/80' : off && isManager ? 'bg-danger-50/60' : 'bg-ink-50/60',
                             )}
                           >
                             {/* 대표(원장)·시설장만 — 그날 근무자 중에서 이 영역의 작성자를 고른다.

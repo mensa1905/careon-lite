@@ -18,17 +18,21 @@ import {
   unclosedBefore,
   type ClosingItem,
 } from '../lib/office'
+import { rolesTextOf } from '../lib/permissions'
+import { PeriodBar, PeriodNav } from '../components/PeriodBar'
+import { bucketLabel, staffClosingRows, type StaffCloseItem } from '../lib/staffClosing'
 import type { MissingRequest, ScreenKey } from '../lib/types'
 
 /* ────────────────────────────────────────────────────────────
  * 2-8 하루 마감 — 현장에서 입력한 그날 기록을 쭉 보고 닫는 일.
  *  · 하루: 어르신별 필수 기록(요양·간호·활력·체위·투약·식이·배설·구강)을 확인하고
  *          [확인하고 마감] / [담당자에게 빠진 기록 요청] / [대리 입력(사유)] / [사유 남기고 마감].
+ *  · 직원별: 재직 직원 전원 × 그 직책의 오늘 몫(요양·간호·조리실·치료·운영) — 2026-12-10 사용자 지시.
  *  · 한 달: 어르신 × 날짜 표 — ✓ 마감, 빨간 숫자 = 빈칸 수, · = 미마감, ✉ = 담당에게 요청함.
  *  · 변경 이력: 마감 해제·대리 입력·수정 사유를 누가·언제·무엇을·왜 남겼는지.
  * ──────────────────────────────────────────────────────────── */
 
-type Tab = 'day' | 'month' | 'log'
+type Tab = 'day' | 'staff' | 'month' | 'log'
 
 export function ClosingPage() {
   const { state, update, setFlash, go, setRid, askReason, today } = useStore()
@@ -247,6 +251,13 @@ export function ClosingPage() {
 
   const log = [...(state.editLog ?? [])].sort((a, b) => b.at.localeCompare(a.at))
 
+  /* 직원별 보기 — 재직 직원 전원의 오늘 몫(직책별 항목만) */
+  const staffRows = useMemo(() => staffClosingRows(state, date, now), [state, date, now])
+  const openItem = (it: StaffCloseItem) => {
+    if (it.rid) setRid(it.rid)
+    if (it.screen && it.screen !== 'closing') go(it.screen)
+  }
+
   return (
     <div className="animate-in space-y-3">
       <PageHead
@@ -265,10 +276,31 @@ export function ClosingPage() {
         }
       />
 
+      {/* 기간 이동 줄 — 2·3번 모든 화면에서 PageHead 바로 아래 같은 자리(2026-12-10) */}
+      {tab !== 'log' ? (
+        <PeriodBar
+          label="일자"
+          right={<Badge tone="brand">{resident ? `${resident.name} · ${resident.grade}` : '어르신 선택'}</Badge>}
+        >
+          <PeriodNav
+            text={`${date.replace(/-/g, '.')} (${DOW[dowIdx(date)]})`}
+            onPrev={() => setDate(addDays(date, -1))}
+            onNext={() => (date < today ? setDate(addDays(date, 1)) : undefined)}
+            onCurrent={() => setDate(today)}
+            currentLabel="오늘"
+            isCurrent={date === today}
+            prevLabel="이전 날"
+            nextLabel="다음 날"
+            currentTitle="오늘로 이동"
+          />
+        </PeriodBar>
+      ) : null}
+
       <div className="flex flex-wrap items-center gap-2 rounded-xl border border-ink-200 bg-white p-1.5">
         {(
           [
             ['day', '하루'],
+            ['staff', '직원별'],
             ['month', '한 달'],
             ['log', '변경 이력'],
           ] as const
@@ -277,36 +309,6 @@ export function ClosingPage() {
             {label}
           </button>
         ))}
-        {tab !== 'log' ? (
-          <span className="ml-1 flex items-center gap-1">
-            <button
-              onClick={() => setDate(addDays(date, -1))}
-              className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-700 hover:bg-ink-50"
-              title="이전 날"
-            >
-              ‹
-            </button>
-            <Inp
-              type="date"
-              value={date}
-              onChange={(v) => setDate(v || today)}
-              className="num w-[128px] px-1.5 py-1 text-[13px] font-bold"
-            />
-            <button
-              onClick={() => setDate(addDays(date, 1))}
-              disabled={date >= today}
-              className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-700 hover:bg-ink-50 disabled:opacity-30"
-              title="다음 날"
-            >
-              ›
-            </button>
-            {date !== today ? (
-              <button onClick={() => setDate(today)} className="rounded-lg border border-brand-200 bg-brand-50 px-2 py-1 text-[12.5px] font-bold text-brand-700">
-                오늘
-              </button>
-            ) : null}
-          </span>
-        ) : null}
         <span className="ml-auto flex flex-wrap items-center gap-1.5 pr-1 text-[12px] text-ink-600">
           <span className="rounded bg-brand-50 px-1.5 py-[1px] font-bold text-brand-700">✓ 마감</span>
           <span className="rounded bg-danger-50 px-1.5 py-[1px] font-bold text-danger-700">빨간 숫자 = 빈칸</span>
@@ -508,6 +510,80 @@ export function ClosingPage() {
               )}
             </Card>
           </div>
+        </>
+      ) : null}
+
+      {tab === 'staff' ? (
+        <>
+          <div className="grid grid-cols-3 gap-2">
+            <Stat label="재직 직원" value={staffRows.length} unit="명" />
+            <Stat label="오늘 몫을 다 한 직원" value={staffRows.filter((r) => r.done).length} unit="명" tone="brand" />
+            <Stat label="아직 남은 직원" value={staffRows.filter((r) => !r.done).length} unit="명" tone={staffRows.some((r) => !r.done) ? 'warn' : 'brand'} />
+          </div>
+
+          <Card>
+            <div className="flex flex-wrap items-center gap-2 border-b border-ink-100 px-4 py-2.5">
+              <b className="text-[13.5px] font-bold text-ink-900">직원별 하루 마감</b>
+              <span className="text-[12.5px] text-ink-700">
+                재직 직원 {staffRows.length}명이 모두 나오고, 각자 <b>자기 직책에 맞는 항목만</b> 봅니다 — 요양보호사는 요양 기록, 간호조무사는 간호 기록, 조리원은 조리실 점검·식단, 대표·시설장·사회복지사는 전체 운영 확인.
+              </span>
+              <span className="ml-auto text-[12px] font-semibold text-ink-700">{date}</span>
+            </div>
+            <div className="divide-y divide-ink-100">
+              {staffRows.map((r) => (
+                <div key={r.id} data-staff-close={r.id} className="px-3 py-2.5 sm:px-4">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <b className="text-[13.5px] font-extrabold text-ink-900">{r.name}</b>
+                    <span className="text-[12px] text-ink-700">{rolesTextOf(state.staff.find((s) => s.id === r.id))}</span>
+                    {r.buckets.map((b) => (
+                      <span key={`${r.id}-${b}`} className="rounded bg-ink-100 px-1.5 py-[1px] text-[10.5px] font-bold text-ink-700">
+                        {bucketLabel(b)}
+                      </span>
+                    ))}
+                    <span className="ml-auto">
+                      {r.done ? (
+                        <span className="rounded bg-brand-50 px-2 py-[1px] text-[11.5px] font-extrabold text-brand-700">✓ 오늘 몫 완료</span>
+                      ) : (
+                        <span className="rounded bg-danger-50 px-2 py-[1px] text-[11.5px] font-extrabold text-danger-700">
+                          남음 {r.total - r.doneCount}/{r.total}
+                        </span>
+                      )}
+                    </span>
+                  </div>
+                  <div className="mt-1.5 grid gap-1 sm:grid-cols-2 xl:grid-cols-3">
+                    {r.items.map((it) => (
+                      <button
+                        key={`${r.id}-${it.key}`}
+                        type="button"
+                        data-staff-item={it.key}
+                        onClick={() => openItem(it)}
+                        title={`${it.label} — ${it.detail}`}
+                        className={cn(
+                          'flex items-center gap-1.5 rounded-lg border px-2 py-1 text-left transition',
+                          it.done
+                            ? 'border-brand-200 bg-brand-50/50 hover:border-brand-300'
+                            : 'border-danger-200 bg-danger-50/40 hover:border-danger-300',
+                        )}
+                      >
+                        <span className={cn('text-[12px] font-extrabold leading-none', it.done ? 'text-brand-700' : 'text-danger-700')}>
+                          {it.done ? '✓' : '빠짐'}
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span className="block truncate text-[12px] font-bold text-ink-800">{it.label}</span>
+                          <span className={cn('block truncate text-[11px]', it.done ? 'text-ink-600' : 'font-semibold text-danger-700')}>{it.detail}</span>
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ))}
+              {!staffRows.length ? <Empty text="재직 직원이 없습니다." /> : null}
+            </div>
+            <p className="border-t border-ink-100 px-4 py-2 text-[12px] leading-relaxed text-ink-600">
+              · 항목을 누르면 그 기록 화면으로 바로 갑니다(빈칸이 있으면 그 어르신으로 열립니다). 어르신별 마감은 「하루」 탭에서 한 그대로입니다 —
+              이 화면은 직원이 자기 몫을 다 했는지만 모아 봅니다.
+            </p>
+          </Card>
         </>
       ) : null}
 

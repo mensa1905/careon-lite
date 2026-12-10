@@ -161,13 +161,13 @@ export const DOCS: DocDef[] = [
   { key: 'm-12-1', no: '12-1', label: '재무회계 대시보드', group: '재무회계' },
   { key: 'm-12-4', no: '12-4', label: '세입·세출 결의서', group: '재무회계' },
   { key: 'm-12-11', no: '12-11', label: '희망이음·W4C 전송', group: '재무회계' },
-  { key: 'm-10-4', no: '7-8', label: '공지사항·자료실', group: '부가서비스' },
+  { key: 'm-10-4', no: '7-4', label: '공지사항·자료실', group: '부가서비스' },
   { key: 'm-10-7', no: '10-7', label: '면회예약', group: '부가서비스' },
   { key: 'evalItems', no: '10-10', label: '평가항목·증빙 출력', group: '평가' },
   { key: 'evalPrep', no: '10-11', label: '평가 서류(40지표)', group: '평가' },
   { key: 'sign', no: '10-12', label: '전자서명·보호자 서명', group: '전자서명' },
   { key: 'perms', no: '5-4', label: '직책별 권한 설정', group: '권한' },
-  { key: 'approval', no: '7-9', label: '전자결재·결재선', group: '전자결재' },
+  { key: 'approval', no: '7-5', label: '전자결재·결재선', group: '전자결재' },
 ]
 
 export const DOC_MAP: Record<string, DocDef> = Object.fromEntries(DOCS.map((d) => [d.key, d]))

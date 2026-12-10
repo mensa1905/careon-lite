@@ -1,9 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useStore } from '../lib/store'
 import { PageHead } from '../components/PageHead'
-import { Badge, Banner, Btn, Card, Field, Icon, Modal } from '../components/ui'
-import { DOW_ALL, daysInMonth, dowIdx, fmtKo, monthDates, todayISO, weekdayKo } from '../lib/date'
-import { shiftHours } from '../lib/ai'
+import { Badge, Banner, Btn, Card, Field, Icon, Inp, Modal, Sel } from '../components/ui'
+import { DOW_ALL, daysInMonth, fmtKo, monthDates, todayISO, weekdayKo } from '../lib/date'
 import type { ShiftSymbol } from '../lib/types'
 import { PrintPage, PrintTable } from '../components/PrintDocs'
 import { DocToolbar } from '../components/DocMode'
@@ -11,12 +10,25 @@ import { EditFooterBar, FormGate, useEditGate } from '../components/EditGate'
 import { access, rolesSuffixOf, rolesTextOf } from '../lib/permissions'
 import { cn } from '../lib/cn'
 import { CHIP_STYLE, SHIFT_META, SYMBOL_ORDER, ShiftCalendar, monthWeeks } from '../components/ShiftCalendar'
-import { SHIFT_LEGEND_TEXT, STAFF_HOURS_TEXT, shiftMetaOf } from '../lib/workhours'
+import { SHIFT_LEGEND_TEXT, STAFF_HOURS_TEXT } from '../lib/workhours'
 import { holidaysInMonth, holidayOf, isRestDay, restDayName, workdaysInMonth } from '../data/holidays'
 import { staffingOf, staffingLine } from '../lib/staffing'
-import { patternMonth, patternSummary, type PatternId } from '../lib/shiftPattern'
+import { patternMonth, type PatternId } from '../lib/shiftPattern'
+import {
+  WORK_SYMBOL_LABEL,
+  autoMonth,
+  fmtWorkTime,
+  hoursOfCell,
+  hoursOfWorkTime,
+  newWorkTime,
+  symbolForType,
+  staffShiftMeta,
+  workTimeOfSymbol,
+  workTimesOf,
+  type AutoCell,
+} from '../lib/worktime'
+import type { WorkTime } from '../lib/types'
 
-const SYMBOLS: ShiftSymbol[] = ['○', '●', '◉', '◐', '△', 'Ⅹ', '―']
 const STYLE: Record<ShiftSymbol, string> = {
   '○': 'bg-brand-50 text-brand-700 border-brand-200',
   '●': 'bg-brand-700 text-white border-brand-700',
@@ -27,7 +39,12 @@ const STYLE: Record<ShiftSymbol, string> = {
   '―': 'bg-ink-50 text-ink-500 border-ink-200',
 }
 
-const PATTERNS: { id: PatternId; label: string; desc: string }[] = [
+const PATTERNS: { id: PatternId | 'auto'; label: string; desc: string }[] = [
+  {
+    id: 'auto',
+    label: '5-1 근무형태 그대로 (종사자별 자동)',
+    desc: '5-1 직원정보관리에 등록한 종사자별 근무형태·근무시간을 그대로 불러와 한 달을 채웁니다. 퐁당당·격일은 그 사람의 24시간 근무시간으로 3일 순환(◉ 1일 → 휴무 2일), 교대는 주 단위 주·야간, 주간·야간·오후·시간제는 월~금 근무로 편성합니다.',
+  },
   {
     id: 'pong3',
     label: '퐁당당 3일 순환 (24시간 근무 → 휴무 → 휴무)',
@@ -50,16 +67,23 @@ const LEGEND: [ShiftSymbol, string][] = [
 ]
 
 export function ShiftPage() {
-  const { state, update, setFlash, printDoc, today } = useStore()
+  const { state, update, setFlash, printDoc, today, go } = useStore()
   const now = new Date()
   const [ym, setYm] = useState({ y: now.getFullYear(), m: now.getMonth() + 1 })
   const [view, setView] = useState<'calendar' | 'staff'>('calendar')
   const [sel, setSel] = useState<string | null>(null)
   const [dayOpen, setDayOpen] = useState<string | null>(null)
   const [applyOpen, setApplyOpen] = useState(false)
-  const [pattern, setPattern] = useState<PatternId>('pong3')
+  const [pattern, setPattern] = useState<PatternId | 'auto'>('auto')
+  /* 적용 기간 — 비워 두면 그 달 전체 */
+  const [rangeFrom, setRangeFrom] = useState('')
+  const [rangeTo, setRangeTo] = useState('')
+  /* 한 칸의 근무를 5-1에 등록된 근무시간 중에서 고르는 창 */
+  const [pick, setPick] = useState<{ staffId: string; date: string } | null>(null)
+  /* 5-2에서 바로 근무시간을 하나 더 만들 때 쓰는 입력값 */
+  const [wtAdd, setWtAdd] = useState({ open: false, type: '주간', start: '09:00', end: '18:00', overnight: false, brk: 1, sym: '○' as ShiftSymbol })
   /* 퐁당당 교대 직원이 기본 대상 — 명부의 근무형태(5-1)를 그대로 따른다 */
-  const [targets, setTargets] = useState<string[]>(() => state.staff.filter((s) => s.workType === '퐁당당').map((s) => s.id))
+  const [targets, setTargets] = useState<string[]>(() => state.staff.filter((s) => s.workType === '퐁당당' && !s.locked).map((s) => s.id))
   /* 공휴일도 근무할지 — 요양원은 365일 돌아가므로 기본은 근무(휴무로 비우지 않음) */
   const [holidayOff, setHolidayOff] = useState(false)
   const gate = useEditGate()
@@ -67,39 +91,78 @@ export function ShiftPage() {
 
   const dates = useMemo(() => monthDates(ym.y, ym.m), [ym])
   const shiftOf = (staffId: string, date: string): ShiftSymbol => state.shifts[staffId]?.[date] ?? '―'
+  const staffOf = (staffId: string) => state.staff.find((s) => s.id === staffId)
+  const timesOf = (staffId: string) => workTimesOf(staffOf(staffId))
+  const pickedTimeId = (staffId: string, date: string) => state.shiftTimes?.[staffId]?.[date]
 
-  const cycle = (staffId: string, date: string) => {
+  /** 한 칸에 근무를 넣는다 — 기호와 함께 5-1의 어느 근무시간인지도 남긴다 */
+  const assign = (staffId: string, date: string, sym: ShiftSymbol, timeId?: string) => {
     update((d) => {
-      const cur = d.shifts[staffId]?.[date] ?? '―'
-      const next = SYMBOLS[(SYMBOLS.indexOf(cur) + 1) % SYMBOLS.length]
-      d.shifts[staffId] = { ...(d.shifts[staffId] ?? {}), [date]: next }
+      d.shifts[staffId] = { ...(d.shifts[staffId] ?? {}), [date]: sym }
+      if (timeId) {
+        d.shiftTimes = d.shiftTimes ?? {}
+        d.shiftTimes[staffId] = { ...(d.shiftTimes[staffId] ?? {}), [date]: timeId }
+      } else if (d.shiftTimes?.[staffId]?.[date]) {
+        const m = { ...d.shiftTimes[staffId] }
+        delete m[date]
+        d.shiftTimes[staffId] = m
+      }
     })
   }
 
-  const setSym = (staffId: string, date: string, sym: ShiftSymbol) => {
+  /** 이 직원의 근무시간 중 그 칸에 찍혀 있는 것인가 */
+  const cellOn = (staffId: string, date: string, w: WorkTime, sym: ShiftSymbol) => {
+    if (sym !== w.symbol) return false
+    const id = pickedTimeId(staffId, date)
+    if (id) return id === w.id
+    return workTimeOfSymbol(staffOf(staffId), sym)?.id === w.id
+  }
+
+  const addTimeFor = (staffId: string, date: string) => {
+    const w = newWorkTime({ type: wtAdd.type, start: wtAdd.start, end: wtAdd.end, overnight: wtAdd.overnight, breakHours: Number(wtAdd.brk) || 0, symbol: wtAdd.sym })
+    const h = hoursOfWorkTime(w)
+    if (h.total <= 0) {
+      setFlash('근무 종료 시각을 확인해 주세요 — 인정시간이 0시간입니다.')
+      return
+    }
     update((d) => {
-      d.shifts[staffId] = { ...(d.shifts[staffId] ?? {}), [date]: sym }
+      const it = d.staff.find((x) => x.id === staffId)
+      if (!it) return
+      it.workTimes = [...(it.workTimes?.length ? it.workTimes : workTimesOf(it)), w]
+      d.shifts[staffId] = { ...(d.shifts[staffId] ?? {}), [date]: w.symbol }
+      d.shiftTimes = d.shiftTimes ?? {}
+      d.shiftTimes[staffId] = { ...(d.shiftTimes[staffId] ?? {}), [date]: w.id }
     })
+    setWtAdd((v) => ({ ...v, open: false }))
+    setFlash(`${staffOf(staffId)?.name ?? ''} 님에게 '${w.type} ${fmtWorkTime(w)}' 근무시간을 더하고 그 날 근무로 넣었습니다. (5-1 직원정보에도 저장됩니다)`)
   }
 
   const stat = (staffId: string) => {
+    const stf = staffOf(staffId)
     let days = 0
     let hours = 0
     let holidayDays = 0
     let holidayHours = 0
     dates.forEach((d) => {
       const s = shiftOf(staffId, d)
+      /* 5-1에 등록한 근무시간이 있으면 그 인정시간으로 센다(한 사람이 여러 시간을 가질 수 있으므로) */
+      const h = hoursOfCell(state, stf, d)
       if (s === '○' || s === '●' || s === '◉' || s === '◐' || s === '△') {
         days++
         /* 공휴일·일요일 근무 — 8 급여관리의 휴일근로 가산 판정에 그대로 쓴다 */
         if (isRestDay(d)) {
           holidayDays++
-          holidayHours += shiftHours(s)
+          holidayHours += h
         }
       }
-      hours += shiftHours(s)
+      hours += h
     })
-    return { days, hours, holidayDays, holidayHours }
+    return {
+      days,
+      hours: Math.round(hours * 10) / 10,
+      holidayDays,
+      holidayHours: Math.round(holidayHours * 10) / 10,
+    }
   }
 
   /** 고시 제51조④ — 연차 등 휴가는 근무시간으로 인정한다(판정에만 반영) */
@@ -135,17 +198,49 @@ export function ShiftPage() {
     return i >= 0 ? i % 3 : Math.max(0, targets.indexOf(sid)) % 3
   }
 
+  /** 적용할 날짜 — 기간을 비우면 그 달 전체 */
+  const applyDates = useMemo(
+    () => dates.filter((d) => (!rangeFrom || d >= rangeFrom) && (!rangeTo || d <= rangeTo)),
+    [dates, rangeFrom, rangeTo],
+  )
+
+  /** 한 사람의 배치 — 미리보기와 실제 적용이 같은 함수를 쓴다(5-1 근무시간 포함) */
+  const cellsFor = (sid: string, use: string[]): Record<string, AutoCell> => {
+    const st = staffOf(sid)
+    if (!st) return {}
+    if (pattern === 'auto') return autoMonth(st, use, { offset: offsetOf(sid), holidayOff })
+    const m = patternMonth(pattern as PatternId, use, { offset: pattern === 'pong3' ? offsetOf(sid) : 0, holidayOff })
+    const out: Record<string, AutoCell> = {}
+    Object.entries(m).forEach(([date, sym]) => {
+      out[date] = { sym, timeId: workTimeOfSymbol(st, sym)?.id }
+    })
+    return out
+  }
+
   const applyPattern = () => {
+    if (!applyDates.length) {
+      setFlash('적용할 기간을 확인해 주세요 — 시작일이 끝일보다 늦습니다.')
+      return
+    }
     update((d) => {
       targets.forEach((sid) => {
+        const cells = cellsFor(sid, applyDates)
         const map = { ...(d.shifts[sid] ?? {}) }
-        Object.assign(map, patternMonth(pattern, dates, { offset: pattern === 'pong3' ? offsetOf(sid) : 0, holidayOff }))
+        d.shiftTimes = d.shiftTimes ?? {}
+        const tm = { ...(d.shiftTimes[sid] ?? {}) }
+        Object.entries(cells).forEach(([date, c]) => {
+          map[date] = c.sym
+          if (c.timeId && c.sym !== '―' && c.sym !== 'Ⅹ') tm[date] = c.timeId
+          else delete tm[date]
+        })
         d.shifts[sid] = map
+        d.shiftTimes[sid] = tm
       })
     })
     setApplyOpen(false)
     const p = PATTERNS.find((x) => x.id === pattern)
-    setFlash(`${p?.label} 을(를) ${targets.length}명에게 적용했습니다.${holidayOff ? ' 공휴일은 휴무로 비웠습니다.' : ''}`)
+    const span = rangeFrom || rangeTo ? `${applyDates[0].slice(5).replace('-', '/')}~${applyDates[applyDates.length - 1].slice(5).replace('-', '/')}` : monthLabel
+    setFlash(`${p?.label} 을(를) ${targets.length}명에게 적용했습니다 · ${span} (5-1에 등록한 근무시간대로 편성)${holidayOff ? ' · 공휴일은 휴무로 비웠습니다.' : ''}`)
   }
 
   const workingToday = state.staff.filter((s) => ['○', '●', '◉', '◐'].includes(state.shifts[s.id]?.[today] ?? ''))
@@ -274,8 +369,8 @@ export function ShiftPage() {
   /* 날짜 상세 — 달력에서 하루를 골라 그 날 전체 근무를 확인·수정한다 */
   const dayDate = dayOpen
   const dayWorkers = dayDate ? state.staff.filter((s) => shiftOf(s.id, dayDate) !== '―') : []
-  const dayHours = dayWorkers.reduce((a, s) => a + shiftMetaOf(s, shiftOf(s.id, dayDate!)).hours, 0)
-  const dayNight = dayWorkers.reduce((a, s) => a + shiftMetaOf(s, shiftOf(s.id, dayDate!)).night, 0)
+  const dayHours = dayWorkers.reduce((a, s) => a + hoursOfCell(state, s, dayDate!), 0)
+  const dayNight = dayWorkers.reduce((a, s) => a + staffShiftMeta(s, shiftOf(s.id, dayDate!), pickedTimeId(s.id, dayDate!)).night, 0)
 
   useEffect(() => {
     setDayOpen(null)
@@ -327,8 +422,8 @@ export function ShiftPage() {
         </div>
         <span className="text-[12px] text-ink-600">
           {view === 'calendar'
-            ? '칸의 근무자를 누르면 다음 근무로 바뀌고, 날짜를 누르면 그 날 전체를 고칠 수 있습니다.'
-            : '표의 칸을 누르면 기호가 바뀝니다. 고친 내용은 달력으로 보기에도 그대로 나타납니다.'}
+            ? '칸의 근무자를 누르면 5-1에 등록한 그 직원의 근무시간에서 고르고, 날짜를 누르면 그 날 전체를 고칠 수 있습니다.'
+            : '표의 칸을 누르면 5-1에 등록한 그 직원의 근무시간에서 고릅니다. 고친 내용은 달력으로 보기에도 그대로 나타납니다.'}
         </span>
       </div>
 
@@ -457,7 +552,7 @@ export function ShiftPage() {
             editing={editing}
             today={today}
             selected={sel}
-            onChip={(staffId, date) => cycle(staffId, date)}
+            onChip={(staffId, date) => setPick({ staffId, date })}
             onDay={(date) => setDayOpen(date)}
             holidays={holidayMap}
           />
@@ -506,6 +601,11 @@ export function ShiftPage() {
                             {rolesSuffixOf(s) ? `${rolesSuffixOf(s)} · ` : ''}
                             {s.workType}
                           </div>
+                          <div className="text-[10.5px] leading-tight text-brand-700">
+                            {timesOf(s.id)
+                              .map((w) => `${w.symbol} ${fmtWorkTime(w)}`)
+                              .join(' · ')}
+                          </div>
                         </button>
                       </td>
                       {dates.map((d) => {
@@ -513,7 +613,8 @@ export function ShiftPage() {
                         return (
                           <td key={d} className="border-b border-l border-ink-100 p-[2px]">
                             <button
-                              onClick={() => cycle(s.id, d)}
+                              onClick={() => setPick({ staffId: s.id, date: d })}
+                              title={`${s.name} · ${shiftOf(s.id, d)} ${staffShiftMeta(s, shiftOf(s.id, d), pickedTimeId(s.id, d)).label} — 5-1에 등록한 근무시간에서 고릅니다`}
                               className={cn(
                                 'grid h-6 w-full place-items-center rounded border text-[12px] font-bold transition hover:opacity-80',
                                 STYLE[sym],
@@ -606,23 +707,44 @@ export function ShiftPage() {
               <tbody>
                 {state.staff.map((s) => {
                   const sym = shiftOf(s.id, dayDate)
-                  const meta = shiftMetaOf(s, sym)
+                  const meta = staffShiftMeta(s, sym, pickedTimeId(s.id, dayDate))
+                  const list = timesOf(s.id)
+                  const extraSym = (['△', 'Ⅹ', '―'] as ShiftSymbol[]).filter((x) => !list.some((w) => w.symbol === x))
                   return (
                     <tr key={s.id} className={cn(sel === s.id && 'bg-brand-50')}>
                       <td className="border border-ink-100 px-2 py-1 text-[13px] font-bold text-ink-800">{s.name}</td>
                       <td className="border border-ink-100 px-2 py-1 text-[12.5px] text-ink-700">{rolesTextOf(s)}</td>
                       <td className="border border-ink-100 px-2 py-1">
                         {editing ? (
-                          <div className="flex flex-wrap gap-1">
-                            {SYMBOLS.map((v) => (
+                          <div className="flex flex-wrap gap-1" data-shift-picks>
+                            {list.map((w) => {
+                              const on = cellOn(s.id, dayDate, w, sym)
+                              const h = hoursOfWorkTime(w)
+                              return (
+                                <button
+                                  key={w.id}
+                                  onClick={() => assign(s.id, dayDate, w.symbol, w.id)}
+                                  title={`${w.type} ${fmtWorkTime(w)} · 휴게 ${w.breakHours}h · 인정 ${h.total}h — 5-1에 등록한 근무시간`}
+                                  data-shift-pick={w.id}
+                                  className={cn(
+                                    'inline-flex items-center gap-1 rounded-lg border-2 px-2 py-1 text-[12.5px] font-bold transition',
+                                    on ? 'border-brand-700 bg-brand-100 text-brand-900 shadow-[inset_0_0_0_1px_rgba(2,115,52,.35)]' : 'border-slate-400 bg-white text-ink-800 hover:border-brand-600',
+                                  )}
+                                >
+                                  <span className="text-[13px]">{w.symbol}</span>
+                                  {w.type} <span className="num font-semibold">{fmtWorkTime(w)}</span>
+                                </button>
+                              )
+                            })}
+                            {extraSym.map((v) => (
                               <button
                                 key={v}
-                                onClick={() => setSym(s.id, dayDate, v)}
+                                onClick={() => assign(s.id, dayDate, v)}
                                 title={SHIFT_META[v].label}
                                 className={cn(
-                                  'grid h-6 w-6 place-items-center rounded border text-[12px] font-bold transition',
+                                  'grid h-7 w-7 place-items-center rounded border text-[12px] font-bold transition',
                                   STYLE[v],
-                                  v === sym ? 'ring-2 ring-brand-500' : 'opacity-60 hover:opacity-100',
+                                  v === sym && !pickedTimeId(s.id, dayDate) ? 'ring-2 ring-brand-500' : 'opacity-70 hover:opacity-100',
                                 )}
                               >
                                 {v}
@@ -648,6 +770,172 @@ export function ShiftPage() {
             </p>
           </div>
         ) : null}
+      </Modal>
+
+      {/* ── 한 칸의 근무 고르기 — 5-1에 등록된 그 직원의 근무시간에서 고른다 ── */}
+      <Modal
+        open={!!pick}
+        onClose={() => setPick(null)}
+        size="md"
+        title={pick ? `${staffOf(pick.staffId)?.name ?? ''} 님 · ${Number(pick.date.slice(5, 7))}월 ${Number(pick.date.slice(8))}일 근무` : ''}
+        sub="5-1 직원정보관리에 등록한 이 직원의 근무형태·근무시간입니다 — 누르면 그 날 근무로 들어갑니다."
+        footer={
+          <>
+            <Btn onClick={() => setPick(null)}>닫기</Btn>
+            <Btn variant="primary" onClick={() => setPick(null)}>
+              확인
+            </Btn>
+          </>
+        }
+      >
+        {pick
+          ? (() => {
+              const st = staffOf(pick.staffId)
+              if (!st) return null
+              const sym = shiftOf(pick.staffId, pick.date)
+              const list = timesOf(pick.staffId)
+              const dayLabel = `${Number(pick.date.slice(5, 7))}월 ${Number(pick.date.slice(8))}일`
+              return (
+                <div className="space-y-3" data-shift-pick-modal>
+                  <div className="space-y-1.5">
+                    {list.map((w) => {
+                      const h = hoursOfWorkTime(w)
+                      const on = cellOn(pick.staffId, pick.date, w, sym)
+                      return (
+                        <button
+                          key={w.id}
+                          onClick={() => assign(pick.staffId, pick.date, w.symbol, w.id)}
+                          data-pick-time={w.id}
+                          className={cn(
+                            'flex w-full items-center gap-2.5 rounded-xl border-2 px-3 py-2.5 text-left transition',
+                            on ? 'border-brand-700 bg-brand-50 shadow-[inset_0_0_0_1px_rgba(2,115,52,.35)]' : 'border-slate-400 bg-white hover:border-brand-600 hover:bg-brand-50/50',
+                          )}
+                        >
+                          <span className={cn('grid h-9 w-9 shrink-0 place-items-center rounded-lg border text-[16px] font-bold', STYLE[w.symbol])}>{w.symbol}</span>
+                          <span className="min-w-0 flex-1">
+                            <span className="block text-[14.5px] font-extrabold text-ink-900">
+                              {w.type} <span className="num">{fmtWorkTime(w)}</span>
+                            </span>
+                            <span className="block text-[12px] text-ink-600">
+                              휴게 {w.breakHours ? `${w.breakHours}h` : '없음'} · 인정 <b className="text-accent-700">{h.total}h</b>
+                              {h.night ? ` (주간 ${h.day}h · 야간 ${h.night}h)` : ''}
+                            </span>
+                          </span>
+                          {on ? <span className="shrink-0 rounded bg-brand-600 px-1.5 py-[1px] text-[11px] font-bold text-white">이 날 근무</span> : null}
+                        </button>
+                      )
+                    })}
+                  </div>
+
+                  <Field label="그 밖">
+                    <div className="flex flex-wrap gap-1.5">
+                      {(['△', 'Ⅹ', '―'] as ShiftSymbol[]).map((v) => (
+                        <button
+                          key={v}
+                          onClick={() => assign(pick.staffId, pick.date, v)}
+                          className={cn(
+                            'inline-flex h-9 items-center gap-1.5 rounded-lg border-2 px-3 text-[13px] font-bold transition',
+                            sym === v && !pickedTimeId(pick.staffId, pick.date) ? 'border-brand-700 ring-2 ring-brand-300' : 'border-slate-400',
+                            STYLE[v],
+                          )}
+                        >
+                          {v} {SHIFT_META[v].label}
+                        </button>
+                      ))}
+                    </div>
+                  </Field>
+
+                  <div className="rounded-xl border border-ink-200 bg-ink-50/60 p-3">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-[13px] font-bold text-ink-800">이 직원의 근무시간 더 만들기</span>
+                      <span className="text-[11.5px] text-ink-600">추가하면 5-1 직원정보관리에도 함께 저장됩니다.</span>
+                      <span className="ml-auto" data-add-time-toggle>
+                        <Btn size="sm" onClick={() => setWtAdd((v) => ({ ...v, open: !v.open }))}>
+                          <Icon.plus className="h-3.5 w-3.5" /> {wtAdd.open ? '닫기' : '근무시간 추가'}
+                        </Btn>
+                      </span>
+                    </div>
+                    {wtAdd.open ? (
+                      <div className="mt-2 space-y-2 rounded-lg border border-ink-200 bg-white p-2.5">
+                        <div className="flex flex-wrap items-end gap-2">
+                          <label className="block">
+                            <span className="mb-1 block text-[11.5px] font-bold text-ink-700">근무형태</span>
+                            <Sel
+                              value={wtAdd.type}
+                              onChange={(v) => setWtAdd((x) => ({ ...x, type: v, sym: symbolForType(v) }))}
+                              options={['주간', '퐁당당', '오후', '야간', '교대', '격일', '시간제'].map((t) => ({ value: t, label: t }))}
+                              className="min-w-[96px]"
+                            />
+                          </label>
+                          <label className="block">
+                            <span className="mb-1 block text-[11.5px] font-bold text-ink-700">시작</span>
+                            <Inp type="time" value={wtAdd.start} onChange={(v) => setWtAdd((x) => ({ ...x, start: v }))} className="num w-[104px] text-center" ariaLabel="새 근무 시작 시각" />
+                          </label>
+                          <span className="pb-2 text-[14px] font-bold text-ink-500">~</span>
+                          <label className="block">
+                            <span className="mb-1 block text-[11.5px] font-bold text-ink-700">종료</span>
+                            <Inp type="time" value={wtAdd.end} onChange={(v) => setWtAdd((x) => ({ ...x, end: v }))} className="num w-[104px] text-center" ariaLabel="새 근무 종료 시각" />
+                          </label>
+                          <button
+                            type="button"
+                            onClick={() => setWtAdd((x) => ({ ...x, overnight: !x.overnight }))}
+                            aria-pressed={wtAdd.overnight}
+                            className={cn(
+                              'h-[38px] rounded-lg border-2 px-2 text-[12.5px] font-bold',
+                              wtAdd.overnight ? 'border-brand-700 bg-brand-100 text-brand-900' : 'border-slate-500 bg-white text-ink-800',
+                            )}
+                          >
+                            익일
+                          </button>
+                          <label className="block">
+                            <span className="mb-1 block text-[11.5px] font-bold text-ink-700">휴게(h)</span>
+                            <Inp
+                              value={String(wtAdd.brk)}
+                              onChange={(v) => setWtAdd((x) => ({ ...x, brk: Math.max(0, Number(v.replace(/[^0-9.]/g, '')) || 0) }))}
+                              inputMode="numeric"
+                              className="num w-[64px] text-center"
+                              ariaLabel="새 근무 휴게시간"
+                            />
+                          </label>
+                          <label className="block">
+                            <span className="mb-1 block text-[11.5px] font-bold text-ink-700">기호</span>
+                            <Sel
+                              value={wtAdd.sym}
+                              onChange={(v) => setWtAdd((x) => ({ ...x, sym: v as ShiftSymbol }))}
+                              options={(['○', '●', '◉', '◐', '△'] as ShiftSymbol[]).map((s) => ({ value: s, label: `${s} ${WORK_SYMBOL_LABEL[s]}` }))}
+                              className="min-w-[96px]"
+                            />
+                          </label>
+                          <span className="num pb-2 text-[13px] font-bold text-accent-700">
+                            인정 {hoursOfWorkTime({ id: 'n', type: wtAdd.type, start: wtAdd.start, end: wtAdd.end, overnight: wtAdd.overnight, breakHours: wtAdd.brk, symbol: wtAdd.sym }).total}h
+                          </span>
+                          <span data-add-time-apply>
+                            <Btn variant="primary" size="sm" className="mb-[1px]" onClick={() => addTimeFor(pick.staffId, pick.date)}>
+                              추가하고 {dayLabel}에 넣기
+                            </Btn>
+                          </span>
+                        </div>
+                      </div>
+                    ) : null}
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2 text-[12.5px] text-ink-700">
+                    <span>근무시간이 여러 개면 날짜마다 다른 시간을 고를 수 있습니다.</span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setPick(null)
+                        go('staff')
+                      }}
+                      className="font-bold text-brand-700 underline"
+                    >
+                      5-1 직원정보관리에서 고치기
+                    </button>
+                  </div>
+                </div>
+              )
+            })()
+          : null}
       </Modal>
 
       <Modal
@@ -700,10 +988,29 @@ export function ShiftPage() {
                       on ? 'border-brand-400 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-600 hover:text-ink-700',
                     )}
                   >
-                    {s.name} <span className="text-[11.5px] font-normal">{rolesSuffixOf(s) ? `${rolesSuffixOf(s)} · ` : ''}{s.workType}</span>
+                    {s.name}{' '}
+                    {s.locked ? <span className="text-[11px] font-bold text-danger-600">잠금</span> : null}{' '}
+                    <span className="text-[11.5px] font-normal">
+                      {rolesSuffixOf(s) ? `${rolesSuffixOf(s)} · ` : ''}
+                      {timesOf(s.id)
+                        .map((w) => `${w.type} ${fmtWorkTime(w)}`)
+                        .join(' + ')}
+                    </span>
                   </button>
                 )
               })}
+            </div>
+          </Field>
+
+          <Field label="적용 기간" hint="비워 두면 이 달 전체에 적용합니다 — 기간을 적으면 그 날짜에만 편성합니다">
+            <div className="flex flex-wrap items-center gap-2">
+              <Inp type="date" value={rangeFrom} onChange={setRangeFrom} className="w-[150px]" ariaLabel="적용 시작일" />
+              <span className="text-[13px] font-bold text-ink-500">~</span>
+              <Inp type="date" value={rangeTo} onChange={setRangeTo} className="w-[150px]" ariaLabel="적용 끝일" />
+              <Btn size="sm" onClick={() => { setRangeFrom(''); setRangeTo('') }}>
+                이 달 전체
+              </Btn>
+              <span className="num text-[12.5px] font-bold text-brand-700">{applyDates.length}일 적용</span>
             </div>
           </Field>
 
@@ -725,27 +1032,32 @@ export function ShiftPage() {
                 </button>
               ))}
             </div>
-            {pattern === 'pong3' || pattern === 'clear' ? (
+            {pattern === 'pong3' || pattern === 'clear' || pattern === 'auto' ? (
               <p className="mt-1 text-[12px] text-ink-600">
-                {pattern === 'pong3' ? '퐁당당 3일 순환은 날짜 위상으로만 돌아가므로 이 선택과 상관없이 공휴일에도 근무가 들어갑니다.' : '일정 비우기는 모든 날을 ―로 만듭니다.'}
+                {pattern === 'pong3' || pattern === 'auto'
+                  ? '24시간 순환 근무는 날짜 위상으로만 돌아가므로 이 선택과 상관없이 공휴일에도 근무가 들어갑니다(주간·교대 근무자는 이 선택을 따릅니다).'
+                  : '일정 비우기는 모든 날을 ―로 만듭니다.'}
               </p>
             ) : null}
           </Field>
 
           {targets.length ? (
-            <Field label={`미리보기 — ${monthLabel} 1~10일 · 이 달 합계`}>
+            <Field
+              label={`미리보기 — ${applyDates[0] ? `${Number(applyDates[0].slice(5, 7))}/${Number(applyDates[0].slice(8))}` : ''}~${applyDates.length ? `${Number(applyDates[applyDates.length - 1].slice(5, 7))}/${Number(applyDates[applyDates.length - 1].slice(8))}` : ''} · 적용 기간 합계`}
+            >
               <div className="overflow-x-auto rounded-lg border border-ink-200">
                 <table className="w-full min-w-[560px] border-collapse text-[12px]">
                   <thead>
                     <tr className="bg-ink-50 text-[11px] text-ink-700">
-                      <th className="border-b border-ink-200 px-1.5 py-1 text-left font-semibold">직원</th>
-                      {dates.slice(0, 10).map((d) => (
+                      <th className="border-b border-ink-200 px-1.5 py-1 text-left font-semibold">직원 · 5-1 근무시간</th>
+                      {applyDates.slice(0, 10).map((d) => (
                         <th key={d} className={cn('border-b border-l border-ink-100 px-0.5 py-1 text-center font-semibold', holidayOf(d) && 'bg-danger-50')}>
                           {Number(d.slice(8))}
                           <span className="ml-0.5 text-[8.5px] font-normal text-ink-600">{weekdayKo(d)}</span>
                         </th>
                       ))}
                       <th className="border-b border-l border-ink-200 px-1.5 py-1 text-center font-semibold">근무일</th>
+                      <th className="border-b border-ink-200 px-1.5 py-1 text-center font-semibold">인정시간</th>
                       <th className="border-b border-ink-200 px-1.5 py-1 text-center font-semibold">휴일근무</th>
                     </tr>
                   </thead>
@@ -753,23 +1065,39 @@ export function ShiftPage() {
                     {targets.map((sid) => {
                       const s = state.staff.find((x) => x.id === sid)
                       if (!s) return null
-                      const opt = { offset: pattern === 'pong3' ? offsetOf(sid) : 0, holidayOff }
-                      const preview = patternMonth(pattern, dates.slice(0, 10), opt)
-                      const sum = patternSummary(patternMonth(pattern, dates, opt))
+                      const cells = cellsFor(sid, applyDates)
+                      const vals = applyDates.map((d) => cells[d]?.sym ?? '―')
+                      const duty = vals.filter((v) => v === '◉').length
+                      const workDays = vals.filter((v) => v !== '―' && v !== 'Ⅹ').length
+                      const hrs = applyDates.reduce((a, d) => {
+                        const c = cells[d]
+                        if (!c || c.sym === '―' || c.sym === 'Ⅹ') return a
+                        const w = c.timeId ? timesOf(sid).find((x) => x.id === c.timeId) : workTimeOfSymbol(s, c.sym)
+                        return a + (w ? hoursOfWorkTime(w).total : SHIFT_META[c.sym].hours)
+                      }, 0)
+                      const holidayWork = applyDates.filter((d) => vals[applyDates.indexOf(d)] !== '―' && vals[applyDates.indexOf(d)] !== 'Ⅹ' && isRestDay(d)).length
                       return (
                         <tr key={sid} className="border-b border-ink-100 last:border-0">
-                          <td className="px-1.5 py-1 text-[12.5px] font-bold text-ink-800">{s.name}</td>
-                          {dates.slice(0, 10).map((d) => (
-                            <td key={d} className={cn('border-l border-ink-100 px-0.5 py-1 text-center font-bold', STYLE[preview[d]])}>
-                              {preview[d]}
+                          <td className="px-1.5 py-1 text-[12px] font-bold text-ink-800">
+                            {s.name}
+                            <div className="text-[10.5px] font-normal text-brand-700">
+                              {timesOf(sid)
+                                .map((w) => `${w.type} ${fmtWorkTime(w)}`)
+                                .join(' / ')}
+                            </div>
+                          </td>
+                          {applyDates.slice(0, 10).map((d) => (
+                            <td key={d} className={cn('border-l border-ink-100 px-0.5 py-1 text-center font-bold', STYLE[cells[d]?.sym ?? '―'])}>
+                              {cells[d]?.sym ?? '―'}
                             </td>
                           ))}
                           <td className="num border-l border-ink-200 px-1.5 py-1 text-center font-bold text-ink-800">
-                            {sum.duty + sum.work}일
-                            {sum.duty ? <span className="ml-1 text-[10.5px] font-normal text-accent-700">◉{sum.duty}</span> : null}
+                            {workDays}일
+                            {duty ? <span className="ml-1 text-[10.5px] font-normal text-accent-700">◉{duty}</span> : null}
                           </td>
-                          <td className={cn('num px-1.5 py-1 text-center', sum.holidayWork ? 'font-bold text-warn-700' : 'text-ink-500')}>
-                            {sum.holidayWork}일
+                          <td className="num border-l border-ink-100 px-1.5 py-1 text-center font-bold text-accent-700">{Math.round(hrs * 10) / 10}h</td>
+                          <td className={cn('num px-1.5 py-1 text-center', holidayWork ? 'font-bold text-warn-700' : 'text-ink-500')}>
+                            {holidayWork}일
                           </td>
                         </tr>
                       )
@@ -778,18 +1106,18 @@ export function ShiftPage() {
                 </table>
               </div>
               <p className="mt-1 text-[12px] text-ink-600">
-                미리보기는 실제 적용과 같은 계산식입니다. 휴일근무는 일요일·법정공휴일에 편성된 근무입니다.
+                미리보기는 실제 적용과 같은 계산식입니다. 근무일 칸은 5-1에 등록한 근무시간으로 인정시간을 계산하며, 휴일근무는 일요일·법정공휴일에 편성된 근무입니다.
               </p>
             </Field>
           ) : null}
 
           <Banner tone="warn">
-            이미 등록된 일정은 덮어씁니다. 퐁당당 3일 순환은 대상 3명을 선택했을 때 ◉(24시간 근무, 휴게 7h · 인정 17h) 1일 →
-            ―(휴무) 2일이 하루씩 돌아가고, 휴무는 연속 48시간이 됩니다. 날짜의 절대 일수로 위상을 잡아 지난달 근무와 이어집니다.
+            고른 날짜의 이미 등록된 일정은 덮어씁니다. 24시간 순환(퐁당당·격일)은 ◉(휴게 7h · 인정 17h) 1일 → ―(휴무) 2일이
+            하루씩 돌아가고, 휴무는 연속 48시간이 됩니다. 날짜의 절대 일수로 위상을 잡아 지난달 근무와 이어집니다.
           </Banner>
           <div className="rounded-xl bg-ink-50 p-3 text-[12.5px] text-ink-700">
             오늘({fmtKo(todayISO())}) 근무자: {workingToday.map((s) => s.name).join(' · ') || '없음'} · 이 값이 2-1 요양급여제공 기록의
-            작성자 후보와 7-5 시설운영일지에 바로 반영됩니다.
+            작성자 후보와 시설운영일지에 바로 반영됩니다.
           </div>
         </div>
       </Modal>

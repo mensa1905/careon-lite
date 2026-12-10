@@ -9,6 +9,7 @@ import { PrintPage } from '../components/PrintDocs'
 import { findDocSign, PrintApproval } from '../components/DocSign'
 import { RecordSign, SignerMarks, recordSigners } from '../components/RecordSign'
 import { PositionLinkBanner } from '../components/PositionLink'
+import { PeriodBar, PeriodNav } from '../components/PeriodBar'
 import { cn } from '../lib/cn'
 import { ageOf, DOW, dowIdx, daysInMonth, isoOf, monthDates, nowTime, startOfWeek, todayISO } from '../lib/date'
 import { POS_CODES, POS_HOURS, positionSince, positionStatus, posLabel, posShort, recordedCount } from '../lib/positionCheck'
@@ -203,13 +204,42 @@ export function CarePositionPage() {
         no="2-6"
         title="체위변경기록"
         sign={false}
-        desc="요양기록지(2026) 앞면 「(월) 체위변경기록」 그대로입니다 — 01~24시 × 일자 칸에 체위 ①~⑥ 을 찍고, 서명 칸에는 그 시간의 제공자 서명을 시간마다 따로 남깁니다. 15일·16일 두 장으로 나누어 인쇄합니다. 간호기록지 「체위변경 관리 = 변경 확인」 대상자는 2시간 간격 회차가 비면 아래에 즉시 경고가 뜹니다."
+        desc="요양기록지(2026) 앞면 「(월) 체위변경기록」 그대로입니다 — 01~24시 × 일자 칸에 체위 ①~⑥ 을 찍고, 서명은 시간마다 따로 남깁니다. 15일·16일 두 장으로 나눠 인쇄하며, 간호기록지 「변경 확인」 대상자는 2시간 회차가 비면 즉시 경고가 뜹니다."
         actions={
           <Btn onClick={doPrint}>
             <Icon.print className="h-4 w-4" /> 기록지 2장 출력
           </Btn>
         }
       />
+
+      {/* 기간 이동 줄 — 2·3번 모든 화면에서 PageHead 바로 아래 같은 자리(2026-12-10) */}
+      <PeriodBar
+        label="월간"
+        right={
+          <>
+            <Badge tone="brand">{resident.name} · {resident.grade}</Badge>
+            <Badge tone={stat.rate >= 90 ? 'brand' : stat.gapDays ? 'warn' : 'gray'}>이번 달 {stat.rate}%</Badge>
+            <span className="text-[12px] font-semibold text-ink-700">
+              {since ? `대상 ${since.since}부터 · ${since.source}` : '체위변경 대상 아님'}
+            </span>
+          </>
+        }
+      >
+        <PeriodNav
+          text={`${ym.y}년 ${ym.m}월`}
+          onPrev={() => setYm((v) => (v.m === 1 ? { y: v.y - 1, m: 12 } : { ...v, m: v.m - 1 }))}
+          onNext={() => setYm((v) => (v.m === 12 ? { y: v.y + 1, m: 1 } : { ...v, m: v.m + 1 }))}
+          onCurrent={() => {
+            setYm({ y: Number(today.slice(0, 4)), m: Number(today.slice(5, 7)) })
+            setHalf(Number(today.slice(8)) > 15 ? 2 : 1)
+          }}
+          currentLabel="이번 달"
+          isCurrent={month === today.slice(0, 7)}
+          prevLabel="이전 달"
+          nextLabel="다음 달"
+          currentTitle="이번 달로 이동"
+        />
+      </PeriodBar>
 
       {status && status.level !== 0 && status.level !== 3 ? (
         <div className="mb-3">
@@ -251,37 +281,6 @@ export function CarePositionPage() {
       <Card className="mb-3">
         {/* 월 선택 · 전반부/후반부 */}
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 border-b border-ink-100 px-3 py-2.5 sm:px-4">
-          <div className="flex items-center gap-1">
-            <button
-              type="button"
-              onClick={() => setYm((v) => (v.m === 1 ? { y: v.y - 1, m: 12 } : { ...v, m: v.m - 1 }))}
-              aria-label="이전 달"
-              className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-700 transition hover:bg-ink-50"
-            >
-              <Icon.chevron className="h-3.5 w-3.5 rotate-180" />
-            </button>
-            <span className="num px-1 text-[13px] font-bold text-ink-900">
-              {ym.y}년 {ym.m}월
-            </span>
-            <button
-              type="button"
-              onClick={() => setYm((v) => (v.m === 12 ? { y: v.y + 1, m: 1 } : { ...v, m: v.m + 1 }))}
-              aria-label="다음 달"
-              className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-700 transition hover:bg-ink-50"
-            >
-              <Icon.chevron className="h-3.5 w-3.5" />
-            </button>
-            <Btn
-              size="sm"
-              className={cn('ml-1', month === today.slice(0, 7) && 'border-brand-300 text-brand-700')}
-              onClick={() => {
-                setYm({ y: Number(today.slice(0, 4)), m: Number(today.slice(5, 7)) })
-                setHalf(Number(today.slice(8)) > 15 ? 2 : 1)
-              }}
-            >
-              이번 달
-            </Btn>
-          </div>
           <div className="flex items-center gap-1 rounded-lg bg-ink-50 p-0.5">
             {([1, 2] as const).map((h) => (
               <button
@@ -297,16 +296,12 @@ export function CarePositionPage() {
               </button>
             ))}
           </div>
-          <Badge tone="brand">{resident.name} · {resident.grade}</Badge>
-          <Badge tone={stat.rate >= 90 ? 'brand' : stat.gapDays ? 'warn' : 'gray'}>이번 달 {stat.rate}%</Badge>
           {status && status.level !== 0 ? (
             <Badge tone={status.level === 3 ? 'brand' : 'danger'}>
               오늘 {status.done.length}/{status.due.length}회
             </Badge>
           ) : null}
-          <span className="ml-auto text-[12px] font-semibold text-ink-700">
-            {since ? `대상 ${since.since}부터 · ${since.source}` : '체위변경 대상 아님'}
-          </span>
+          <span className="ml-auto text-[12px] font-semibold text-ink-700">반월(1~15일 / 16~31일)로 나눠 원본처럼 적습니다</span>
         </div>
 
         {/* 수급자 정보 + 자세 범례 */}
@@ -326,9 +321,9 @@ export function CarePositionPage() {
           ))}
         </div>
 
-        {/* 찍을 자세 고르기 — 한 번 고르고 칸을 눌러 찍는다 */}
+        {/* 자세 고르기 — 한 번 고르고 칸을 눌러 찍는다 (2026-12-10 「찍을 자세」 → 「자세」) */}
         <div className="flex flex-wrap items-center gap-1.5 border-b border-brand-100 bg-brand-50/40 px-3 py-2 sm:px-4">
-          <span className="text-[12.5px] font-bold text-brand-800">찍을 자세</span>
+          <span className="text-[12.5px] font-bold text-brand-800">자세</span>
           {POS_CODES.map((p) => (
             <button
               key={`pick-${p.code}`}
@@ -344,7 +339,7 @@ export function CarePositionPage() {
               )}
             >
               <span className="text-[13px]">{p.short}</span>
-              {p.label.replace(/\(.*\)/, '')}
+              {p.label}
             </button>
           ))}
           <span className="ml-auto text-[11.5px] text-ink-600">칸을 누르면 고른 자세가 찍히고, 같은 자세를 다시 누르면 지워집니다.</span>
@@ -363,7 +358,7 @@ export function CarePositionPage() {
                       colSpan={2}
                       className={cn(
                         'border border-ink-200 px-0 py-1 text-center font-bold',
-                        d === today && 'bg-brand-50 text-brand-700',
+                        d === today && 'bg-brand-100 text-brand-900',
                         dowIdx(d) >= 5 && d !== today && 'text-ink-700',
                       )}
                     >
@@ -390,7 +385,7 @@ export function CarePositionPage() {
                       const code = sh[`h${hh}`] ?? ''
                       return (
                         <Fragment key={`c-${d}-${hh}`}>
-                          <td className={cn('border border-ink-200 p-0', d === today && 'bg-brand-50/40')}>
+                          <td className={cn('border border-ink-200 p-0', d === today && 'bg-brand-50/80')}>
                             <button
                               type="button"
                               onClick={() => stamp(d, hh)}
@@ -404,7 +399,7 @@ export function CarePositionPage() {
                               {posShort(code) || '·'}
                             </button>
                           </td>
-                          <td className={cn('border border-ink-200 p-0 align-middle', d === today && 'bg-brand-50/40')}>
+                          <td className={cn('border border-ink-200 p-0 align-middle', d === today && 'bg-brand-50/80')}>
                             <RecordSign
                               screen="care-position"
                               docKey="care-position"
@@ -439,7 +434,11 @@ export function CarePositionPage() {
                   onClick={() => setMDay(d)}
                   className={cn(
                     'num shrink-0 rounded-lg border px-2 py-1 text-[12px] font-bold',
-                    d === mDay ? 'border-brand-500 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-800',
+                    d === mDay
+                      ? 'border-brand-500 bg-brand-100 text-brand-900'
+                      : d === today
+                        ? 'border-brand-300 bg-brand-50 text-brand-800'
+                        : 'border-ink-200 bg-white text-ink-800',
                   )}
                 >
                   {Number(d.slice(8))}({DOW[dowIdx(d)]})

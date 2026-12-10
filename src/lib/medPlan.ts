@@ -6,12 +6,14 @@ import { addDays, daysInMonth, isoOf, todayISO } from './date'
  *
  *  · 실제 종이 양식처럼 시간대(아침·점심·저녁·취침·필요시)마다 처방과 줄을 여러 개 둔다.
  *  · 처방과 줄마다 시작일과 시작 잔여 개수를 적으면 1일 1개씩 자동 차감된다.
- *      예) 1일 신경과 41개 → 2일 40 → 3일 39 … 0에서 멈춤
+ *      예) 1일 신경과 41개 → 1일 40 → 2일 39 → 3일 38 … 0에서 멈춤
+ *  · 2026-12-10 사용자 지시 — 시작일 당일에도 그날 투약한 1개를 빼고 보여 준다
+ *    (40개를 타 왔으면 시작일 잔여는 39개, 40일째에 0). 손으로 적은 칸은 그 숫자 그대로.
  *  · 10일에 새로 탄 감염내과 6개는 그날부터 5, 4 … 로 따로 줄어든다.
  *  · 병원입원 등 중지 기간에는 차감하지 않고 칸을 비우며 사유를 표시한다.
  *  · 그날 칸에 숫자를 직접 적으면 그날부터 다시 그 숫자에서 차감한다(재개).
- *  · 투약시간은 처방과의 전/후(timing)에 맞춰 프리셋에서 자동으로 채우고,
- *    칸에 직접 적은 시각만 그날의 값으로 저장한다(비우면 다시 자동).
+ *  · 2026-12-10 사용자 지시 — 투약시간은 자동으로 채우지 않는다(프리셋 제거).
+ *    칸에 직접 적은 시각만 그날의 값으로 남는다.
  *  · 제공자는 그 칸을 누르면 지금 로그인한 직원으로 채워진다.
  * ──────────────────────────────────────────────────────────── */
 
@@ -37,27 +39,10 @@ const LEGACY: Record<string, { group: MedGroupKey; timing: '전' | '후' | '' }>
 
 export const EMPTY_PLAN: MedPlanSheet = { rows: [], stops: [], memo: '' }
 
-/* ── 투약시간 프리셋 — 처방과의 전/후 구분에 따라 그날 시각을 자동으로 채운다 ──
- *  · 사용자가 3-2에서 시각을 직접 고치면 그날·그 전후 칸만 그 시각으로 바뀐다.
- *  · 처방과 줄의 전/후(timing)에 맞는 프리셋만 쓰인다(예: 아침 줄이 '전'뿐이면 아침 전 시각만). */
+/* ── 2026-12-10 사용자 지시 — 투약시간 «자동 설정(프리셋)»은 없앴다.
+ *  시간대마다 실제 투약 시각이 달라 자동으로 채운 시각이 맞지 않았기 때문이다.
+ *  표의 투약시간 칸(직접 적은 값)만 남고, 예전 저장본의 timePresets 는 읽지 않는다. */
 export type MedTimePreset = { pre: string; post: string }
-
-export const DEFAULT_TIME_PRESETS: Record<MedGroupKey, MedTimePreset> = {
-  am: { pre: '08:00', post: '09:00' },
-  pm: { pre: '12:00', post: '13:00' },
-  ev: { pre: '18:00', post: '19:00' },
-  bed: { pre: '21:00', post: '' },
-  prn: { pre: '', post: '' },
-}
-
-/** 그 처방과·전후의 자동 투약시간 — 저장된 프리셋이 있으면 그것, 없으면 기본값 */
-export function timePresetOf(plan: MedPlanSheet, group: MedGroupKey, timing: '전' | '후' | ''): string {
-  const p = plan.timePresets?.[group]
-  const merged = p ? { ...DEFAULT_TIME_PRESETS[group], ...p } : DEFAULT_TIME_PRESETS[group]
-  if (timing === '전') return merged.pre
-  if (timing === '후') return merged.post
-  return ''
-}
 
 /** 그 시간대에 실제로 있는 전/후 구분(줄이 없으면 [''], 취침은 '전', 필요시는 '') */
 export function groupTimings(rows: MedRxRow[], group: MedGroupKey): ('전' | '후' | '')[] {
@@ -157,6 +142,11 @@ export function countOn(row: MedRxRow, plan: MedPlanSheet, date: string, manualA
   const anchor = anchors.filter((a) => a.date <= date).at(-1)
   if (!anchor) return null
   let n = Math.max(0, anchor.count)
+  /* 시작일 기준으로 세는 칸이면 시작일 당일에도 1개 차감한다 —
+   * 40개를 타 와서 그날 이미 1개를 투약했으므로 시작일 잔여는 39개다.
+   * 손으로 적은 칸(anchor)은 적은 숫자 그대로 두고 다음 날부터 차감한다. */
+  const fromStart = anchor.date === row.startDate && anchor.count === row.startCount && manual === undefined
+  if (fromStart && !stopOn(plan, anchor.date)) n = Math.max(0, n - 1)
   let d = addDays(anchor.date, 1)
   while (d <= date) {
     if (!stopOn(plan, d)) n = Math.max(0, n - 1)
@@ -171,9 +161,9 @@ export interface DayCell {
   counts: Record<string, number | null>
   /** 시간대 키 → 그날 직접 적은 투약시간 */
   times: Record<string, string>
-  /** `${시간대}|${전/후}` → 그날 실제로 볼 투약시간(직접 적은 값이 있으면 그것, 없으면 자동 프리셋) */
+  /** `${시간대}|${전/후}` → 그날 실제로 볼 투약시간(직접 적은 값만) */
   partTimes: Record<string, string>
-  /** `${시간대}|${전/후}` → 직접 적었는가(아니면 자동) */
+  /** `${시간대}|{전/후}` → 직접 적었는가 */
   manualTimes: Record<string, boolean>
   /** 시간대 키 → 제공자 직원 id */
   bys: Record<string, string>
@@ -232,10 +222,9 @@ export function monthData(state: AppState, rid: string, ym: string, today: strin
       times[g.key] = day[`t:${g.key}`]?.t ?? ''
       bys[g.key] = day[`by:${g.key}`]?.by ?? ''
       groupTimings(rows, g.key).forEach((t) => {
+        /* 2026-12-10 사용자 지시 — 프리셋으로 자동으로 채우지 않는다. 직접 적은 시각만 남긴다. */
         const manual = day[`t:${g.key}:${t}`]?.t ?? ''
-        const preset = timePresetOf(plan, g.key, t)
-        const val = manual || preset
-        if (val) partTimes[`${g.key}|${t}`] = val
+        if (manual) partTimes[`${g.key}|${t}`] = manual
         manualTimes[`${g.key}|${t}`] = !!manual
       })
     })

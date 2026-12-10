@@ -6,11 +6,11 @@ import { InlinePick } from '../components/InlinePick'
 import { DocToolbar } from '../components/DocMode'
 import { EditFooterBar, FormGate, useEditGate, useResetEditOn } from '../components/EditGate'
 import { docAction } from '../lib/permissions'
-import { DOW, dowIdx, fmtKo, startOfWeek, todayISO, weekDates } from '../lib/date'
+import { addDays, DOW, dowIdx, fmtKo, startOfWeek, todayISO, weekDates } from '../lib/date'
 import { PrintPage } from '../components/PrintDocs'
 import { findDocSign, PrintApproval } from '../components/DocSign'
 import { RecordSign, SignerMarks, recordSigners } from '../components/RecordSign'
-import { WeekBar } from '../components/CareWeekBar'
+import { PeriodBar, PeriodNav } from '../components/PeriodBar'
 import { cn } from '../lib/cn'
 import type { CareDay } from '../lib/types'
 
@@ -30,9 +30,10 @@ const BATH_PHASES: { key: BathPhase; label: string }[] = [
 const BATH_OBS: { key: string; label: string; kind: 'text' | 'pick'; placeholder?: string; opts?: string[] }[] = [
   { key: 'Bp', label: '혈압', kind: 'text', placeholder: '120/80' },
   { key: 'Temp', label: '체온(℃)', kind: 'text', placeholder: '36.5' },
-  { key: 'Face', label: '얼굴', kind: 'pick', opts: ['정상', '양호', '창백', '홍조'] },
-  { key: 'Lip', label: '입술', kind: 'pick', opts: ['정상', '양호', '청색증', '건조'] },
-  { key: 'Nail', label: '손톱색깔', kind: 'pick', opts: ['정상', '양호', '청색증'] },
+  /* 2026-12-10 사용자 지시 — 「정상」과 「양호」는 같은 뜻이라 양호 하나만 남긴다 */
+  { key: 'Face', label: '얼굴', kind: 'pick', opts: ['양호', '창백', '홍조'] },
+  { key: 'Lip', label: '입술', kind: 'pick', opts: ['양호', '청색증', '건조'] },
+  { key: 'Nail', label: '손톱색깔', kind: 'pick', opts: ['양호', '청색증'] },
   { key: 'Skin', label: '피부손상', kind: 'pick', opts: ['없음', '발적', '찰과상'] },
   { key: 'Mind', label: '인지상태', kind: 'pick', opts: ['양호', '명료', '혼돈'] },
 ]
@@ -158,7 +159,7 @@ export function CareBathPage() {
                             {Number(d.slice(5, 7))}.{d.slice(8)} ({DOW[dowIdx(d)]})
                           </div>
                           <div className="text-[7px] text-neutral-600">
-                            {day.marks.bath === '✓' ? '☑ 제공' : day.marks.bath === '●' ? '☑ 미제공' : ''}
+                            {day.marks.bath === '✓' ? '☑ 제공' : ''}
                           </div>
                         </>
                       ) : (
@@ -229,6 +230,27 @@ export function CareBathPage() {
         }
       />
 
+      {/* 기간 이동 줄 — 2·3번 모든 화면에서 PageHead 바로 아래 같은 자리(2026-12-10) */}
+      <PeriodBar label="주간">
+        <PeriodNav
+          text={`${days[0].replace(/-/g, '.')} ~ ${days[6].replace(/-/g, '.')}`}
+          onPrev={() => setWeekStart(addDays(weekStart, -7))}
+          onNext={() => setWeekStart(addDays(weekStart, 7))}
+          onCurrent={() => setWeekStart(startOfWeek(todayISO()))}
+          currentLabel="이번 주"
+          isCurrent={weekStart === startOfWeek(todayISO())}
+          prevLabel="이전 주"
+          nextLabel="다음 주"
+          currentTitle="이번 주로 이동"
+        />
+          <Badge tone="brand">{resident.name} · {resident.grade}</Badge>
+          <Badge tone={doneCount ? 'brand' : 'gray'}>제공 {doneCount}일</Badge>
+          <Badge tone={signedCount ? 'blue' : 'gray'}>
+            서명 {signedCount}/{bathDates.length}
+          </Badge>
+          <span className="text-[12.5px] font-semibold text-ink-700">목욕 요일 {resident.bathDay}</span>
+      </PeriodBar>
+
       <DocToolbar
         editing={editing}
         hasData={hasWeekData}
@@ -256,15 +278,6 @@ export function CareBathPage() {
       />
 
       <Card className="mb-3">
-        <WeekBar days={days} weekStart={weekStart} onChange={setWeekStart}>
-          <Badge tone="brand">{resident.name} · {resident.grade}</Badge>
-          <Badge tone={doneCount ? 'brand' : 'gray'}>제공 {doneCount}일</Badge>
-          <Badge tone={signedCount ? 'blue' : 'gray'}>
-            서명 {signedCount}/{bathDates.length}
-          </Badge>
-          <span className="text-[12.5px] font-semibold text-ink-700">목욕 요일 {resident.bathDay}</span>
-        </WeekBar>
-
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1 border-b border-brand-100 bg-brand-50/40 px-3 py-1.5 text-[12px] font-semibold text-brand-800 sm:px-4">
           <Icon.pen className="h-3 w-3" />
           <span>
@@ -311,8 +324,8 @@ export function CareBathPage() {
                     const planned = DOW[dowIdx(d)] === resident.bathDay
                     return (
                       <Fragment key={`bath-${d}`}>
-                        <tr className={cn(planned && 'bg-brand-50/40')}>
-                          <td rowSpan={3} className="border border-ink-200 px-2 py-1.5 text-center align-middle">
+                        <tr className={cn(d === todayISO() ? 'bg-brand-50/80' : planned && 'bg-brand-50/40')}>
+                          <td rowSpan={3} className={cn('border border-ink-200 px-2 py-1.5 text-center align-middle', d === todayISO() && 'bg-brand-100')}>
                             <div className="num font-bold text-ink-800">
                               {Number(d.slice(5, 7))}.{d.slice(8)} ({DOW[dowIdx(d)]})
                             </div>
@@ -322,10 +335,7 @@ export function CareBathPage() {
                             <div className="mt-1 flex justify-center">
                               <InlinePick
                                 ariaLabel={`${d} 목욕 여부`}
-                                options={[
-                                  { value: '✓', label: '제공' },
-                                  { value: '●', label: '미제공', tone: 'off' },
-                                ]}
+                                options={[{ value: '✓', label: '✓ 제공' }]}
                                 value={day.marks.bath ?? ''}
                                 onPick={(v) => pickBath(d, v)}
                               />
@@ -359,7 +369,7 @@ export function CareBathPage() {
                             />
                           </td>
                         </tr>
-                        <tr className={cn(planned && 'bg-brand-50/40')}>
+                        <tr className={cn(d === todayISO() ? 'bg-brand-50/80' : planned && 'bg-brand-50/40')}>
                           <th className="border border-ink-200 bg-ink-50/60 px-1 py-1 text-center font-semibold text-ink-800">목욕 후</th>
                           {BATH_OBS.map((o) => (
                             <td key={`post-${d}-${o.key}`} className="border border-ink-200 px-1 py-1 align-middle">
@@ -374,7 +384,7 @@ export function CareBathPage() {
                             </td>
                           ))}
                         </tr>
-                        <tr className={cn(planned && 'bg-brand-50/40')}>
+                        <tr className={cn(d === todayISO() ? 'bg-brand-50/80' : planned && 'bg-brand-50/40')}>
                           <th className="border border-ink-200 bg-ink-50/60 px-1 py-1 text-center text-[11.5px] font-semibold leading-tight text-ink-800">
                             특이사항
                             <br />
@@ -404,7 +414,7 @@ export function CareBathPage() {
                 const day = getDay(d)
                 const planned = DOW[dowIdx(d)] === resident.bathDay
                 return (
-                  <div key={`bath-m-${d}`} className={cn('rounded-xl border p-2.5', planned ? 'border-brand-200 bg-brand-50/30' : 'border-ink-200 bg-white')}>
+                  <div key={`bath-m-${d}`} className={cn('rounded-xl border p-2.5', d === todayISO() ? 'border-brand-300 bg-brand-50/80' : planned ? 'border-brand-200 bg-brand-50/30' : 'border-ink-200 bg-white')}>
                     <div className="flex flex-wrap items-center gap-1.5">
                       <b className="num text-[13px] text-ink-800">
                         {Number(d.slice(5, 7))}.{d.slice(8)} ({DOW[dowIdx(d)]})
@@ -413,10 +423,7 @@ export function CareBathPage() {
                       <span className="ml-auto">
                         <InlinePick
                           ariaLabel={`${d} 목욕 여부`}
-                          options={[
-                            { value: '✓', label: '제공' },
-                            { value: '●', label: '미제공', tone: 'off' },
-                          ]}
+                          options={[{ value: '✓', label: '✓ 제공' }]}
                           value={day.marks.bath ?? ''}
                           onPick={(v) => pickBath(d, v)}
                         />
@@ -477,28 +484,11 @@ export function CareBathPage() {
           </FormGate>
         ) : (
           <div className="px-4 py-8 text-center text-[13px] text-ink-600">
-            이번 주에 목욕 기록이 없습니다. 아래 「다른 날 목욕 기록」에서 목욕한 날을 골라 주세요.
+            이번 주에 목욕 기록이 없습니다 — 2-1 주간 표의 「목욕」 칸에서 제공한 날을 찍으면 이 표에 그 날이 나옵니다.
           </div>
         )}
 
-        {/* 제공자 서명 — 표·카드의 서명 칸에서 바로 서명한다 */}
-
-        {otherDays.length ? (
-          <div className="flex flex-wrap items-center gap-1.5 border-t border-ink-100 px-3 py-2">
-            <span className="text-[12px] font-semibold text-ink-700">다른 날 목욕 기록</span>
-            {otherDays.map((d) => (
-              <button
-                key={`bath-add-${d}`}
-                type="button"
-                onClick={() => pickBath(d, '✓')}
-                title="이 날 목욕 제공(✓)으로 기록하고 2-1 주간 표와 함께 맞춥니다"
-                className="rounded-lg border border-ink-200 bg-white px-2 py-1 text-[12px] font-bold text-ink-800 transition hover:border-brand-300 hover:bg-brand-50/60 hover:text-brand-700"
-              >
-                {Number(d.slice(5, 7))}.{d.slice(8)}({DOW[dowIdx(d)]}) +
-              </button>
-            ))}
-          </div>
-        ) : null}
+        {/* 2026-12-10 사용자 지시 — 「다른 날 목욕 기록」 줄은 없앴다(목욕 기록은 2-1 주간 표의 목욕 칸으로 정한다). */}
 
         <div className="border-t border-ink-100 px-3 py-2 text-[12px] leading-relaxed text-ink-600">
           · 상태관찰은 목욕 전·후로 나누어 혈압·체온은 직접 적고, 얼굴·입술·손톱색깔·피부손상·인지상태는 눌러서 고릅니다.

@@ -4,16 +4,18 @@ import { PageHead } from '../components/PageHead'
 import { Badge, Btn, Card, CardHead, Field, Icon, Inp, Modal, Sel } from '../components/ui'
 import { docAction } from '../lib/permissions'
 import { PrintPage } from '../components/PrintDocs'
-import { RecordSign } from '../components/RecordSign'
 import { TierDocsForScreen } from '../components/TierDocs'
 import { fmtKo, todayISO } from '../lib/date'
 import type { MenuRecord } from '../lib/types'
 import { askConfirm } from '../lib/askConfirm'
+import { PeriodBar, PeriodNav } from '../components/PeriodBar'
+import { cn } from '../lib/cn'
 
 /* ────────────────────────────────────────────────────────────
  * 3-3 의료서비스제공기록 — 2026 간호기록지 「▣ [평가지표-34] 간호 및 의료서비스 - 진료기록」
  *  · 날짜 / 진료구분(촉탁·가정간호·외래·입원·퇴원) / 병원명 / 진료사유 4칸 그대로
- *  · 행 추가·수정·행별 서명·A4 인쇄(원본처럼 12행 빈칸 포함)
+ *  · 행 추가·수정·A4 인쇄(원본처럼 12행 빈칸 포함)
+ *  · 2026-12-10 사용자 지시 — 이 기록은 서명이 필요 없어 서명란을 없앴다(입력만 남긴다).
  *  · 예전 3-5 (key: nurse-visit) 기록도 그대로 읽어 온다.
  * ──────────────────────────────────────────────────────────── */
 
@@ -35,6 +37,17 @@ export function NurseClinicPage() {
   }, [state.records, rid])
   const acc = docAction(state, NEW_KEY, rows.length > 0, rows[0]?.values.author)
   const [form, setForm] = useState<MenuRecord | null>(null)
+  /* 2026-12-10 사용자 지시 — 지난 달 진료기록도 골라 볼 수 있게 월 이동 줄을 둔다 */
+  const [ym, setYm] = useState(() => todayISO().slice(0, 7))
+  const [allMonths, setAllMonths] = useState(false)
+  const monthLabel = `${ym.slice(0, 4)}년 ${Number(ym.slice(5, 7))}월`
+  const shown = allMonths ? rows : rows.filter((r) => (r.values.date ?? '').slice(0, 7) === ym)
+  const shiftMonth = (n: number) => {
+    const y = Number(ym.slice(0, 4))
+    const m = Number(ym.slice(5, 7)) + n
+    const d = new Date(y, m - 1, 1)
+    setYm(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`)
+  }
 
   const blank = (): MenuRecord => ({
     id: `clinic-${rid}-${Date.now()}`,
@@ -70,7 +83,7 @@ export function NurseClinicPage() {
   }
 
   const print = () => {
-    const blankRows = Math.max(12, rows.length)
+    const blankRows = Math.max(12, shown.length)
     printDoc(
       <PrintPage title="[평가지표-34] 간호 및 의료서비스 - 진료기록" sub={`${resident.name} · ${resident.grade} · ${resident.room}`} seal={['org']}>
         <table className="w-full table-fixed border-collapse text-[10px]">
@@ -84,7 +97,7 @@ export function NurseClinicPage() {
           </thead>
           <tbody>
             {Array.from({ length: blankRows }, (_, i) => {
-              const r = rows[i]
+              const r = shown[i]
               return (
                 <tr key={`pr-${i}`}>
                   <td className="num h-[18px] border border-neutral-500 px-1 py-[2px]">{r?.values.date ?? '/'}</td>
@@ -107,7 +120,7 @@ export function NurseClinicPage() {
         no="3-3"
         title="의료서비스제공기록"
         sign={false}
-        desc="2026 간호기록지 「[평가지표-34] 간호 및 의료서비스 - 진료기록」 그대로입니다 — 날짜 · 진료구분(촉탁·가정간호·외래·입원·퇴원) · 병원명 · 진료사유를 한 줄씩 남기고 행마다 서명합니다."
+        desc="2026 간호기록지 「[평가지표-34] 간호 및 의료서비스 - 진료기록」 그대로입니다 — 날짜 · 진료구분(촉탁·가정간호·외래·입원·퇴원) · 병원명 · 진료사유를 한 줄씩 남깁니다."
         actions={
           <>
             <Btn onClick={print}>
@@ -120,13 +133,45 @@ export function NurseClinicPage() {
         }
       />
 
+      {/* 기간 이동 줄 — 2·3번 모든 화면에서 PageHead 바로 아래 같은 자리(2026-12-10) */}
+      <PeriodBar
+        label={allMonths ? '전체' : '월간'}
+        right={<Badge tone={shown.length ? 'blue' : 'gray'}>{allMonths ? `전체 ${shown.length}건` : `이 달 ${shown.length}건`}</Badge>}
+      >
+        {allMonths ? (
+          <span className="text-[12.5px] font-semibold text-ink-700">모든 달의 진료기록을 날짜 순으로 봅니다</span>
+        ) : (
+          <PeriodNav
+            text={monthLabel}
+            onPrev={() => shiftMonth(-1)}
+            onNext={() => shiftMonth(1)}
+            onCurrent={() => setYm(todayISO().slice(0, 7))}
+            currentLabel="이번 달"
+            isCurrent={ym === todayISO().slice(0, 7)}
+            prevLabel="이전 달"
+            nextLabel="다음 달"
+            currentTitle="이번 달로 이동"
+          />
+        )}
+        <button
+          type="button"
+          onClick={() => setAllMonths((v) => !v)}
+          className={cn(
+            'rounded-lg border px-2 py-[3px] text-[12px] font-bold transition',
+            allMonths ? 'border-brand-400 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-700 hover:bg-ink-50',
+          )}
+        >
+          {allMonths ? '월별 보기' : '전체 보기'}
+        </button>
+      </PeriodBar>
+
       <TierDocsForScreen screen={NEW_KEY} />
       <Card>
         <CardHead
           title="진료기록"
           sub="▣ [평가지표-34] 간호 및 의료서비스 — 촉탁의 진료, 가정간호, 외래·입원·퇴원을 날짜와 사유로 남깁니다."
           icon={<Icon.check />}
-          right={<Badge tone="gray">{rows.length}건</Badge>}
+          right={<Badge tone="gray">{shown.length}건</Badge>}
         />
         <div className="hidden overflow-x-auto md:block">
           <table className="w-full min-w-[720px] table-fixed border-collapse text-[12.5px]">
@@ -136,13 +181,12 @@ export function NurseClinicPage() {
                 <th className="w-[100px] border border-ink-200 px-2 py-1.5 text-left font-bold">진료구분</th>
                 <th className="w-[150px] border border-ink-200 px-2 py-1.5 text-left font-bold">병원명</th>
                 <th className="border border-ink-200 px-2 py-1.5 text-left font-bold">진료사유</th>
-                <th className="w-[104px] border border-ink-200 px-2 py-1.5 text-center font-bold">서명</th>
                 <th className="w-[64px] border border-ink-200 px-1 py-1.5 text-center font-bold">관리</th>
               </tr>
             </thead>
             <tbody>
-              {rows.length ? (
-                rows.map((r) => (
+              {shown.length ? (
+                shown.map((r) => (
                   <tr key={`vr-${r.id}`} className="hover:bg-ink-50/50">
                     <td className="num border border-ink-200 px-2 py-1.5 text-ink-800">{r.values.date ? fmtKo(r.values.date) : ''}</td>
                     <td className="border border-ink-200 px-2 py-1.5">
@@ -150,17 +194,6 @@ export function NurseClinicPage() {
                     </td>
                     <td className="border border-ink-200 px-2 py-1.5 text-ink-700">{r.values.hospital || '-'}</td>
                     <td className="border border-ink-200 px-2 py-1.5 text-ink-700">{r.values.reason || '-'}</td>
-                    <td className="border border-ink-200 px-1 py-1 text-center">
-                      <RecordSign
-                        screen={NEW_KEY}
-                        docKey={NEW_KEY}
-                        docNo="3-3"
-                        docTitle="의료서비스제공기록"
-                        scope={`${rid}|${r.id}`}
-                        snapshot={`진료기록 · ${resident.name} · ${r.values.date} ${r.values.kind} ${r.values.hospital}`}
-                        compact
-                      />
-                    </td>
                     <td className="border border-ink-200 px-1 py-1 text-center">
                       <button
                         type="button"
@@ -181,7 +214,7 @@ export function NurseClinicPage() {
                 ))
               ) : (
                 <tr>
-                  <td colSpan={6} className="border border-ink-200 px-2 py-8 text-center text-[13px] text-ink-600">
+                  <td colSpan={5} className="border border-ink-200 px-2 py-8 text-center text-[13px] text-ink-600">
                     등록된 진료 기록이 없습니다. [진료 추가]로 첫 기록을 남기세요.
                   </td>
                 </tr>
@@ -189,10 +222,10 @@ export function NurseClinicPage() {
             </tbody>
           </table>
         </div>
-        {/* 모바일 — 한 건을 카드로 펼쳐 날짜·병원·사유·서명을 한눈에 */}
+        {/* 모바일 — 한 건을 카드로 펼쳐 날짜·병원·사유를 한눈에 */}
         <div className="divide-y divide-ink-100 md:hidden">
-          {rows.length ? (
-            rows.map((r) => (
+          {shown.length ? (
+            shown.map((r) => (
               <div key={`mc-${r.id}`} className="px-3 py-2.5">
                 <div className="flex flex-wrap items-center gap-1.5">
                   <span className="num text-[13.5px] font-bold text-ink-900">{r.values.date ? fmtKo(r.values.date) : '날짜 없음'}</span>
@@ -220,18 +253,6 @@ export function NurseClinicPage() {
                 <div className="mt-0.5 whitespace-pre-wrap text-[12.5px] leading-relaxed text-ink-800">
                   <span className="font-semibold text-ink-700">사유</span> {r.values.reason || '—'}
                 </div>
-                <div className="mt-1.5 flex items-center justify-between gap-2 rounded-lg bg-ink-50/60 px-2 py-1">
-                  <span className="text-[11px] font-bold text-ink-700">서명</span>
-                  <RecordSign
-                    screen={NEW_KEY}
-                    docKey={NEW_KEY}
-                    docNo="3-3"
-                    docTitle="의료서비스제공기록"
-                    scope={`${rid}|${r.id}`}
-                    snapshot={`진료기록 · ${resident.name} · ${r.values.date} ${r.values.kind} ${r.values.hospital}`}
-                    compact
-                  />
-                </div>
               </div>
             ))
           ) : (
@@ -239,7 +260,7 @@ export function NurseClinicPage() {
           )}
         </div>
         <div className="border-t border-ink-100 px-3 py-2 text-[12px] leading-relaxed text-ink-600">
-          · 진료구분은 원본 표기 그대로 촉탁 · 가정간호 · 외래 · 입원 · 퇴원 다섯 가지입니다. 행마다 서명하면 10-12 전자서명 관리에 기록됩니다.
+          · 진료구분은 원본 표기 그대로 촉탁 · 가정간호 · 외래 · 입원 · 퇴원 다섯 가지입니다. 진료 날짜·구분·병원명·사유만 적습니다(서명 없음).
         </div>
       </Card>
 

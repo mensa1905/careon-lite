@@ -1,5 +1,6 @@
 import type { AppState } from './types'
 import { shiftHours } from './ai'
+import { hoursOfCell } from './worktime'
 import { workdaysInMonth } from '../data/holidays'
 
 /* ────────────────────────────────────────────────────────────
@@ -72,15 +73,16 @@ export function staffingOf(state: AppState, dates: string[]): StaffingResult {
   const staffOf = (role: StaffRoleKey) => state.staff.filter((s) => !s.locked && (s.roles ?? []).includes(role))
   const assignedOf = (role: StaffRoleKey) =>
     staffOf(role).filter((s) => dates.some((d) => WORKING.includes(state.shifts[s.id]?.[d] ?? ''))).length
+  /* 5-1에 등록한 근무시간(종사자별 복수)이 있으면 그 인정시간으로 센다 */
   const hoursOf = (role: StaffRoleKey) =>
-    staffOf(role).reduce((a, s) => a + dates.reduce((b, d) => b + shiftHours(state.shifts[s.id]?.[d] ?? '―'), 0), 0)
+    staffOf(role).reduce((a, s) => a + dates.reduce((b, d) => b + hoursOfCell(state, s, d), 0), 0)
 
   /* 날짜별 요양보호사 — 아무도 없는 날(미배치)과 8시간을 못 채운 날만 본다 */
   const shortDays: { date: string; have: number; need: number }[] = []
   const emptyDays: string[] = []
   for (const d of dates) {
     const working = staffOf('요양보호사').filter((s) => WORKING.includes(state.shifts[s.id]?.[d] ?? ''))
-    const hours = working.reduce((a, s) => a + shiftHours(state.shifts[s.id]?.[d] ?? '―'), 0)
+    const hours = working.reduce((a, s) => a + hoursOfCell(state, s, d), 0)
     if (!working.length) emptyDays.push(d)
     else if (hours < 8) shortDays.push({ date: d, have: Math.round(hours * 10) / 10, need: 8 })
   }

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useStore } from '../lib/store'
 import { PageHead } from '../components/PageHead'
-import { Badge, Banner, Btn, Card, CardHead, Field, Icon, Inp, Modal, Pick } from '../components/ui'
+import { Badge, Banner, Btn, Card, CardHead, Field, Icon, Inp, Modal, Pick, Sel } from '../components/ui'
 import { ALL_PERMS, PERM_TREE, ROLE_PRESETS } from '../data/catalog'
 import { DocToolbar } from '../components/DocMode'
 import { FormGate, useEditGate, useResetEditOn } from '../components/EditGate'
@@ -9,9 +9,9 @@ import { SigImage, SignModal, signDocLink } from '../components/Signature'
 import { SignCancelButton } from '../components/SignCancel'
 import { canCancelStaffSign, removeStaffSign } from '../lib/signCancel'
 import { DOCS, ROLES, access, canEditAnyPerms, canManagePerms, isCeoLogin, permForRoles, roleLabel, rolesSuffixOf, rolesText, rolesTextOf, staffLabel } from '../lib/permissions'
-import type { Staff } from '../lib/types'
+import type { Staff, ShiftSymbol, WorkTime } from '../lib/types'
 import { cn } from '../lib/cn'
-import { shiftMetaOf, planOfStaff, isCook } from '../lib/workhours'
+import { WORK_SYMBOLS, WORK_SYMBOL_LABEL, WORK_TYPES, defaultWorkTimes, fmtWorkTime, hoursOfWorkTime, newWorkTime, symbolForType, workTimesOf } from '../lib/worktime'
 import { InvitePanel, StaffAccountPanel } from '../components/Accounts'
 import { DEFAULT_PASSWORD, cleanLoginId, hashPw, loginIdProblem, loginIdTaken, nameKey, nextStaffId } from '../lib/accounts'
 import { putAttach } from '../lib/fileStore'
@@ -20,7 +20,7 @@ import type { EvalFile } from '../lib/types'
 import { askConfirm } from '../lib/askConfirm'
 
 /** 근무형태 — 기관에서 쓰는 이름을 그대로 고를 수 있게 둔다(퐁당당은 3일 순환 근무) */
-export const WORK_TYPES = ['주간', '퐁당당', '오후', '야간', '교대', '격일', '시간제']
+export { WORK_TYPES }
 
 /**
  * 5-1 직원 정보관리
@@ -54,6 +54,11 @@ export function StaffPage() {
     roles: ['요양보호사'] as string[],
     hireDate: todayISO(),
     workType: '주간',
+    wtStart: '09:00',
+    wtEnd: '18:00',
+    wtOvernight: false,
+    wtBreak: 1,
+    wtSymbol: '○' as ShiftSymbol,
     phone: '',
     loginId: '',
     checkupDate: '',
@@ -78,6 +83,11 @@ export function StaffPage() {
       roles: ['요양보호사'],
       hireDate: todayISO(),
       workType: '주간',
+      wtStart: '09:00',
+      wtEnd: '18:00',
+      wtOvernight: false,
+      wtBreak: 1,
+      wtSymbol: '○' as ShiftSymbol,
       phone: '',
       loginId: '',
       checkupDate: '',
@@ -145,6 +155,17 @@ export function StaffPage() {
         name: hire.name.trim(),
         roles: hire.roles.length ? [...hire.roles] : ['요양보호사'],
         workType: hire.workType,
+        /* 5-1에서 정한 근무시간 — 5-2 근무일정표가 이 목록을 그대로 불러온다 */
+        workTimes: [
+          newWorkTime({
+            type: hire.workType,
+            start: hire.wtStart || '09:00',
+            end: hire.wtEnd || '18:00',
+            overnight: hire.wtOvernight,
+            breakHours: Number(hire.wtBreak) || 0,
+            symbol: hire.wtSymbol,
+          }),
+        ],
         birth: '1990-01-01',
         hireDate: hire.hireDate,
         phone: hire.phone,
@@ -334,6 +355,26 @@ export function StaffPage() {
     gate.cancel()
     setDraft(source)
     setPermDraft(source.permissions)
+  }
+
+  /* ── 근무형태·근무시간(5-1 → 5-2 연동) ─────────────────────────────
+   *  · 저장된 목록이 없으면 근무형태로 기본값을 계산해 보여 준다(저장본은 건드리지 않는다).
+   *  · 한 번이라도 고치면 그때부터 이 직원의 근무시간 목록으로 저장된다. */
+  const times = workTimesOf(draft)
+  const explicitTimes = !!draft.workTimes?.length
+  const setTimes = (next: WorkTime[]) => setDraft({ ...draft, workTimes: next })
+  const patchTime = (id: string, p: Partial<WorkTime>) => setTimes(times.map((w) => (w.id === id ? { ...w, ...p } : w)))
+  const addTime = () => {
+    const type = draft.workType || '주간'
+    const base = defaultWorkTimes(type, draft)[0]
+    setTimes([...times, newWorkTime({ type, symbol: symbolForType(type), start: base.start, end: base.end, overnight: base.overnight, breakHours: base.breakHours })])
+  }
+  const removeTime = (id: string) => {
+    if (times.length <= 1) {
+      setFlash('근무시간은 최소 한 개가 필요합니다 — 고칠 때는 [근무시간 추가]로 새 시간을 먼저 만든 뒤 지워 주세요.')
+      return
+    }
+    setTimes(times.filter((w) => w.id !== id))
   }
 
   const missingPerm = draft.permissions.length === 0
@@ -528,7 +569,7 @@ export function StaffPage() {
               <Field label="성명" required>
                 <Inp value={draft.name} onChange={(v) => setDraft({ ...draft, name: v })} ariaLabel="성명" />
               </Field>
-              <Field label="근무형태" required hint="5-2 근무일정표·출퇴근 관리에 함께 표시됩니다">
+              <Field label="근무형태" required hint="대표 근무형태 — 아래 근무형태·근무시간 목록의 기준입니다">
                 <Pick
                   value={draft.workType}
                   ariaLabel="근무형태"
@@ -539,19 +580,22 @@ export function StaffPage() {
               </Field>
               <Field
                 label="근무시간 기준"
-                hint="근무표·출퇴근 인정시간에 그대로 적용됩니다"
+                hint="아래 근무형태·근무시간에서 종사자별로 고칩니다 — 5-2 근무일정표에 그대로 쓰입니다"
                 className="sm:col-span-2"
               >
-                {(() => {
-                  const sym = draft.workType === '퐁당당' ? '◉' : '○'
-                  const plan = planOfStaff(draft, sym)
-                  const m = shiftMetaOf(draft, sym)
-                  return (
-                    <span className="num text-[13.5px] font-semibold text-ink-800">
-                      {sym} {isCook(draft) ? '주간(조리원)' : m.label} {m.time} · 휴게 {m.breakText} · 인정 {plan?.hours ?? m.hours}h
-                    </span>
-                  )
-                })()}
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {times.map((w) => {
+                    const h = hoursOfWorkTime(w)
+                    return (
+                      <span
+                        key={w.id}
+                        className="num inline-flex items-center gap-1 rounded-lg border border-ink-200 bg-ink-50 px-2 py-1 text-[13px] font-semibold text-ink-800"
+                      >
+                        <b className="text-brand-700">{w.symbol}</b> {w.type} {fmtWorkTime(w)} · 인정 {h.total}h
+                      </span>
+                    )
+                  })}
+                </div>
               </Field>
               <Field label="생년월일">
                 {editing ? <Inp type="date" value={draft.birth} onChange={(v) => setDraft({ ...draft, birth: v })} /> : <span className="num text-[13px] font-semibold text-ink-800">{draft.birth}</span>}
@@ -643,6 +687,153 @@ export function StaffPage() {
                 <Inp value={draft.memo} onChange={(v) => setDraft({ ...draft, memo: v })} placeholder="담당 구역·업무" />
               </Field>
             </FormGate>
+          </Card>
+
+          {/* ── 근무형태·근무시간 — 종사자별 복수 등록, 5-2 근무일정표가 그대로 불러온다 ── */}
+          <Card>
+            <CardHead
+              title="근무형태 · 근무시간"
+              sub={`${times.length}개${explicitTimes ? '' : ' (근무형태 기본값)'} · 한 사람이 여러 개를 가질 수 있습니다 — 5-2 근무일정표가 이 목록을 그대로 불러옵니다${editing ? '' : ' · [수정]을 누르면 고칩니다'}`}
+              icon={<Icon.clock />}
+              right={
+                editing ? (
+                  <span data-add-worktime>
+                    <Btn size="sm" variant="primary" onClick={addTime} title="이 직원의 근무형태·근무시간을 하나 더 만듭니다">
+                      <Icon.plus className="h-3.5 w-3.5" /> 근무시간 추가
+                    </Btn>
+                  </span>
+                ) : null
+              }
+            />
+            <div className="space-y-2 p-4" data-worktimes>
+              {times.map((w) => {
+                const h = hoursOfWorkTime(w)
+                const bad = h.total <= 0
+                return (
+                  <div
+                    key={w.id}
+                    data-worktime-row
+                    className={cn('rounded-xl border p-2.5', editing ? 'border-ink-200 bg-white' : 'border-ink-100 bg-ink-50/60', bad && 'border-danger-300 bg-danger-50/40')}
+                  >
+                    <div className="flex flex-wrap items-end gap-x-3 gap-y-2">
+                      {/* 근무형태 · 근무표 기호 */}
+                      {editing ? (
+                        <>
+                          <label className="block">
+                            <span className="mb-1 block text-[11.5px] font-bold text-ink-700">근무형태</span>
+                            <Sel
+                              value={w.type}
+                              onChange={(v) => {
+                                const b = defaultWorkTimes(v, draft)[0]
+                                patchTime(w.id, { type: v, symbol: symbolForType(v), start: b.start, end: b.end, overnight: b.overnight, breakHours: b.breakHours })
+                              }}
+                              options={Array.from(new Set([w.type, ...WORK_TYPES])).map((t) => ({ value: t, label: t }))}
+                              className="min-w-[104px]"
+                            />
+                          </label>
+                          <label className="block">
+                            <span className="mb-1 block text-[11.5px] font-bold text-ink-700">근무표 기호</span>
+                            <Sel
+                              value={w.symbol}
+                              onChange={(v) => patchTime(w.id, { symbol: v as ShiftSymbol })}
+                              options={WORK_SYMBOLS.map((s) => ({ value: s, label: `${s} ${WORK_SYMBOL_LABEL[s]}` }))}
+                              className="min-w-[104px]"
+                            />
+                          </label>
+                        </>
+                      ) : (
+                        <div className="flex items-center gap-2">
+                          <span className="grid h-9 w-9 place-items-center rounded-lg border-2 border-brand-300 bg-brand-50 text-[16px] font-bold text-brand-700">{w.symbol}</span>
+                          <div>
+                            <div className="text-[15px] font-extrabold text-ink-900">{w.type}</div>
+                            <div className="text-[11.5px] text-ink-600">근무표 {w.symbol} {WORK_SYMBOL_LABEL[w.symbol]}</div>
+                          </div>
+                        </div>
+                      )}
+
+                      {/* 시작 ~ 종료 */}
+                      {editing ? (
+                        <div className="flex items-end gap-1">
+                          <label className="block">
+                            <span className="mb-1 block text-[11.5px] font-bold text-ink-700">시작</span>
+                            <Inp type="time" value={w.start} onChange={(v) => patchTime(w.id, { start: v })} className="num w-[108px] text-center text-[14px]" ariaLabel="근무 시작 시각" />
+                          </label>
+                          <span className="pb-2 text-[15px] font-bold text-ink-500">~</span>
+                          <label className="block">
+                            <span className="mb-1 block text-[11.5px] font-bold text-ink-700">종료</span>
+                            <Inp type="time" value={w.end} onChange={(v) => patchTime(w.id, { end: v })} className="num w-[108px] text-center text-[14px]" ariaLabel="근무 종료 시각" />
+                          </label>
+                          <button
+                            type="button"
+                            onClick={() => patchTime(w.id, { overnight: !w.overnight })}
+                            aria-pressed={w.overnight}
+                            title="종료 시각이 다음 날이면 눌러 주세요(24시간 근무 등)"
+                            className={cn(
+                              'mb-[1px] ml-1 h-[38px] rounded-lg border-2 px-2.5 text-[12.5px] font-bold transition',
+                              w.overnight ? 'border-brand-700 bg-brand-100 text-brand-900' : 'border-slate-500 bg-white text-ink-800 hover:border-brand-600',
+                            )}
+                          >
+                            익일
+                          </button>
+                        </div>
+                      ) : (
+                        <div>
+                          <div className="num text-[16px] font-extrabold text-ink-900">{fmtWorkTime(w)}</div>
+                          <div className="text-[11.5px] text-ink-600">
+                            체류 {h.span}h · 휴게 {w.breakHours ? `${w.breakHours}h` : '없음'}
+                            {w.overnight ? ' · 다음 날 종료' : ''}
+                          </div>
+                        </div>
+                      )}
+
+                      {/* 휴게 */}
+                      {editing ? (
+                        <label className="block">
+                          <span className="mb-1 block text-[11.5px] font-bold text-ink-700">휴게(시간)</span>
+                          <Inp
+                            value={String(w.breakHours)}
+                            onChange={(v) => patchTime(w.id, { breakHours: Math.max(0, Math.min(12, Number(v.replace(/[^0-9.]/g, '')) || 0)) })}
+                            inputMode="numeric"
+                            className="num w-[84px] text-center text-[14px]"
+                            ariaLabel="휴게시간"
+                          />
+                        </label>
+                      ) : null}
+
+                      {/* 인정시간 */}
+                      <div className="min-w-[104px]">
+                        <div className="text-[11.5px] font-bold text-ink-700">공단인정</div>
+                        <div className={cn('num text-[16px] font-extrabold', bad ? 'text-danger-600' : 'text-accent-700')}>
+                          {bad ? '시간 확인' : `${h.total}h`}
+                        </div>
+                        {!bad && h.night ? <div className="num text-[11px] text-ink-600">주간 {h.day}h · 야간 {h.night}h</div> : null}
+                      </div>
+
+                      {/* 삭제 */}
+                      {editing ? (
+                        <button
+                          type="button"
+                          onClick={() => removeTime(w.id)}
+                          disabled={times.length <= 1}
+                          title={times.length <= 1 ? '근무시간은 최소 한 개가 필요합니다' : '이 근무시간을 목록에서 지웁니다'}
+                          className="mb-[3px] ml-auto inline-flex h-8 items-center gap-1 rounded-lg border border-danger-300 bg-white px-2.5 text-[12.5px] font-bold text-danger-700 transition hover:bg-danger-50 disabled:opacity-40"
+                        >
+                          <Icon.close className="h-3.5 w-3.5" /> 삭제
+                        </button>
+                      ) : null}
+                    </div>
+                    {w.memo ? <div className="mt-1.5 text-[11.5px] text-ink-600">{w.memo}</div> : null}
+                  </div>
+                )
+              })}
+
+              <div className="rounded-xl bg-ink-50 px-3 py-2 text-[12.5px] leading-relaxed text-ink-700">
+                공단인정시간 = 체류시간 − 휴게시간입니다(24시간 근무 09:00~익일 09:00 · 휴게 7h → 17h = 주간 10h + 야간 7h).
+                <b className="text-ink-800"> 5-2 근무일정표</b>는 이 목록의 각 근무시간을 날짜 칸에서 골라 편성하고, [일괄등록]의{' '}
+                <b className="text-ink-800">근무형태 그대로</b>로 한 달을 한 번에 채웁니다. 퐁당당은 3일 순환(◉ 1일 → 휴무 2일)으로 돌립니다.
+                {!explicitTimes ? <span className="ml-1 text-ink-600">지금은 근무형태({draft.workType}) 기본값을 보여 주고 있습니다 — 고치면 이 직원의 근무시간으로 저장됩니다.</span> : null}
+              </div>
+            </div>
           </Card>
 
           <Card>
@@ -828,7 +1019,48 @@ export function StaffPage() {
             <Inp type="date" value={hire.hireDate} onChange={(v) => setHire({ ...hire, hireDate: v })} />
           </Field>
           <Field label="근무형태" required>
-            <Pick value={hire.workType} ariaLabel="근무형태" size="sm" onPick={(v) => setHire({ ...hire, workType: v })} options={WORK_TYPES.map((w) => ({ value: w, label: w }))} />
+            <Pick
+              value={hire.workType}
+              ariaLabel="근무형태"
+              size="sm"
+              onPick={(v) => {
+                const d0 = defaultWorkTimes(v, { roles: hire.roles })[0]
+                setHire({ ...hire, workType: v, wtStart: d0.start, wtEnd: d0.end, wtOvernight: d0.overnight, wtBreak: d0.breakHours, wtSymbol: d0.symbol })
+              }}
+              options={WORK_TYPES.map((w) => ({ value: w, label: w }))}
+            />
+          </Field>
+          <Field label="근무시간 (기본)" hint="5-2 근무일정표에서 이 시간으로 근무를 편성합니다 — 입사 뒤 5-1에서 여러 개를 더할 수 있습니다">
+            <div className="flex flex-wrap items-end gap-1.5">
+              <Inp type="time" value={hire.wtStart} onChange={(v) => setHire({ ...hire, wtStart: v })} className="num w-[104px] text-center" ariaLabel="입사자 근무 시작 시각" />
+              <span className="pb-2 text-[14px] font-bold text-ink-500">~</span>
+              <Inp type="time" value={hire.wtEnd} onChange={(v) => setHire({ ...hire, wtEnd: v })} className="num w-[104px] text-center" ariaLabel="입사자 근무 종료 시각" />
+              <button
+                type="button"
+                onClick={() => setHire({ ...hire, wtOvernight: !hire.wtOvernight })}
+                aria-pressed={hire.wtOvernight}
+                className={cn(
+                  'h-[38px] rounded-lg border-2 px-2 text-[12.5px] font-bold transition',
+                  hire.wtOvernight ? 'border-brand-700 bg-brand-100 text-brand-900' : 'border-slate-500 bg-white text-ink-800 hover:border-brand-600',
+                )}
+              >
+                익일
+              </button>
+              <label className="flex items-center gap-1 text-[12.5px] font-semibold text-ink-700">
+                휴게
+                <Inp
+                  value={String(hire.wtBreak)}
+                  onChange={(v) => setHire({ ...hire, wtBreak: Math.max(0, Number(v.replace(/[^0-9.]/g, '')) || 0) })}
+                  inputMode="numeric"
+                  className="num w-[60px] text-center"
+                  ariaLabel="입사자 휴게시간"
+                />
+                h
+              </label>
+              <span className="num pb-2 text-[12.5px] font-bold text-accent-700">
+                인정 {hoursOfWorkTime({ id: 't', type: hire.workType, start: hire.wtStart, end: hire.wtEnd, overnight: hire.wtOvernight, breakHours: hire.wtBreak, symbol: hire.wtSymbol }).total}h
+              </span>
+            </div>
           </Field>
           <Field label="휴대폰 (로그인 번호)">
             <Inp value={hire.phone} onChange={(v) => setHire({ ...hire, phone: v })} placeholder="010-0000-0000" />

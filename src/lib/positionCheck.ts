@@ -16,12 +16,12 @@ import { addDays, startOfWeek, weekDates } from './date'
 /** 2시간 간격 체위변경 회차 — 12-8 욕창예방 관리·평가 서류과 같은 시각 */
 export const POS_HOURS = ['08', '10', '12', '14', '16', '18', '20', '22']
 
-/** 자세 범례 — 원본 요양기록지(2026) 표기 그대로 */
+/* 자세 범례 — 2026-12-10 사용자 지시로 이름을 ① 앙와위 · ② 복위 · ③ 우측위 · ④ 좌측위 · ⑤ 좌위 · ⑥ 기타로 맞췄다 */
 export const POS_CODES: { code: string; label: string; short: string }[] = [
-  { code: '1', label: '앙와위(바른자세)', short: '①' },
-  { code: '2', label: '복위(엎드린자세)', short: '②' },
-  { code: '3', label: '측위(오른쪽)', short: '③' },
-  { code: '4', label: '측위(왼쪽)', short: '④' },
+  { code: '1', label: '앙와위', short: '①' },
+  { code: '2', label: '복위', short: '②' },
+  { code: '3', label: '우측위', short: '③' },
+  { code: '4', label: '좌측위', short: '④' },
   { code: '5', label: '좌위', short: '⑤' },
   { code: '6', label: '기타', short: '⑥' },
 ]

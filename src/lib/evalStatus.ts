@@ -332,10 +332,10 @@ export function computeEvalStatus(
           done: legacy.length + cases.length,
           need: 1,
           note: legacy.length + cases.length
-            ? `고충 접수·처리 ${legacy.length + cases.length}건 (7-3 ${cases.length}건 · 7-5 ${legacy.length}건)`
+            ? `고충 접수·처리 ${legacy.length + cases.length}건 (7-3 ${cases.length}건 · 운영관리 ${legacy.length}건)`
             : '고충 접수·처리 기록 없음 · 고충처리·노인인권 기록에 등록',
           last: list.sort().at(-1),
-          formula: '고충처리·인권 기록 + 7-5 운영관리 고충',
+          formula: '고충처리·인권 기록 + 운영관리 고충 기록',
         }
       }
 

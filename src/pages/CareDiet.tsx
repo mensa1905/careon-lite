@@ -1,16 +1,16 @@
 import { Fragment, useMemo, useState } from 'react'
 import { useStore } from '../lib/store'
 import { PageHead } from '../components/PageHead'
-import { Badge, Btn, Card, CardHead, Icon, Sel } from '../components/ui'
+import { Badge, Btn, Card, CardHead, Icon } from '../components/ui'
 import { InlinePick } from '../components/InlinePick'
 import { DocToolbar } from '../components/DocMode'
 import { EditFooterBar, FormGate, useEditGate, useResetEditOn } from '../components/EditGate'
-import { docAction, hasRole, rolesSuffixOf, rolesTextOf } from '../lib/permissions'
+import { docAction, rolesSuffixOf } from '../lib/permissions'
 import { addDays, fmtKo, isWeekend, startOfWeek, todayISO, weekDates, DOW, dowIdx } from '../lib/date'
 import { PrintPage } from '../components/PrintDocs'
 import { findDocSign, PrintApproval } from '../components/DocSign'
 import { RecordSign, SignerMarks, recordSigners } from '../components/RecordSign'
-import { WeekBar } from '../components/CareWeekBar'
+import { PeriodBar, PeriodNav } from '../components/PeriodBar'
 import { sheetInput } from '../components/CareCells'
 import type { CareSheet } from '../lib/types'
 import { cn } from '../lib/cn'
@@ -21,15 +21,12 @@ import { cn } from '../lib/cn'
  *  · 저장: state.careDiet[`${rid}|${date}`] — 빈 값은 남기지 않는다.
  * ──────────────────────────────────────────────────────────── */
 
-/** 식사종류 ①~⑦ — 원본 표의 순서 그대로 */
+/** 식사종류 ①~④ — 2026-12-10 사용자 지시로 ⑤~⑦(물 섭취량)은 없앴다(물은 아침·점심·저녁 줄의 ml 칸에 적는다) */
 const KINDS: { key: string; no: string; label: string; tube?: boolean }[] = [
   { key: 'k1', no: '①', label: '일반식' },
   { key: 'k2', no: '②', label: '죽' },
   { key: 'k3', no: '③', label: '경관식', tube: true },
   { key: 'k4', no: '④', label: '보충식' },
-  { key: 'k5', no: '⑤', label: '100ml ↓' },
-  { key: 'k6', no: '⑥', label: '100ml ~ 200ml' },
-  { key: 'k7', no: '⑦', label: '200ml ↑' },
 ]
 /** 섭취량 — 1 / ½이상 / ½미만 / X */
 const INTAKE: { value: string; label: string }[] = [
@@ -47,9 +44,6 @@ const MEALS: { key: string; label: string; water: boolean }[] = [
 
 export function CareDietPage() {
   const { state, rid, update, setFlash, printDoc, today } = useStore()
-  /* 대표(원장)·시설장만 다른 직원을 작성자로 고른다 — 일반 직원은 본인 서명만 */
-  const me = state.staff.find((s) => s.id === state.session?.userId)
-  const isManager = !!me && (hasRole(me, '대표') || hasRole(me, '시설장'))
   const resident = state.residents.find((r) => r.id === rid) ?? state.residents[0]
   const [weekStart, setWeekStart] = useState(() => startOfWeek(todayISO()))
   const days = useMemo(() => weekDates(weekStart), [weekStart])
@@ -98,12 +92,6 @@ export function CareDietPage() {
   const writerKey = `${rid}|diet|${weekStart}`
   const writerId = state.careWriters[writerKey] ?? resident.staffId ?? state.session?.userId ?? ''
   const writer = state.staff.find((s) => s.id === writerId)
-  const setWriter = (id: string) =>
-    update((s) => {
-      s.careWriters[writerKey] = id
-    })
-  const staffOpts = state.staff.filter((s) => !s.locked).map((s) => ({ value: s.id, label: `${s.name} (${rolesTextOf(s)})` }))
-
   const filledDays = days.filter((d) => Object.keys(get(d)).length > 0).length
 
   const sheet = (weekDays: string[], title: string, sub: string) => {
@@ -194,18 +182,23 @@ export function CareDietPage() {
             {MEALS.map((m) => (
               <tr key={`r-${m.key}`}>
                 <th className="border border-neutral-500 bg-neutral-100 px-1 py-[1px] text-center font-bold">{m.label}</th>
-                {weekDays.map((d) => (
-                  <Fragment key={`c-${m.key}-${d}`}>
-                    {INTAKE.map((i) => (
-                      <td key={`c-${m.key}-${d}-${i.value}`} className="h-[15px] border border-neutral-500 text-center text-[8px]">
-                        {cell(d, `${m.key}.i`) === i.value ? '●' : ''}
-                      </td>
-                    ))}
-                    <td className="num border border-neutral-500 text-center text-[8px]">
-                      {m.water ? cell(d, `${m.key}.w`) || '' : ''}
+                {weekDays.map((d) =>
+                  m.key === 'sn' ? (
+                    /* 간식 줄 — 2026-12-10 사용자 지시로 섭취량 버튼을 없애고 간식 종류를 글로 적는다 */
+                    <td key={`c-${m.key}-${d}`} colSpan={5} className="border border-neutral-500 px-1 py-[1px] text-[8px]">
+                      {cell(d, 'sn.note')}
                     </td>
-                  </Fragment>
-                ))}
+                  ) : (
+                    <Fragment key={`c-${m.key}-${d}`}>
+                      {INTAKE.map((i) => (
+                        <td key={`c-${m.key}-${d}-${i.value}`} className="h-[15px] border border-neutral-500 text-center text-[8px]">
+                          {cell(d, `${m.key}.i`) === i.value ? '●' : ''}
+                        </td>
+                      ))}
+                      <td className="num border border-neutral-500 text-center text-[8px]">{cell(d, `${m.key}.w`) || ''}</td>
+                    </Fragment>
+                  ),
+                )}
               </tr>
             ))}
             <tr>
@@ -269,6 +262,27 @@ export function CareDietPage() {
         }
       />
 
+      {/* 기간 이동 줄 — 2·3번 모든 화면에서 PageHead 바로 아래 같은 자리(2026-12-10) */}
+      <PeriodBar label="주간">
+        <PeriodNav
+          text={`${days[0].replace(/-/g, '.')} ~ ${days[6].replace(/-/g, '.')}`}
+          onPrev={() => setWeekStart(addDays(weekStart, -7))}
+          onNext={() => setWeekStart(addDays(weekStart, 7))}
+          onCurrent={() => setWeekStart(startOfWeek(todayISO()))}
+          currentLabel="이번 주"
+          isCurrent={weekStart === startOfWeek(todayISO())}
+          prevLabel="이전 주"
+          nextLabel="다음 주"
+          currentTitle="이번 주로 이동"
+        />
+          <Badge tone="brand">{resident.name} · {resident.grade}</Badge>
+          <Badge tone="gray">{resident.mealForm}</Badge>
+          <Badge tone="blue">{resident.dietKind}</Badge>
+          <span className="text-[12.5px] font-semibold text-ink-700">
+            기록 <b className="num text-brand-700">{filledDays}</b>/7일
+          </span>
+      </PeriodBar>
+
       <DocToolbar
         editing={editing}
         hasData={hasWeekData}
@@ -296,15 +310,6 @@ export function CareDietPage() {
       />
 
       <Card>
-        <WeekBar days={days} weekStart={weekStart} onChange={setWeekStart}>
-          <Badge tone="brand">{resident.name} · {resident.grade}</Badge>
-          <Badge tone="gray">{resident.mealForm}</Badge>
-          <Badge tone="blue">{resident.dietKind}</Badge>
-          <span className="text-[12.5px] font-semibold text-ink-700">
-            기록 <b className="num text-brand-700">{filledDays}</b>/7일
-          </span>
-        </WeekBar>
-
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1 border-b border-brand-100 bg-brand-50/40 px-3 py-1.5 text-[12px] font-semibold text-brand-800 sm:px-4">
           <Icon.pen className="h-3 w-3" />
           <span>조회 중에도 칸을 그냥 누르면 수정 모드로 바뀌며 그 값이 찍힙니다. 고른 값을 한 번 더 누르면 지워집니다.</span>
@@ -321,10 +326,13 @@ export function CareDietPage() {
                 {days.map((d) => (
                   <th
                     key={`kh-${d}`}
-                    className={cn('border-b border-l border-ink-100 px-1 py-1.5 text-center', isWeekend(d) ? 'bg-ink-50' : 'bg-white')}
+                    className={cn(
+                      'border-b border-l border-ink-100 px-1 py-1.5 text-center',
+                      d === todayISO() ? 'bg-brand-100' : isWeekend(d) ? 'bg-ink-50' : 'bg-white',
+                    )}
                   >
-                    <div className="text-[12.5px] font-bold text-ink-700">{DOW[dowIdx(d)]}</div>
-                    <div className="num text-[11px] text-ink-600">{d.slice(5).replace('-', '.')}</div>
+                    <div className={cn('text-[12.5px] font-bold', d === todayISO() ? 'text-brand-900' : 'text-ink-700')}>{DOW[dowIdx(d)]}</div>
+                    <div className={cn('num text-[11px]', d === todayISO() ? 'text-brand-800' : 'text-ink-600')}>{d.slice(5).replace('-', '.')}</div>
                   </th>
                 ))}
               </tr>
@@ -338,7 +346,7 @@ export function CareDietPage() {
                     {k.tube ? <span className="ml-1 text-[11px] text-ink-600">(ml)</span> : null}
                   </th>
                   {days.map((d) => (
-                    <td key={`${k.key}-${d}`} className="border-l border-ink-100 px-1 py-[3px]">
+                    <td key={`${k.key}-${d}`} className={cn('border-l border-ink-100 px-1 py-[3px]', d === todayISO() && 'bg-brand-50/60')}>
                       <div className="flex items-center justify-center gap-1">
                         <button
                           type="button"
@@ -386,9 +394,12 @@ export function CareDietPage() {
                   <th
                     key={`ih-${d}`}
                     colSpan={5}
-                    className={cn('border-b border-l border-ink-100 px-1 py-1 text-center', isWeekend(d) ? 'bg-ink-50' : 'bg-white')}
+                    className={cn(
+                      'border-b border-l border-ink-100 px-1 py-1 text-center',
+                      d === todayISO() ? 'bg-brand-100' : isWeekend(d) ? 'bg-ink-50' : 'bg-white',
+                    )}
                   >
-                    <div className="text-[12.5px] font-bold text-ink-700">{DOW[dowIdx(d)]}</div>
+                    <div className={cn('text-[12.5px] font-bold', d === todayISO() ? 'text-brand-900' : 'text-ink-700')}>{DOW[dowIdx(d)]}</div>
                   </th>
                 ))}
               </tr>
@@ -414,8 +425,21 @@ export function CareDietPage() {
                   <th className="border-r border-ink-100 bg-ink-50/60 px-2 py-1.5 text-left text-[12.5px] font-semibold text-ink-800">
                     {m.label}
                   </th>
-                  {days.map((d) => (
-                    <td key={`mk-${m.key}-${d}`} colSpan={5} className="border-l border-ink-100 px-1 py-1">
+                  {days.map((d) =>
+                    m.key === 'sn' ? (
+                      /* 간식 — 2026-12-10 사용자 지시: 1·½이상·½미만·X 버튼을 없애고 간식 종류를 직접 적는다 */
+                      <td key={`mk-${m.key}-${d}`} colSpan={5} className={cn('border-l border-ink-100 px-1 py-1', d === todayISO() && 'bg-brand-50/60')}>
+                        <input
+                          value={cell(d, 'sn.note')}
+                          readOnly={!editing}
+                          onChange={(e) => set(d, 'sn.note', e.target.value)}
+                          placeholder="간식 종류"
+                          aria-label={`${d} 간식 종류`}
+                          className={cn(sheetInput, 'h-[27px]')}
+                        />
+                      </td>
+                    ) : (
+                    <td key={`mk-${m.key}-${d}`} colSpan={5} className={cn('border-l border-ink-100 px-1 py-1', d === todayISO() && 'bg-brand-50/60')}>
                       <div className="flex items-center justify-center gap-[3px]">
                         {INTAKE.map((i) => {
                           const on = cell(d, `${m.key}.i`) === i.value
@@ -456,13 +480,14 @@ export function CareDietPage() {
                         ) : null}
                       </div>
                     </td>
-                  ))}
+                    ),
+                  )}
                 </tr>
               ))}
               <tr>
                 <th className="border-r border-ink-100 bg-ink-50/60 px-2 py-1.5 text-left text-[12.5px] font-semibold text-ink-800">비고</th>
                 {days.map((d) => (
-                  <td key={`nt-${d}`} colSpan={5} className="border-l border-ink-100 px-1 py-1">
+                  <td key={`nt-${d}`} colSpan={5} className={cn('border-l border-ink-100 px-1 py-1', d === todayISO() && 'bg-brand-50/60')}>
                     <input
                       value={cell(d, 'note')}
                       readOnly={!editing}
@@ -479,7 +504,7 @@ export function CareDietPage() {
                   서명
                 </th>
                 {days.map((d) => (
-                  <td key={`dsg-${d}`} colSpan={5} className="border-l border-ink-100 px-1 py-1.5 text-center align-middle">
+                  <td key={`dsg-${d}`} colSpan={5} className={cn('border-l border-ink-100 px-1 py-1.5 text-center align-middle', d === todayISO() && 'bg-brand-50/60')}>
                     <RecordSign
                       screen="care-diet"
                       docKey="care-diet"
@@ -526,24 +551,8 @@ export function CareDietPage() {
           })}
         </div>
 
-        {/* 작성자 · 서명 */}
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-ink-100 px-3 py-2.5 sm:px-4">
-          <span className="text-[12.5px] font-bold text-ink-800">작성자 성명</span>
-          {editing ? (
-            isManager ? (
-              <Sel value={writerId} onChange={setWriter} options={staffOpts} className="w-[190px]" />
-            ) : (
-              <span className="text-[13px] font-semibold text-ink-700">{state.staff.find((s) => s.id === writerId)?.name ?? '—'}</span>
-            )
-          ) : (
-            <span className="text-[13px] font-semibold text-ink-800">
-              {writer?.name ?? '—'} <span className="text-[12px] font-normal text-ink-600">{rolesSuffixOf(writer)}</span>
-            </span>
-          )}
-          <span className="ml-auto text-[11.5px] leading-relaxed text-ink-600">
-            서명은 위 표의 날짜 칸에서 날마다 남깁니다(2~3명이 함께 제공했으면 [서명 추가]). 2-1 주간 기록지의 「식사 종류·섭취량」과 같은 날짜 기준입니다.
-          </span>
-        </div>
+        {/* 2026-12-10 사용자 지시 — 표의 날짜별 「서명」 칸이 이미 있는데 맨 아래 작성자 성명·서명을
+            또 두면 같은 서명을 두 번 적는 셈이라 하단 작성자 줄은 없앴다(표 안 서명만 남긴다). */}
       </Card>
 
       <EditFooterBar

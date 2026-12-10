@@ -1,5 +1,5 @@
 import { useStore } from '../lib/store'
-import { navOf } from '../data/catalog'
+import { NAV, navOf } from '../data/catalog'
 import { Icon } from './ui'
 import type { ReactNode } from 'react'
 import { DocSignButton } from './DocSign'
@@ -118,23 +118,47 @@ export function PageHead({
 }) {
   const { go, screen, rid } = useStore()
   const { group } = navOf(screen)
+  /* 좌측 메뉴에서 내린(보관) 화면은 옛 번호를 앞세우지 않고 이름만 보인다 — 그 번호가 이제 다른 메뉴의 번호일 수 있다.
+   *  같은 이름의 대분류가 아직 메뉴에 있으면 그 대분류로 보낸다(예: 시설운영일지 → 7.기초설정 및 운영관리). */
+  const nameOf = (s: string) => s.replace(/^\d+\./, '')
+  const liveGroup = NAV.find((g) => nameOf(g.label) === nameOf(group.label))
+  const retired = !liveGroup
   const docKey = docKeyOfScreen(screen)
   const showSign = sign !== false && DOC_PAGES.has(docKey)
+  /* 2번(요양)·3번(간호) 기록 화면 — 설명이 1줄이든 3줄이든 높이를 같게 잡아
+   * 바로 아래 «기간 이동 줄»이 화면마다 같은 y에 오게 한다(2026-12-10 사용자 지시). */
+  const recordScreen = /^[23]-/.test(no)
   return (
     <div className="mb-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0 flex-1 basis-full sm:basis-0">
           <div className="mb-1 flex items-center gap-1.5 text-[12.5px] text-ink-600">
-            <button onClick={() => go(group.items[0].key)} className="hover:text-ink-700">
-              {group.label}
-            </button>
+            {(liveGroup ?? group).items[0] ? (
+              <button onClick={() => go((liveGroup ?? group).items[0].key)} className="hover:text-ink-700">
+                {group.label}
+              </button>
+            ) : (
+              <span>{group.label}</span>
+            )}
             <Icon.chevron className="h-3 w-3" />
             <span className="font-semibold text-ink-800">
-              {no} {title}
+              {retired ? title : `${no} ${title}`}
             </span>
           </div>
           <h1 className="text-[21px] font-extrabold tracking-tight text-ink-900">{title}</h1>
-          {desc ? <div className="mt-1 max-w-3xl text-[13.5px] leading-relaxed text-ink-700">{desc}</div> : null}
+          {desc ? (
+            <div
+              className={
+                recordScreen
+                  ? 'mt-1 line-clamp-3 min-h-[66px] max-w-3xl text-[13.5px] leading-relaxed text-ink-700'
+                  : 'mt-1 max-w-3xl text-[13.5px] leading-relaxed text-ink-700'
+              }
+            >
+              {desc}
+            </div>
+          ) : recordScreen ? (
+            <div className="min-h-[66px]" />
+          ) : null}
         </div>
         <div className="flex w-full shrink-0 flex-col items-end gap-2 sm:w-auto">
           {showSign ? (

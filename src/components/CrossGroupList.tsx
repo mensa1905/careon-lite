@@ -27,7 +27,7 @@ const KIND_HINT: Record<CrossKind, string> = {
   'pressure-conflict': '12-8에 욕창 단계가 있는데 3-1 간호기록지 욕창 여부는 ‘무’입니다.',
   'position-conflict': '2-1 요양급여와 3-1 간호기록지의 체위변경 제공 여부가 반대로 적혀 있습니다.',
   'position-missing': '체위변경을 한 서식에만 적고 다른 서식의 칸을 비워 두었습니다.',
-  'pos32-conflict': '12-8에 체위변경 체크가 있는데 2-1은 ‘미제공’으로 적혀 있습니다.',
+  'pos32-conflict': '12-8에 체위변경 체크가 있는데 2-1은 제공(✓) 표시가 없습니다.',
   'position-sheet': '3-1이 ‘변경 확인’인데 2-6 체위변경기록의 그 시각이 비어 있습니다.',
 }
 

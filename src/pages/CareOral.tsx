@@ -5,11 +5,11 @@ import { Badge, Btn, Card, Icon, Sel } from '../components/ui'
 import { DocToolbar } from '../components/DocMode'
 import { EditFooterBar, FormGate, useEditGate, useResetEditOn } from '../components/EditGate'
 import { docAction, hasRole, rolesSuffixOf, rolesTextOf } from '../lib/permissions'
-import { DOW, dowIdx, fmtKo, isWeekend, startOfWeek, todayISO, weekDates } from '../lib/date'
+import { addDays, DOW, dowIdx, fmtKo, isWeekend, startOfWeek, todayISO, weekDates } from '../lib/date'
 import { PrintPage } from '../components/PrintDocs'
 import { findDocSign, PrintApproval } from '../components/DocSign'
 import { RecordSign, SignerMarks, recordSigners } from '../components/RecordSign'
-import { WeekBar } from '../components/CareWeekBar'
+import { PeriodBar, PeriodNav } from '../components/PeriodBar'
 import { sheetInput } from '../components/CareCells'
 import type { CareSheet } from '../lib/types'
 import { cn } from '../lib/cn'
@@ -212,6 +212,26 @@ export function CareOralPage() {
         }
       />
 
+      {/* 기간 이동 줄 — 2·3번 모든 화면에서 PageHead 바로 아래 같은 자리(2026-12-10) */}
+      <PeriodBar label="주간">
+        <PeriodNav
+          text={`${days[0].replace(/-/g, '.')} ~ ${days[6].replace(/-/g, '.')}`}
+          onPrev={() => setWeekStart(addDays(weekStart, -7))}
+          onNext={() => setWeekStart(addDays(weekStart, 7))}
+          onCurrent={() => setWeekStart(startOfWeek(todayISO()))}
+          currentLabel="이번 주"
+          isCurrent={weekStart === startOfWeek(todayISO())}
+          prevLabel="이전 주"
+          nextLabel="다음 주"
+          currentTitle="이번 주로 이동"
+        />
+          <Badge tone="brand">{resident.name} · {resident.grade}</Badge>
+          <Badge tone="gray">{resident.teeth}</Badge>
+          <span className="text-[12.5px] font-semibold text-ink-700">
+            기록 <b className="num text-brand-700">{filledDays}</b>/7일 · 제공 <b className="num text-ink-800">{totalCount}</b>회
+          </span>
+      </PeriodBar>
+
       <DocToolbar
         editing={editing}
         hasData={hasWeekData}
@@ -239,14 +259,6 @@ export function CareOralPage() {
       />
 
       <Card>
-        <WeekBar days={days} weekStart={weekStart} onChange={setWeekStart}>
-          <Badge tone="brand">{resident.name} · {resident.grade}</Badge>
-          <Badge tone="gray">{resident.teeth}</Badge>
-          <span className="text-[12.5px] font-semibold text-ink-700">
-            기록 <b className="num text-brand-700">{filledDays}</b>/7일 · 제공 <b className="num text-ink-800">{totalCount}</b>회
-          </span>
-        </WeekBar>
-
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1 border-b border-brand-100 bg-brand-50/40 px-3 py-1.5 text-[12px] font-semibold text-brand-800 sm:px-4">
           <Icon.pen className="h-3 w-3" />
           <span>조회 중에도 칸을 그냥 누르면 수정 모드로 바뀌며 그 값이 찍힙니다. 관리방법은 여러 개를 함께 찍을 수 있습니다.</span>
@@ -262,10 +274,13 @@ export function CareOralPage() {
                 {days.map((d) => (
                   <th
                     key={`oh-${d}`}
-                    className={cn('border-b border-l border-ink-100 px-1 py-1.5 text-center', isWeekend(d) ? 'bg-ink-50' : 'bg-white')}
+                    className={cn(
+                      'border-b border-l border-ink-100 px-1 py-1.5 text-center',
+                      d === todayISO() ? 'bg-brand-100' : isWeekend(d) ? 'bg-ink-50' : 'bg-white',
+                    )}
                   >
-                    <div className="text-[12.5px] font-bold text-ink-700">{DOW[dowIdx(d)]}</div>
-                    <div className="num text-[11px] text-ink-600">{d.slice(5).replace('-', '.')}</div>
+                    <div className={cn('text-[12.5px] font-bold', d === todayISO() ? 'text-brand-900' : 'text-ink-700')}>{DOW[dowIdx(d)]}</div>
+                    <div className={cn('num text-[11px]', d === todayISO() ? 'text-brand-800' : 'text-ink-600')}>{d.slice(5).replace('-', '.')}</div>
                   </th>
                 ))}
               </tr>
@@ -277,7 +292,7 @@ export function CareOralPage() {
                   <div className="text-[10.5px] font-normal text-ink-600">복수 선택</div>
                 </th>
                 {days.map((d) => (
-                  <td key={`om-${d}`} className="border-l border-ink-100 px-1 py-1.5">
+                  <td key={`om-${d}`} className={cn('border-l border-ink-100 px-1 py-1.5', d === todayISO() && 'bg-brand-50/60')}>
                     <div className="grid gap-[3px]">
                       {METHODS.map((m) => {
                         const on = !!cell(d, m.key)
@@ -313,7 +328,7 @@ export function CareOralPage() {
                   <div className="text-[10.5px] font-normal text-ink-600">회</div>
                 </th>
                 {days.map((d) => (
-                  <td key={`oc-${d}`} className="border-l border-ink-100 px-1 py-1.5">
+                  <td key={`oc-${d}`} className={cn('border-l border-ink-100 px-1 py-1.5', d === todayISO() && 'bg-brand-50/60')}>
                     <div className="flex items-center justify-center gap-[2px]">
                       <button
                         type="button"
@@ -347,7 +362,7 @@ export function CareOralPage() {
               <tr>
                 <th className="border-r border-ink-100 bg-ink-50/60 px-2 py-1.5 text-left text-[12.5px] font-semibold text-ink-800">비고</th>
                 {days.map((d) => (
-                  <td key={`on-${d}`} className="border-l border-ink-100 px-1 py-1.5">
+                  <td key={`on-${d}`} className={cn('border-l border-ink-100 px-1 py-1.5', d === todayISO() && 'bg-brand-50/60')}>
                     <input
                       value={cell(d, 'note')}
                       readOnly={!editing}
@@ -364,7 +379,7 @@ export function CareOralPage() {
                   서명
                 </th>
                 {days.map((d) => (
-                  <td key={`osg-${d}`} className="border-l border-ink-100 px-1 py-1.5 text-center align-middle">
+                  <td key={`osg-${d}`} className={cn('border-l border-ink-100 px-1 py-1.5 text-center align-middle', d === todayISO() && 'bg-brand-50/60')}>
                     <RecordSign
                       screen="care-oral"
                       docKey="care-oral"
@@ -411,23 +426,7 @@ export function CareOralPage() {
           })}
         </div>
 
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-ink-100 px-3 py-2.5 sm:px-4">
-          <span className="text-[12.5px] font-bold text-ink-800">작성자 성명</span>
-          {editing ? (
-            isManager ? (
-              <Sel value={writerId} onChange={setWriter} options={staffOpts} className="w-[190px]" />
-            ) : (
-              <span className="text-[13px] font-semibold text-ink-700">{state.staff.find((s) => s.id === writerId)?.name ?? '—'}</span>
-            )
-          ) : (
-            <span className="text-[13px] font-semibold text-ink-800">
-              {writer?.name ?? '—'} <span className="text-[12px] font-normal text-ink-600">{rolesSuffixOf(writer)}</span>
-            </span>
-          )}
-          <span className="ml-auto text-[11.5px] leading-relaxed text-ink-600">
-            서명은 위 표의 날짜 칸에서 날마다 남깁니다(2~3명이 함께 제공했으면 [서명 추가]). 아침·점심·저녁 식사 후 제공한 방법과 회수를 적습니다 — 평가 지표 25(구강관리)의 현장 확인 자료입니다.
-          </span>
-        </div>
+        {/* 2026-12-10 사용자 지시 — 표의 날짜별 「서명」 칸이 이미 있어 맨 아래 작성자 성명·서명 줄은 없앴다. */}
       </Card>
 
       <EditFooterBar

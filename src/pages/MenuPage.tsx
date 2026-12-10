@@ -176,7 +176,7 @@ export function MenuPage() {
           <Btn size="xs" onClick={() => go('m-2-1-4')} title="2-1-4 식사(간식) 선호도 조사">
             선호도 조사
           </Btn>
-          <Btn size="xs" onClick={() => go('facility')} title="7-5 시설운영일지 — 오늘 식단이 자동으로 들어갑니다">
+          <Btn size="xs" onClick={() => go('facility')} title="시설운영일지 — 오늘 식단이 자동으로 들어갑니다">
             5-4 운영일지
           </Btn>
         </div>

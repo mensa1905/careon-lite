@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from 'react'
 import { useStore } from '../lib/store'
 import { PageHead } from '../components/PageHead'
+import { PeriodBar, PeriodNav } from '../components/PeriodBar'
 import { Badge, Btn, Card, CardHead, Icon, Inp, Stat } from '../components/ui'
 import { DocToolbar } from '../components/DocMode'
 import { EditFooterBar, FormGate, useEditGate, useResetEditOn } from '../components/EditGate'
@@ -12,7 +13,6 @@ import { putAttach } from '../lib/fileStore'
 import { cn } from '../lib/cn'
 import { DOW, dowIdx, todayISO } from '../lib/date'
 import {
-  DEFAULT_TIME_PRESETS,
   MED_GROUPS,
   countOn,
   groupTimings,
@@ -21,7 +21,6 @@ import {
   newRow,
   rowsInGroup,
   stopOn,
-  timePresetOf,
   type MonthData,
   type DayCell,
 } from '../lib/medPlan'
@@ -32,7 +31,7 @@ import type { MedGroupKey, MedPlanSheet, MedRxRow, MedSlotVal } from '../lib/typ
  *  · 실제 종이 양식처럼 시간대(아침·점심·저녁·취침·필요시)마다 처방과 줄을 여러 개 둔다.
  *  · 처방과 줄마다 시작일·시작 잔여 개수를 적으면 1일 1개씩 자동 차감된다(0에서 멈춤).
  *  · 병원입원 등 중지 기간에는 차감하지 않고 사유를 표시하며, 그날 숫자를 적으면 그날부터 다시 센다.
- *  · 투약시간은 처방과의 전/후 구분에 맞춰 자동으로 채워지고, 직접 고치면 그날만 바뀐다.
+ *  · 2026-12-10 사용자 지시 — 투약시간 «자동 채우기»는 없앴다. 그 시간대 칸에 직접 적은 시각만 남는다.
  *  · 제공자 서명은 시간대마다 한 칸 — 아침·점심·저녁·취침·필요 시 제공자 칸을
  *    각각 눌러 그 시간대만 서명하고, 한 시간대를 서명·취소해도 다른 시간대는 그대로 둔다.
  * ──────────────────────────────────────────────────────────── */
@@ -66,7 +65,7 @@ export function NurseMedPage() {
   const staffName = (id?: string) => state.staff.find((s) => s.id === id)?.name ?? ''
   /** 그 시간대(아침·점심·저녁·취침·필요 시) 제공자 서명 — 시간대마다 따로 남긴다 */
   const groupSigners = (d: string, g: MedGroupKey) => recordSigners(state, 'nurse-med', `${rid}|${d}|${g}`)
-  /** 인쇄·화면 공통 — 그 시간대의 전/후 투약시간(자동 포함) */
+  /** 인쇄·화면 공통 — 그 시간대의 전/후 투약시간(직접 적은 시각만) */
   const timeText = (d: DayCell, g: MedGroupKey) =>
     groupTimings(rows, g)
       .map((t) => {
@@ -149,14 +148,6 @@ export function NurseMedPage() {
       if (!s.medMonths) s.medMonths = {}
       s.medMonths[k] = { ...cur, note: v }
     })
-  }
-
-  /* 투약시간 프리셋 — 전/후 시각 */
-  const presetOf = (g: MedGroupKey, t: '전' | '후') => timePresetOf(plan, g, t)
-  const setPreset = (g: MedGroupKey, t: '전' | '후', v: string) => {
-    const pre = t === '전' ? v : presetOf(g, '전')
-    const post = t === '후' ? v : presetOf(g, '후')
-    setPlanMeta({ timePresets: { ...(plan.timePresets ?? {}), [g]: { pre, post } } })
   }
 
   /* 중지 기간 */
@@ -318,13 +309,37 @@ export function NurseMedPage() {
         no="3-2"
         title="투약기록"
         sign={false}
-        desc="2026년 간호기록지 「[평가지표-28] 투약 및 약품관리」와 실제 투약기록지 그대로입니다 — 시간대·처방과별 줄마다 시작일과 잔여 개수를 적으면 1일 1개씩 자동 차감되고(0에서 멈춤), 병원입원 등 중지 기간에는 차감하지 않습니다. 투약시간은 처방과의 전·후에 맞춰 자동으로 채워지고, 제공자 서명은 아침·점심·저녁·취침·필요 시 각 시간대 제공자 칸을 눌러 그 시간대만 따로 남깁니다."
+        desc="2026 간호기록지 「[평가지표-28] 투약 및 약품관리」 그대로입니다 — 처방과 줄마다 시작일·시작 개수를 적으면 1일 1개씩 자동 차감되고(시작일 당일도 1개 차감), 중지 기간은 차감하지 않습니다. 투약시간은 칸에 직접 적고, 제공자 서명은 시간대마다 따로 남깁니다."
         actions={
           <Btn onClick={doPrint}>
             <Icon.print className="h-4 w-4" /> 투약기록 출력
           </Btn>
         }
       />
+
+      {/* 기간 이동 줄 — 2·3번 모든 화면에서 PageHead 바로 아래 같은 자리(2026-12-10) */}
+      <PeriodBar
+        label="월간"
+        right={
+          <>
+            <Badge tone="brand">{resident?.name} · {resident?.grade}</Badge>
+            <Badge tone={data.near ? 'warn' : 'gray'}>오늘 잔여 {data.remain}개</Badge>
+            {data.stopDays ? <Badge tone="danger">중지 {data.stopDays}일</Badge> : null}
+          </>
+        }
+      >
+        <PeriodNav
+          text={monthLabel}
+          onPrev={() => setYm((v) => (v.m === 1 ? { y: v.y - 1, m: 12 } : { ...v, m: v.m - 1 }))}
+          onNext={() => setYm((v) => (v.m === 12 ? { y: v.y + 1, m: 1 } : { ...v, m: v.m + 1 }))}
+          onCurrent={() => setYm({ y: Number(today.slice(0, 4)), m: Number(today.slice(5, 7)) })}
+          currentLabel="이번 달"
+          isCurrent={ymText === today.slice(0, 7)}
+          prevLabel="이전 달"
+          nextLabel="다음 달"
+          currentTitle="이번 달로 이동"
+        />
+      </PeriodBar>
 
       <DocToolbar
         editing={editing}
@@ -354,28 +369,6 @@ export function NurseMedPage() {
 
       <Card className="mb-3">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 border-b border-ink-100 px-3 py-2.5 sm:px-4">
-          <div className="flex items-center gap-1">
-            <button
-              type="button"
-              onClick={() => setYm((v) => (v.m === 1 ? { y: v.y - 1, m: 12 } : { ...v, m: v.m - 1 }))}
-              aria-label="이전 달"
-              className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-700 hover:bg-ink-50"
-            >
-              <Icon.chevron className="h-3.5 w-3.5 rotate-180" />
-            </button>
-            <span className="num px-1 text-[13px] font-bold text-ink-900">{monthLabel}</span>
-            <button
-              type="button"
-              onClick={() => setYm((v) => (v.m === 12 ? { y: v.y + 1, m: 1 } : { ...v, m: v.m + 1 }))}
-              aria-label="다음 달"
-              className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-700 hover:bg-ink-50"
-            >
-              <Icon.chevron className="h-3.5 w-3.5" />
-            </button>
-            <Btn size="sm" className="ml-1" onClick={() => setYm({ y: Number(today.slice(0, 4)), m: Number(today.slice(5, 7)) })}>
-              이번 달
-            </Btn>
-          </div>
           <div className="flex items-center gap-1 rounded-lg bg-ink-50 p-0.5">
             {SEGMENTS.map((s) => (
               <button
@@ -430,7 +423,7 @@ export function NurseMedPage() {
             오늘 투약 체크 <b className="num text-brand-700">{data.checkedGroups}</b>/{activeGroups.length} 시간대
           </span>
           <span className="text-ink-500">·</span>
-          <span>0개에서 멈춤 · 중지 기간은 차감 없음 · 칸에 숫자를 적으면 그날부터 다시 셉니다</span>
+          <span>0개에서 멈춤 · 중지 기간은 차감 없음 · 칸에 숫자를 적으면 그날은 그 숫자, 다음 날부터 다시 1개씩</span>
           <span className="ml-auto text-[11.5px] text-ink-600">잔여는 오늘 기준</span>
         </div>
 
@@ -438,9 +431,11 @@ export function NurseMedPage() {
         <FormGate editing={editing} hint={false}>
           <div className="border-b border-ink-100 px-3 py-2.5 sm:px-4">
             <div className="mb-1.5 flex flex-wrap items-center gap-1.5">
-              <span className="text-[13px] font-bold text-ink-800">처방과 · 자동 차감</span>
+              <span className="text-[13px] font-bold text-ink-800">처방과</span>
               <span className="rounded bg-ink-100 px-1.5 py-[1px] text-[10.5px] font-bold text-ink-700">[평가지표-28]</span>
-              <span className="text-[11.5px] text-ink-600">처방과마다 시작일과 시작 잔여 개수를 적으면 하루 1개씩 줄어듭니다.</span>
+              <span className="text-[11.5px] text-ink-600">
+                처방과마다 시작일과 시작 개수를 적으면 하루 1개씩 줄어듭니다 — 시작일 당일에도 1개가 빠져 40개를 적으면 시작일 잔여는 39개입니다.
+              </span>
             </div>
             <div className="space-y-2">
               {MED_GROUPS.map((g) => {
@@ -597,52 +592,7 @@ export function NurseMedPage() {
               </div>
             </div>
 
-            {/* 투약시간 자동 설정 — 전/후 시각 프리셋 */}
-            <div className="mt-2 rounded-xl border border-ink-200 bg-white px-2 py-2">
-              <div className="flex flex-wrap items-center gap-1.5">
-                <b className="text-[12px] text-ink-700">투약시간 자동 설정</b>
-                <span className="text-[11px] text-ink-600">
-                  처방과를 전·후로 나눈 대로 그날 시각이 자동으로 채워집니다. 칸에 직접 적은 시각이 우선하고, 비우면 다시 자동입니다.
-                </span>
-              </div>
-              <div className="mt-1.5 flex flex-wrap gap-1.5">
-                {MED_GROUPS.filter((g) => g.key !== 'prn').map((g) => (
-                  <span key={`tp-${g.key}`} className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-ink-200 bg-ink-50/40 px-1.5 py-1">
-                    <b className="text-[11.5px] text-ink-700">{g.label.replace(' 식사', '')}</b>
-                    <label className="inline-flex items-center gap-0.5 text-[10.5px] text-ink-700">
-                      전
-                      <input
-                        type="time"
-                        value={presetOf(g.key, '전')}
-                        readOnly={!editing}
-                        disabled={!editing}
-                        onChange={(e) => setPreset(g.key, '전', e.target.value)}
-                        aria-label={`${g.label} 전 투약시간 프리셋`}
-                        className="num h-[26px] w-[76px] rounded-md border border-ink-200 bg-white px-1 text-[11px] disabled:border-transparent disabled:bg-transparent"
-                      />
-                    </label>
-                    {g.key !== 'bed' ? (
-                      <label className="inline-flex items-center gap-0.5 text-[10.5px] text-ink-700">
-                        후
-                        <input
-                          type="time"
-                          value={presetOf(g.key, '후')}
-                          readOnly={!editing}
-                          disabled={!editing}
-                          onChange={(e) => setPreset(g.key, '후', e.target.value)}
-                          aria-label={`${g.label} 후 투약시간 프리셋`}
-                          className="num h-[26px] w-[76px] rounded-md border border-ink-200 bg-white px-1 text-[11px] disabled:border-transparent disabled:bg-transparent"
-                        />
-                      </label>
-                    ) : null}
-                  </span>
-                ))}
-              </div>
-              <p className="mt-1 text-[11px] leading-relaxed text-ink-600">
-                기본값 — 아침 {DEFAULT_TIME_PRESETS.am.pre}/{DEFAULT_TIME_PRESETS.am.post} · 점심 {DEFAULT_TIME_PRESETS.pm.pre}/{DEFAULT_TIME_PRESETS.pm.post} · 저녁{' '}
-                {DEFAULT_TIME_PRESETS.ev.pre}/{DEFAULT_TIME_PRESETS.ev.post} · 취침 {DEFAULT_TIME_PRESETS.bed.pre}
-              </p>
-            </div>
+            {/* 2026-12-10 사용자 지시 — 「투약시간 자동 설정」 상자는 없앴다(투약시간은 표 칸에 직접 적는다). */}
           </div>
         </FormGate>
 
@@ -717,7 +667,6 @@ export function NurseMedPage() {
                       <tr key={`t-${g.key}`}>
                         <td colSpan={2} className="border border-ink-200 bg-ink-50/50 px-1 py-[2px] text-left text-[10px] font-semibold text-ink-700">
                           투약시간
-                          <span className="ml-1 text-[8px] font-normal text-ink-600">전/후 자동</span>
                         </td>
                         {segDays.map((d) => (
                           <td key={`t-${d.date}-${g.key}`} className="border border-ink-200 px-[1px] py-[1px] align-top">
@@ -725,7 +674,6 @@ export function NurseMedPage() {
                               {groupTimings(rows, g.key).map((t) => {
                                 const tk = `${g.key}|${t}`
                                 const v = d.partTimes[tk] ?? ''
-                                const auto = !!v && !d.manualTimes[tk]
                                 return (
                                   <label key={tk} className="flex items-center justify-center gap-[1px] leading-none">
                                     {t ? <span className="w-[7px] shrink-0 text-[7.5px] text-ink-600">{t}</span> : null}
@@ -735,11 +683,7 @@ export function NurseMedPage() {
                                       onChange={(e) => setCell(d.date, `t:${g.key}:${t}`, { t: e.target.value.slice(0, 5) })}
                                       placeholder="--:--"
                                       aria-label={`${Number(d.date.slice(8))}일 ${g.label} ${t} 투약시간`}
-                                      title={auto ? `${v} — 자동(전/후 프리셋). 고치면 그날만 이 시각으로 바뀝니다` : ''}
-                                      className={cn(
-                                        'num h-[18px] w-full min-w-0 rounded-[3px] border border-transparent bg-transparent px-[1px] text-center text-[10px] read-only:bg-transparent focus:border-brand-400 focus:bg-white focus:outline-none',
-                                        auto ? 'text-ink-600' : 'text-ink-700',
-                                      )}
+                                      className="num h-[18px] w-full min-w-0 rounded-[3px] border border-transparent bg-transparent px-[1px] text-center text-[10px] text-ink-700 read-only:bg-transparent focus:border-brand-400 focus:bg-white focus:outline-none"
                                     />
                                   </label>
                                 )
@@ -866,7 +810,6 @@ export function NurseMedPage() {
                         {groupTimings(rows, g.key).map((t) => {
                           const tk = `${g.key}|${t}`
                           const v = mDayCell.partTimes[tk] ?? ''
-                          const auto = !!v && !mDayCell.manualTimes[tk]
                           return (
                             <span key={tk} className="inline-flex items-center gap-1">
                               {t ? <span className="text-[11px] text-ink-600">{t}</span> : null}
@@ -876,8 +819,7 @@ export function NurseMedPage() {
                                 onChange={(e) => setCell(mDayCell.date, `t:${g.key}:${t}`, { t: e.target.value.slice(0, 5) })}
                                 placeholder="08:00"
                                 aria-label={`${Number(mDayCell.date.slice(8))}일 ${g.label} ${t} 투약시간`}
-                                title={auto ? '자동(전/후 프리셋) — 고치면 그날만 바뀝니다' : ''}
-                                className={cn('num h-8 w-[66px] rounded-md border border-ink-200 px-1 text-center text-[12px]', auto && 'text-ink-600')}
+                                className="num h-8 w-[66px] rounded-md border border-ink-200 px-1 text-center text-[12px] text-ink-800"
                               />
                             </span>
                           )
@@ -925,9 +867,9 @@ export function NurseMedPage() {
         </div>
 
         <div className="border-t border-ink-100 px-3 py-2 text-[12px] leading-relaxed text-ink-600">
-          · 처방과 줄마다 시작일·시작 개수를 적으면 하루 1개씩 자동 차감되고 0에서 멈춥니다. 같은 날 숫자를 고치면 그날부터 그 숫자로 다시 셉니다.
+          · 처방과 줄마다 시작일·시작 개수를 적으면 하루 1개씩 자동 차감되고 0에서 멈춥니다. 시작일 당일에도 그날 투약한 1개를 빼고 보여 줍니다(40개를 적으면 시작일 잔여 39개 → 40일째 0개). 같은 날 숫자를 고치면 그날은 적은 숫자 그대로 보이고 다음 날부터 다시 1개씩 줄어듭니다.
           <br />· 중지 기간(병원입원 등)은 개수가 줄지 않고 칸에 사유가 표시됩니다.
-          <br />· 투약시간은 처방과의 전/후 구분에 맞춰 프리셋에서 자동으로 채워집니다(위 「투약시간 자동 설정」). 직접 적으면 그날만 그 시각으로 바뀝니다.
+          <br />· 투약시간은 저마다 다른 때가 있어 자동으로 채우지 않습니다 — 그 시간대 칸에 실제로 투약한 시각을 직접 적으면 그날 값으로 남습니다.
           <br />· 제공자 서명은 시간대마다 따로 남깁니다 — 각 시간대 표의 제공자 칸을 눌러 서명하면 그 시간대에만 실서명이 찍히고, 다른 시간대는 빈 칸으로 남습니다(그 칸에서 다시 눌러 취소).
         </div>
       </Card>

@@ -41,6 +41,7 @@ import {
   huhnScore,
   mmseVerdict,
 } from '../data/nurseForms'
+import { PeriodBar, PeriodNav } from '../components/PeriodBar'
 
 /* ────────────────────────────────────────────────────────────
  * 3-3 ~ 3-9 간호 원본 서식 화면
@@ -1139,9 +1140,14 @@ export function PressureWatchPage() {
       <PrintPage title={`(${Number(month.slice(5, 7))}월) 욕창발생 고위험군 관찰 기록`} sub={`${r.name} · ${month}`} wide>
         <PrintTable
           head={['날짜', ...PRESSURE_SITES.map((x) => x.label), '확인자']}
-          rows={days.map((d) => [`${d}일`, ...PRESSURE_SITES.map((x) => values[`d${d}_${x.id}`] ?? ''), d === 1 ? values.checker ?? '' : ''])}
+          rows={days.map((d) => [
+            `${d}일`,
+            /* 2026-12-10 — 「없음」을 빈칸과 헷갈리지 않게 인쇄에도 글자로 찍는다 */
+            ...PRESSURE_SITES.map((x) => ((values[`d${d}_${x.id}`] ?? '') === '-' ? '없음' : values[`d${d}_${x.id}`] ?? '')),
+            d === 1 ? values.checker ?? '' : '',
+          ])}
         />
-        <div className="mt-1 text-[8.5px]">욕창 있음: ○      욕창 없음: -</div>
+        <div className="mt-1 text-[8.5px]">욕창 있음: ○      욕창 없음: '없음'      빈칸: 아직 관찰하지 않음</div>
       </PrintPage>,
     )
 
@@ -1157,11 +1163,33 @@ export function PressureWatchPage() {
           </Btn>
         }
       />
-      <div className="mb-3 flex flex-wrap items-center gap-2">
-        <input type="month" value={month} onChange={(e) => setMonth(e.target.value || MONTH_NOW())} className="num rounded-lg border border-ink-200 px-2 py-1 text-[13px]" />
-        <Badge tone="gray">{r.name} · {r.grade}</Badge>
-        <span className="text-[12px] text-ink-600">▣ [평가지표-27] 욕창 예방 및 관리 — 고위험군 1일 1회 관찰</span>
-      </div>
+      <PeriodBar
+        label="월간"
+        right={
+          <>
+            <Badge tone="gray">{r.name} · {r.grade}</Badge>
+            <span className="text-[12px] text-ink-600">▣ [평가지표-27] 고위험군 1일 1회 관찰</span>
+          </>
+        }
+      >
+        <PeriodNav
+          text={`${month.slice(0, 4)}년 ${Number(month.slice(5, 7))}월`}
+          onPrev={() => {
+            const d = new Date(Number(month.slice(0, 4)), Number(month.slice(5, 7)) - 2, 1)
+            setMonth(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`)
+          }}
+          onNext={() => {
+            const d = new Date(Number(month.slice(0, 4)), Number(month.slice(5, 7)), 1)
+            setMonth(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`)
+          }}
+          onCurrent={() => setMonth(MONTH_NOW())}
+          currentLabel="이번 달"
+          isCurrent={month === MONTH_NOW()}
+          prevLabel="이전 달"
+          nextLabel="다음 달"
+          currentTitle="이번 달로 이동"
+        />
+      </PeriodBar>
 
       {(
         <>
@@ -1177,10 +1205,28 @@ export function PressureWatchPage() {
             canWrite={acc.canWrite}
             canEdit={acc.canEdit}
             lockReason={acc.lockReason}
-            meta={<span>{month} · 욕창 있음 ○ / 없음 -</span>}
+            meta={<span>{month} · 욕창 있음 ○ / 없음 = 「없음」 / 빈칸 = 미관찰</span>}
           />
           <Card>
-            <CardHead title={`(${Number(month.slice(5, 7))}월) 욕창발생 고위험군 관찰 기록`} sub="▣ [평가지표-27] 욕창 예방 및 관리 — 칸을 누르면 ○(있음) → -(없음) → 빈칸 순서로 바뀝니다." icon={<Icon.check />} />
+            <CardHead
+              title={`(${Number(month.slice(5, 7))}월) 욕창발생 고위험군 관찰 기록`}
+              sub="▣ [평가지표-27] 욕창 예방 및 관리 — 칸을 누르면 ○(있음) → 「없음」 → 빈칸(미관찰) 순서로 바뀝니다."
+              icon={<Icon.check />}
+            />
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-ink-100 bg-ink-50/60 px-3 py-1.5 text-[11.5px] font-semibold text-ink-700">
+              <span className="inline-flex items-center gap-1">
+                <span className="grid h-5 min-w-[22px] place-items-center rounded bg-danger-100 px-[3px] text-[12px] font-extrabold text-danger-800">○</span>
+                욕창 있음
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <span className="grid h-5 min-w-[30px] place-items-center rounded bg-ink-100 px-[3px] text-[10.5px] font-extrabold text-ink-800 ring-1 ring-inset ring-ink-300">없음</span>
+                욕창 없음
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <span className="grid h-5 min-w-[22px] place-items-center rounded border border-dashed border-ink-300 bg-white" />
+                빈칸 — 아직 관찰하지 않음
+              </span>
+            </div>
             <FormGate editing={editing} hint={false}>
               <div className="flex flex-wrap items-center gap-2 border-b border-ink-100 px-3 py-2">
                 <label className="flex items-center gap-1 text-[12px] font-bold text-ink-700">
@@ -1211,9 +1257,17 @@ export function PressureWatchPage() {
                               <button
                                 type="button"
                                 onClick={() => set(k, v === '' ? '○' : v === '○' ? '-' : '')}
-                                className={cn('h-full min-h-[24px] w-full text-[14px] font-bold', v === '○' ? 'bg-danger-100 text-danger-800' : v === '-' ? 'text-ink-900' : 'text-slate-500')}
+                                title={v === '○' ? '욕창 있음' : v === '-' ? '욕창 없음 — 누르면 빈칸(미관찰)' : '아직 관찰하지 않음 — 누르면 있음(○)'}
+                                className={cn(
+                                  'grid h-full min-h-[26px] w-full place-items-center text-[14px] font-bold transition',
+                                  v === '○'
+                                    ? 'bg-danger-100 text-danger-800'
+                                    : v === '-'
+                                      ? 'bg-ink-100 text-[10.5px] font-extrabold text-ink-800 ring-1 ring-inset ring-ink-300 hover:bg-ink-200'
+                                      : 'text-transparent hover:bg-brand-50',
+                                )}
                               >
-                                {v || '·'}
+                                {v === '○' ? '○' : v === '-' ? '없음' : ''}
                               </button>
                             </td>
                           )
@@ -1243,14 +1297,30 @@ export function FoleyPage() {
   const s = useSheet('nurse-foley', r.id)
   const { values, set, editing } = s
   const acc = docAction(state, 'nurse-foley', s.hasData, s.row?.values.author)
+  /* 2026-12-10 사용자 지시 — 지난 달 점검 기록도 골라 볼 수 있게 월 이동 줄을 둔다 */
+  const [ym, setYm] = useState(() => todayISO().slice(0, 7))
+  const [allMonths, setAllMonths] = useState(false)
+  const monthLabel = `${ym.slice(0, 4)}년 ${Number(ym.slice(5, 7))}월`
+  const shiftMonth = (n: number) => {
+    const y = Number(ym.slice(0, 4))
+    const m = Number(ym.slice(5, 7)) + n
+    const d = new Date(y, m - 1, 1)
+    setYm(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`)
+  }
+  /** 그 달에 찍힌 주차만 — 아직 날짜가 없는 줄은 이번 달에서만 보여 준다(입력 자리) */
+  const weeks = FOLEY_WEEKS.map((w, i) => ({ w, n: i + 1 })).filter(({ n }) => {
+    if (allMonths) return true
+    const d = values[`w${n}_date`] ?? ''
+    if (d) return d.slice(0, 7) === ym
+    return ym === todayISO().slice(0, 7)
+  })
 
   const print = () =>
     printDoc(
-      <PrintPage title={`(${Number(todayISO().slice(5, 7))}월) 유치도뇨관 관리 기록`} sub={`${r.name} · 최초 삽입일 ${values.first ?? '-'}`} wide>
+      <PrintPage title={`(${allMonths ? '전체' : Number(ym.slice(5, 7)) + '월'}) 유치도뇨관 관리 기록`} sub={`${r.name} · 최초 삽입일 ${values.first ?? '-'}${allMonths ? '' : ` · ${monthLabel}`}`} wide>
         <PrintTable
           head={['주차', '점검일', '삽입부분 청결', '꼬임', '막힘', '교체', '도뇨관 위치', 'URINE BAG 위치', '특이사항', '점검자 서명']}
-          rows={FOLEY_WEEKS.map((w, i) => {
-            const n = i + 1
+          rows={weeks.map(({ w, n }) => {
             const sigs = recordSigners(state, 'nurse-foley', `${r.id}|foley|w${n}`)
             return [
               w,
@@ -1286,6 +1356,40 @@ export function FoleyPage() {
           </Btn>
         }
       />
+
+      {/* 기간 이동 줄 — 2·3번 모든 화면에서 PageHead 바로 아래 같은 자리(2026-12-10) */}
+      <PeriodBar
+        label={allMonths ? '전체' : '월간'}
+        right={r.foley ? <Badge tone="warn">유치도뇨 대상자</Badge> : <Badge tone="gray">유치도뇨 아님</Badge>}
+      >
+        {allMonths ? (
+          <span className="text-[12.5px] font-semibold text-ink-700">모든 주차의 점검 기록을 봅니다</span>
+        ) : (
+          <PeriodNav
+            text={monthLabel}
+            onPrev={() => shiftMonth(-1)}
+            onNext={() => shiftMonth(1)}
+            onCurrent={() => setYm(todayISO().slice(0, 7))}
+            currentLabel="이번 달"
+            isCurrent={ym === todayISO().slice(0, 7)}
+            prevLabel="이전 달"
+            nextLabel="다음 달"
+            currentTitle="이번 달로 이동"
+          />
+        )}
+        <button
+          type="button"
+          onClick={() => setAllMonths((v) => !v)}
+          className={cn(
+            'rounded-lg border px-2 py-[3px] text-[12px] font-bold transition',
+            allMonths ? 'border-brand-400 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-700 hover:bg-ink-50',
+          )}
+        >
+          {allMonths ? '월별 보기' : '전체 보기'}
+        </button>
+        <Badge tone={weeks.length ? 'blue' : 'gray'}>{weeks.length}주</Badge>
+      </PeriodBar>
+
       <DocToolbar
         editing={editing}
         hasData={s.hasData}
@@ -1302,10 +1406,9 @@ export function FoleyPage() {
       />
       <Card>
         <CardHead
-          title="(     월) 유치도뇨관 관리 기록"
+          title={`(${allMonths ? '전체' : Number(ym.slice(5, 7)) + '월'}) 유치도뇨관 관리 기록`}
           sub="▣ [참고] — 주 1회 점검 결과를 남깁니다."
           icon={<Icon.check />}
-          right={r.foley ? <Badge tone="warn">유치도뇨 대상자</Badge> : <Badge tone="gray">유치도뇨 아님</Badge>}
         />
         <FormGate editing={editing} hint={false}>
           <div className="grid gap-2 border-b border-ink-100 p-3 sm:grid-cols-3">
@@ -1340,8 +1443,7 @@ export function FoleyPage() {
                 </tr>
               </thead>
               <tbody>
-                {FOLEY_WEEKS.map((w, i) => {
-                  const n = i + 1
+                {weeks.map(({ w, n }) => {
                   const k = (f: string) => `w${n}_${f}`
                   const yesno = (f: string, label: string) => {
                     const v = values[k(f)] ?? ''

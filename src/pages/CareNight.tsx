@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useStore } from '../lib/store'
 import { PageHead } from '../components/PageHead'
+import { PeriodBar, PeriodNav } from '../components/PeriodBar'
 import { Badge, Btn, Card, Icon, Stat } from '../components/ui'
 import { DocToolbar } from '../components/DocMode'
 import { EditFooterBar, FormGate, useEditGate, useResetEditOn } from '../components/EditGate'
@@ -369,6 +370,23 @@ export function CareNightPage() {
         }
       />
 
+      {/* 기간 이동 줄 — 2·3번 모든 화면에서 PageHead 바로 아래 같은 자리(2026-12-10) */}
+      <PeriodBar label="일자">
+        <PeriodNav
+          text={`${date.replace(/-/g, '.')} (${DOW[dowIdx(date)]})`}
+          onPrev={() => setDate(addDays(date, -1))}
+          onNext={() => setDate(addDays(date, 1))}
+          onCurrent={() => setDate(today)}
+          currentLabel="오늘"
+          isCurrent={date === today}
+          prevLabel="이전 날"
+          nextLabel="다음 날"
+          currentTitle="오늘로 이동"
+        />
+        <Badge tone={counts.one && counts.two ? 'brand' : 'warn'}>1회차 {counts.one}/10 · 2회차 {counts.two}/10</Badge>
+        <Badge tone={counts.prep === PREP_ITEMS.length ? 'brand' : 'gray'}>준비 {counts.prep}/{PREP_ITEMS.length}</Badge>
+      </PeriodBar>
+
       <DocToolbar
         editing={editing}
         hasData={hasData}
@@ -397,30 +415,6 @@ export function CareNightPage() {
 
       <Card className="mb-3">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 border-b border-ink-100 px-3 py-2.5 sm:px-4">
-          <div className="flex items-center gap-1">
-            <button
-              type="button"
-              onClick={() => setDate(addDays(date, -1))}
-              aria-label="이전 날"
-              className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-700 hover:bg-ink-50"
-            >
-              <Icon.chevron className="h-3.5 w-3.5 rotate-180" />
-            </button>
-            <span className="num px-1 text-[13px] font-bold text-ink-900">
-              {date.replace(/-/g, '.')} ({DOW[dowIdx(date)]})
-            </span>
-            <button
-              type="button"
-              onClick={() => setDate(addDays(date, 1))}
-              aria-label="다음 날"
-              className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-700 hover:bg-ink-50"
-            >
-              <Icon.chevron className="h-3.5 w-3.5" />
-            </button>
-            <Btn size="sm" className={cn('ml-1', date === today && 'border-brand-300 text-brand-700')} onClick={() => setDate(today)}>
-              오늘
-            </Btn>
-          </div>
           <Badge tone={counts.one && counts.two ? 'brand' : 'warn'}>1회차 {counts.one}/10 · 2회차 {counts.two}/10</Badge>
           <Badge tone={counts.prep === PREP_ITEMS.length ? 'brand' : 'gray'}>준비 {counts.prep}/{PREP_ITEMS.length}</Badge>
           <span className="ml-auto text-[12px] font-semibold text-ink-700">현원 {log.present || admitted.length}명 / 정원 {log.capacity || state.residents.length}명</span>

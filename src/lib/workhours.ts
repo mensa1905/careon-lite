@@ -1,4 +1,4 @@
-import type { ShiftSymbol, Staff } from './types'
+import type { ShiftSymbol, Staff, WorkTime } from './types'
 
 /* ────────────────────────────────────────────────────────────
  * 5-2 근무일정표 · 5-4 출퇴근이 함께 쓰는 근무시간 기준
@@ -120,8 +120,90 @@ export const COOK_META: ShiftMeta = {
 /** 직책에 조리원이 있는가 */
 export const isCook = (s?: Pick<Staff, 'roles'> | null) => !!s?.roles?.includes('조리원')
 
-/** 직원별 기호 기준 — 조리원의 ○만 07:00~16:00으로 바뀐다 */
-export function shiftMetaOf(staff: Pick<Staff, 'roles'> | undefined | null, sym: ShiftSymbol): ShiftMeta {
+/* ── 종사자별 근무시간(5-1) — 시간 계산은 여기 한 곳에 둔다 ─────────
+ *  · 5-1 근무형태·근무시간 카드·5-2 근무일정표·5-3 출퇴근이 같은 식을 쓴다
+ *    (worktime.ts 가 이 함수들을 그대로 가져다 쓴다 — 계산이 갈라지지 않게).
+ *  · 공단인정 = 체류 − 휴게. 야간(22:00~06:00) 몫은 휴게 중 1시간을 야간 휴게로 본다.
+ *      ◉ 09:00~익일 09:00 · 휴게 7h → 17h = 주간 10h + 야간 7h
+ * ──────────────────────────────────────────────────────────── */
+const toMinutes = (t: string): number => {
+  const m = /^(\d{1,2}):(\d{2})$/.exec(String(t ?? '').trim())
+  return m ? Number(m[1]) * 60 + Number(m[2]) : NaN
+}
+
+/** 체류시간(분) — 익일이거나 종료가 시작보다 이르면 다음 날로 본다 */
+export function spanMinutes(w: Pick<WorkTime, 'start' | 'end' | 'overnight'>): number {
+  const s = toMinutes(w.start)
+  const e = toMinutes(w.end)
+  if (Number.isNaN(s) || Number.isNaN(e)) return 0
+  let d = e - s
+  if (d < 0) d += 1440
+  else if (d === 0 && w.overnight) d = 1440
+  return d
+}
+
+const overlapMin = (a0: number, a1: number, b0: number, b1: number) => Math.max(0, Math.min(a1, b1) - Math.max(a0, b0))
+
+function nightMinutes(startMin: number, span: number): number {
+  if (!span || Number.isNaN(startMin)) return 0
+  let n = 0
+  for (let k = -1; k <= 2; k++) n += overlapMin(startMin, startMin + span, k * 1440 + 22 * 60, k * 1440 + 30 * 60)
+  return n
+}
+
+export interface WorkHours {
+  total: number
+  day: number
+  night: number
+  span: number
+  overnight: boolean
+}
+
+/** 근무시간 하나의 공단인정시간 */
+export function hoursOfWorkTime(w: WorkTime): WorkHours {
+  const span = spanMinutes(w)
+  const brk = Math.max(0, Number(w.breakHours) || 0) * 60
+  const totalMin = Math.max(0, span - brk)
+  const nightRaw = nightMinutes(toMinutes(w.start), span)
+  const nightBreak = nightRaw > 0 ? Math.min(brk, 60) : 0
+  const night = Math.max(0, nightRaw - nightBreak) / 60
+  return {
+    total: Math.round((totalMin / 60) * 10) / 10,
+    day: Math.round((totalMin / 60 - night) * 10) / 10,
+    night: Math.round(night * 10) / 10,
+    span: Math.round((span / 60) * 10) / 10,
+    overnight: !!w.overnight || span > 1440,
+  }
+}
+
+/** '09:00~18:00' · '09:00~익일 09:00' */
+export function fmtWorkTime(w: Pick<WorkTime, 'start' | 'end' | 'overnight'>): string {
+  const over = w.overnight || toMinutes(w.end) < toMinutes(w.start)
+  return `${w.start}~${over ? '익일 ' : ''}${w.end}`
+}
+
+/** 근무시간 → 근무일정표·출퇴근이 쓰는 기준(ShiftMeta) */
+export function workTimeMeta(w: WorkTime): ShiftMeta {
+  const h = hoursOfWorkTime(w)
+  return {
+    label: w.type || BASE_SHIFT_META[w.symbol]?.label || '근무',
+    short: (w.type || '근').slice(0, 1),
+    hours: h.total,
+    day: h.day,
+    night: h.night,
+    time: fmtWorkTime(w),
+    start: w.start,
+    end: w.end,
+    overnight: h.overnight,
+    breakHours: w.breakHours,
+    breakText: w.breakHours ? `${w.breakHours}h` : '—',
+  }
+}
+
+/** 직원별 기호 기준 — 5-1에 등록한 근무시간이 있으면 그것을, 없으면 기본 기준을 쓴다 */
+export function shiftMetaOf(staff: (Pick<Staff, 'roles'> & { workTimes?: WorkTime[] }) | undefined | null, sym: ShiftSymbol): ShiftMeta {
+  const own = staff?.workTimes?.find((w) => w.symbol === sym)
+  if (own) return workTimeMeta(own)
   if (sym === '○' && isCook(staff)) return COOK_META
   return BASE_SHIFT_META[sym]
 }

@@ -23,9 +23,9 @@ import { cn } from '../lib/cn'
 
 const EMPTY: TherapyRecord = { present: '', minutes: '', content: '', author: '', kind: '', special: '', staffId: '' }
 
+/* 2026-12-10 사용자 지시 — 급여 제공 기록에서 「미제공」은 없앴다. 제공했으면 [제공], 아니면 빈칸(미기록). */
 const PRESENT_OPTS: InlineOpt[] = [
   { value: '제공', label: '제공' },
-  { value: '미제공', label: '미제공', tone: 'off' },
   { value: '', label: '미기록', tone: 'clear' },
 ]
 
@@ -67,7 +67,11 @@ export function TherapyRecPage() {
     return out.sort((a, b) => a.date.localeCompare(b.date) || a.time.localeCompare(b.time))
   }, [state.therapyScheds, rid, days])
 
-  const get = (schedId: string, date: string): TherapyRecord => state.therapyRecords[`${schedId}|${date}`] ?? EMPTY
+  const get = (schedId: string, date: string): TherapyRecord => {
+    const r = state.therapyRecords[`${schedId}|${date}`]
+    /* 예전 저장본의 「미제공」은 제공하지 않은 것으로 보고 빈칸으로 읽는다 */
+    return r ? { ...EMPTY, ...r, present: r.present === '제공' ? '제공' : '' } : EMPTY
+  }
   const set = (schedId: string, date: string, p: Partial<TherapyRecord>) => {
     update((d) => {
       const k = `${schedId}|${date}`
@@ -77,7 +81,6 @@ export function TherapyRecPage() {
 
   const stat = useMemo(() => {
     let done = 0
-    let missed = 0
     let minutes = 0
     const byKind: Record<string, { count: number; minutes: number }> = {}
     rows.forEach((r) => {
@@ -88,9 +91,9 @@ export function TherapyRecPage() {
         minutes += m
         const k = rec.kind || therapyKindOf(r.method)
         byKind[k] = { count: (byKind[k]?.count ?? 0) + 1, minutes: (byKind[k]?.minutes ?? 0) + m }
-      } else if (rec.present === '미제공') missed += 1
+      }
     })
-    return { done, missed, empty: rows.length - done - missed, minutes, byKind }
+    return { done, empty: rows.length - done, minutes, byKind }
   }, [rows, state.therapyRecords])
 
   const periodText =
@@ -170,7 +173,7 @@ export function TherapyRecPage() {
             ) : null}
             <tr>
               <td className="border border-neutral-500 bg-neutral-100 px-1 py-1 font-bold" colSpan={4}>
-                기간 합계 — 제공 {stat.done}건 · 미제공 {stat.missed}건 · 미기록 {stat.empty}건
+                기간 합계 — 제공 {stat.done}건 · 미기록 {stat.empty}건
               </td>
               <td className="border border-neutral-500 bg-neutral-100 px-1 py-1 text-center font-bold" colSpan={2}>
                 {stat.minutes}분
@@ -370,7 +373,7 @@ export function TherapyRecPage() {
               </span>
             ))}
             <span className="ml-auto">
-              미제공 <b className="num text-danger-600">{stat.missed}</b>건 · 미기록 <b className="num text-warn-700">{stat.empty}</b>건
+              미기록 <b className="num text-warn-700">{stat.empty}</b>건
             </span>
           </div>
         ) : null}

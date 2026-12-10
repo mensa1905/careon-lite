@@ -152,7 +152,7 @@ export function ShiftCalendar({
                             onClick={() => (editing ? onChip(s.id, date) : onDay(date))}
                             title={
                               editing
-                                ? `${s.name} · ${shiftMetaOf(s, sym).label}(${shiftMetaOf(s, sym).time}) — 누르면 다음 근무로 바뀝니다`
+                                ? `${s.name} · ${shiftMetaOf(s, sym).label}(${shiftMetaOf(s, sym).time}) — 누르면 5-1에 등록한 이 직원의 근무시간에서 고릅니다`
                                 : `${s.name} · ${shiftMetaOf(s, sym).label}(${shiftMetaOf(s, sym).time}) — 누르면 그 날 근무를 자세히 봅니다`
                             }
                             className={cn(

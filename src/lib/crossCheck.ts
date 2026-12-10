@@ -8,10 +8,10 @@ import { positionSheetGaps } from './positionCheck'
  *
  *  ① 욕창        : 3-1 간호기록지 <욕창 여부>      ↔ 12-8 욕창예방 관리 <단계·부위>
  *  ② 체위변경    : 3-1 <체위변경 관리>             ↔ 2-1 요양급여 <체위변경 (2시간마다)>
- *  ③ 체위변경 회차: 3-2 시각별 체위변경 체크        ↔ 2-1 <체위변경> 제공/미제공
+ *  ③ 체위변경 회차: 3-2 시각별 체위변경 체크        ↔ 2-1 <체위변경> 제공 표시
  *
  * 같은 사실을 다른 서식에 반대로 적으면 평가(기록의 일관성)에서 바로 문제가 되고,
- * 실제로도 "간호기록에는 체위변경을 했다는데 요양기록에는 미제공" 같은 일이 생긴다.
+ * 실제로도 "간호기록에는 체위변경을 했다는데 요양기록에는 제공 표시가 없다" 같은 일이 생긴다.
  * 그래서 규칙은 '모순(high)'과 '한쪽만 기록(low)'으로 나눠 알린다.
  * ──────────────────────────────────────────────────────────── */
 
@@ -20,9 +20,9 @@ export type CrossLevel = 'high' | 'low'
 export type CrossKind =
   | 'pressure-stage' // 3-1 욕창 유 · 12-8 단계 미등록
   | 'pressure-conflict' // 12-8 단계 있음 · 3-1 욕창 무
-  | 'position-conflict' // 제공 ↔ 해당 없음(또는 미제공 ↔ 변경 확인)
+  | 'position-conflict' // 제공 ↔ 해당 없음(또는 예전 ● 표시 ↔ 변경 확인)
   | 'position-missing' // 한쪽만 기록
-  | 'pos32-conflict' // 12-8 체위변경 체크 ↔ 2-1 미제공
+  | 'pos32-conflict' // 12-8 체위변경 체크 ↔ 2-1 제공 표시 없음(예전 ●)
   | 'position-sheet' // 3-1 변경 확인 ↔ 2-6 체위변경기록 미작성·미달
 
 export interface CrossIssue {
@@ -187,7 +187,7 @@ export function crossCheckResident(state: AppState, rid: string, range: CrossRan
           date,
           item: '체위변경',
           detail: `2-1 요양급여에는 체위변경 '제공(✓)'으로 적혀 있는데 3-1 간호기록지는 '해당 없음'입니다.`,
-          fix: '3-1 체위변경 관리를 변경 확인으로 고치거나, 2-1 체위변경을 미제공으로 바로잡아 주세요.',
+          fix: '3-1 체위변경 관리를 변경 확인으로 고치거나, 2-1 체위변경 제공(✓) 표시를 지워 주세요.',
           screen: 'nurse',
           alt: { screen: 'care', label: '2-1에서 보기' },
         })
@@ -200,7 +200,7 @@ export function crossCheckResident(state: AppState, rid: string, range: CrossRan
           name,
           date,
           item: '체위변경',
-          detail: `3-1 간호기록지는 체위변경 '변경 확인'인데 2-1 요양급여는 '미제공(●)'으로 적혀 있습니다.`,
+          detail: `3-1 간호기록지는 체위변경 '변경 확인'인데 2-1 요양급여는 제공(✓) 표시가 없습니다(예전 기록의 ●).`,
           fix: '두 서식 중 실제와 다른 쪽을 바로잡아 주세요. 3-2에 시각별 체크가 있으면 그 기록이 기준입니다.',
           screen: 'care',
           alt: { screen: 'nurse', label: '3-1에서 보기' },
@@ -228,7 +228,7 @@ export function crossCheckResident(state: AppState, rid: string, range: CrossRan
           date,
           item: '체위변경',
           detail: `3-1 간호기록지에는 체위변경 '변경 확인'인데 2-1 요양급여 체위변경 칸은 미기록입니다.`,
-          fix: '2-1 체위변경 칸에 제공/미제공을 찍어 주세요.',
+          fix: '2-1 체위변경 칸에 제공(✓)을 찍어 주세요.',
           screen: 'care',
         })
       }
@@ -242,8 +242,8 @@ export function crossCheckResident(state: AppState, rid: string, range: CrossRan
           name,
           date,
           item: '체위변경',
-          detail: `12-8 욕창예방 관리에 그날 체위변경 체크가 ${checks}회 있는데 2-1 요양급여는 '미제공(●)'입니다.`,
-          fix: '2-1 체위변경을 제공으로 고치거나, 3-2 체크가 잘못 찍혔으면 지워 주세요.',
+          detail: `12-8 욕창예방 관리에 그날 체위변경 체크가 ${checks}회 있는데 2-1 요양급여는 제공(✓) 표시가 없습니다(예전 기록의 ●).`,
+          fix: '2-1 체위변경에 제공(✓)을 찍거나, 3-2 체크가 잘못 찍혔으면 지워 주세요.',
           screen: 'care',
           alt: { screen: 'm-3-2', label: '3-2에서 보기' },
         })

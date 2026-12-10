@@ -89,7 +89,7 @@ export function ApprovalRequest({
     })
     setFlash(
       next.state === '검토요청'
-        ? '7-9 전자결재에 올렸습니다. 검토자가 확인하면 승인으로 넘어갑니다.'
+        ? '7-5 전자결재에 올렸습니다. 검토자가 확인하면 승인으로 넘어갑니다.'
         : '기안을 올렸습니다. 검토할 사람이 작성자뿐이라 바로 승인 대기입니다.',
     )
   }
@@ -103,8 +103,8 @@ export function ApprovalRequest({
           {last.approver || last.reviewer ? ` · ${staffName(state, last.approver ?? last.reviewer)}` : ''}
         </Badge>
       ) : null}
-      <Btn size={size} variant="soft" onClick={() => go('approval')} title="7-9 전자결재 결재함">
-        <Icon.doc className="h-3.5 w-3.5" /> 7-9 결재함
+      <Btn size={size} variant="soft" onClick={() => go('approval')} title="7-5 전자결재 결재함">
+        <Icon.doc className="h-3.5 w-3.5" /> 7-5 결재함
       </Btn>
       {!pending && last?.state !== '승인' ? (
         <Btn

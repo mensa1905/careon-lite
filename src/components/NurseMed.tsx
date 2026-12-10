@@ -139,7 +139,7 @@ export function NurseMedGrid({ resident, days, editing, authorName, onTouch }: {
         </table>
       </div>
       <div className="flex flex-wrap items-center gap-2 border-t border-ink-100 px-3 py-1.5 text-[11.5px] text-ink-600">
-        <span>☑ 제공 · ☐ 미제공</span>
+        <span>☑ 제공 — 누르면 체크, 한 번 더 누르면 해제(제공하지 않은 날은 비워 둡니다)</span>
         <span className="text-ink-500">|</span>
         <span>처방 등록·수정은 [활력·투약] 탭에서 합니다.</span>
         <span className="ml-auto">기준일 {todayISO().replace(/-/g, '.')}</span>

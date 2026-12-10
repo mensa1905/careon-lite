@@ -16,7 +16,7 @@ type Tab = 'start' | 'record' | 'closing' | 'binder' | 'viewer' | 'perm' | 'shif
 const TABS: { k: Tab; label: string; hint: string }[] = [
   { k: 'start', label: '① 처음 시작', hint: '로그인 · 첫 화면 · 저장본' },
   { k: 'record', label: '② 기록 작성·서명', hint: '2-1 · 3-1 · 복수 서명' },
-  { k: 'closing', label: '③ 하루 마감·결재·태블릿', hint: '2-8 · 7-9 · PIN' },
+  { k: 'closing', label: '③ 하루 마감·결재·태블릿', hint: '2-8 · 7-5 · PIN' },
   { k: 'binder', label: '④ 개인편철 1-1', hint: '입소 서류 6단계' },
   { k: 'shift', label: '⑤ 근무·출퇴근·급여', hint: '5-2 · 5-3 · 8' },
   { k: 'billing', label: '⑥ 본인부담금 6번', hint: '계약 연계 · 명세서' },
@@ -137,8 +137,8 @@ function ClosingTab({ jump }: { jump: (s: ScreenKey) => void }) {
         <b>[한 달]</b> 탭은 어르신 × 날짜 표입니다. <b>✓</b> 마감 · 빨간 숫자 = 그날 빈칸 수 · <b>✉</b> 요청함 · <b>·</b> 미마감. 칸을 누르면 그날 하루 마감으로 갑니다.
         마감을 풀어야 하면 [마감 해제]에 사유를 적습니다 — 사유는 <b>[변경 이력]</b>에 남습니다.
       </Step>
-      <Step n={4} title="전자결재 (7-9)">
-        <Jump to="approval" label="7-9 전자결재" jump={jump} />는 <b>작성 → 검토 → 승인/반려</b> 순서입니다. 홈 <b>내 업무</b>에 내가 검토·승인할 서류와 반려된 서류가 뜹니다.
+      <Step n={4} title="전자결재 (7-5)">
+        <Jump to="approval" label="7-5 전자결재" jump={jump} />는 <b>작성 → 검토 → 승인/반려</b> 순서입니다. 홈 <b>내 업무</b>에 내가 검토·승인할 서류와 반려된 서류가 뜹니다.
         검토가 끝나야 승인할 수 있고, 반려할 때는 사유를 적어 작성자에게 돌려보냅니다. 결재선(검토·승인 직책)은 [결재선] 탭에서 정합니다.
       </Step>
       <Step n={5} title="공용 태블릿 PIN">

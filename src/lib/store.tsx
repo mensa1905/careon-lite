@@ -574,7 +574,7 @@ export function migrateV21(parsed: AppState): AppState {
  * 기존 입력값(청구액·수납 상태)은 그대로 두고, 비어 있을 때만 기본 원장을 채운다.
  */
 export function migrateV22(parsed: AppState): AppState {
-  /* 7-8 기관 공지·자료실 게시 4종이 비어 있던 저장본에는 기본 게시물만 보탠다(직접 쓴 공지는 그대로) */
+  /* 7-4 기관 공지·자료실 게시 4종이 비어 있던 저장본에는 기본 게시물만 보탠다(직접 쓴 공지는 그대로) */
   const records = { ...(parsed.records ?? {}) }
   /* 5-3 그룹 편성이 예전 4명 샘플 그대로면 5-1 일지의 A·B·C 그룹과 맞춰 다시 깐다 */
   const oldGroups = records['m-5-3'] ?? []
@@ -666,7 +666,7 @@ export function migrateV26(parsed: AppState): AppState {
 }
 
 /*
- * v27 저장본을 v28로 올린다 — 12-9 욕창 추이·7-8 게시판이 빈 화면으로 보이지 않도록
+ * v27 저장본을 v28로 올린다 — 12-9 욕창 추이·7-4 게시판이 빈 화면으로 보이지 않도록
  * 기본 기록을 보탠다. 직접 입력한 값과 게시물은 그대로 두고, 비어 있는 자리만 채운다.
  */
 export function migrateV27(parsed: AppState): AppState {

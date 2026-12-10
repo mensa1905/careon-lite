@@ -43,6 +43,30 @@ export interface Resident {
   docs: { key: string; label: string; state: '제공' | '미작성' | '필요시 안내'; /** 서류 안에서 고른 선택 항목(응급이송 기도삽관 실시/미실시 등) */ choices?: string[] }[]
 }
 
+/**
+ * 종사자별 근무형태·근무시간 — 한 사람이 여러 개를 가질 수 있다(주간 09:00~18:00 + 퐁당당 09:00~익일 09:00 등).
+ *  · 5-1 직원정보관리에서 등록하고, 5-2 근무일정표가 이 목록을 그대로 불러와 칸마다 고른다.
+ *  · 값이 없으면(예전 저장본) 근무형태(workType)·직책으로 기본 근무시간을 만들어 쓴다 — 저장본은 건드리지 않는다.
+ */
+export interface WorkTime {
+  /** 5-2 근무일정표 칸이 가리키는 번호 */
+  id: string
+  /** 근무형태 이름 — 주간 · 퐁당당 · 오후 · 야간 · 교대 · 격일 · 시간제 */
+  type: string
+  /** 시작 시각 HH:MM */
+  start: string
+  /** 종료 시각 HH:MM — overnight 이면 다음 날 */
+  end: string
+  /** 종료가 다음 날인 근무 */
+  overnight: boolean
+  /** 휴게시간(시간) — 공단인정시간 = 체류시간 − 휴게 */
+  breakHours: number
+  /** 근무일정표 기호 — 공단 근무형태 표기(○ 주간 · ● 야간 · ◉ 24시간 · ◐ 전일야간 · △ 반차) */
+  symbol: ShiftSymbol
+  /** 비고 */
+  memo?: string
+}
+
 export interface Staff {
   id: string
   name: string
@@ -54,8 +78,10 @@ export interface Staff {
    * (예전 저장본의 단일 `role` 문자열은 불러올 때 [role]로 자동 변환한다)
    */
   roles: string[]
-  /** 근무형태 — 주간 / 퐁당당 / 오후 / 야간 / 교대 / 격일 … */
+  /** 근무형태 — 주간 / 퐁당당 / 오후 / 야간 / 교대 / 격일 … (대표 근무형태) */
   workType: string
+  /** 종사자별 근무형태·근무시간 목록(복수) — 없으면 workType으로 기본값을 만든다 */
+  workTimes?: WorkTime[]
   /** 직책 표시용(예: 원장·사무국장) */
   title?: string
   birth: string
@@ -698,7 +724,8 @@ export interface TherapySched {
 }
 
 export interface TherapyRecord {
-  present: '제공' | '미제공' | ''
+  /** 2026-12-10 — 「미제공」은 없앴다(제공을 찍거나 빈칸으로 둔다) */
+  present: '제공' | ''
   minutes: string
   content: string
   author: string
@@ -1320,7 +1347,7 @@ export interface Payroll {
 
 /**
  * 수급자 1명의 한 달 본인부담금 청구·수납 1건.
- * `7-1` 청구대장·`7-2` 입금·`7-3` 미납·`7-8` 수납대장이 모두 이 한 장을 본다.
+ * `6-2` 청구·`6-3` 입금·`6-4` 미납·`6-6` 수납·환불대장이 모두 이 한 장을 본다.
  * 금액은 저장 시점의 계약(입소 계약서)으로 계산해 넣고, 이후 계약이 바뀌어도
  * 그 달의 청구액은 그대로 남긴다(회계 증빙).
  */
@@ -1785,7 +1812,7 @@ export interface ApprovalDoc {
   rejectReason?: string
   /** 관리자가 한 명뿐이라 자기가 승인한 경우 */
   selfApproved?: boolean
-  /** 이 기안이 어느 화면의 계획·결과 문서인지 — 7-9에서 [원문 열기]로 돌아간다 */
+  /** 이 기안이 어느 화면의 계획·결과 문서인지 — 7-5에서 [원문 열기]로 돌아간다 */
   screen?: string
   /** 3단 내부결재의 몇 번째 장인지 — plan(계획 기안문) · report(실행 결과) · result(결과 보고 기안문) */
   tier?: 'plan' | 'report' | 'result'
@@ -1898,6 +1925,8 @@ export interface AppState {
   facility: Record<string, FacilityLog>
   /** staffId -> { 'YYYY-MM-DD': symbol } */
   shifts: Record<string, Record<string, ShiftSymbol>>
+  /** staffId -> { 'YYYY-MM-DD': 근무시간 id } — 5-1에 등록한 여러 근무시간 중 그 날 고른 것(없으면 기호의 기본값) */
+  shiftTimes?: Record<string, Record<string, string>>
   /** 1-6 가정통신문 발송 이력 */
   letters: Newsletter[]
   /** 5-4 출퇴근 — `${staffId}|${YYYY-MM-DD}` */

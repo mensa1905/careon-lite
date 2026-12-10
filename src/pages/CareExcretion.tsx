@@ -5,11 +5,11 @@ import { Badge, Btn, Card, CardHead, Icon, Sel } from '../components/ui'
 import { DocToolbar } from '../components/DocMode'
 import { EditFooterBar, FormGate, useEditGate, useResetEditOn } from '../components/EditGate'
 import { docAction, hasRole, rolesTextOf } from '../lib/permissions'
-import { DOW, dowIdx, fmtKo, isWeekend, startOfWeek, todayISO, weekDates } from '../lib/date'
+import { addDays, DOW, dowIdx, fmtKo, isWeekend, startOfWeek, todayISO, weekDates } from '../lib/date'
 import { PrintPage } from '../components/PrintDocs'
 import { findDocSign, PrintApproval } from '../components/DocSign'
 import { RecordSign, SignerMarks, recordSigners } from '../components/RecordSign'
-import { WeekBar } from '../components/CareWeekBar'
+import { PeriodBar, PeriodNav } from '../components/PeriodBar'
 import { MiniPick, MinuteBox } from '../components/CareCells'
 import { cn } from '../lib/cn'
 import { dutyOf } from '../lib/roster'
@@ -100,10 +100,9 @@ export function CareExcretionPage() {
     patchDay(date, (o) => {
       const a = partsOf(o[hour] ?? '')
       a[idx] = val
-      /* 2026-12-09 사용자 지시 — 소변·대변을 찍으면 그 시간대 교환(✓)도 함께 찍는다.
-       *  이미 교환을 찍어 둔 칸은 건드리지 않고, 소변·대변을 끌 때 교환까지 지우지도 않는다.
-       *  교환만 따로 빼려면 교환 칸(✓)을 한 번 더 누른다. */
-      if ((idx === 1 || idx === 2) && val && !a[3]) a[3] = '✓'
+      /* 2026-12-10 사용자 지시 — 분(0)·소변(1)·대변(2) 중 하나라도 값이 있으면 교환(✓)을 무조건 찍고,
+       *  셋 다 비면 교환도 함께 비운다. 교환 칸을 직접 끄고 켜는 것(idx 3)은 손대지 않는다. */
+      if (idx !== 3) a[3] = a[0] || a[1] || a[2] ? '✓' : ''
       if (!a.some(Boolean)) delete o[hour]
       else o[hour] = a.join('|')
     })
@@ -277,6 +276,26 @@ export function CareExcretionPage() {
         }
       />
 
+      {/* 기간 이동 줄 — 2·3번 모든 화면에서 PageHead 바로 아래 같은 자리(2026-12-10) */}
+      <PeriodBar label="주간">
+        <PeriodNav
+          text={`${days[0].replace(/-/g, '.')} ~ ${days[6].replace(/-/g, '.')}`}
+          onPrev={() => setWeekStart(addDays(weekStart, -7))}
+          onNext={() => setWeekStart(addDays(weekStart, 7))}
+          onCurrent={() => setWeekStart(startOfWeek(todayISO()))}
+          currentLabel="이번 주"
+          isCurrent={weekStart === startOfWeek(todayISO())}
+          prevLabel="이전 주"
+          nextLabel="다음 주"
+          currentTitle="이번 주로 이동"
+        />
+          <Badge tone="brand">{resident.name} · {resident.grade}</Badge>
+          <span className="text-[12.5px] font-semibold text-ink-700">
+            소변 <b className="num text-ink-800">{weekTotal.u}</b> · 대변 <b className="num text-ink-800">{weekTotal.s}</b> · 교환{' '}
+            <b className="num text-ink-800">{weekTotal.c}</b>
+          </span>
+      </PeriodBar>
+
       <DocToolbar
         editing={editing}
         hasData={hasWeekData}
@@ -304,14 +323,6 @@ export function CareExcretionPage() {
       />
 
       <Card>
-        <WeekBar days={days} weekStart={weekStart} onChange={setWeekStart}>
-          <Badge tone="brand">{resident.name} · {resident.grade}</Badge>
-          <span className="text-[12.5px] font-semibold text-ink-700">
-            소변 <b className="num text-ink-800">{weekTotal.u}</b> · 대변 <b className="num text-ink-800">{weekTotal.s}</b> · 교환{' '}
-            <b className="num text-ink-800">{weekTotal.c}</b>
-          </span>
-        </WeekBar>
-
         {/* 배설방법 + 표기방법 — 원본 표 위쪽 두 줄 */}
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-ink-100 px-3 py-2.5 sm:px-4">
           <span className="text-[12.5px] font-bold text-ink-800">배설방법</span>
@@ -377,13 +388,14 @@ export function CareExcretionPage() {
             </span>
             <span>
               소변 <b className="text-ink-700">○다량 △소량</b>
+              {weekRec.method === '유치도뇨관삽입' ? <b className="ml-1 text-brand-700">· 유치도뇨관: 소변량을 ml로 적습니다</b> : null}
             </span>
           </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1 border-b border-brand-100 bg-brand-50/40 px-3 py-1.5 text-[12px] font-semibold text-brand-800 sm:px-4">
           <Icon.pen className="h-3 w-3" />
-          <span>분 칸을 누르면 00~60을 한 번에 고르는 판이 뜹니다 — 직접 숫자를 쳐도 됩니다. 소변·대변을 찍으면 그 시간대 교환(✓)도 함께 찍힙니다 — 교환만 빼려면 ✓를 한 번 더 누릅니다.</span>
+          <span>분 칸을 누르면 00~60을 한 번에 고르는 판이 뜹니다 — 직접 숫자를 쳐도 됩니다. 분·소변·대변 중 하나라도 적히면 그 시간대 교환(✓)이 함께 찍히고, 셋 다 비면 교환도 함께 빕니다 — 교환만 빼려면 ✓를 한 번 더 누릅니다.</span>
         </div>
 
         <FormGate editing={editing} hint={false} className="freeze-tbl overflow-x-auto">
@@ -400,10 +412,13 @@ export function CareExcretionPage() {
                   <th
                     key={`xh-${d}`}
                     colSpan={4}
-                    className={cn('border-b border-l border-ink-100 px-0.5 py-1 text-center', isWeekend(d) ? 'bg-ink-50' : 'bg-white')}
+                    className={cn(
+                      'border-b border-l border-ink-100 px-0.5 py-1 text-center',
+                      d === todayISO() ? 'bg-brand-100' : isWeekend(d) ? 'bg-ink-50' : 'bg-white',
+                    )}
                   >
-                    <div className="text-[12.5px] font-bold text-ink-700">{DOW[dowIdx(d)]}</div>
-                    <div className="num text-[10.5px] text-ink-600">{d.slice(5).replace('-', '.')}</div>
+                    <div className={cn('text-[12.5px] font-bold', d === todayISO() ? 'text-brand-900' : 'text-ink-700')}>{DOW[dowIdx(d)]}</div>
+                    <div className={cn('num text-[10.5px]', d === todayISO() ? 'text-brand-800' : 'text-ink-600')}>{d.slice(5).replace('-', '.')}</div>
                   </th>
                 ))}
               </tr>
@@ -431,9 +446,10 @@ export function CareExcretionPage() {
                   </th>
                   {days.map((d) => {
                     const a = partsOf(hourVal(d, h))
+                    const dc = cn('border-b border-l border-ink-100 px-0.5 py-[2px]', d === todayISO() && 'bg-brand-50/60')
                     return (
                       <Fragment key={`xc-${h}-${d}`}>
-                        <td className="border-b border-l border-ink-100 px-0.5 py-[2px] text-center">
+                        <td className={cn(dc, 'text-center')}>
                           <MinuteBox
                             value={a[0]}
                             disabled={!editing}
@@ -441,15 +457,28 @@ export function CareExcretionPage() {
                             onChange={(v) => setCell(d, h, 0, v)}
                           />
                         </td>
-                        <td className="border-b border-l border-ink-100 px-0.5 py-[2px]">
-                          <MiniPick
-                            options={URINE}
-                            value={a[1]}
-                            ariaLabel={`${DOW[dowIdx(d)]} ${h}시 소변`}
-                            onPick={(v) => setCell(d, h, 1, v)}
-                          />
+                        <td className={dc}>
+                          {/* 2026-12-10 사용자 지시 — 유치도뇨관삽입일 때는 ○/△ 대신 소변량을 ml로 직접 적는다 */}
+                          {weekRec.method === '유치도뇨관삽입' ? (
+                            <input
+                              value={a[1]}
+                              readOnly={!editing}
+                              onChange={(e) => setCell(d, h, 1, e.target.value.replace(/[^0-9.]/g, '').slice(0, 5))}
+                              inputMode="decimal"
+                              placeholder="ml"
+                              aria-label={`${DOW[dowIdx(d)]} ${h}시 소변량(ml)`}
+                              className="num h-[22px] w-[42px] rounded-[4px] border border-ink-200 bg-white text-center text-[10.5px] font-semibold text-ink-900 placeholder:text-ink-400 read-only:border-transparent read-only:bg-transparent focus:border-brand-400 focus:outline-none"
+                            />
+                          ) : (
+                            <MiniPick
+                              options={URINE}
+                              value={a[1]}
+                              ariaLabel={`${DOW[dowIdx(d)]} ${h}시 소변`}
+                              onPick={(v) => setCell(d, h, 1, v)}
+                            />
+                          )}
                         </td>
-                        <td className="border-b border-l border-ink-100 px-0.5 py-[2px]">
+                        <td className={dc}>
                           <MiniPick
                             options={STOOL}
                             value={a[2]}
@@ -457,7 +486,7 @@ export function CareExcretionPage() {
                             onPick={(v) => setCell(d, h, 2, v)}
                           />
                         </td>
-                        <td className="border-b border-l border-ink-100 px-0.5 py-[2px]">
+                        <td className={dc}>
                           <button
                             type="button"
                             role="checkbox"

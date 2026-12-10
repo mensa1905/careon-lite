@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useMemo, useState } from 'react'
 import { useStore } from '../lib/store'
 import { PageHead } from '../components/PageHead'
+import { PeriodBar, PeriodNav } from '../components/PeriodBar'
 import { AIBtn, Area, Badge, Banner, Btn, Card, CardHead, Field, Icon, Inp, Modal, Pick, Sel, Stat } from '../components/ui'
 import { InlinePick, type InlineOpt } from '../components/InlinePick'
 import { AIDialog } from '../components/AIDialog'
@@ -244,6 +245,32 @@ export function NursePage() {
         }
       />
 
+      {/* 기간 이동 줄 — 2·3번 모든 화면에서 PageHead 바로 아래 같은 자리(2026-12-10) */}
+      <PeriodBar
+        label="주간"
+        right={
+          <>
+            <Badge tone="brand">
+              {resident.name} · {resident.grade}
+            </Badge>
+            {resident.foley ? <Badge tone="blue">유치도뇨</Badge> : null}
+            {resident.ltube ? <Badge tone="violet">비위관</Badge> : null}
+          </>
+        }
+      >
+        <PeriodNav
+          text={`${days[0].replace(/-/g, '.')} ~ ${days[6].replace(/-/g, '.')}`}
+          onPrev={() => setWeekStart(addDays(weekStart, -7))}
+          onNext={() => setWeekStart(addDays(weekStart, 7))}
+          onCurrent={() => setWeekStart(startOfWeek(todayISO()))}
+          currentLabel="이번 주"
+          isCurrent={weekStart === startOfWeek(todayISO())}
+          prevLabel="이전 주"
+          nextLabel="다음 주"
+          currentTitle="이번 주로 이동"
+        />
+      </PeriodBar>
+
       {tab === 'log' ? (
         <>
       <CrossBanner items={issues} scopeLabel={`${resident.name} · 이번 주`} />
@@ -278,47 +305,59 @@ export function NursePage() {
         </>
       ) : null}
 
+      {/* 2026-12-10 사용자 지시 — 1-1 수급자 개인편철 상단 탭처럼 «누를 수 있는 버튼»으로 보이게.
+          색은 1-1(진한 초록)과 구분해 인디고로 둔다. */}
       <div className="mb-3 flex flex-wrap items-center gap-2">
-        <div className="flex flex-wrap items-center gap-1 rounded-xl bg-ink-100 p-1">
+        <div
+          role="tablist"
+          aria-label="3-1 간호기록지 탭"
+          data-nurse-tabs="1"
+          className="flex flex-wrap items-stretch gap-1.5 rounded-2xl border border-indigo-200 bg-indigo-100/70 p-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.7)]"
+        >
           {[
-            { k: 'log', label: '간호일지', tag: '' },
-            { k: 'vital', label: '활력', tag: '2-1-2' },
-            { k: 'ltube', label: '비위관관리', tag: '' },
-            { k: 'foley', label: '도뇨관관리', tag: '' },
-            { k: 'extra', label: '체중·구강·응급', tag: '3-1-2·3·4' },
-          ].map((t) => (
-            <button key={t.k} onClick={() => setTab(t.k as typeof tab)} className={cn('tab flex items-center gap-1', tab === t.k && 'tab-active')}>
-              {t.label}
-              {t.tag ? <span className="rounded bg-ink-100 px-1 py-[1px] text-[10px] font-bold text-ink-700">통합</span> : null}
-              {t.k === 'ltube' && resident.ltube ? <span className="text-[11px] text-violet-600">대상</span> : null}
-              {t.k === 'foley' && resident.foley ? <span className="text-[11px] text-accent-600">대상</span> : null}
-            </button>
-          ))}
-        </div>
-        <Badge tone="brand">
-          {resident.name} · {resident.grade}
-        </Badge>
-        {resident.foley ? <Badge tone="blue">유치도뇨</Badge> : null}
-        {resident.ltube ? <Badge tone="violet">비위관</Badge> : null}
-        <div className="ml-auto flex items-center gap-1">
-          <button
-            onClick={() => setWeekStart(addDays(weekStart, -7))}
-            className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 bg-white text-ink-700 hover:bg-ink-50"
-          >
-            <Icon.chevron className="h-3.5 w-3.5 rotate-180" />
-          </button>
-          <span className="num text-[13px] font-bold text-ink-900">
-            {days[0].replace(/-/g, '.')} ~ {days[6].replace(/-/g, '.')}
-          </span>
-          <button
-            onClick={() => setWeekStart(addDays(weekStart, 7))}
-            className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 bg-white text-ink-700 hover:bg-ink-50"
-          >
-            <Icon.chevron className="h-3.5 w-3.5" />
-          </button>
-          <Btn size="sm" onClick={() => setWeekStart(startOfWeek(todayISO()))}>
-            이번 주
-          </Btn>
+            { k: 'log', no: '3-1', label: '간호일지', hint: '건강관리 기록' },
+            { k: 'vital', no: '3-1-2', label: '활력', hint: '혈압·체온' },
+            { k: 'ltube', no: '3-1', label: '비위관관리', hint: 'L-tube' },
+            { k: 'foley', no: '3-1', label: '도뇨관관리', hint: '유치도뇨' },
+            { k: 'extra', no: '3-1-4', label: '체중·구강·응급', hint: '통합' },
+          ].map((t) => {
+            const on = tab === t.k
+            return (
+              <button
+                key={t.k}
+                type="button"
+                role="tab"
+                aria-selected={on}
+                aria-current={on ? 'page' : undefined}
+                data-on={on ? '1' : undefined}
+                onClick={() => setTab(t.k as typeof tab)}
+                title={`${t.label} — ${t.hint}`}
+                className={cn(
+                  'flex min-h-[46px] shrink-0 flex-col items-start justify-center gap-[2px] rounded-xl border px-2.5 py-1.5 text-left transition',
+                  on
+                    ? 'border-indigo-800 bg-gradient-to-b from-indigo-600 to-indigo-800 text-white shadow-[0_6px_16px_-6px_rgba(49,46,129,0.75)] ring-2 ring-indigo-300'
+                    : 'border-indigo-200 bg-gradient-to-b from-white to-indigo-50 text-ink-800 hover:-translate-y-px hover:border-indigo-400 hover:from-white hover:to-indigo-100 hover:text-indigo-900 hover:shadow-[0_3px_10px_-6px_rgba(49,46,129,0.55)]',
+                )}
+              >
+                <span className="flex items-center gap-1.5">
+                  <span
+                    className={cn(
+                      'num rounded px-1 text-[11px] font-extrabold leading-4 tracking-tight',
+                      on ? 'bg-white/25 text-white' : 'bg-indigo-100 text-indigo-800',
+                    )}
+                  >
+                    {t.no}
+                  </span>
+                  <span className="whitespace-nowrap text-[13px] font-bold">{t.label}</span>
+                  {t.k === 'ltube' && resident.ltube ? <span className={cn('text-[10.5px] font-bold', on ? 'text-indigo-100' : 'text-violet-600')}>대상</span> : null}
+                  {t.k === 'foley' && resident.foley ? <span className={cn('text-[10.5px] font-bold', on ? 'text-indigo-100' : 'text-accent-600')}>대상</span> : null}
+                </span>
+                <span className={cn('whitespace-nowrap text-[10.5px] font-semibold leading-tight', on ? 'text-indigo-100' : 'text-ink-600')}>
+                  {t.hint}
+                </span>
+              </button>
+            )
+          })}
         </div>
       </div>
 
@@ -354,13 +393,14 @@ export function NursePage() {
                           className={cn(
                             'n-day sticky top-0 z-20 border-b border-l border-ink-100 px-1 py-1.5 text-center',
                             'tbl-head',
-                            isToday && 'bg-brand-50',
+                            /* 2026-12-10 사용자 지시 — 오늘 날짜 열은 모든 주간 표에서 같은 진한 녹색 음영 */
+                            isToday && 'bg-brand-100',
                           )}
                         >
-                          <div className={cn('text-[13px] font-bold', isToday ? 'text-brand-700' : isWeekend(date) ? 'text-ink-700' : 'text-ink-700')}>
+                          <div className={cn('text-[13px] font-bold', isToday ? 'text-brand-900' : isWeekend(date) ? 'text-ink-700' : 'text-ink-700')}>
                             {DOW[dowIdx(date)]}
                           </div>
-                          <div className={cn('num text-[11.5px]', isToday ? 'text-brand-600' : 'text-ink-600')}>
+                          <div className={cn('num text-[11.5px]', isToday ? 'text-brand-800' : 'text-ink-600')}>
                             {date.slice(5).replace('-', '.')}
                           </div>
                         </th>
@@ -411,7 +451,7 @@ export function NursePage() {
                               className={cn(
                                 'n-day border-b border-l border-ink-100 align-middle',
                                 isWeekend(date) && 'bg-ink-50/40',
-                                isToday && 'bg-brand-50/30',
+                                isToday && 'bg-brand-50/80',
                               )}
                             >
                               {(row.key === 'urine' || row.key === 'stool') ? (
@@ -471,7 +511,7 @@ export function NursePage() {
                           className={cn(
                             'n-day border-b border-l border-ink-100 px-1 py-1 text-center align-middle',
                             isWeekend(date) && 'bg-ink-50/40',
-                            isToday && 'bg-brand-50/30',
+                            isToday && 'bg-brand-50/80',
                           )}
                         >
                           <RecordSign
