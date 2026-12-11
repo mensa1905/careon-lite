@@ -36,7 +36,8 @@ export function legacyPresence(state: AppState, r: Resident, slot: PresenceSlot)
   if (slot === 'contract') return state.contracts?.[r.id] ? '있다' : '없다'
   if (slot === 'cert') {
     const file = attachCount(state, `cert|${r.id}|cert`) > 0 || !!state.certDocs?.[r.id]?.dataUrl
-    const typed = !!(r.certNo && r.certFrom)
+    /* 인정번호가 적혀 있으면 공단 인정서를 받은 것으로 본다(인정기간을 아직 안 적었어도 있다) */
+    const typed = !!r.certNo
     return file || typed ? '있다' : '없다'
   }
   const planFile = attachCount(state, `cert|${r.id}|plan`) > 0 || !!state.planDocs?.[r.id]?.dataUrl
