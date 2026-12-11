@@ -12,6 +12,7 @@ import { PresenceCard, PresenceList, ResidentAutoStrip } from '../components/Doc
 import { CertFilePanel } from '../components/CertFile'
 import { STANDARD_TERMS, TERMS_PREFIX, TERMS_TITLE } from '../data/contractTerms'
 import { copayLabel, extraMonthlyOf, won } from '../data/fees'
+import { contractExtras, ensureFeeTable, roomRateOf, typeOfRoom } from '../data/rateTable'
 import { copayRateOf } from '../data/billing'
 import { BasicPage } from './Basic'
 import { AssessPage, assessDone } from './Assess'
@@ -23,6 +24,14 @@ import { ageOf, fmtKoFull, todayISO } from '../lib/date'
 import { cn } from '../lib/cn'
 import type { AppState, ConsentDoc, Resident, ScreenKey } from '../lib/types'
 import { staffName } from '../lib/office'
+
+/** 7-2 표준 수가(기본) 또는 계약서 개별 단가 — 편철 요약과 인쇄가 같은 값을 쓰게 한다 */
+function binderFees(state: AppState, r: Resident) {
+  const t = ensureFeeTable(state.feeTable)
+  const c = state.contracts?.[r.id]
+  const days = Number(c?.daysPerMonth) || t.daysPerMonth
+  return { table: t, contract: c, days, ex: contractExtras(c, t, { roomName: r.room, days }) }
+}
 
 /* ────────────────────────────────────────────────────────────
  * 1-1 수급자 개인 편철(정보관리) — 어르신 한 분 = 서류철 한 권
@@ -914,9 +923,10 @@ export function BinderPage({ part }: { part?: StepKey }) {
                   </span>
                   <span className="text-ink-700">
                     <b className="text-ink-700">비급여</b>{' '}
-                    {state.contracts?.[r.id]?.extraFee && state.contracts[r.id].extraFee !== '0'
-                      ? `${Number(state.contracts[r.id].extraFee).toLocaleString('ko-KR')}원`
-                      : '없음'}
+                    {(() => {
+                      const ex = binderFees(state, r).ex
+                      return ex.total ? `${ex.total.toLocaleString('ko-KR')}원` : '없음'
+                    })()}
                   </span>
                 </div>
               </div>
@@ -1021,7 +1031,24 @@ export function BinderPage({ part }: { part?: StepKey }) {
             </span>
             <span className="ml-1 text-[11.5px] text-ink-600"> · 6번 본인부담금 청구에 적용</span>
           </span>
-          <span><b className="text-ink-700">입소일·생활실</b> {r.admitDate} · {r.room}</span>
+          <span><b className="text-ink-700">입소일·생활실</b> {r.admitDate} · {r.room || '미배정'}</span>
+          {(() => {
+            /* 7-2 수가설정 × 7-3 생활실 — 이 어르신에게 적용되는 상급침실료를 기본정보에서 바로 보여 준다 */
+            const t = ensureFeeTable(state.feeTable)
+            const type = typeOfRoom(state.rooms, r.room)
+            const days = Number(state.contracts?.[r.id]?.daysPerMonth) || t.daysPerMonth
+            const ex = contractExtras(state.contracts?.[r.id], t, { roomName: r.room, roomType: type, days })
+            return (
+              <span>
+                <b className="text-ink-700">상급침실료</b> {type} 1일{' '}
+                <span className="num">{won(roomRateOf(t, type))}</span> · 월{' '}
+                <span className="num font-semibold text-ink-800">{won(ex.room)}</span>
+                <span className="ml-1 text-[11.5px] text-ink-600">
+                  (7-2 수가설정 × 생활실{state.contracts?.[r.id]?.feeMode === 'custom' ? ' · 계약서 개별 단가' : ''})
+                </span>
+              </span>
+            )
+          })()}
           <span><b className="text-ink-700">보호자</b> {r.guardian?.name || '—'}({r.guardian?.relation || '—'}) {r.guardian?.phone || ''}</span>
           <span><b className="text-ink-700">담당</b> {state.staff.find((s) => s.id === r.staffId)?.name ?? r.staffId}</span>
           <span>
@@ -2301,7 +2328,10 @@ function printDocs(state: AppState, b: Binder, today: string): PreviewDoc[] {
               contract?.serviceType ?? '—',
               contract?.dailyFee ? `${Number(contract.dailyFee).toLocaleString('ko-KR')}원` : '—',
               copayLabel(copayRateOf(state, r.id)),
-              contract?.extraFee && contract.extraFee !== '0' ? `${Number(contract.extraFee).toLocaleString('ko-KR')}원` : '없음',
+              (() => {
+                const ex = binderFees(state, r).ex.total
+                return ex ? `${ex.toLocaleString('ko-KR')}원` : '없음'
+              })(),
             ],
           ]}
         />
@@ -2347,7 +2377,10 @@ function printDocs(state: AppState, b: Binder, today: string): PreviewDoc[] {
               contract?.dailyFee ? `${Number(contract.dailyFee).toLocaleString('ko-KR')}원` : '—',
               contract?.daysPerMonth ? `${contract.daysPerMonth}일` : '—',
               copayLabel(copayRateOf(state, r.id)),
-              contract?.extraFee && contract.extraFee !== '0' ? `${Number(contract.extraFee).toLocaleString('ko-KR')}원` : '없음',
+              (() => {
+                const ex = binderFees(state, r).ex.total
+                return ex ? `${ex.toLocaleString('ko-KR')}원` : '없음'
+              })(),
             ],
           ]}
         />

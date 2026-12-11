@@ -29,6 +29,8 @@ import { ProgRecPage } from './ProgRec'
 import { ProgPlanPage } from './ProgPlan'
 import { MenuPage } from './MenuPage'
 import { FacilityPage } from './Facility'
+import { RatesPage } from './Rates'
+import { RoomsPage } from './Rooms'
 import { StaffPage } from './StaffPage'
 import { CommitteePage } from './Committee'
 import { ShiftPage } from './Shift'
@@ -165,6 +167,8 @@ export const PAGES: Record<ScreenKey, ComponentType> = {
   'm-8-8': HealthPage,
   'staff-health': StaffHealthSelfPage,
   'm-9-1': OrgPage,
+  'm-9-2': RoomsPage,
+  'm-9-3': RatesPage,
   'm-6-2': Checklist62,
   'm-6-3': Checklist63,
   'm-6-3-1': Checklist631,

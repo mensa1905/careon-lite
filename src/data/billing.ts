@@ -1,6 +1,7 @@
-import type { AppState, BillRow, CareContract, CmsAccount, Resident } from '../lib/types'
+import type { AppState, BillRow, CareContract, CmsAccount, FeeTable, LivingRoom, Resident } from '../lib/types'
 import { addDays, todayISO } from '../lib/date'
-import { copayLabel, extraMonthlyOf, feeBreakdown, feeOfGrade, won, type ExtraSummary } from './fees'
+import { copayLabel, extraMonthlyOf, feeBreakdown, feeOfGrade, roomTypeOf, won, type ExtraSummary } from './fees'
+import { contractDaily, DEFAULT_FEE_TABLE, feeModeOf, tableExtras, typeOfRoom } from './rateTable'
 
 /**
  * 본인부담률·등급은 「1-1 수급자 기본정보」가 기준이다.
@@ -54,20 +55,40 @@ export interface DueOf {
   rate: number
   /** 비급여 항목별(④⑤⑥⑦) — 명세서·청구서 산출 근거 */
   extras: ExtraSummary
+  /** 수가 기준 — 'table' 7-2 표준 수가 · 'custom' 계약서 개별 단가 */
+  mode: 'table' | 'custom'
+  /** 상급침실 유형·생활실 이름 — 명세서 ⑤ 근거 */
+  roomType: string
+  roomName: string
 }
 
-/** 계약(입소 계약서)으로 그 달 청구액을 계산한다. 계약이 없으면 등급 수가로 대신한다. */
-export function dueOf(contract: CareContract | undefined, grade?: string, residentRate?: number): DueOf {
-  /* 등급은 어르신 정보(1-1)가 기준 — 계약서 등급은 예전 저장본을 읽기 위한 대체값 */
-  const fee = feeOfGrade(grade ?? contract?.grade ?? '3등급')
-  const daily = Number(contract?.dailyFee) || fee.daily
-  const days = Number(contract?.daysPerMonth) || fee.days
+/**
+ * 그 달 청구액을 계산한다.
+ *  · 7-2 요양급여 수가설정(기관 표준) + 1-1 생활실(호실) → 비급여 자동 산정.
+ *  · 계약서에서 '개별 단가(custom)'로 바꾼 어르신은 계약서의 칸을 쓴다.
+ */
+export function dueOf(
+  contract: CareContract | undefined,
+  grade?: string,
+  residentRate?: number,
+  opts: { table?: FeeTable; rooms?: LivingRoom[]; roomName?: string } = {},
+): DueOf {
+  const table = opts.table ?? DEFAULT_FEE_TABLE
+  const g = grade ?? contract?.grade ?? '3등급'
+  const fee = feeOfGrade(g)
+  const mode = feeModeOf(contract)
+  const daily = contractDaily(contract, table) || fee.daily
+  const days = Number(contract?.daysPerMonth) || table.daysPerMonth || fee.days
   const rate = residentRate !== undefined && Number.isFinite(residentRate) ? residentRate : Number(contract?.copayRate) || 20
-  /* 비급여는 계약서의 세부 항목(식사재료비·상급침실료·이·미용비·간식비·기타)에서 계산한다 */
-  const extras = extraMonthlyOf(contract ?? {}, days)
+  const roomName = String(opts.roomName ?? '').trim()
+  const roomType = typeOfRoom(opts.rooms, roomName) || roomTypeOf(roomName)
+  /* 비급여는 7-2 표준 수가(식대·상급침실료·기타)로 계산한다 — 계약서가 개별 단가면 그 값을 쓴다 */
+  const extras =
+    mode === 'custom' ? extraMonthlyOf(contract ?? {}, days) : tableExtras(table, { roomName, roomType, days })
   const extra = extras.total
   const b = feeBreakdown({ daily, days, copayRate: rate })
-  const basis = `${copayLabel(rate)} · ${won(daily)} × ${days}일 = ${won(b.total)} → 본인부담 ${won(b.copay)}${extra ? ` + 비급여 ${won(extra)}` : ''}`
+  const where = roomName ? ` · ${roomName}` : ''
+  const basis = `${mode === 'table' ? '7-2 표준 수가' : '계약서 개별 단가'} · ${copayLabel(rate)} · ${won(daily)} × ${days}일 = ${won(b.total)} → 본인부담 ${won(b.copay)}${extra ? ` + 비급여 ${won(extra)}${where}` : ''}`
   return {
     copay: b.copay,
     benefit: b.benefit,
@@ -78,7 +99,17 @@ export function dueOf(contract: CareContract | undefined, grade?: string, reside
     days,
     rate,
     extras,
+    mode,
+    roomType,
+    roomName,
   }
+}
+
+/** 1-1 기본정보·생활실을 읽어 그 어르신의 청구액을 계산한다(화면·장부 공통) */
+export function dueForResident(state: AppState, rid: string): DueOf {
+  const r = state.residents?.find((x) => x.id === rid)
+  const c = state.contracts?.[rid]
+  return dueOf(c, r?.grade, r?.copayRate, { table: state.feeTable, rooms: state.rooms, roomName: r?.room })
 }
 
 const methodOf = (contract?: CareContract) =>
@@ -100,16 +131,17 @@ export function seedBilling(
   residents: Resident[],
   contracts: Record<string, CareContract>,
   today = todayISO(),
+  table: FeeTable = DEFAULT_FEE_TABLE,
+  rooms?: LivingRoom[],
 ): Record<string, BillRow> {
   const out: Record<string, BillRow> = {}
   const cur = today.slice(0, 7)
   const prev = shiftMonth(cur, -1)
   const prev2 = shiftMonth(cur, -2)
-  const day = Number(today.slice(8))
   const alive = residents.filter((r) => r.status !== '퇴소')
 
   alive.forEach((r, i) => {
-    const due = dueOf(contracts[r.id], r.grade, r.copayRate)
+    const due = dueOf(contracts[r.id], r.grade, r.copayRate, { table, rooms, roomName: r.room })
     const method = methodOf(contracts[r.id])
     const billDay = (m: string, d = 5) => `${m}-${String(d).padStart(2, '0')}`
 
@@ -171,14 +203,16 @@ export function seedBilling(
       }
     }
 
-    /* 이번 달 — 5일이 지났으면 청구 완료, 아직이면 청구 전 */
+    /* 이번 달 — 5일 전에는 청구 전, 5일이 지났으면 청구 발행으로 둔다.
+     * 2026-12-11 — 청구 전에는 7-2 수가·1-1 생활실을 고치면 금액이 바로 따라오도록
+     * 이번 달은 청구 전으로 시작한다(청구 발행을 누르면 그 금액이 원장에 고정된다). */
     out[billKey(cur, r.id)] = {
       rid: r.id,
       month: cur,
       amount: due.amount,
       paid: 0,
-      state: day >= 5 ? '청구 완료' : '청구 전',
-      billedAt: day >= 5 ? billDay(cur) : undefined,
+      state: '청구 전',
+      billedAt: undefined,
       method,
       memo: '',
       basis: due.basis,

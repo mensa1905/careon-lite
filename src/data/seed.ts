@@ -48,6 +48,7 @@ import { fromMin, monthDates, nightHours, planOf, toMin } from '../lib/attendanc
 import { seedLetters } from './letters'
 import { seedApprovals, seedClosings, seedEditLog, seedMissingReqs } from './office'
 import { seedBilling, seedCms } from './billing'
+import { DEFAULT_FEE_TABLE, mealDayOf, roomRateOf, roomsFromResidents } from './rateTable'
 import { seedBoardPosts, seedRequiredPostings } from './board'
 import { seedHq } from './hq'
 import { OPERATOR_NOTICES } from './operatorNotices'
@@ -1151,20 +1152,19 @@ function seedAnnuals(residents: Resident[], year: number): Record<string, Annual
 
 function seedContracts(residents: Resident[]): Record<string, CareContract> {
   const out: Record<string, CareContract> = {}
+  const table = DEFAULT_FEE_TABLE
+  const days = table.daysPerMonth
+  const mealDay = mealDayOf(table)
+  const snackDay = table.meal.snack
   residents.forEach((r, i) => {
     const fee = feeOfGrade(r.grade)
     /* 비급여 — 명세서 [별지 제24호서식] 항목 순서대로 넣어 둔다.
-     * ④ 식사재료비(1일 단가) · ⑤ 상급침실료(월) · ⑥ 이·미용비(월) · ⑦ 간식비(1일)·기타(월) */
+     * ④ 식사재료비(1일 단가) · ⑤ 상급침실료(월) · ⑥ 이·미용비(월) · ⑦ 간식비(1일)·기타(월)
+     * 2026-12-11부터는 7-2 표준 수가표(feeMode 'table')를 그대로 따르고,
+     * 아래 값은 계약서에 그대로 인쇄할 때 쓰는 시작값이다. */
     const roomType = roomTypeOf(r.room)
-    const roomFee = roomType === '1인실' ? 300000 : roomType === '2인실' ? 150000 : 0
-    const tube = r.mealForm === '경관유동식'
-    const mealDay = tube ? 5200 : 4500
-    const snackDay = tube ? 0 : 1000
-    const beauty = r.gender === '여' ? 12000 : 8000
-    const other = r.posture === '와상' ? 30000 : r.posture === '준와상' ? 15000 : 0
-    const extraNote = other ? '기저귀·위생소모품' : ''
-    const days = Number(fee.days) || 30
-    const extraFee = roomFee + mealDay * days + snackDay * days + beauty + other
+    const roomFee = roomRateOf(table, roomType) * days
+    const extraFee = roomFee + mealDay * days + snackDay * days
     out[r.id] = {
       rid: r.id,
       no: `2026-${String(i + 1).padStart(3, '0')}`,
@@ -1184,16 +1184,17 @@ function seedContracts(residents: Resident[]): Record<string, CareContract> {
       mealUnit: '일',
       snackFee: String(snackDay),
       snackUnit: '일',
-      beautyFee: String(beauty),
-      otherExtraFee: String(other),
-      extraNote,
+      beautyFee: '0',
+      otherExtraFee: '0',
+      extraNote: '',
+      feeMode: 'table',
       payDay: '매월 5일',
       payMethod: i % 2 === 0 ? '자동이체' : '카드',
       scheduleDays: '주 7일(연중)',
       scheduleTimes: '09:00 ~ 18:00 (야간 당직 상시)',
       scheduleNote: `목욕 ${r.bathDay}요일 · 프로그램 주 5회 · 물리(작업)치료 주 3회`,
       special: roomFee
-        ? `${r.room} 사용에 따른 상급침실료 월 ${roomFee.toLocaleString('ko-KR')}원은 급여비용과 별도로 부과하며, 퇴소 시 일할 계산한다.`
+        ? `${r.room} 사용에 따른 상급침실료 1일 ${roomRateOf(table, roomType).toLocaleString('ko-KR')}원(월 ${roomFee.toLocaleString('ko-KR')}원)은 급여비용과 별도로 부과하며, 퇴소 시 일할 계산한다.`
         : '없음',
       repName: '직2',
       staffId: r.staffId,
@@ -3140,7 +3141,10 @@ export function buildSeed(): AppState {
     annuals: seedAnnuals(residents, 2026),
     educations,
     contracts,
-    billing: seedBilling(residents, contracts, today),
+    billing: seedBilling(residents, contracts, today, DEFAULT_FEE_TABLE, roomsFromResidents(residents)),
+    /* 7-2 요양급여 수가설정 · 7-3 건물 및 생활실 설정 — 1-1·6번이 이 두 값을 기준으로 계산한다 */
+    feeTable: DEFAULT_FEE_TABLE,
+    rooms: roomsFromResidents(residents),
     cms: seedCms(residents, contracts),
     changeReqs: seedChangeReqs(today),
     minutes: seedMinutes(today),

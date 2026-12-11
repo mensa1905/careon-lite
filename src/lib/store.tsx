@@ -20,6 +20,7 @@ import { DEMO_SIGNATURES } from '../data/signatures'
 import { ensureCommitteeSignatures } from './committee'
 import { isLegacyName, personNameOf, withPeopleNames } from './people'
 import { feeOfGrade, withExtraTerms } from '../data/fees'
+import { ensureFeeTable, ensureRooms } from '../data/rateTable'
 
 const STORAGE_KEY = 'areumdaun-care-v33'
 const LEGACY_V32 = 'areumdaun-care-v32'
@@ -1099,6 +1100,13 @@ export function finalizeState(p: AppState): AppState {
   /* 회원 번호·기관 유형·사업체(기관기호)는 저장본이 오래되어도 읽을 때마다 맞춘다 */
   if (next.hq?.members) next = { ...next, hq: ensureHqData({ ...next.hq, members: normalizeMembers(next.hq.members), service: next.hq.service ?? seedService() }) }
   next = ensureOrgs(next)
+  /* 7-2 요양급여 수가설정·7-3 건물 및 생활실 설정 — 없으면 기본값으로 채운다.
+   * 1-1 기본정보(호실)·6번 본인부담금이 이 두 값을 읽어 비급여를 자동 산정한다. */
+  next = {
+    ...next,
+    feeTable: ensureFeeTable(next.feeTable),
+    rooms: ensureRooms(next.rooms, next.records?.['m-9-2'], next.residents),
+  }
   /* 입소 시 제공문서·서약·동의서 표준 목록(초상권·응급이송·CCTV 포함)에 저장본을 맞춘다 */
   next = {
     ...next,

@@ -15,6 +15,7 @@ import {  access, rolesTextOf } from '../lib/permissions'
 import { polish } from '../lib/ai'
 import { docSnapshot } from '../lib/signDoc'
 import { COPAY_PRESETS, copayLabel, extraMonthlyOf, FEE_UNITS, MEAL_DAY_DEFAULT, ROOM_PRESETS, roomTypeOf, SNACK_DAY_DEFAULT, won, feeBreakdown, feeOfGrade, GRADE_FEES } from '../data/fees'
+import { contractDaily, contractExtras, ensureFeeTable, feeModeOf, tableToContractPatch } from '../data/rateTable'
 import { addDays, todayISO } from '../lib/date'
 import type { CareContract, ChangeRequest, Resident } from '../lib/types'
 import { cn } from '../lib/cn'
@@ -79,16 +80,29 @@ export function ContractPanel({ resident }: { resident: Resident }) {
   const source = state.contracts[rid] ?? blankContract(resident)
   const hasData = !!state.contracts[rid]
   const doc = useDocMode<CareContract>(source, (v) => update((d) => { d.contracts[rid] = v }), rid)
-  const extras = useMemo(() => extraMonthlyOf(doc.doc, Number(doc.doc.daysPerMonth) || 30), [doc.doc])
-  const fee = useMemo(
-    () => feeBreakdown({ daily: doc.doc.dailyFee, days: doc.doc.daysPerMonth, copayRate: doc.doc.copayRate, extra: extras.total }),
-    [doc.doc.dailyFee, doc.doc.daysPerMonth, doc.doc.copayRate, extras.total],
+  const feeTable = ensureFeeTable(state.feeTable)
+  const days = Number(doc.doc.daysPerMonth) || feeTable.daysPerMonth
+  /** 이 계약서가 개별 단가(custom)를 쓰는가 — 아니면 7-2 표준 수가를 그대로 보여 준다 */
+  const tableCustom = feeModeOf(doc.doc) === 'custom'
+  /* 비급여 — 7-2 표준 수가(기본) 또는 계약서 개별 단가(custom) */
+  const extras = useMemo(
+    () => contractExtras(doc.doc, feeTable, { roomName: resident.room, days }),
+    [doc.doc, feeTable, resident.room, days],
   )
-  /* 비급여 칸을 고칠 때마다 ⑧ 비급여 계를 다시 계산해 계약서에 함께 저장한다 */
+  const fee = useMemo(
+    () => feeBreakdown({ daily: contractDaily(doc.doc, feeTable), days: doc.doc.daysPerMonth, copayRate: doc.doc.copayRate, extra: extras.total }),
+    [doc.doc, feeTable, extras.total],
+  )
+  /* 비급여 칸을 고치면 그 어르신만의 개별 단가(custom)로 바뀐다 — 나머지는 7-2 표준 수가를 따른다 */
   const patchCost = (p: Partial<CareContract>) => {
-    const merged = { ...doc.draft, ...p }
-    const total = extraMonthlyOf(merged, Number(merged.daysPerMonth) || 30).total
-    doc.patch({ ...p, extraFee: String(total) })
+    const merged = { ...doc.draft, ...p, feeMode: 'custom' as const }
+    const total = extraMonthlyOf(merged, Number(merged.daysPerMonth) || feeTable.daysPerMonth).total
+    doc.patch({ ...p, feeMode: 'custom', extraFee: String(total) })
+  }
+  /* 7-2 표준 수가로 되돌리기 — 개별 단가를 지우고 표를 따른다 */
+  const useTable = () => {
+    doc.patch({ feeMode: 'table' })
+    setFlash('이 어르신 계약서를 7-2 요양급여 수가설정(표준 수가)으로 되돌렸습니다. [저장]을 누르면 6번 청구에도 반영됩니다.')
   }
   const [ai, setAi] = useState<null | 'special'>(null)
   const [preview, setPreview] = useState(false)
@@ -351,6 +365,42 @@ export function ContractPanel({ resident }: { resident: Resident }) {
               icon={<Icon.grid />}
               right={<Badge tone="brand">⑩ 월 {won(fee.copay + extras.total)}</Badge>}
             />
+            {/* 수가 기준 — 7-2 표준 수가를 따르거나, 이 어르신만 개별 단가를 쓴다 */}
+            <div className="flex flex-wrap items-center gap-2 border-t border-ink-200 bg-ink-50/70 px-3.5 py-2.5">
+              <span className="text-[12.5px] font-bold text-ink-800">수가 기준</span>
+              <Pick
+                value={feeModeOf(doc.doc)}
+                ariaLabel="수가 기준"
+                size="xs"
+                onPick={(v) => {
+                  if (!doc.editing || v === feeModeOf(doc.doc)) return
+                  if (v === 'table') {
+                    doc.patch({ feeMode: 'table' })
+                    setFlash('7-2 요양급여 수가설정(표준 수가)을 따릅니다. [저장]을 누르세요.')
+                  } else {
+                    doc.patch({
+                      feeMode: 'custom',
+                      ...tableToContractPatch(feeTable, { grade: doc.draft.grade, roomName: resident.room, days: Number(doc.draft.daysPerMonth) || days }),
+                    })
+                    setFlash('이 어르신만의 개별 단가로 바뀈습니다 — 지금 값은 7-2 표준 수가에서 복사했습니다. 고른 뒤 [저장]을 누르세요.')
+                  }
+                }}
+                options={[
+                  { value: 'table', label: '7-2 표준 수가' },
+                  { value: 'custom', label: '개별 단가' },
+                ]}
+              />
+              <span className="min-w-0 flex-1 text-[11.5px] leading-relaxed text-ink-600">
+                {feeModeOf(doc.doc) === 'table'
+                  ? `${resident.room || '생활실 미배정'} ${roomTypeOf(resident.room)} · 7-2에서 고친 수가가 이 계약서·6번 청구에 그대로 적용됩니다.`
+                  : '이 어르신만의 단가를 씁니다 — 7-2 수가를 고쳐도 이 계약서 금액은 바뀌지 않습니다.'}
+              </span>
+              {doc.editing ? (
+                <Btn size="xs" onClick={() => go('m-9-3')} title="7-2 요양급여 수가설정 열기">
+                  <Icon.pen className="h-3 w-3" /> 7-2 수가설정
+                </Btn>
+              ) : null}
+            </div>
             <div className="divide-y divide-ink-100 border-t border-ink-200">
               <div className="min-w-0 divide-y divide-ink-100">
                 <CostRow no="①" title="본인부담률" hint="급여비용 중 어르신이 부담하는 비율 · 감경은 공단 결정 통지서 기준">
@@ -382,16 +432,16 @@ export function ContractPanel({ resident }: { resident: Resident }) {
                   )}
                 </CostRow>
 
-                <CostRow no="④" title="식사재료비(식대)" hint="1일 단가 × 월 급여일수 또는 월 정액">
-                  {doc.editing ? (
+                <CostRow no="④" title="식사재료비(식대)" hint="7-2 식대(조·중·석 1일 단가) × 월 급여일수">
+                  {doc.editing && tableCustom ? (
                     <MoneyRow value={doc.draft.mealFee ?? ''} onChange={(v) => patchCost({ mealFee: v })} unit={doc.draft.mealUnit ?? '일'} onUnit={(u) => patchCost({ mealUnit: u })} ariaLabel="식사재료비" />
                   ) : (
                     <CostAmount amount={extras.meal} hint={extras.lines[0].hint} />
                   )}
                 </CostRow>
 
-                <CostRow no="⑤" title="상급침실 이용에 따른 추가비용" hint="방 구분을 고르면 월 금액이 함께 들어갑니다 — 금액은 직접 고칠 수 있습니다">
-                  {doc.editing ? (
+                <CostRow no="⑤" title="상급침실 이용에 따른 추가비용" hint="생활실(1-1)의 인실 유형 × 7-2 1일 차액 × 월 급여일수">
+                  {doc.editing && tableCustom ? (
                     <div className="space-y-1.5">
                       <div className="flex flex-wrap items-center gap-1.5">
                         {ROOM_PRESETS.map((p) => (
@@ -414,8 +464,8 @@ export function ContractPanel({ resident }: { resident: Resident }) {
                   )}
                 </CostRow>
 
-                <CostRow no="⑥" title="이·미용비" hint="이발·파마 등 실제 소요비용(월)">
-                  {doc.editing ? (
+                <CostRow no="⑥" title="이·미용비" hint="7-2 기타 비용 — 이발·파마 등 실제 소요비용(월)">
+                  {doc.editing && tableCustom ? (
                     <div className="flex items-center gap-1.5">
                       <Inp value={doc.draft.beautyFee ?? ''} onChange={(v) => patchCost({ beautyFee: v.replace(/[^\d]/g, '') })} className="w-[112px] text-right" ariaLabel="이·미용비" />
                       <span className="text-[12.5px] text-ink-600">원 / 월</span>
@@ -425,16 +475,16 @@ export function ContractPanel({ resident }: { resident: Resident }) {
                   )}
                 </CostRow>
 
-                <CostRow no="⑦" title="간식비" hint="1일 단가 × 월 급여일수 또는 월 정액">
-                  {doc.editing ? (
+                <CostRow no="⑦" title="간식비" hint="7-2 간식 1일 단가 × 월 급여일수">
+                  {doc.editing && tableCustom ? (
                     <MoneyRow value={doc.draft.snackFee ?? ''} onChange={(v) => patchCost({ snackFee: v })} unit={doc.draft.snackUnit ?? '일'} onUnit={(u) => patchCost({ snackUnit: u })} ariaLabel="간식비" />
                   ) : (
                     <CostAmount amount={extras.snack} hint={extras.lines[3].hint} />
                   )}
                 </CostRow>
 
-                <CostRow no="⑦" title="기타 비급여" hint="기저귀·위생소모품 등 — 항목명을 함께 적습니다(월)">
-                  {doc.editing ? (
+                <CostRow no="⑦" title="기타 비급여" hint="7-2 기타 비용 — 위생용품·기저귀 등(월)">
+                  {doc.editing && tableCustom ? (
                     <div className="flex flex-wrap items-center gap-1.5">
                       <Inp value={doc.draft.otherExtraFee ?? ''} onChange={(v) => patchCost({ otherExtraFee: v.replace(/[^\d]/g, '') })} className="w-[112px] text-right" ariaLabel="기타 비급여" />
                       <span className="text-[12.5px] text-ink-600">원 / 월</span>
@@ -837,8 +887,11 @@ function CostAmount({ amount, hint }: { amount: number; hint?: string }) {
 /* ── 계약서 A4 인쇄(세로) — 계약서 본문 ── */
 function ContractDoc({ resident, c, guardianSig, guardianAt }: { resident: Resident; c: CareContract; guardianSig?: string; guardianAt?: string }) {
   const { state } = useStore()
-  const ex = extraMonthlyOf(c, Number(c.daysPerMonth) || 30)
-  const fee = feeBreakdown({ daily: c.dailyFee, days: c.daysPerMonth, copayRate: c.copayRate, extra: ex.total })
+  const feeTable = ensureFeeTable(state.feeTable)
+  const days = Number(c.daysPerMonth) || feeTable.daysPerMonth
+  const ex = contractExtras(c, feeTable, { roomName: resident.room, days })
+  const daily = contractDaily(c, feeTable)
+  const fee = feeBreakdown({ daily, days: c.daysPerMonth, copayRate: c.copayRate, extra: ex.total })
   return (
     <PrintPage title="장기요양급여 이용계약서" sub={`계약번호 ${c.no} · 계약일 ${c.date} · 시설급여(노인요양공동생활가정)`} seal={false}>
       <table className="w-full border-collapse text-[10px]">
@@ -877,7 +930,7 @@ function ContractDoc({ resident, c, guardianSig, guardianAt }: { resident: Resid
             ['급여의 종류', `${c.serviceType} · ${c.grade}`],
             ['급여의 내용', '신체활동 지원, 간호·건강관리, 인지·신체기능 향상 훈련, 목욕·식사·배설 관리, 프로그램·상담 (급여제공계획에 따름)'],
             ['급여 제공 일정', `${c.scheduleDays} · ${c.scheduleTimes}${c.scheduleNote ? ` · ${c.scheduleNote}` : ''}`],
-            ['급여비용', `일일 수가 ${won(Number(c.dailyFee))} × 월 ${c.daysPerMonth}일 = ${won(fee.total)} (공단부담 ${won(fee.benefit)})`],
+            ['급여비용', `일일 수가 ${won(daily)} × 월 ${c.daysPerMonth}일 = ${won(fee.total)} (공단부담 ${won(fee.benefit)})`],
             ['본인부담금', `월 급여비용의 ${copayLabel(c.copayRate)} = ${won(fee.copay)}`],
             [
               '비급여',
@@ -1090,8 +1143,10 @@ export function PrivacyDoc({ resident }: { resident: Resident }) {
 /* ── 별지 제2호 비용 부담 확인서 ── */
 export function CostDoc({ resident, c }: { resident: Resident; c: CareContract }) {
   const { state } = useStore()
-  const ex = extraMonthlyOf(c, Number(c.daysPerMonth) || 30)
-  const fee = feeBreakdown({ daily: c.dailyFee, days: c.daysPerMonth, copayRate: c.copayRate, extra: ex.total })
+  const feeTable = ensureFeeTable(state.feeTable)
+  const days = Number(c.daysPerMonth) || feeTable.daysPerMonth
+  const ex = contractExtras(c, feeTable, { roomName: resident.room, days })
+  const fee = feeBreakdown({ daily: contractDaily(c, feeTable), days: c.daysPerMonth, copayRate: c.copayRate, extra: ex.total })
   return (
     <PrintPage title={COST_CONFIRM.title} sub={`${resident.name} · ${c.grade} · ${c.from} ~ ${c.to}`} seal={['org']}>
       <div className="text-[8.6px] leading-relaxed">

@@ -11,7 +11,8 @@ import {  access, rolesTextOf } from '../lib/permissions'
 import { polish } from '../lib/ai'
 import { ageOf, fmtKo } from '../lib/date'
 import { STAFF_ROLES } from '../data/catalog'
-import { extraTotalOf, feeOfGrade, copayLabel } from '../data/fees'
+import { extraTotalOf, feeOfGrade, copayLabel, won } from '../data/fees'
+import { contractExtras, DEFAULT_FEE_TABLE, ensureFeeTable, roomRateOf, typeOfRoom } from '../data/rateTable'
 import type { Resident } from '../lib/types'
 import { useDraft } from '../lib/useDraft'
 import { ContractPanel, ChangePanel, DocsPanel } from './BasicContract'
@@ -57,11 +58,23 @@ export function BasicPage({
   }, [rid])
 
   const assess = state.assessments[rid]?.[0]
-  const scores = useMemo(() => {
-    const fall = assess ? Object.values(assess.fall).reduce((a, b) => a + b, 0) : 0
+  const scores = useMemo(() => {    const fall = assess ? Object.values(assess.fall).reduce((a, b) => a + b, 0) : 0
     const pressure = assess ? Object.values(assess.pressure).reduce((a, b) => a + b, 0) : 0
     return { fall, pressure }
   }, [assess])
+
+  /* ── 7-2 수가설정 × 7-3 생활실 → 이 어르신에게 적용되는 상급침실료 ──
+   *  생활실을 고르면 그 방의 인실 유형(1인실·2인실…)이 정해지고, 7-2의 1일 차액이 붙는다.
+   *  계약서가 '개별 단가'면 계약서 금액을 그대로 보여 준다. */
+  const feeTable = useMemo(() => ensureFeeTable(state.feeTable), [state.feeTable])
+  const rooms = state.rooms ?? []
+  const contract = state.contracts[resident.id]
+  const feeDays = Number(contract?.daysPerMonth) || feeTable.daysPerMonth
+  const draftRoomType = typeOfRoom(rooms, draft.room)
+  const feeNow = useMemo(
+    () => contractExtras(contract, feeTable, { roomName: draft.room, roomType: draftRoomType, days: feeDays }),
+    [contract, feeTable, draft.room, draftRoomType, feeDays],
+  )
 
   const save = () => {
     update((d) => {
@@ -77,12 +90,21 @@ export function BasicPage({
           c.dailyFee = String(feeOfGrade(draft.grade).daily)
           c.daysPerMonth = String(feeOfGrade(draft.grade).days)
         }
+        /* 생활실이 바뀌면 인실 유형도 함께 맞춘다 — 7-2 상급침실료가 이 유형으로 계산된다.
+         * 계약서가 '개별 단가'인 어르신만 금액도 새 방 기준으로 다시 적는다(표준 수가면 표를 따른다). */
+        const roomType = typeOfRoom(d.rooms ?? rooms, draft.room)
+        c.roomType = roomType
+        if (c.feeMode === 'custom') {
+          const roomDaily = roomRateOf(d.feeTable ?? DEFAULT_FEE_TABLE, roomType)
+          c.roomUnit = '월'
+          c.roomFee = String(roomDaily * (Number(c.daysPerMonth) || 30))
+        }
         /* 급여일수가 바뀌면 1일 단가 비급여(식사재료비·간식비)의 월 합계도 다시 계산한다 */
         c.extraFee = String(extraTotalOf(c, Number(c.daysPerMonth) || 30))
       }
     })
     gate.save()
-    setFlash('수급자 정보를 저장했습니다. 계약서·본인부담금에도 같은 등급·본인부담률이 반영됩니다.')
+    setFlash('수급자 정보를 저장했습니다. 생활실·상급침실료와 6번 본인부담금 청구액에 바로 반영됩니다.')
   }
 
   const cancel = () => {
@@ -90,8 +112,7 @@ export function BasicPage({
     resetDraft()
   }
 
-  const staffOptions = [{ value: '', label: '선택' }, ...state.staff.map((s) => ({ value: s.id, label: `${s.name} (${rolesTextOf(s)})` }))]
-  /* 보호자 선택 — 수급자마다 등록된 보호자 이름(가상 인명)을 그대로 보여 준다 */
+  const staffOptions = [{ value: '', label: '선택' }, ...state.staff.map((s) => ({ value: s.id, label: `${s.name} (${rolesTextOf(s)})` }))]  /* 보호자 선택 — 수급자마다 등록된 보호자 이름(가상 인명)을 그대로 보여 준다 */
   const guardianOptions = state.residents
     .map((r) => ({ value: r.guardian.name, label: r.guardian.name }))
     .filter((o, i, a) => o.value && a.findIndex((x) => x.value === o.value) === i)
@@ -285,9 +306,79 @@ export function BasicPage({
               <Field label="입소일" required>
                 {editing ? <Inp type="date" value={draft.admitDate} onChange={(v) => patch({ admitDate: v })} /> : <span className="num text-[13px] font-semibold text-ink-800">{draft.admitDate}</span>}
               </Field>
-              <Field label="생활실">
-                <Inp value={draft.room} onChange={(v) => patch({ room: v })} />
+              <Field label="생활실" className="sm:col-span-2" hint="7-3에 등록한 생활실을 고르면 인실 유형이 정해지고, 7-2 상급침실료가 자동으로 붙습니다">
+                {editing ? (
+                  <div className="space-y-1.5">
+                    {rooms.length ? (
+                      <div className="flex flex-wrap gap-1.5">
+                        {rooms.map((rm) => {
+                          const on = rm.name === draft.room
+                          const daily = roomRateOf(feeTable, rm.type)
+                          return (
+                            <button
+                              key={rm.id || rm.name}
+                              type="button"
+                              onClick={() => patch({ room: rm.name })}
+                              title={`${rm.type} · 1일 ${won(daily)}`}
+                              className={cn(
+                                'rounded-xl border-2 px-2.5 py-1.5 text-left transition active:scale-[.98]',
+                                on
+                                  ? 'border-brand-700 bg-brand-100 text-brand-900 shadow-[inset_0_0_0_1px_rgba(2,115,52,.45)]'
+                                  : 'border-slate-500 bg-white text-ink-800 hover:border-brand-600 hover:bg-brand-50/60',
+                              )}
+                            >
+                              <span className="block text-[13px] font-bold leading-tight">{rm.name}</span>
+                              <span className="mt-0.5 block text-[11px] font-semibold text-ink-600">
+                                {rm.type} · {daily ? `1일 ${won(daily)}` : '추가비용 없음'}
+                              </span>
+                            </button>
+                          )
+                        })}
+                      </div>
+                    ) : (
+                      <div className="rounded-lg border border-dashed border-ink-300 px-2.5 py-2 text-[12px] text-ink-600">
+                        등록된 생활실이 없습니다 — 7-3 건물 및 생활실 설정에서 먼저 방을 등록해 주세요.
+                      </div>
+                    )}
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <Inp value={draft.room} onChange={(v) => patch({ room: v })} placeholder="호실 직접 입력 — 예) 201호" ariaLabel="생활실 직접 입력" className="min-w-0 flex-1" />
+                      <Btn size="sm" onClick={() => go('m-9-2')} title="7-3 건물 및 생활실 설정">
+                        <Icon.home className="h-3.5 w-3.5" /> 7-3 생활실
+                      </Btn>
+                    </div>
+                  </div>
+                ) : (
+                  <span className="flex flex-wrap items-center gap-2">
+                    <b className="text-[13px] text-ink-900">{draft.room || '미배정'}</b>
+                    {draft.room ? <Badge tone="gray">{draftRoomType}</Badge> : null}
+                  </span>
+                )}
               </Field>
+              <div className="rounded-xl border border-brand-200 bg-brand-50/60 px-3 py-2.5 sm:col-span-2 lg:col-span-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="min-w-0">
+                    <div className="text-[12.5px] font-bold text-ink-800">
+                      상급침실료 — 7-2 수가설정 × 생활실
+                      {contract?.feeMode === 'custom' ? (
+                        <span className="ml-1.5 rounded bg-warn-50 px-1.5 py-[1px] text-[10.5px] font-bold text-warn-700">계약서 개별 단가</span>
+                      ) : (
+                        <span className="ml-1.5 rounded bg-brand-100 px-1.5 py-[1px] text-[10.5px] font-bold text-brand-700">7-2 표준 수가</span>
+                      )}
+                    </div>
+                    <div className="mt-0.5 text-[12px] text-ink-700">
+                      {draftRoomType}
+                      {draft.room ? ` · ${draft.room}` : ' · 생활실 미배정'} · 1일 {won(roomRateOf(feeTable, draftRoomType))} × {feeDays}일
+                    </div>
+                  </div>
+                  <div className="shrink-0 text-right">
+                    <div className="num text-[18px] font-extrabold text-brand-700">{won(feeNow.room)}</div>
+                    <div className="text-[11px] text-ink-600">월 · 식대 {won(feeNow.meal)} · 간식 {won(feeNow.snack)}</div>
+                  </div>
+                </div>
+                <div className="mt-1 text-[11.5px] leading-relaxed text-ink-600">
+                  이 금액이 6번 본인부담금 청구의 ⑤ 상급침실료로 들어갑니다. 인실 유형별 단가는 7-2에서 고칩니다.
+                </div>
+              </div>
               <Field label="신장 / 체중">
                 {editing ? (
                   <div className="flex items-center gap-2">
@@ -434,6 +525,14 @@ export function BasicPage({
                 <div className="flex items-center justify-between text-[12.5px] font-semibold text-ink-600">
                   <span>입소일</span>
                   <span>{fmtKo(draft.admitDate)}</span>
+                </div>
+                <div className="mt-1 flex items-center justify-between border-t border-ink-200 pt-1 text-[12.5px] font-semibold text-ink-600">
+                  <span>생활실</span>
+                  <span>{draft.room ? `${draft.room} (${draftRoomType})` : '미배정'}</span>
+                </div>
+                <div className="flex items-center justify-between text-[12.5px] font-semibold text-ink-600">
+                  <span>상급침실료</span>
+                  <span className="num text-ink-800">{won(feeNow.room)} /월</span>
                 </div>
                 <div className="mt-1 flex items-center justify-between text-[12.5px] font-semibold text-ink-600">
                   <span>오늘</span>

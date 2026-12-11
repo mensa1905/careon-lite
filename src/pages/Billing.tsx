@@ -3,7 +3,7 @@ import { useStore } from '../lib/store'
 import { PageHead } from '../components/PageHead'
 import { Badge, Banner, Btn, Card, CardHead, Field, Icon, Inp, Modal, Pick, Stat } from '../components/ui'
 import { PrintPage, PrintTable } from '../components/PrintDocs'
-import { billKey, dueOf, monthLabel, seedCms, settleState, shiftMonth } from '../data/billing'
+import { billKey, dueForResident, monthLabel, seedCms, settleState, shiftMonth } from '../data/billing'
 import { navOf } from '../data/catalog'
 import { copayLabel, won } from '../data/fees'
 import { fmtKo, todayISO } from '../lib/date'
@@ -84,10 +84,7 @@ export function BillingPage({ screen = 'm-7-1' }: { screen?: string }) {
 
   const alive = useMemo(() => state.residents.filter((r) => r.status !== '퇴소'), [state.residents])
   const billing = state.billing ?? {}
-  const dueFor = (rid: string) => {
-    const res = state.residents.find((r) => r.id === rid)
-    return dueOf(state.contracts[rid], res?.grade, res?.copayRate)
-  }
+  const dueFor = (rid: string) => dueForResident(state, rid)
   const rowOf = (rid: string, m = month) => billing[billKey(m, rid)]
   const nameOf = (rid: string) => state.residents.find((r) => r.id === rid)?.name ?? rid
   /* 1-1 수급자 기본정보로 바로 이동 — 본인부담률을 고치고 돌아오면 이 화면 금액이 그대로 바뀐다 */
@@ -121,7 +118,7 @@ export function BillingPage({ screen = 'm-7-1' }: { screen?: string }) {
         return { r, row, due, amount, paid, issued, remain: issued ? Math.max(0, amount - paid) : 0, state: row?.state ?? '청구 전' }
       }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [alive, billing, month, state.contracts],
+    [alive, billing, month, state.contracts, state.feeTable, state.rooms],
   )
 
   const totals = useMemo(() => {
@@ -153,7 +150,7 @@ export function BillingPage({ screen = 'm-7-1' }: { screen?: string }) {
   const unpaidRows = useMemo(() => {
     const from = shiftMonth(today.slice(0, 7), -5)
     return Object.values(billing)
-      .filter((b) => b.month >= from && b.amount > b.paid)
+      .filter((b) => b.month >= from && b.amount > b.paid && b.state !== '청구 전')
       .map((b) => {
         const dueDate = `${b.month}-05`
         const overdue = Math.round((new Date(today).getTime() - new Date(dueDate).getTime()) / 86400000)
@@ -383,7 +380,7 @@ export function BillingPage({ screen = 'm-7-1' }: { screen?: string }) {
       <PageHead
         no={item.no}
         title={item.label}
-        desc="1-1 수급자 기본정보의 본인부담률(일반 20%·감경 12%·8%·기초 0%)과 입소 계약서의 비급여(식사재료비·상급침실료·이·미용비·간식비·기타)를 자동으로 불러와 이달 청구액을 만들고, 수납·미납·자동이체를 한 원장에서 관리합니다. 청구서는 [별지 제24호서식] 장기요양급여비용 명세서 구조로 출력합니다."
+        desc="1-1 수급자 기본정보의 본인부담률(일반 20%·감경 12%·8%·기초 0%)과 7-2 요양급여 수가설정(기본 수가·식대·상급침실료·기타)을 생활실(호실)과 함께 불러와 이달 청구액을 자동으로 만들고, 수납·미납·자동이체를 한 원장에서 관리합니다. 청구서는 [별지 제24호서식] 장기요양급여비용 명세서 구조로 출력합니다."
         actions={
           <>
             <Btn onClick={() => setMonth(shiftMonth(month, -1))} title="이전 달">
@@ -427,6 +424,12 @@ export function BillingPage({ screen = 'm-7-1' }: { screen?: string }) {
 
       {tab === 'bill' ? (
         <div className="space-y-3">
+          {board.some((b) => !b.r.room) ? (
+            <Banner tone="warn">
+              <b>생활실이 배정되지 않은 어르신 {board.filter((b) => !b.r.room).length}명</b> — 상급침실료가 0원으로 계산됩니다.
+              7-3 건물 및 생활실 설정에 방을 등록한 뒤 1-1 수급자 기본정보에서 생활실을 배정하면 그 방의 상급침실료가 자동으로 붙습니다.
+            </Banner>
+          ) : null}
           <Card>
             <CardHead
               title={`${monthLabel(month)} 수급자별 청구·수납`}
@@ -461,7 +464,11 @@ export function BillingPage({ screen = 'm-7-1' }: { screen?: string }) {
                   <div className="mt-1 rounded-lg bg-ink-50 px-2 py-1 text-[11.5px] leading-relaxed text-ink-700">
                     급여 본인부담 ① {won(b.due.copay)} <span className="text-ink-500">({copayLabel(b.due.rate)}·{b.due.days}일)</span>
                     <br />
-                    비급여 ⑧ {won(b.due.extra)} <span className="text-ink-500">(상급침실 {won(b.due.extras.room)}·식대 {won(b.due.extras.meal)}·간식 {won(b.due.extras.snack)})</span>
+                    비급여 ⑧ {won(b.due.extra)}{' '}
+                    <span className="text-ink-500">
+                      (상급침실 {won(b.due.extras.room)}
+                      {b.due.roomName ? ` · ${b.due.roomName} ${b.due.roomType}` : ''}·식대 {won(b.due.extras.meal)}·간식 {won(b.due.extras.snack)})
+                    </span>
                   </div>
                   <div className="mt-1.5 flex flex-wrap gap-1.5">
                     {!b.row || b.state === '청구 전' ? (
@@ -502,10 +509,17 @@ export function BillingPage({ screen = 'm-7-1' }: { screen?: string }) {
                       <td className="num text-[12px] text-ink-600">{i + 1}</td>
                       <td>
                         <b className="text-[13.5px] text-ink-900">{b.r.name}</b>
-                        <div className="text-[11.5px] text-ink-600">{b.r.room}</div>
+                        <div className="text-[11.5px] text-ink-600">
+                          {b.r.room || <span className="font-semibold text-warn-700">생활실 미배정</span>}
+                        </div>
                         <div className="num text-[10.5px] text-ink-600">
                           {won(b.due.daily)}×{b.due.days}일
                         </div>
+                        {b.issued && Math.abs(b.amount - b.due.amount) > 0 ? (
+                          <div className="num text-[10.5px] font-semibold text-warn-700" title="7-2 수가·1-1 생활실로 다시 계산한 금액 — 다음 달 청구부터 적용됩니다">
+                            재산정 {won(b.due.amount)}
+                          </div>
+                        ) : null}
                       </td>
                       <td className="text-[12.5px] text-ink-800">{b.r.grade}</td>
                       <td className="num text-right text-[12.5px] text-ink-800">{b.due.rate}%</td>
@@ -560,9 +574,8 @@ export function BillingPage({ screen = 'm-7-1' }: { screen?: string }) {
               </table>
             </div>
             <div className="border-t border-ink-100 bg-ink-50/60 px-4 py-2 text-[12px] leading-relaxed text-ink-700">
-              · <b>청구액 ⑩</b> = 급여 본인부담 ①(일일수가 × 급여일수 × 본인부담률) + 비급여 ⑧(④ 식사재료비 + ⑤ 상급침실료 + ⑥ 이·미용비 + ⑦
-              간식비·기타). 수급자의 감경(0·8·12%)은 1-1 수급자 기본정보의 본인부담률을 따릅니다.<br />· 청구서를 발행하기 전에는 기본정보·계약서에서 본인부담률·비급여를 고쳐
-              저장하면 이 화면의 예상액과 새로 발행하는 청구서에 바로 반영되고, 이미 발행한 달은 원장에 남은 금액을 그대로 청구합니다.
+              · <b>청구액 ⑩</b> = 급여 본인부담 ①(7-2 1일 수가 × 급여일수 × 본인부담률) + 비급여 ⑧(④ 식사재료비 + ⑤ 상급침실료 + ⑥ 이·미용비 + ⑦
+              간식비·기타). 비급여는 7-2 요양급여 수가설정과 1-1 생활실(호실)로 자동 산정되고, 1-1-1 계약서에서 '개별 단가'로 바꾼 어르신만 계약서 금액을 씁니다. 수급자의 감경(0·8·12%)은 1-1 수급자 기본정보의 본인부담률을 따릅니다.<br />· 청구서를 발행하기 전에는 7-2 수가·1-1 생활실·본인부담률을 고치면 이 화면의 예상액과 새로 발행하는 청구서에 바로 반영되고, 이미 발행한 달은 원장에 남은 금액을 그대로 청구합니다.
             </div>
           </Card>
 
@@ -1020,7 +1033,11 @@ export function BillingPage({ screen = 'm-7-1' }: { screen?: string }) {
                   <div className="rounded-xl border border-ink-200">
                     <div className="flex items-center justify-between gap-2 border-b border-ink-100 bg-ink-50/70 px-3 py-2">
                       <b className="text-[13.5px] text-ink-700">
-                        비급여 ⑧ <span className="font-normal text-ink-600">(계약서 비급여 항목 합계)</span>
+                        비급여 ⑧{' '}
+                        <span className="font-normal text-ink-600">
+                          {d.mode === 'custom' ? '(계약서 개별 단가)' : '(7-2 표준 수가)'}
+                          {d.roomName ? ` · ${d.roomName} ${d.roomType}` : ' · 생활실 미배정'}
+                        </span>
                       </b>
                       <span className="num text-[13.5px] font-bold text-ink-900">{won(d.extra)}</span>
                     </div>
@@ -1037,7 +1054,7 @@ export function BillingPage({ screen = 'm-7-1' }: { screen?: string }) {
                           </span>
                         </div>
                       ))}
-                      {!d.extra ? <div className="text-[12px] text-ink-600">등록된 비급여가 없습니다 — 계약서에서 ④~⑦ 칸을 채워 주세요.</div> : null}
+                      {!d.extra ? <div className="text-[12px] text-ink-600">등록된 비급여가 없습니다 — 7-2 요양급여 수가설정에서 식대·상급침실료·기타 비용을 확인해 주세요.</div> : null}
                     </div>
                   </div>
 
@@ -1055,8 +1072,8 @@ export function BillingPage({ screen = 'm-7-1' }: { screen?: string }) {
                   </div>
 
                   <p className="text-[11.5px] leading-relaxed text-ink-600">
-                    본인부담률·등급은 1-1 수급자 기본정보와 계약서가 같은 값을 씁니다. [본인부담률 수정]에서 어르신의 감경 구분을 고치거나 [계약서 수정]에서 비급여 칸을 고쳐 저장하면 이 화면의 예상
-                    청구액과 새로 발행하는 청구서에 바로 반영됩니다. 이미 발행한 달은 원장에 남은 금액을 그대로 청구합니다.
+                    급여 ①은 7-2 기본 수가 × 급여일수 × 본인부담률이고, 비급여 ⑧은 7-2 수가설정(식대 · 상급침실료 · 기타)과 1-1 생활실로 자동 산정됩니다.
+                    [본인부담률 수정]에서 감경 구분을, [계약서 수정]에서 그 어르신만의 개별 단가를 고칠 수 있습니다. 이미 발행한 달은 원장에 남은 금액을 그대로 청구합니다.
                   </p>
                 </div>
               )
@@ -1207,7 +1224,7 @@ export function FeeStatement({ rid, month }: { rid: string; month: string }) {
   const r = state.residents.find((x) => x.id === rid)
   const c = state.contracts[rid]
   const row = state.billing?.[billKey(month, rid)]
-  const due = dueOf(c, r?.grade, r?.copayRate)
+  const due = dueForResident(state, rid)
   const ex = due.extras
   /* 청구서를 발행한 달은 원장 금액, 아직 발행 전이면 지금 계약서로 계산한 금액 */
   const amount = row && row.state !== '청구 전' ? row.amount : due.amount
@@ -1232,6 +1249,8 @@ export function FeeStatement({ rid, month }: { rid: string; month: string }) {
   else if (!done) notes.push(`일부 납부 ${won(paid)} · 미수 ${won(amount - paid)}`)
   if (done && !['카드', '현금', '현금영수증'].includes(method)) notes.push(`수납방법 ${method}`)
   notes.push(`급여 1일 ${won(perDay)}`)
+  if (due.roomName) notes.push(`상급침실 ${due.roomName}(${due.roomType}) ${won(due.extras.room)}`)
+  else if (due.extras.room) notes.push(`상급침실 ${due.roomType} ${won(due.extras.room)}`)
 
   const th = 'border border-neutral-500 bg-neutral-100 px-1.5 py-[3px] text-left align-middle font-bold'
   const td = 'border border-neutral-500 px-1.5 py-[3px] align-middle'

@@ -1,7 +1,10 @@
 /* ────────────────────────────────────────────────────────────
- * 2026년 노인장기요양보험 시설급여 수가(가상·참고용)
- *  - 실제 고시 수가와 다르며, 시제품 계산 예시로만 쓴다.
- *  - 본인부담률 감경(0·6·8·12%)과 일반(20%), 초과(40·60%)를 함께 둔다.
+ * 2026년 노인장기요양보험 시설급여 수가 — 노인요양공동생활가정
+ *  · 장기요양급여 제공기준 및 급여비용 산정방법 등에 관한 고시(제44조제2항)
+ *    1등급 74,590원 · 2등급 69,210원 · 3~5등급 63,800원 (2026-01-01 시행)
+ *  · 공동생활가정은 인지지원등급 시설급여가 없어 3~5등급과 같은 값을 둔다.
+ *  · 7-2 요양급여 수가설정에서 기관 실정에 맞게 고칠 수 있고, 그 값이 1-1·6번에 쓰인다.
+ *  · 본인부담률 감경(0·6·8·12%)과 일반(20%), 초과(40·60%)를 함께 둔다.
  * ──────────────────────────────────────────────────────────── */
 
 export interface GradeFee {
@@ -13,12 +16,12 @@ export interface GradeFee {
 }
 
 export const GRADE_FEES: GradeFee[] = [
-  { grade: '1등급', daily: 96480, days: 30 },
-  { grade: '2등급', daily: 88860, days: 30 },
-  { grade: '3등급', daily: 80520, days: 30 },
-  { grade: '4등급', daily: 73800, days: 30 },
-  { grade: '5등급', daily: 66960, days: 30 },
-  { grade: '인지지원등급', daily: 61200, days: 30 },
+  { grade: '1등급', daily: 74590, days: 30 },
+  { grade: '2등급', daily: 69210, days: 30 },
+  { grade: '3등급', daily: 63800, days: 30 },
+  { grade: '4등급', daily: 63800, days: 30 },
+  { grade: '5등급', daily: 63800, days: 30 },
+  { grade: '인지지원등급', daily: 63800, days: 30 },
 ]
 
 export const COPAY_RATES = ['0', '6', '8', '12', '20', '40', '60']
@@ -120,16 +123,17 @@ export interface ExtraTerms {
   daysPerMonth?: string
 }
 
-/** 상급침실 선택 — 방 구분을 고르면 월 금액이 함께 들어간다(금액은 직접 고칠 수 있다) */
+/** 상급침실 선택 — 방 구분을 고르면 월 금액이 함께 들어간다(금액은 직접 고칠 수 있다)
+ *  · 아름다운요양원 비급여 신고액 — 1인실 1일 5,000원 · 2인실 1일 4,000원 (30일 = 150,000 / 120,000) */
 export const ROOM_PRESETS: { value: string; label: string; monthly: number }[] = [
   { value: '다인실', label: '다인실', monthly: 0 },
-  { value: '2인실', label: '2인실', monthly: 150000 },
-  { value: '1인실', label: '1인실', monthly: 300000 },
+  { value: '2인실', label: '2인실', monthly: 120000 },
+  { value: '1인실', label: '1인실', monthly: 150000 },
 ]
 
-/** 1일 단가 기본값(가상) — 실제 기관 단가로 고쳐 쓴다 */
-export const MEAL_DAY_DEFAULT = 4500
-export const SNACK_DAY_DEFAULT = 1000
+/** 1일 단가 기본값 — 아름다운요양원 비급여 신고액(식재료비 3식 13,500원 · 간식 1,500원) */
+export const MEAL_DAY_DEFAULT = 13500
+export const SNACK_DAY_DEFAULT = 1500
 
 /** 생활실 이름에서 상급침실 구분을 읽는다 — '201호 1인실' → '1인실' */
 export function roomTypeOf(room?: string): string {

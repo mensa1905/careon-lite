@@ -829,6 +829,14 @@ export interface CareContract {
   otherExtraFee?: string
   /** 기타 비급여 항목명 — 예) 기저귀·위생소모품 */
   extraNote?: string
+  /**
+   * 수가 적용 기준 (2026-12-11).
+   *  · 'table' — 7-2 요양급여 수가설정의 기관 표준 수가를 그대로 쓴다(기본).
+   *    수급자의 생활실(1-1)과 등급만 바뀌면 청구액이 자동으로 따라온다.
+   *  · 'custom' — 이 어르신만의 개별 단가(아래 dailyFee·roomFee·mealFee…)를 쓴다.
+   *  · 값이 없으면 'table'로 본다(예전 저장본도 표준 수가로 계산).
+   */
+  feeMode?: 'table' | 'custom'
   /** 납부일 */
   payDay: string
   /** 납부방법 */
@@ -848,6 +856,73 @@ export interface CareContract {
   residentSigned: boolean
   guardianSigned: boolean
   note: string
+}
+
+/* ───────── 7-2 요양급여 수가설정 — 기관 표준 수가표 (2026-12-11) ─────────
+ *  7-2에서 한 번 정해 두면 1-1 생활실·6번 본인부담금이 이 표를 따라 계산한다.
+ *  · 기본 수가(등급별 1일) · 식대(조·중·석·간식) · 상급침실료(인실 유형별 1일 차액) · 기타 비용
+ * ──────────────────────────────────────────────────────────── */
+
+/** 상급침실료 — 인실 유형(다인실·2인실·1인실…)별 1일 차액 */
+export interface RoomTypeRate {
+  /** 인실 유형 이름 — 7-3 생활실의 `type`과 같은 이름으로 연결된다 */
+  name: string
+  /** 1일 상급침실 차액(원) — 다인실은 0 */
+  daily: number
+  /** 참고 — '3·4인실 공용' 등 */
+  note?: string
+}
+
+/** 기타 비급여 항목 — 이·미용비(⑥) · 위생용품 등(⑦) */
+export interface ExtraFeeItem {
+  id: string
+  name: string
+  /** 명세서 항목 — 'beauty' ⑥ 이·미용비 / 'etc' ⑦ 기타 비급여 */
+  group: 'beauty' | 'etc'
+  /** 단가(원) */
+  amount: number
+  /** 단가 기준 — 일 단가면 월 급여일수를 곱한다 */
+  unit: '월' | '일'
+  /** 이 항목을 청구에 넣는가 — 끄면 0원으로 계산한다 */
+  on: boolean
+  note?: string
+}
+
+/** 식대 — 1일 단가. 조·중·석 합계가 ④ 식사재료비, 간식이 ⑦ 간식비가 된다 */
+export interface MealRates {
+  breakfast: number
+  lunch: number
+  dinner: number
+  snack: number
+}
+
+/** 7-2 요양급여 수가설정 — 기관 표준 수가표 */
+export interface FeeTable {
+  /** 등급 → 1일 급여수가(원) */
+  grades: Record<string, number>
+  /** 월 급여일수 기본값 */
+  daysPerMonth: number
+  meal: MealRates
+  roomTypes: RoomTypeRate[]
+  extras: ExtraFeeItem[]
+  /** 적용일 */
+  from: string
+  /** 마지막 저장 시각 */
+  updatedAt?: string
+}
+
+/** 7-3 건물 및 생활실 설정 — 생활실 한 칸 */
+export interface LivingRoom {
+  id: string
+  /** 생활실 이름 — '201호', '201호 1인실' 처럼 수급자 room과 같은 이름 */
+  name: string
+  /** 인실 구분 — 7-2 상급침실료 유형 이름과 연결 */
+  type: string
+  /** 정원 */
+  beds: number
+  /** 사용 / 미사용 */
+  use: string
+  memo?: string
 }
 
 /** 1-1 급여변경 사유서 — 계약 내용이 바뀐 사유와 보호자 동의 */
@@ -1997,6 +2072,10 @@ export interface AppState {
   preadm: Record<string, PreAdmission>
   /** 7 본인부담금 월별 청구·수납 — `${YYYY-MM}|${rid}` */
   billing: Record<string, BillRow>
+  /** 7-2 요양급여 수가설정 — 기관 표준 수가표(없으면 기본값) */
+  feeTable?: FeeTable
+  /** 7-3 건물 및 생활실 설정 — 생활실 목록 */
+  rooms?: LivingRoom[]
   /** 7-4 CMS 자동이체 신청 — rid → 계좌 */
   cms: Record<string, CmsAccount>
   /** 운영사(본사)가 고객 기관에 보내는 알림 — 배포하면 첫 화면 알림센터에 바로 뜬다 */
