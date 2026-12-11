@@ -1513,12 +1513,13 @@ function StepDocCards({ step, state, r, open, summary = false }: { step: StepKey
                 defaultOpen
                 body={<PledgeBody spec={spec} state={state} r={r} />}
               />
-              {/* 1-1-3 안의 '수급자 제재 기록' — 설명서·동의서 바로 뒤에 표(대장)로 둔다 */}
-              {spec.key === 'restraint' ? <RestraintRecord rid={r.id} /> : null}
+              {/* 1-1-3 안의 '수급자 제재 기록' 대장은 문서가 아니라 날마다 쌓는 기록이라
+                  접지 않고 목록 아래에 늘 펼쳐 둔다(삭제·확인 절차도 그대로). */}
             </div>
           )
         }}
       />
+      <RestraintRecord rid={r.id} />
     </div>
   )
 }
