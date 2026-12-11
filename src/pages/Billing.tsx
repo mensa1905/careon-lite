@@ -433,7 +433,7 @@ export function BillingPage({ screen = 'm-7-1' }: { screen?: string }) {
           <Card>
             <CardHead
               title={`${monthLabel(month)} 수급자별 청구·수납`}
-              sub="1-1 기본정보의 본인부담률과 계약(1-1-1)의 수가·일수로 계산합니다. 청구서를 발행하면 그 달 금액이 고정됩니다."
+              sub="1-1 기본정보의 본인부담률·생활실과 7-2 요양급여 수가설정으로 계산합니다. 청구서를 발행하면 그 달 금액이 고정됩니다."
               icon={<Icon.doc />}
               right={
                 <div className="flex items-center gap-1.5">
@@ -1207,7 +1207,7 @@ export function BillingPage({ screen = 'm-7-1' }: { screen?: string }) {
       </Modal>
 
       <p className="mt-3 text-[12px] text-ink-600">
-        기준일 {fmtKo(today)} · 청구액은 1-1 수급자 기본정보의 본인부담률과 입소 계약서의 수가·일수·비급여(④ 식사재료비·⑤ 상급침실료·⑥ 이·미용비·⑦ 간식비·기타)로
+        기준일 {fmtKo(today)} · 청구액은 1-1 수급자 기본정보의 본인부담률·생활실과 7-2 요양급여 수가설정(기본 수가·식대·상급침실료·기타)으로
         계산한 참고 금액입니다. 실제 청구는 공단 청구 결과와 보호자 감경 확인 후 확정됩니다. · 납부기한 매월 5일
       </p>
     </>
