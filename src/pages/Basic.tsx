@@ -16,6 +16,7 @@ import type { Resident } from '../lib/types'
 import { useDraft } from '../lib/useDraft'
 import { ContractPanel, ChangePanel, DocsPanel } from './BasicContract'
 import { cn } from '../lib/cn'
+import { PresenceChip } from '../components/DocPresence'
 
 /**
  * embedded — 개인 편철(1-1) 안에 그대로 끼워 넣을 때. 화면 머리(PageHead)와
@@ -29,7 +30,7 @@ export function BasicPage({
   embedded?: boolean
   initialTab?: 'basic' | 'contract' | 'change' | 'docs'
 } = {}) {
-  const { state, rid, update, setFlash, go, today } = useStore()
+  const { state, rid, update, setFlash, go, today, setTabHint } = useStore()
   const resident = state.residents.find((r) => r.id === rid) ?? state.residents[0]
   const { draft, patch, dirty, reset: resetDraft } = useDraft<Resident>(resident)
   const gate = useEditGate()
@@ -88,9 +89,6 @@ export function BasicPage({
     gate.cancel()
     resetDraft()
   }
-
-  const setDoc = (key: string, s: Resident['docs'][number]['state']) =>
-    patch({ docs: draft.docs.map((x) => (x.key === key ? { ...x, state: s } : x)) })
 
   const staffOptions = [{ value: '', label: '선택' }, ...state.staff.map((s) => ({ value: s.id, label: `${s.name} (${rolesTextOf(s)})` }))]
   /* 보호자 선택 — 수급자마다 등록된 보호자 이름(가상 인명)을 그대로 보여 준다 */
@@ -457,30 +455,36 @@ export function BasicPage({
           </Card>
 
           <Card>
-            <CardHead title="제공문서" sub="입소 계약서·입소시 제공문서" icon={<Icon.doc />} />
-            <FormGate editing={editing} className="block">
-              <div className="space-y-1.5 p-4">
+            <CardHead
+              title="제공문서 — 있다 / 없다"
+              sub="1-1-3 각종 서약서·동의서·기본정보 「서류 보유 현황」과 같은 값"
+              icon={<Icon.doc />}
+              right={
+                <Btn
+                  size="sm"
+                  variant="primary"
+                  onClick={() => {
+                    setTabHint('pledges')
+                    go('binder')
+                  }}
+                  title="1-1 개인 편철의 각종 서약서·동의서에서 [있다]/[없다]로 고칩니다"
+                >
+                  <Icon.pen className="h-3.5 w-3.5" /> 1-1-3에서 고르기
+                </Btn>
+              }
+            />
+            <div className="grid gap-1.5 p-4 sm:grid-cols-2">
               {draft.docs.map((doc) => (
-                <div key={doc.key} className="flex items-center justify-between gap-2 rounded-lg border border-ink-100 px-2.5 py-2">
-                  <span className="text-[13.5px] font-medium text-ink-700">{doc.label}</span>
-                  <Pick
-                    value={doc.state}
-                    ariaLabel={`${doc.label} 제공 상태`}
-                    size="sm"
-                    onPick={(v) => setDoc(doc.key, v as Resident['docs'][number]['state'])}
-                    options={[
-                      { value: '제공', label: '제공' },
-                      { value: '미작성', label: '미작성', tone: 'off' },
-                      { value: '필요시 안내', label: '필요시' },
-                    ]}
-                  />
+                <div key={doc.key} className="flex items-center justify-between gap-2 rounded-lg border border-ink-100 px-2.5 py-1.5">
+                  <span className="min-w-0 truncate text-[13px] font-medium text-ink-700">{doc.label}</span>
+                  <PresenceChip value={doc.state === '제공' ? '있다' : '없다'} />
                 </div>
               ))}
-              <div className="pt-1 text-[12px] leading-relaxed text-ink-600">
-                제출·서명이 끝난 문서는 '제공'으로 바꿔 두면 10-10 평가 지표 15·24 출력에 반영됩니다.
+              <div className="text-[12px] leading-relaxed text-ink-600 sm:col-span-2">
+                여기서는 보기만 합니다. 1-1-3(각종 서약서·동의서)이나 1-1 기본정보의 「서류 보유 현황」에서 [있다]/[없다]를 누르면 바로 저장되고,
+                10-10·10-11 평가 지표(제공문서 동의)에도 그대로 반영됩니다.
               </div>
-              </div>
-            </FormGate>
+            </div>
           </Card>
 
           <Card>

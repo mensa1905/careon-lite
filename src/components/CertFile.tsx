@@ -4,6 +4,9 @@ import { Badge, Btn, Card, CardHead, Icon, Inp, Sel } from './ui'
 import { cn } from '../lib/cn'
 import type { NurseFile } from '../lib/types'
 import { MultiAttach, attachListOf } from './MultiAttach'
+import { PresenceButtons } from './DocPresence'
+import { presenceOf, setPresence, type Presence } from '../lib/docPresence'
+import type { AppState } from '../lib/types'
 
 /* ────────────────────────────────────────────────────────────
  * 1-1-2 표준장기요양이용계획서·인정서 — 2026-12-02 두 칸으로 나눔
@@ -17,6 +20,13 @@ const SERVICE_TYPES = ['시설급여(노인요양시설)', '시설급여(노인�
 export function CertFilePanel({ rid }: { rid: string }) {
   const { state, update, setFlash } = useStore()
   const r = state.residents.find((x) => x.id === rid)
+  /* 2026-12-11 — 인정서·표준이용계획서도 「있다/없다」 한 번으로 기록한다. 파일·인정정보는 선택 사항. */
+  const setFlag = (slot: 'cert' | 'stdplan', title: string, v: Presence) => {
+    update((d: AppState) => {
+      setPresence(d, rid, slot, v)
+    })
+    setFlash(`${title} 서류를 「${v}」로 저장했습니다.`)
+  }
   const rec = state.certDocs?.[rid] ?? {}
   const planFile = state.planDocs?.[rid]
   const [serviceType, setServiceType] = useState(rec.serviceType ?? '')
@@ -93,8 +103,12 @@ export function CertFilePanel({ rid }: { rid: string }) {
           icon={<Icon.doc />}
           right={<Badge tone={certFiles.length ? 'brand' : 'warn'}>{certFiles.length ? `${certFiles.length}장 등록됨` : '파일 없음'}</Badge>}
         />
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-ink-100 bg-brand-50/40 px-3 py-2">
+          <span className="text-[12.5px] font-extrabold text-ink-800">서류 보유 — 받아 왔으면 [있다]</span>
+          <PresenceButtons value={presenceOf(state, r, 'cert')} onChange={(v) => setFlag('cert', '장기요양인정서', v)} ariaLabel="장기요양인정서 보유" size="sm" />
+        </div>
         <div className="border-b border-ink-100 p-3">
-          <MultiAttach storeKey={certKey} files={certFiles} onChange={(next) => putFiles('cert', next)} emptyLabel="① 인정서 파일 올리기" hint="사진 여러 장 · PDF 800KB까지 — 계속 추가할 수 있습니다" />
+          <MultiAttach storeKey={certKey} files={certFiles} onChange={(next) => putFiles('cert', next)} emptyLabel="① 인정서 파일 올리기" hint="사진 여러 장 · PDF 800KB까지 — 계속 추가할 수 있습니다 (선택)" />
         </div>
         <div className="grid gap-2 p-3 sm:grid-cols-2">
           <label className="grid gap-[3px]">
@@ -130,8 +144,12 @@ export function CertFilePanel({ rid }: { rid: string }) {
           icon={<Icon.doc />}
           right={<Badge tone={planFiles.length ? 'brand' : 'warn'}>{planFiles.length ? `${planFiles.length}장 등록됨` : '파일 없음'}</Badge>}
         />
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-ink-100 bg-brand-50/40 px-3 py-2">
+          <span className="text-[12.5px] font-extrabold text-ink-800">서류 보유 — 받아 왔으면 [있다]</span>
+          <PresenceButtons value={presenceOf(state, r, 'stdplan')} onChange={(v) => setFlag('stdplan', '표준장기요양이용계획서', v)} ariaLabel="표준장기요양이용계획서 보유" size="sm" />
+        </div>
         <div className="border-b border-ink-100 p-3">
-          <MultiAttach storeKey={planKey} files={planFiles} onChange={(next) => putFiles('plan', next)} emptyLabel="② 표준이용계획서 파일 올리기" hint="사진 여러 장 · PDF 800KB까지 — 계속 추가할 수 있습니다" />
+          <MultiAttach storeKey={planKey} files={planFiles} onChange={(next) => putFiles('plan', next)} emptyLabel="② 표준이용계획서 파일 올리기" hint="사진 여러 장 · PDF 800KB까지 — 계속 추가할 수 있습니다 (선택)" />
         </div>
         <div className="grid gap-2 p-3">
           <label className="grid gap-[3px]">

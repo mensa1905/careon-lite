@@ -41,6 +41,13 @@ export interface Resident {
   /** 본인부담률(%) — 일반 20 · 감경 12/8 · 기초 0. 없으면 계약서 값을 쓴다 */
   copayRate?: number
   docs: { key: string; label: string; state: '제공' | '미작성' | '필요시 안내'; /** 서류 안에서 고른 선택 항목(응급이송 기도삽관 실시/미실시 등) */ choices?: string[] }[]
+  /**
+   * 1-1 개인 편철 — 서류 보유 「있다 / 없다」(2026-12-11).
+   *  · contract(입소 계약서) · cert(장기요양인정서) · stdplan(표준장기요양이용계획서)
+   *  · 각종 서약서·동의서는 docs[].state('제공' = 있다)를 그대로 쓴다.
+   *  · 값이 없으면(예전 저장본) 계약서·인정서 파일·인정번호로 추정한다(lib/docPresence).
+   */
+  docFlags?: Record<string, '있다' | '없다'>
 }
 
 /**

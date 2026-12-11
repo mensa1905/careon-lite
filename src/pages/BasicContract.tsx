@@ -9,6 +9,8 @@ import { PrintPage } from '../components/PrintDocs'
 import { AIDialog } from '../components/AIDialog'
 import { DocPreviewModal, type PreviewDoc } from '../components/DocPreview'
 import { COST_CONFIRM, KEY_NOTICES, PRIVACY_CONSENT, STANDARD_TERMS, TERMS_ADDENDUM, TERMS_PREFIX, TERMS_TITLE } from '../data/contractTerms'
+import { PresenceButtons, PresenceCard } from '../components/DocPresence'
+import { presenceOf, setPresence, type Presence } from '../lib/docPresence'
 import {  access, rolesTextOf } from '../lib/permissions'
 import { polish } from '../lib/ai'
 import { docSnapshot } from '../lib/signDoc'
@@ -159,6 +161,21 @@ export function ContractPanel({ resident }: { resident: Resident }) {
           </>
         }
       />
+
+      <div className="mb-3">
+        <PresenceCard
+          no="1-1-1"
+          title="입소 계약서 서류 보유"
+          sub="원본·사본을 보관 중이면 [있다] — 계약 조건 입력·서명은 선택 사항입니다"
+          value={presenceOf(state, resident, 'contract')}
+          onChange={(v) => {
+            update((d) => {
+              setPresence(d, resident.id, 'contract', v)
+            })
+            setFlash(`입소 계약서 서류를 「${v}」로 저장했습니다.`)
+          }}
+        />
+      </div>
 
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_330px]">
         <div className="space-y-4">
@@ -1477,10 +1494,10 @@ const DOC_TEXTS: Record<string, { title: string; paras: string[] }> = {
 export function DocsPanel({ resident }: { resident: Resident }) {
   const { state, update, printDoc, setFlash } = useStore()
   const canEdit = access(state, 'basic', resident.staffId).canEdit
-  const [editing, setEditing] = useState(false)
 
   const stateOf = (key: string) => resident.docs.find((d) => d.key === key)?.state ?? '미작성'
-  const setDocState = (key: string, label: string, v: '제공' | '미작성' | '필요시 안내') => {
+  /* 2026-12-11 — 서류를 받아 왔으면 [있다]만 누른다. 예전과 같은 '제공'으로 저장해 평가 지표와 바로 이어진다. */
+  const setDocState = (key: string, label: string, v: '제공' | '미작성') => {
     update((d) => {
       const r = d.residents.find((x) => x.id === resident.id)
       if (!r) return
@@ -1488,7 +1505,7 @@ export function DocsPanel({ resident }: { resident: Resident }) {
       if (cur) cur.state = v
       else r.docs.push({ key, label, state: v })
     })
-    setFlash(`${label} 상태를 「${v}」로 저장했습니다.`)
+    setFlash(`${label} 서류를 「${v === '제공' ? '있다' : '없다'}」로 저장했습니다.`)
   }
 
   const printDocOne = (key: string) => {
@@ -1542,24 +1559,14 @@ export function DocsPanel({ resident }: { resident: Resident }) {
 
   return (
     <>
-      <div className="mb-3 flex flex-wrap items-center gap-2 rounded-xl border border-ink-200 bg-white px-3.5 py-2.5">
-        <span className="inline-flex items-center gap-1.5 rounded-lg bg-ink-100 px-2 py-1 text-[12.5px] font-bold text-ink-800">
-          <Icon.doc className="h-3.5 w-3.5" /> {editing ? '수정 중' : '조회 모드'}
+      <div className="mb-3 flex flex-wrap items-center gap-2 rounded-xl border-2 border-brand-200 bg-brand-50/60 px-3.5 py-2.5">
+        <span className="inline-flex items-center gap-1.5 text-[13px] font-extrabold text-brand-900">
+          <Icon.doc className="h-4 w-4" /> 서류 보유 — 있다 / 없다
         </span>
         <span className="text-[12.5px] leading-snug text-ink-700">
-          입소 시 제공해야 하는 문서입니다. 「제공」으로 바꾸면 10-10·10-11 평가 지표(제공문서 동의)에 반영됩니다.
+          입소 시 받아 온 문서는 [있다]만 눌러 두세요 — 누르면 바로 저장되고 10-10·10-11 평가 지표(제공문서 동의)에 반영됩니다.
         </span>
-        <div className="ml-auto flex items-center gap-1.5">
-          {editing ? (
-            <Btn size="sm" variant="primary" onClick={() => setEditing(false)}>
-              <Icon.save className="h-3.5 w-3.5" /> 저장
-            </Btn>
-          ) : (
-            <Btn size="sm" variant="primary" disabled={!canEdit} title={!canEdit ? '본인 담당 문서만 수정할 수 있습니다.' : undefined} onClick={() => setEditing(true)}>
-              <Icon.check className="h-3.5 w-3.5" /> 수정
-            </Btn>
-          )}
-        </div>
+        {!canEdit ? <span className="text-[12px] font-semibold text-warn-700">본인 담당 문서만 고칠 수 있습니다.</span> : null}
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
@@ -1567,25 +1574,22 @@ export function DocsPanel({ resident }: { resident: Resident }) {
           const st = stateOf(d.key)
           return (
             <Card key={d.key}>
-              <CardHead title={d.label} sub={d.short} icon={<Icon.doc />} right={<Badge tone={st === '제공' ? 'brand' : st === '필요시 안내' ? 'blue' : 'warn'}>{st}</Badge>} />
+              <CardHead
+                title={d.label}
+                sub={d.short}
+                icon={<Icon.doc />}
+                right={<Badge tone={st === '제공' ? 'brand' : st === '필요시 안내' ? 'blue' : 'warn'}>{st === '제공' ? '있다' : st === '필요시 안내' ? '필요시' : '없다'}</Badge>}
+              />
               <div className="space-y-2 p-3.5">
                 <div className="rounded-lg bg-ink-50 px-2.5 py-2 text-[12px] leading-relaxed text-ink-700">{DOC_TEXTS[d.key].paras[0]}</div>
-                {editing ? (
-                  <div className="grid grid-cols-3 gap-1">
-                    {(['제공', '필요시 안내', '미작성'] as const).map((v) => (
-                      <button
-                        key={v}
-                        onClick={() => setDocState(d.key, d.label, v)}
-                        className={cn(
-                          'rounded-md border px-1 py-1 text-[11.5px] font-semibold transition',
-                          stateOf(d.key) === v ? 'border-brand-500 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-700 hover:border-brand-300',
-                        )}
-                      >
-                        {v}
-                      </button>
-                    ))}
-                  </div>
-                ) : null}
+                <PresenceButtons
+                  value={st === '제공' ? '있다' : '없다'}
+                  onChange={(v) => setDocState(d.key, d.label, v === '있다' ? '제공' : '미작성')}
+                  ariaLabel={`${d.label} 보유`}
+                  size="md"
+                  className="w-full [&>button]:flex-1"
+                />
+                {st === '필요시 안내' ? <div className="text-[11.5px] text-ink-600">예전 기록: 필요시 안내 — [있다]나 [없다]를 누르면 정리됩니다.</div> : null}
                 <Btn size="sm" className="w-full" onClick={() => printDocOne(d.key)}>
                   <Icon.print className="h-3.5 w-3.5" /> 서식 출력
                 </Btn>
@@ -1595,8 +1599,8 @@ export function DocsPanel({ resident }: { resident: Resident }) {
         })}
       </div>
 
-      <Banner tone="blue" >
-        <b>입소 계약서</b> 탭의 계약서가 서명까지 끝나면 입소 계약서 문서 상태가 자동으로 「제공」으로 바뀝니다. 연명의료 결정제도는 입소 시 필수는 아니며
+      <Banner tone="blue">
+        <b>입소 계약서</b> 탭의 계약서가 서명까지 끝나면 입소 계약서 문서 상태가 자동으로 「있다」로 바뀝니다. 연명의료 결정제도는 입소 시 필수가 아니며
         필요 시 안내합니다.
       </Banner>
     </>

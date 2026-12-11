@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useStore } from '../lib/store'
 import { PageHead } from '../components/PageHead'
 import { Badge, Btn, Card, CardHead, Field, Icon, Inp, Modal, Pick } from '../components/ui'
@@ -6,7 +6,9 @@ import { DocPreviewModal, type PreviewDoc } from '../components/DocPreview'
 import { PrintPage, PrintSection, PrintTable } from '../components/PrintDocs'
 import { DocConsentCard, PrintConsentBlock } from '../components/GuardianConsent'
 import { RestraintPrintSection, RestraintRecord } from '../components/RestraintRecord'
-import { BINDER_DOC_ORDER, DOC_SPECS, choiceGroupsOf, choiceLabelOf } from '../data/consentDocs'
+import { BINDER_DOC_ORDER, DOC_SPECS, DOC_SPEC_MAP, choiceGroupsOf, choiceLabelOf } from '../data/consentDocs'
+import { docItemsOf, presenceOf, presenceSummary, setDocItemPresence, setPresence, PRESENCE_SLOTS, type Presence, type PresenceSlot } from '../lib/docPresence'
+import { PresenceCard, PresenceList, ResidentAutoStrip } from '../components/DocPresence'
 import { CertFilePanel } from '../components/CertFile'
 import { STANDARD_TERMS, TERMS_PREFIX, TERMS_TITLE } from '../data/contractTerms'
 import { copayLabel, extraMonthlyOf, won } from '../data/fees'
@@ -177,6 +179,8 @@ interface Binder {
   caution: string[]
   consentDone: number
   consentNeed: number
+  /** 서류 보유(있다/없다) 현황 — 기본정보 탭·요약이 같은 값을 본다 */
+  flags: ReturnType<typeof presenceSummary>
 }
 
 const STATE_STYLE: Record<ItemState, { badge: string; dot: string; label: string }> = {
@@ -204,26 +208,31 @@ function binderOf(state: AppState, rid: string, today: string): Binder {
   const year = today.slice(0, 4)
   const ym = monthOf(today)
 
-  /* ── 1-1-1 입소 계약서 ── */
+  /* ── 1-1-1 입소 계약서 · 1-1-2 인정서·표준이용계획서 ──
+   *  2026-12-11부터는 서류마다 고른 「있다 / 없다」(docFlags)가 완료 여부를 정한다.
+   *  본문·서명·파일은 보조 자료다 — 있다로 골랐으면 본문이 비어 있어도 갖춰진 서류로 센다. */
   const contract = state.contracts?.[r.id]
-  const docsOk = (r.docs ?? []).filter((d) => d.state === '제공').length
-  const docsTotal = (r.docs ?? []).length
-  const basicOk = !!(r.name && r.birth && r.certNo && r.admitDate && r.certFrom && r.guardian?.phone)
+  const flags = presenceSummary(state, r)
+  /* 제공문서는 표준 목록(DOC_SPECS)만 센다 — 예전 저장본에만 있던 사용자 문서는 완비율을 막지 않는다 */
+  const docList = (r.docs ?? []).filter((d) => d.key !== 'contract' && !!DOC_SPEC_MAP[d.key])
+  const docsOk = docList.filter((d) => d.state === '제공').length
+  const docsTotal = docList.length
   const signOk = !!(contract?.guardianSigned && contract?.residentSigned)
-  const contractOk = basicOk && !!contract && signOk
+  const contractOk = flags.contract === '있다'
 
   /* ── 1-1-2 인정서·표준 이용계획서 ── */
-  const certOk = !!(r.certNo && r.certFrom && r.certTo && r.grade)
+  const certOk = flags.cert === '있다'
+  const stdplanOk = flags.stdplan === '있다'
+  const certAllOk = certOk && stdplanOk
   const plan = state.plans?.[r.id]
-  const certNote = certOk
-    ? contract?.serviceType
-      ? `${r.grade} · ${contract.serviceType} · 인정 ${r.certFrom} ~ ${r.certTo}`
-      : `${r.grade} · 인정 ${r.certFrom} ~ ${r.certTo}`
-    : '인정번호·인정기간·등급 가운데 비어 있는 항목이 있음 — 아래 기초정보에서 보완'
+  const certNote = certAllOk
+    ? `① 인정서 있음 · ② 표준이용계획서 있음 — ${r.grade}${r.certFrom && r.certTo ? ` · 인정 ${r.certFrom} ~ ${r.certTo}` : ''}${contract?.serviceType ? ` · ${contract.serviceType}` : ''}`
+    : [certOk ? '' : '① 장기요양인정서 없음', stdplanOk ? '' : '② 표준장기요양이용계획서 없음'].filter(Boolean).join(' · ') +
+      ' — 위에서 [있다]로 확인하거나, 파일·내용을 아래에 넣어 두세요'
 
   /* ── 1-1-3 각종 서약서 및 동의서 ── */
   const privacy = (r.docs ?? []).find((d) => d.key === 'privacy')
-  const missingDocs = (r.docs ?? []).filter((d) => d.state !== '제공')
+  const missingDocs = docList.filter((d) => d.state !== '제공')
   const pledge = pledgeConsentSummary(state, r.id)
   const pledgeOk = docsTotal > 0 && docsOk === docsTotal
 
@@ -250,14 +259,13 @@ function binderOf(state: AppState, rid: string, today: string): Binder {
     {
       ...BINDER_STEPS[0],
       state: contractOk ? '완료' : '미비',
-      note: !basicOk
-        ? '수급자 기본정보(인정번호·입소일·보호자 연락처) 가운데 비어 있는 항목이 있음'
-        : !contract
-          ? '입소 계약서(이용계약서)이 작성되지 않음 — 아래 입소 계약서 탭에서 작성'
-          : !signOk
-            ? '입소 계약서 서명(수급자·보호자) 회수 대기'
-            : `계약 ${contract.no} · 수급자·보호자 서명 완료`,
+      note: contractOk
+        ? contract
+          ? `서류 있음 · 계약 ${contract.no} (${contract.from} ~ ${contract.to})${signOk ? ' · 수급자·보호자 서명 완료' : ' · 수급자·보호자 서명은 아래 「계약 내용·보호자 서명」에서'}`
+          : '서류 있음으로 확인했습니다 — 계약 조건은 아래 「계약 내용·보호자 서명」에서 채울 수 있습니다(입력은 선택).'
+        : `입소 계약서 없음으로 표시${contract ? ' — 계약서 저장본은 있지만 서류 보유를 [없다]로 골랐습니다' : ''}`,
       facts: [
+        ['보유', flags.contract],
         ['계약번호', contract?.no ?? '—'],
         ['계약기간', contract ? `${contract.from} ~ ${contract.to}` : '—'],
         ['급여종류', contract?.serviceType ?? '—'],
@@ -265,20 +273,20 @@ function binderOf(state: AppState, rid: string, today: string): Binder {
         ['서명', contract ? `수급자 ${contract.residentSigned ? '완료' : '대기'} · 보호자 ${contract.guardianSigned ? '완료' : '대기'}` : '—'],
         ['제공문서', docsTotal ? `${docsOk}/${docsTotal}종` : '—'],
       ],
-      action: contract && signOk ? '보기' : '작성',
+      action: contractOk ? '보기' : '작성',
     },
     {
       ...BINDER_STEPS[1],
-      state: certOk ? '완료' : '미비',
+      state: certAllOk ? '완료' : '미비',
       note: certNote,
       facts: [
+        ['① 인정서', flags.cert],
+        ['② 표준이용계획서', flags.stdplan],
         ['인정등급', r.grade],
         ['인정번호', r.certNo || '—'],
         ['인정기간', `${r.certFrom || '—'} ~ ${r.certTo || '—'}`],
         ['본인부담률', copayLabel(copayRateOf(state, r.id))],
         ['입소일', r.admitDate || '—'],
-        ['일일수가', contract?.dailyFee ? `${Number(contract.dailyFee).toLocaleString('ko-KR')}원` : '—'],
-        ['월 급여일수', contract?.daysPerMonth ? `${contract.daysPerMonth}일` : '—'],
         ['공단 통보일', plan?.noticeDate || '—'],
       ],
       action: '보기',
@@ -287,17 +295,17 @@ function binderOf(state: AppState, rid: string, today: string): Binder {
       ...BINDER_STEPS[2],
       state: pledgeOk ? '완료' : '미비',
       note: !docsTotal
-        ? '입소시 제공문서 목록이 비어 있음 — 아래에서 서류를 확인해 주세요'
+        ? '입소 시 받은 서류 목록이 비어 있음 — 아래에서 서류를 확인해 주세요'
         : missingDocs.length
-          ? `제공문서 ${docsOk}/${docsTotal}종 확인 · 작성 필요 ${missingDocs.length}종(${missingDocs.map((d) => d.label).join(', ')})`
-          : `제공문서 ${docsOk}/${docsTotal}종 모두 확인 · 개인정보·초상권·응급이송·CCTV 동의 포함`,
+          ? `서류 있다 ${docsOk}/${docsTotal}종 · 없는 서류 ${missingDocs.length}종(${missingDocs.map((d) => d.label).join(', ')})`
+          : `서류 있다 ${docsOk}/${docsTotal}종 모두 확인 · 개인정보·초상권·응급이송·CCTV 포함`,
       facts: [
-        ['제공문서', docsTotal ? `${docsOk}/${docsTotal}종 제공` : '—'],
+        ['서류 있다', docsTotal ? `${docsOk}/${docsTotal}종` : '—'],
         ['보호자 동의', `${pledge.done}/${pledge.total}종`],
-        ['개인정보', privacy?.state === '제공' ? '확인' : '작성 필요'],
-        ['초상권', (r.docs ?? []).find((d) => d.key === 'portrait')?.state ?? '—'],
-        ['응급이송', (r.docs ?? []).find((d) => d.key === 'emergencyCare')?.state ?? '—'],
-        ['CCTV 촬영', (r.docs ?? []).find((d) => d.key === 'cctv')?.state ?? '—'],
+        ['개인정보', privacy?.state === '제공' ? '있다' : '없다'],
+        ['초상권', (r.docs ?? []).find((d) => d.key === 'portrait')?.state === '제공' ? '있다' : '없다'],
+        ['응급이송', (r.docs ?? []).find((d) => d.key === 'emergencyCare')?.state === '제공' ? '있다' : '없다'],
+        ['CCTV 촬영', (r.docs ?? []).find((d) => d.key === 'cctv')?.state === '제공' ? '있다' : '없다'],
       ],
       action: '보기',
     },
@@ -519,6 +527,7 @@ function binderOf(state: AppState, rid: string, today: string): Binder {
     caution,
     consentDone,
     consentNeed: consentDocs.length,
+    flags,
   }
 }
 
@@ -641,8 +650,89 @@ function BinderTabs({
   )
 }
 
-/** 납부일 표시 — 계약서에 「매월 5일」처럼 적혀 있어도 「5」처럼 적혀 있어도 한 번만 붙인다 */
-function payDayText(c?: { payDay?: string }): string {
+/* ───────── 서류 보유 현황 카드 — 1-1 기본정보 탭 맨 위 ─────────
+ *  사용자 지시(2026-12-11): 「기본정보에서 서류 받아 온 걸 한눈에 보고 바로 고를 수 있게.」
+ *  · 입소 계약서·인정서·표준이용계획서·서약서·동의서를 한 자리에 모아 [있다]/[없다]만 누르면
+ *    바로 저장된다(1-1-3 탭과 같은 값을 양방향으로 고친다 — 어느 쪽에서 눌러도 즉시 반영).
+ */
+function PresenceSummaryCard({ state, r, onOpen }: { state: AppState; r: Resident; onOpen: (t: BinderTab) => void }) {
+  const { update, setFlash } = useStore()
+  const items = docItemsOf(r).map((d) => ({ ...d, sub: DOC_SPECS.find((s) => s.key === d.key)?.purpose }))
+  const present = items.filter((i) => i.presence === '있다').length
+  const sum = presenceSummary(state, r)
+  const setSlot = (slot: PresenceSlot, title: string, v: Presence) => {
+    update((d) => {
+      setPresence(d, r.id, slot, v)
+    })
+    setFlash(`${title} 서류를 「${v}」로 저장했습니다.`)
+  }
+  const setDoc = (key: string, v: Presence) => {
+    update((d) => {
+      setDocItemPresence(d, r.id, key, v)
+    })
+    setFlash(`${DOC_SPECS.find((s) => s.key === key)?.label ?? key} — 「${v}」로 저장했습니다.`)
+  }
+  const slotDone = [sum.contract, sum.cert, sum.stdplan].filter((v) => v === '있다').length
+  return (
+    <Card className="mb-4">
+      <CardHead
+        title={
+          <span className="flex flex-wrap items-center gap-1.5">
+            서류 보유 현황 — 있다 / 없다
+            <span className="rounded bg-brand-50 px-1.5 py-[1px] text-[11.5px] font-bold text-brand-800">누르면 바로 저장</span>
+          </span>
+        }
+        sub="입소 계약서 · 표준장기요양이용계획서 · 장기요양인정서 · 각종 서약서·동의서 — 받아 오면 [있다]만 눌러 두면 됩니다"
+        icon={<Icon.check />}
+        right={
+          <span className="flex items-center gap-1.5">
+            <Badge tone={slotDone === 3 ? 'brand' : 'warn'}>기본서류 {slotDone}/3</Badge>
+            <Badge tone={present === items.length ? 'brand' : 'warn'}>
+              서약·동의 {present}/{items.length}
+            </Badge>
+          </span>
+        }
+      />
+      <div className="grid gap-2 p-3.5">
+        {PRESENCE_SLOTS.map((s) => (
+          <PresenceCard
+            key={s.slot}
+            no={s.no}
+            title={s.title}
+            sub={s.sub}
+            value={sum[s.slot]}
+            onChange={(v) => setSlot(s.slot, s.title, v)}
+            right={
+              <button
+                type="button"
+                onClick={() => onOpen('cert')}
+                className="rounded-lg border border-ink-200 bg-white px-2 py-1 text-[11.5px] font-bold text-ink-700 transition hover:border-brand-300 hover:text-brand-800"
+              >
+                서류 보기
+              </button>
+            }
+          />
+        ))}
+        <div className="mt-1 flex flex-wrap items-center justify-between gap-2">
+          <span className="text-[12.5px] font-bold text-ink-800">
+            각종 서약서·동의서 <b className="num text-brand-800">{present}</b>
+            <span className="num text-ink-600">/{items.length} 있다</span>
+          </span>
+          <button
+            type="button"
+            onClick={() => onOpen('pledges')}
+            className="rounded-lg border border-brand-200 bg-brand-50 px-2.5 py-1 text-[12px] font-bold text-brand-800 transition hover:bg-brand-100"
+          >
+            1-1-3 서류 본문·서명 열기 <Icon.chevron className="inline h-3 w-3" />
+          </button>
+        </div>
+        <PresenceList items={items} onPick={setDoc} compact />
+      </div>
+    </Card>
+  )
+}
+
+/** 납부일 표시 — 계약서에 「매월 5일」처럼 적혀 있어도 「5」처럼 적혀 있어도 한 번만 붙인다 */function payDayText(c?: { payDay?: string }): string {
   const v = (c?.payDay ?? '').trim()
   if (!v) return '—'
   if (v.includes('일')) return v
@@ -697,8 +787,10 @@ export function BinderPage({ part }: { part?: StepKey }) {
     return m
   }, [binder])
 
-  const editorOn = (k: StepKey) => editOpen[k] ?? tab === k
-  const toggleEditor = (k: StepKey) => setEditOpen((prev) => ({ ...prev, [k]: !(prev[k] ?? tab === k) }))
+  /* 단계 화면의 「이 자리에서 작성·수정」 입력판은 접어 둔다 — 서류 보유(있다/없다)와
+   * 서류 본문·파일은 접이 영역으로 내려 두어 화면이 길어지지 않게 한다(2026-12-11). */
+  const editorOn = (k: StepKey) => editOpen[k] ?? false
+  const toggleEditor = (k: StepKey) => setEditOpen((prev) => ({ ...prev, [k]: !(prev[k] ?? false) }))
   /* 탭 이동 — 화면(1-1)은 그대로 두고 이 화면 안에서만 바뀐다 */
   const openTab = (k: BinderTab) => {
     setTab(k)
@@ -830,37 +922,7 @@ export function BinderPage({ part }: { part?: StepKey }) {
               </div>
             ) : null}
 
-            {step.key === 'pledges' ? (
-              <div className="mt-3 overflow-x-auto rounded-xl border border-ink-200 bg-white">
-                <table className="w-full text-[12.5px]">
-                  <thead>
-                    <tr className="bg-ink-50 text-ink-700">
-                      <th className="px-2.5 py-1.5 text-left font-bold">문서</th>
-                      <th className="px-2.5 py-1.5 text-left font-bold">수령·서명</th>
-                      <th className="px-2.5 py-1.5 text-left font-bold">확인</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {(r.docs ?? []).map((d) => (
-                      <tr key={d.key} className="border-t border-ink-100">
-                        <td className="px-2.5 py-1.5 text-ink-700">{d.label}</td>
-                        <td className="px-2.5 py-1.5">
-                          <Badge tone={d.state === '제공' ? 'brand' : 'warn'}>{d.state}</Badge>
-                        </td>
-                        <td className="px-2.5 py-1.5 text-ink-700">{d.state === '제공' ? `확인 ${r.admitDate}` : '미확인'}</td>
-                      </tr>
-                    ))}
-                    {!(r.docs ?? []).length ? (
-                      <tr>
-                        <td colSpan={3} className="px-2.5 py-3 text-ink-600">
-                          등록된 제공문서가 없습니다 — 1-1 제공문서 탭에서 등록합니다.
-                        </td>
-                      </tr>
-                    ) : null}
-                  </tbody>
-                </table>
-              </div>
-            ) : null}
+            {/* 각종 서약서·동의서 목록은 위 StepDocCards 의 「있다/없다」 목록으로 통합했다(2026-12-11) */}
 
             {step.key === 'plan' ? (
               <div className="mt-3 rounded-xl border border-ink-200 bg-white">
@@ -962,7 +1024,10 @@ export function BinderPage({ part }: { part?: StepKey }) {
           <span><b className="text-ink-700">입소일·생활실</b> {r.admitDate} · {r.room}</span>
           <span><b className="text-ink-700">보호자</b> {r.guardian?.name || '—'}({r.guardian?.relation || '—'}) {r.guardian?.phone || ''}</span>
           <span><b className="text-ink-700">담당</b> {state.staff.find((s) => s.id === r.staffId)?.name ?? r.staffId}</span>
-          <span><b className="text-ink-700">입소 계약서·제공문서</b> {state.contracts?.[r.id] ? (state.contracts[r.id].guardianSigned ? '보호자 서명 완료' : '보호자 서명 대기') : '미작성'} · {docsCountOf(r)}종 제공</span>
+          <span>
+            <b className="text-ink-700">서류 보유</b> 입소 계약서 {binder.flags.contract} · 인정서 {binder.flags.cert} · 서약·동의서{' '}
+            {binder.flags.docsPresent}/{binder.flags.docsTotal} 있다
+          </span>
         </div>
         {basicOpen ? (
           <div className="border-t border-ink-100 px-3 py-3">
@@ -970,6 +1035,9 @@ export function BinderPage({ part }: { part?: StepKey }) {
           </div>
         ) : null}
       </Card>
+
+      {/* 서류 보유 현황 — 기본정보에서 한눈에 보고 바로 [있다]/[없다] (2026-12-11) */}
+      <PresenceSummaryCard state={state} r={r} onOpen={openTab} />
 
       {/* 표지 — 인적사항 + 주의사항 + 완비율 */}
       <Card className="mb-4">
@@ -1160,7 +1228,7 @@ export function BinderPage({ part }: { part?: StepKey }) {
             <div className="px-4 py-3">
               <div className="text-[12.5px] leading-relaxed text-ink-700">{s.note}</div>
               <FactList facts={s.facts} />
-              {s.consent || s.key === 'cert' ? <StepDocCards step={s.key} state={state} r={r} open={false} /> : null}
+              {s.consent || s.key === 'cert' ? <StepDocCards step={s.key} state={state} r={r} open={false} summary /> : null}
               {editorOn(s.key) && !s.consent ? (
                 <div className="mt-3 rounded-xl border border-brand-200 bg-white p-2.5">
                   <StepEditor step={s.key} rid={r.id} />
@@ -1287,32 +1355,102 @@ export function BinderPage({ part }: { part?: StepKey }) {
   )
 }
 
-/* ───────── 보호자 동의가 필요한 서류 — 카드를 눌러 본문을 보고 그 자리에서 작성·서명 ───────── */
-
-function StepDocCards({ step, state, r, open }: { step: StepKey; state: AppState; r: Resident; open: boolean }) {
+/* ───────── 서류 보유(있다/없다) — 계약서·인정서·서약서 화면의 첫 줄 ─────────
+ *  2026-12-11 사용자 지시: 「서류 본문을 다 넣지 말고, 받아 오면 있다/없다만 고르자.」
+ *   · [있다]·[없다]를 누르면 그 자리에서 저장된다(따로 [저장]을 누르지 않는다).
+ *   · 수급자 기본정보(성명·등급·인정번호·인정기간·입소일·보호자)는 위 「자동으로 가져온 값」에
+ *     그대로 뜨고, 서류 본문·보호자 동의·서명·파일은 「선택」 접이 영역으로 내려 둔다.
+ *   · 예전에 적어 둔 본문이 있으면 접이 영역 안에 그대로 남아 있다(지우지 않는다).
+ */
+function StepDocCards({ step, state, r, open, summary = false }: { step: StepKey; state: AppState; r: Resident; open: boolean; summary?: boolean }) {
+  const { update, setFlash } = useStore()
   const contract = state.contracts?.[r.id]
+
+  const pickSlot = (slot: PresenceSlot, title: string, v: Presence) => {
+    update((d) => {
+      setPresence(d, r.id, slot, v)
+    })
+    setFlash(`${title} 서류를 「${v}」로 저장했습니다.`)
+  }
+  const pickDoc = (key: string, v: Presence) => {
+    update((d) => {
+      setDocItemPresence(d, r.id, key, v)
+    })
+    const label = DOC_SPECS.find((s) => s.key === key)?.label ?? key
+    setFlash(`${label} — 「${v}」로 저장했습니다.`)
+  }
+  /* 기본정보(1-1) 탭에서는 같은 선택을 위 「서류 보유 현황」 카드에서 하므로 여기서는 그리지 않는다 */
+  if (summary) return null
+
   if (step === 'contract') {
     return (
-      <div className="mt-3">
-        <DocConsentCard
-          rid={r.id}
-          doc="contract"
+      <div className="mt-3 space-y-2">
+        <ResidentAutoStrip state={state} r={r} />
+        <PresenceCard
+          no="1-1-1"
           title="입소 계약서"
-          subtitle="장기요양급여 이용계약서 · 눌러서 본문·서명"
-          defaultOpen={open}
-          body={<ContractBody state={state} r={r} />}
-          editor={<BasicPage key={`c-${r.id}`} embedded initialTab="contract" />}
+          sub="장기요양급여 이용계약서 — 원본·사본을 보관 중이면 [있다]"
+          value={presenceOf(state, r, 'contract')}
+          onChange={(v) => pickSlot('contract', '입소 계약서', v)}
+          note={
+            contract
+              ? `계약 ${contract.no} · ${contract.from} ~ ${contract.to}${contract.guardianSigned ? ' · 보호자 서명 완료' : ' · 보호자 서명 전'}`
+              : '저장된 계약 내용은 없습니다 — 서류만 있으면 [있다]로 충분하고, 계약 조건은 아래에서 채울 수 있습니다.'
+          }
         />
-        {!contract ? (
-          <div className="mt-1.5 text-[12px] text-warn-700">아직 계약서가 없습니다 — [작성]을 눌러 계약 조건을 입력하세요.</div>
-        ) : null}
+        <details className="rounded-xl border border-ink-200 bg-white">
+          <summary className="cursor-pointer select-none px-3 py-2 text-[12.5px] font-bold text-ink-800">
+            계약 내용 · 보호자 동의 · 서명 (선택 — 비워 두어도 됩니다)
+          </summary>
+          <div className="border-t border-ink-100 px-2.5 py-2.5">
+            <DocConsentCard
+              rid={r.id}
+              doc="contract"
+              title="입소 계약서"
+              subtitle="장기요양급여 이용계약서 · 눌러서 본문·서명"
+              defaultOpen={open}
+              body={<ContractBody state={state} r={r} />}
+              editor={<BasicPage key={`c-${r.id}`} embedded initialTab="contract" />}
+            />
+          </div>
+        </details>
       </div>
     )
   }
   if (step === 'cert') {
+    const certFile = state.certDocs?.[r.id]
     return (
-      <div className="mt-3">
-        <CertFilePanel rid={r.id} />
+      <div className="mt-3 space-y-2">
+        <ResidentAutoStrip state={state} r={r} />
+        <PresenceCard
+          no="1-1-2 ①"
+          title="장기요양인정서"
+          sub="공단이 발행한 인정서 — 인정번호·등급·인정기간은 기본정보와 같습니다"
+          value={presenceOf(state, r, 'cert')}
+          onChange={(v) => pickSlot('cert', '장기요양인정서', v)}
+          note={
+            <>
+              인정번호 <b className="num">{r.certNo || '—'}</b> · {r.grade} · {r.certFrom || '—'} ~ {r.certTo || '—'}
+              {certFile?.name ? ` · 파일 ${certFile.name}` : ''}
+            </>
+          }
+        />
+        <PresenceCard
+          no="1-1-2 ②"
+          title="표준장기요양이용계획서"
+          sub="공단이 발행한 표준이용계획서 — 급여종류·제공일정"
+          value={presenceOf(state, r, 'stdplan')}
+          onChange={(v) => pickSlot('stdplan', '표준장기요양이용계획서', v)}
+          note={contract ? `${contract.serviceType} · 주 ${contract.scheduleDays}일 · ${contract.scheduleTimes}` : undefined}
+        />
+        <details className="rounded-xl border border-ink-200 bg-white">
+          <summary className="cursor-pointer select-none px-3 py-2 text-[12.5px] font-bold text-ink-800">
+            인정서·표준이용계획서 파일 올리기 · 인정정보 수정 (선택 — 비워 두어도 됩니다)
+          </summary>
+          <div className="border-t border-ink-100 px-2.5 py-2.5">
+            <CertFilePanel rid={r.id} />
+          </div>
+        </details>
       </div>
     )
   }
@@ -1331,26 +1469,56 @@ function StepDocCards({ step, state, r, open }: { step: StepKey; state: AppState
       </div>
     )
   }
-  /* 각종 서약서 및 동의서 — 개인정보·초상권·응급이송·CCTV … 서류마다 따로 */
+
+  /* 각종 서약서 및 동의서 — 개인정보·초상권·응급이송·CCTV … 서류마다 [있다]/[없다] */
+  const items = docItemsOf(r).map((d) => ({ ...d, sub: DOC_SPECS.find((s) => s.key === d.key)?.purpose }))
+  const present = items.filter((i) => i.presence === '있다').length
   return (
-    <div className="mt-3 grid gap-2">
-      {BINDER_DOC_ORDER.map((k) => DOC_SPECS.find((d) => d.key === k)).filter((spec): spec is (typeof DOC_SPECS)[number] => !!spec && spec.consent && spec.key !== 'contract').map((spec) => {
-        const st = (r.docs ?? []).find((d) => d.key === spec.key)
-        return (
-          <Fragment key={spec.key}>
-            <DocConsentCard
-              rid={r.id}
-              doc={`pledges:${spec.key}`}
-              title={spec.label}
-              subtitle={`${st?.state === '제공' ? '수령 확인' : '작성 필요'} · 보호자 동의`}
-              defaultOpen={open && spec.key === 'privacy'}
-              body={<PledgeBody spec={spec} state={state} r={r} />}
-            />
-            {/* 1-1-3 안의 '수급자 제재 기록' — 설명서·동의서 바로 뒤에 표(대장)로 둔다 */}
-            {spec.key === 'restraint' ? <RestraintRecord rid={r.id} /> : null}
-          </Fragment>
-        )
-      })}
+    <div className="mt-3 space-y-2">
+      <ResidentAutoStrip state={state} r={r} />
+      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 rounded-xl border-2 border-brand-200 bg-brand-50/60 px-3 py-2">
+        <span className="text-[12.5px] font-extrabold text-ink-800">서약서·동의서 보유</span>
+        <span className="flex items-baseline gap-0.5">
+          <span className="num text-[17px] font-extrabold leading-none text-brand-800">{present}</span>
+          <span className="num text-[12.5px] font-bold text-ink-600">/{items.length} 있다</span>
+        </span>
+        <span className="text-[12px] leading-snug text-ink-600">받아 오면 [있다]만 눌러 두세요 — 본문·서명은 비워 두어도 됩니다.</span>
+        <button
+          type="button"
+          onClick={() => {
+            update((d) => {
+              items.forEach((i) => setDocItemPresence(d, r.id, i.key, '있다'))
+            })
+            setFlash(`서약서·동의서 ${items.length}종을 모두 「있다」로 저장했습니다. 받지 않은 서류는 [없다]로 다시 눌러 주세요.`)
+          }}
+          className="ml-auto rounded-lg border-2 border-brand-600 bg-white px-2.5 py-1 text-[12.5px] font-extrabold text-brand-800 transition hover:bg-brand-50"
+        >
+          모두 있다로 표시
+        </button>
+      </div>
+      <PresenceList
+        items={items}
+        onPick={pickDoc}
+        bodyOf={(k) => {
+          const spec = DOC_SPECS.find((s) => s.key === k)
+          if (!spec) return null
+          const st = (r.docs ?? []).find((d) => d.key === k)
+          return (
+            <div className="space-y-2">
+              <DocConsentCard
+                rid={r.id}
+                doc={`pledges:${spec.key}`}
+                title={spec.label}
+                subtitle={`${st?.state === '제공' ? '수령 확인' : '보유 없음'} · 보호자 동의`}
+                defaultOpen
+                body={<PledgeBody spec={spec} state={state} r={r} />}
+              />
+              {/* 1-1-3 안의 '수급자 제재 기록' — 설명서·동의서 바로 뒤에 표(대장)로 둔다 */}
+              {spec.key === 'restraint' ? <RestraintRecord rid={r.id} /> : null}
+            </div>
+          )
+        }}
+      />
     </div>
   )
 }
