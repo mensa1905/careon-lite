@@ -24,7 +24,7 @@ const TABS: { k: Tab; label: string; hint: string }[] = [
   { k: 'perm', label: '⑧ 직책별 권한', hint: '5-4 권한표' },
 ]
 
-export function UserManualButton() {
+export function UserManualButton({ full = false }: { full?: boolean } = {}) {
   const [open, setOpen] = useState(false)
   const [tab, setTab] = useState<Tab>('start')
   const { go } = useStore()
@@ -39,10 +39,14 @@ export function UserManualButton() {
       <button
         onClick={() => setOpen(true)}
         title="사용 매뉴얼 — 처음 시작·기록·편철·평가자 열람·권한"
-        className="flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-white/15 bg-transparent px-2.5 text-[13px] font-semibold text-hq-100 transition hover:border-white/30 hover:bg-white/10 hover:text-white"
+        className={
+          full
+            ? 'flex w-full items-center justify-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-2 py-1.5 text-[12px] font-bold text-hq-100 transition hover:border-brand-400/70 hover:bg-white/10 hover:text-white'
+            : 'flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-white/15 bg-transparent px-1.5 text-[13px] font-semibold text-hq-100 transition hover:border-white/30 hover:bg-white/10 hover:text-white sm:px-2.5'
+        }
       >
         <Icon.doc className="h-3.5 w-3.5 text-brand-300" />
-        <span className="hidden 2xl:inline">사용 매뉴얼</span>
+        <span className={full ? '' : 'hidden 2xl:inline'}>사용 매뉴얼</span>
         <span className="hidden h-4 w-4 place-items-center rounded-full bg-brand-400 text-[10px] font-extrabold text-hq-900 sm:grid">?</span>
       </button>
 

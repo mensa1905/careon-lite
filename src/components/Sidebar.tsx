@@ -10,6 +10,7 @@ import { Icon, Modal, Btn } from './ui'
 import { access, hasRole, isCeoLogin, meOf, roleLabel } from '../lib/permissions'
 import { activeOrgOf, orgCodeText, orgTypeShort } from '../lib/orgs'
 import { featureOn, groupOn } from '../lib/service'
+import { UserManualButton } from './UserManual'
 import { menuOn, groupMenuOn, featureMenuOn } from '../config/appMode'
 import { requestEvalViewStart } from '../lib/evalView'
 import { SupportPanel } from './Accounts'
@@ -434,6 +435,10 @@ export function Sidebar({
             <Icon.user className="h-3.5 w-3.5" /> 공단 평가자 열람 모드
           </button>
         ) : null}
+        {/* 휴대폰에서는 상단 헤더가 좁아 [사용 매뉴얼]을 이 자리(서랍 맨 아래)에 둔다 */}
+        <div className="mb-1.5 sm:hidden">
+          <UserManualButton full />
+        </div>
         {helpBtn}
         {short ? null : (
           <div className="text-center text-[11.5px] leading-relaxed text-hq-300">

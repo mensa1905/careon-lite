@@ -92,7 +92,10 @@ function Header({ onOpenMenu, onOpenRail }: { onOpenMenu: () => void; onOpenRail
       </div>
 
       <div className="ml-auto flex min-w-0 items-center gap-1 sm:gap-1.5">
-        <UserManualButton />
+        {/* 휴대폰(360·390px)에서는 헤더가 좁아 [사용 매뉴얼]은 메뉴 서랍 맨 아래로 옮긴다(기능은 그대로) */}
+        <span className="hidden shrink-0 sm:block">
+          <UserManualButton />
+        </span>
         <PeriodPrintButton />
         {evalMenuOn ? (
         <button
@@ -121,7 +124,7 @@ function Header({ onOpenMenu, onOpenRail }: { onOpenMenu: () => void; onOpenRail
         <button
           onClick={onOpenRail}
           title="수급자 패널"          className={cn(
-            'flex h-8 items-center gap-1.5 rounded-lg border px-2 text-[13px] font-semibold transition sm:px-2.5',
+            'flex h-8 items-center gap-1.5 rounded-lg border px-1.5 text-[13px] font-semibold transition sm:px-2.5',
             railOpen ? 'border-brand-400 bg-brand-400/20 text-white' : 'border-white/15 bg-transparent text-hq-100 hover:bg-white/10 hover:text-white',
           )}
         >
@@ -311,9 +314,9 @@ function UserSwitcher() {
       onClick={logout}
       title="로그아웃 — 휴대폰 번호로 다시 로그인"
       aria-label="로그아웃"
-      className="grid h-7 w-7 shrink-0 place-items-center rounded-lg text-hq-300 transition hover:bg-white/10 hover:text-white md:h-6 md:w-6"
+      className="ml-0.5 shrink-0 rounded-lg border border-white/15 bg-white/5 px-1 py-1 text-[11.5px] font-bold text-hq-100 transition hover:border-white/30 hover:bg-white/10 hover:text-white sm:ml-1 sm:px-2 sm:text-[12px]"
     >
-      <Icon.close className="h-3 w-3" />
+      로그아웃
     </button>
     </>
   )
