@@ -215,7 +215,7 @@ export function crossCheckResident(state: AppState, rid: string, range: CrossRan
           date,
           item: '체위변경',
           detail: `2-1 요양급여에는 체위변경을 제공한 것으로 적혀 있는데 3-1 간호기록지 그날 칸이 비어 있습니다.`,
-          fix: '3-1 체위변경 관리 칸을 채워 두 서식을 맞춰 주세요(2-1 [간호기록 불러오기]로도 채울 수 있습니다).',
+          fix: '3-1 체위변경 관리 칸을 채워 두 서식을 맞춰 주세요.',
           screen: 'nurse',
         })
       } else if (c21 === '' && c31 === '변경 확인') {

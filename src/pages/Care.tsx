@@ -12,10 +12,10 @@ import { DocToolbar } from '../components/DocMode'
 import { EditFooterBar, FormGate, useEditGate, useResetEditOn } from '../components/EditGate'
 import { logEdit } from '../lib/office'
 import { docAction, hasRole, roleLabel, rolesTextOf } from '../lib/permissions'
-import { importPlan, medText, vitalText, weekLinks, type DayLink } from '../lib/link'
+import { medText, weekLinks, type DayLink } from '../lib/link'
 import { rosterLine, rosterOf, suggestWriter, workingOn, writerNote } from '../lib/roster'
 import { cn } from '../lib/cn'
-import { crossCheckWeek, pressureOf } from '../lib/crossCheck'
+import { crossCheckWeek } from '../lib/crossCheck'
 import { excretionCount, type ExcretionTally } from '../lib/excretion'
 import { CrossBanner } from '../components/CrossBanner'
 import { PeriodBar, PeriodNav } from '../components/PeriodBar'
@@ -304,10 +304,6 @@ export function CarePage() {
   const links = useMemo(() => weekLinks(state, rid, weekStart), [state, rid, weekStart])
   /* 서식 교차점검 — 3-1 간호기록지·12-8 욕창관리와 이번 주 값이 어긋난 곳 */
   const issues = useMemo(() => crossCheckWeek(state, rid, weekStart), [state, rid, weekStart])
-  /* 12-8 욕창예방 관리의 이번 주 단계 — 3-1에서 욕창 '유'로 적힌 날과 함께 보여 준다 */
-  const p32 = pressureOf(state, rid, weekStart)
-  const woundDays = days.filter((d) => (state.nurseWeek?.[`${rid}|${weekStart}`]?.cells?.[d]?.pressure ?? '') === '유')
-  const linkedDays = links.filter((l) => l.any)
 
   /** 당일 근무자 자동 매칭 — 날짜별로 직접 고른 칸은 그대로 두고,
    *  기본 작성자가 휴무·미배치인 날만 5-2의 그날 근무자로 채운다. */
@@ -1093,101 +1089,6 @@ export function CarePage() {
 
       {/* ── 주간 특이사항 및 조치사항 — 원본 요양기록지 TABLE 3 r45~r48 ── */}
       <WeeklyCareNoteCard rid={rid} weekStart={weekStart} editing={editing} onFocus={touch} canWrite={acc.canWrite || acc.canEdit} />
-
-      {/* ── 3. 간호관리 → 2-1 자동 연계 ── */}
-      <Card className="mb-3">
-        <CardHead
-          title="간호·투약 연계"
-          sub="3-1 간호기록지(활력·투약 포함)에 기록된 이번 주 값을 같은 날짜·어르신 기준으로 그대로 가져옵니다. 두 번 적지 않아도 됩니다."
-          icon={<Icon.clock />}
-          right={
-            <div className="flex items-center gap-1.5">
-              <Badge tone={woundDays.length ? 'danger' : p32.hasStage ? 'warn' : 'gray'}>
-                욕창 {woundDays.length ? '유' : p32.hasStage ? '관리 중' : '무'}
-                {p32.hasStage ? ` · ${p32.stage}` : ''}
-              </Badge>
-              <Badge tone={linkedDays.length ? 'brand' : 'gray'}>연계 {linkedDays.length}일</Badge>
-              <Btn
-                size="sm"
-                variant="primary"
-                onClick={() => {
-                  const plan = importPlan(state, rid, weekStart, state.care)
-                  if (!plan.length) {
-                    setFlash('이번 주에 불러올 간호·투약 기록이 없습니다. 3-1·3-4·3-9에 먼저 기록해 주세요.')
-                    return
-                  }
-                  update((s) => {
-                    plan.forEach((p) => {
-                      const k = `${rid}|${p.date}`
-                      const cur = s.care[k] ?? { marks: {}, texts: {}, notes: {} }
-                      const next: CareDay = {
-                        marks: { ...cur.marks },
-                        texts: { ...cur.texts },
-                        notes: { ...cur.notes },
-                        links: { ...(cur.links ?? {}) },
-                      }
-                      p.patch(next)
-                      s.care[k] = next
-                    })
-                  })
-                  setFlash(`간호기록 ${plan.length}일치를 2-1에 불러왔습니다 — ${plan.map((p) => p.summary).join(', ')}`)
-                }}
-                title="3-1·3-4·3-9 기록을 이번 주 2-1의 혈압/체온·건강·간호 특이사항에 채웁니다(손으로 적은 칸은 그대로 둡니다)"
-              >
-                <Icon.copy className="h-3.5 w-3.5" /> 간호기록 불러오기
-              </Btn>
-            </div>
-          }
-        />
-        <div className="grid gap-1.5 p-3 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
-          {linkedDays.length ? (
-            linkedDays.map((l) => (
-              <div key={l.date} className="rounded-xl border border-ink-200 bg-white px-2.5 py-2">
-                <div className="flex items-center gap-1.5">
-                  <b className="num text-[12.5px] text-ink-800">{fmtKo(l.date)}</b>
-                </div>
-                <div className="mt-1 space-y-[2px] text-[11.5px] leading-snug text-ink-800">
-                  {vitalText(l) ? (
-                    <div>
-                      <b className="text-ink-700">활력</b> {vitalText(l)}
-                    </div>
-                  ) : null}
-                  {l.vitals.length ? (
-                    <div className="line-clamp-2 break-keep" title={l.vitals.map((v) => `${v.time} ${v.bp}/${v.temp}`).join(' · ')}>
-                      <b className="text-ink-700">3-1 활력 측정</b>{' '}
-                      {l.vitals.map((v) => `${v.time ? `${v.time} ` : ''}${[v.bp, v.temp].filter(Boolean).join('/')}`).join(' · ')}
-                    </div>
-                  ) : null}
-                  {l.weight ? (
-                    <div>
-                      <b className="text-ink-700">체중</b> {l.weight}kg{l.sugar ? ` · 혈당 ${l.sugar}` : ''}
-                    </div>
-                  ) : null}
-                  {l.conditions.length ? (
-                    <div className="line-clamp-2 break-keep" title={l.conditions.join(' · ')}>
-                      <b className="text-ink-700">간호</b> {l.conditions.join(' · ')}
-                    </div>
-                  ) : null}
-                  {medText(l) ? (
-                    <div className="line-clamp-2 break-keep" title={medText(l)}>
-                      <b className="text-ink-700">투약</b> {medText(l)}
-                    </div>
-                  ) : null}
-                  {l.special ? (
-                    <div className="line-clamp-2" title={l.special}>
-                      <b className="text-ink-700">특이</b> {l.special}
-                    </div>
-                  ) : null}
-                </div>
-              </div>
-            ))
-          ) : (
-            <div className="sm:col-span-2 xl:col-span-4 rounded-xl border border-dashed border-ink-200 px-3 py-4 text-center text-[12.5px] text-ink-600">
-              이번 주에 3-1 간호기록(활력·투약) 기록이 없습니다. 간호조무사가 기록하면 같은 날짜 칸에 자동으로 표시됩니다.
-            </div>
-          )}
-        </div>
-      </Card>
 
       <EditFooterBar
         editing={editing}

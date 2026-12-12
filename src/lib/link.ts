@@ -1,4 +1,4 @@
-import type { AppState, CareDay } from './types'
+import type { AppState } from './types'
 import { addDays, startOfWeek } from './date'
 
 /* ────────────────────────────────────────────────────────────
@@ -55,7 +55,7 @@ export function nurseWeekSpecial(state: AppState, rid: string, date: string) {
   return clean(state.nurseWeek?.[`${rid}|${ws}`]?.special)
 }
 
-/** 그날 그 어르신의 간호·투약 연계 값 */
+/** 그날 그 어르신의 3-1 간호기록 값(활력·체중·투약·특이) — 2-1 표 안에서 그대로 읽어 보여 준다 */
 export function dayLink(state: AppState, rid: string, date: string): DayLink {
   const ws = startOfWeek(date)
   const week = state.nurseWeek?.[`${rid}|${ws}`]
@@ -125,14 +125,6 @@ export function dayLink(state: AppState, rid: string, date: string): DayLink {
   }
 }
 
-/** 그날 2-1 [혈압 / 체온] 칸에 그대로 넣을 짧은 문자열 */
-export function vitalText(link: DayLink) {
-  const parts: string[] = []
-  if (link.bp) parts.push(`혈압 ${link.bp}`)
-  if (link.temp) parts.push(`체온 ${link.temp}`)
-  return parts.join(' / ')
-}
-
 /** 투약 요약 — '아침약 08:00 ✓ / 저녁약 20:00' */
 export function medText(link?: DayLink) {
   if (!link?.meds?.length) return ''
@@ -147,37 +139,4 @@ export function medText(link?: DayLink) {
 /** 주간(월~일) 연계 요약 */
 export function weekLinks(state: AppState, rid: string, weekStart: string): DayLink[] {
   return Array.from({ length: 7 }, (_, i) => dayLink(state, rid, addDays(weekStart, i)))
-}
-
-/**
- * 2-1에 [간호기록 불러오기]로 넣을 값 — 이미 손으로 적은 칸은 덮지 않는다.
- * 혈압/체온, 간호·건강관리 분, 건강·간호 특이사항에만 넣는다.
- */
-export function importPlan(state: AppState, rid: string, weekStart: string, care: Record<string, CareDay>) {
-  const out: { date: string; patch: (d: CareDay) => void; summary: string }[] = []
-  weekLinks(state, rid, weekStart).forEach((link) => {
-    if (!link.any) return
-    const cur = care[`${rid}|${link.date}`]
-    const vital = vitalText(link)
-    const meds = medText(link)
-    const noteParts = [link.special, meds ? `투약: ${meds}` : '', link.conditions.length ? `간호: ${link.conditions.join('·')}` : ''].filter(Boolean)
-    const note = noteParts.join(' / ')
-    const fills: string[] = []
-    if (link.bp && !clean(cur?.texts?.bp)) fills.push('혈압')
-    if (link.temp && !clean(cur?.texts?.temp)) fills.push('체온')
-    if (note && !clean(cur?.notes?.health)) fills.push('건강·간호 특이사항')
-    if (!fills.length) return
-    out.push({
-      date: link.date,
-      summary: `${link.date.slice(5)} ${fills.join('·')}`,
-      patch: (d) => {
-        if (link.bp && !clean(d.texts.bp)) d.texts.bp = link.bp
-        if (link.temp && !clean(d.texts.temp)) d.texts.temp = link.temp
-        if (note && !clean(d.notes.health)) d.notes.health = note
-        if (vital && !clean(d.texts.vitals)) d.texts.vitals = vital
-        d.links = { ...(d.links ?? {}), health: { at: new Date().toISOString(), from: link.from.join('·') } }
-      },
-    })
-  })
-  return out
 }
