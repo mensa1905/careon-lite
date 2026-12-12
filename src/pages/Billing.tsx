@@ -6,9 +6,10 @@ import { PrintPage, PrintTable } from '../components/PrintDocs'
 import { billKey, dueForResident, monthLabel, seedCms, settleState, shiftMonth } from '../data/billing'
 import { navOf } from '../data/catalog'
 import { copayLabel, won } from '../data/fees'
+import { extraCostKey } from '../data/rateTable'
 import { fmtKo, todayISO } from '../lib/date'
 import { cn } from '../lib/cn'
-import type { AppState, BillRow, CmsAccount, Resident } from '../lib/types'
+import type { AppState, BillRow, CmsAccount, ExtraCostItem, Resident } from '../lib/types'
 
 /* ────────────────────────────────────────────────────────────
  * 6 본인부담금관리 — 청구 → 수납 → 미납·독촉 → CMS → 결산 자료
@@ -84,7 +85,7 @@ export function BillingPage({ screen = 'm-7-1' }: { screen?: string }) {
 
   const alive = useMemo(() => state.residents.filter((r) => r.status !== '퇴소'), [state.residents])
   const billing = state.billing ?? {}
-  const dueFor = (rid: string) => dueForResident(state, rid)
+  const dueFor = (rid: string, m = month) => dueForResident(state, rid, m)
   const rowOf = (rid: string, m = month) => billing[billKey(m, rid)]
   const nameOf = (rid: string) => state.residents.find((r) => r.id === rid)?.name ?? rid
   /* 1-1 수급자 기본정보로 바로 이동 — 본인부담률을 고치고 돌아오면 이 화면 금액이 그대로 바뀐다 */
@@ -106,6 +107,14 @@ export function BillingPage({ screen = 'm-7-1' }: { screen?: string }) {
     const row = billing[billKey(m, rid)]
     return row && row.state !== '청구 전' ? row.amount : dueFor(rid).amount
   }
+  /* 기타 실비(약값·병원비·의류 등) — 6-1 간편계산기와 같은 저장칸(`${YYYY-MM}|${수급자}`)을 본다 */
+  const costItems = (rid: string, m = month): ExtraCostItem[] => state.extraCosts?.[extraCostKey(m, rid)] ?? []
+  const setCostItems = (rid: string, next: ExtraCostItem[], m = month) => {
+    update((d) => {
+      d.extraCosts = { ...(d.extraCosts ?? {}), [extraCostKey(m, rid)]: next }
+    })
+  }
+
   /* 이번 달 원장 — 아직 청구서를 만들지 않은 사람은 계약 기준 예상액으로 보여 준다 */
   const board = useMemo(
     () =>
@@ -118,7 +127,7 @@ export function BillingPage({ screen = 'm-7-1' }: { screen?: string }) {
         return { r, row, due, amount, paid, issued, remain: issued ? Math.max(0, amount - paid) : 0, state: row?.state ?? '청구 전' }
       }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [alive, billing, month, state.contracts, state.feeTable, state.rooms],
+    [alive, billing, month, state.contracts, state.feeTable, state.rooms, state.extraCosts, state.residents],
   )
 
   const totals = useMemo(() => {
@@ -997,7 +1006,7 @@ export function BillingPage({ screen = 'm-7-1' }: { screen?: string }) {
       >
         {detail
           ? (() => {
-              const d = dueFor(detail.rid)
+              const d = dueFor(detail.rid, detail.month)
               const res = state.residents.find((x) => x.id === detail.rid)
               const ledger = rowOf(detail.rid, detail.month)
               const amount = ledger && ledger.state !== '청구 전' ? ledger.amount : d.amount
@@ -1055,6 +1064,55 @@ export function BillingPage({ screen = 'm-7-1' }: { screen?: string }) {
                         </div>
                       ))}
                       {!d.extra ? <div className="text-[12px] text-ink-600">등록된 비급여가 없습니다 — 7-2 요양급여 수가설정에서 식대·상급침실료·기타 비용을 확인해 주세요.</div> : null}
+                    </div>
+
+                    {/* ⑦ 기타 실비 — 항목 + 금액 다중 입력 (6-1 간편계산기와 같은 장부) */}
+                    <div className="border-t border-ink-100 px-3 py-2.5">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="text-[12.5px] font-bold text-ink-800">
+                          ⑦ 기타 실비
+                          <span className="ml-1.5 font-normal text-ink-600">{monthLabel(detail.month)} · 약값·병원비·의류 구입비 등</span>
+                        </div>
+                        <span className="flex items-center gap-2">
+                          <b className="num text-[13px] text-ink-900">{won(d.itemsTotal)}</b>
+                          <Btn size="xs" onClick={() => setCostItems(detail.rid, [...costItems(detail.rid, detail.month), { id: `ec${Date.now()}`, name: '', amount: 0 }], detail.month)}>
+                            <Icon.plus className="h-3 w-3" /> 항목 추가
+                          </Btn>
+                        </span>
+                      </div>
+                      {costItems(detail.rid, detail.month).length ? (
+                        <div className="mt-1.5 space-y-1">
+                          {costItems(detail.rid, detail.month).map((it, i) => {
+                            const list = costItems(detail.rid, detail.month)
+                            return (
+                              <div key={it.id} className="flex flex-wrap items-center gap-1.5">
+                                <Inp
+                                  value={it.name}
+                                  onChange={(v) => setCostItems(detail.rid, list.map((x, j) => (j === i ? { ...x, name: v } : x)), detail.month)}
+                                  placeholder="항목명 — 예) 약값"
+                                  ariaLabel="기타 실비 항목명"
+                                  className="min-w-0 flex-1"
+                                />
+                                <Inp
+                                  value={String(it.amount || '')}
+                                  onChange={(v) => setCostItems(detail.rid, list.map((x, j) => (j === i ? { ...x, amount: Number(v.replace(/[^\d]/g, '')) || 0 } : x)), detail.month)}
+                                  placeholder="0"
+                                  ariaLabel="기타 실비 금액"
+                                  className="w-[92px] text-right"
+                                />
+                                <span className="text-[12px] text-ink-600">원</span>
+                                <Btn size="xs" onClick={() => setCostItems(detail.rid, list.filter((_, j) => j !== i), detail.month)} title="이 항목 삭제">
+                                  삭제
+                                </Btn>
+                              </div>
+                            )
+                          })}
+                        </div>
+                      ) : (
+                        <div className="mt-1 text-[11.5px] text-ink-600">
+                          이 달에 적어 둔 기타 실비가 없습니다 — [항목 추가]로 적으면 ⑦ 기타 · ⑧ 비급여 · ⑩ 총액에 바로 더해집니다.
+                        </div>
+                      )}
                     </div>
                   </div>
 
@@ -1224,7 +1282,7 @@ export function FeeStatement({ rid, month }: { rid: string; month: string }) {
   const r = state.residents.find((x) => x.id === rid)
   const c = state.contracts[rid]
   const row = state.billing?.[billKey(month, rid)]
-  const due = dueForResident(state, rid)
+  const due = dueForResident(state, rid, month)
   const ex = due.extras
   /* 청구서를 발행한 달은 원장 금액, 아직 발행 전이면 지금 계약서로 계산한 금액 */
   const amount = row && row.state !== '청구 전' ? row.amount : due.amount
@@ -1363,7 +1421,10 @@ export function FeeStatement({ rid, month }: { rid: string; month: string }) {
             <td className={`${td} num text-right`}>{byCash ? won(byCash) : ''}</td>
           </tr>
           <tr>
-            <td className={`${td} text-center`}>기타⑦{c?.extraNote ? `(${c.extraNote})` : ''}</td>
+            <td className={`${td} text-center`}>
+              기타⑦{c?.extraNote ? `(${c.extraNote})` : ''}
+              {due.items.length ? `[${due.items.map((i) => `${i.name || '실비'} ${won(i.amount)}`).join(' · ')}]` : ''}
+            </td>
             <td className={`${td} num text-right`}>{won(ex.other)}</td>
             <td className={`${td} text-center`}>합계</td>
             <td className={`${td} num text-right`}>{sum ? won(sum) : ''}</td>

@@ -8,12 +8,14 @@ import { SealImg, SealSlot, SEAL_LABEL, type SealKind } from '../components/Seal
 import { PrintPage } from '../components/PrintDocs'
 import { SEAL_COLORS, defaultDesign, sampleSeal, sealDataUrl, shrinkImage, type SealDesign } from '../data/seals'
 import { access } from '../lib/permissions'
-import type { OrgInfo, Seals } from '../lib/types'
+import type { FeeTable, OrgInfo, Seals } from '../lib/types'
 import { cn } from '../lib/cn'
 import { nowStamp } from '../lib/date'
 import { SupportPanel } from '../components/Accounts'
 import { activeOrgOf, orgCodeText, orgTypeShort } from '../lib/orgs'
 import { askConfirm } from '../lib/askConfirm'
+import { won } from '../data/fees'
+import { ensureFeeTable, roomRateOf, tableBasis } from '../data/rateTable'
 
 const KINDS: SealKind[] = ['org', 'rep', 'director']
 
@@ -29,6 +31,12 @@ export function OrgPage() {
   const org1 = activeOrgOf(state)
   const canEdit = access(state, 'm-9-1').canWrite
   const org = useDocMode<OrgInfo>(state.orgInfo, (v) => update((d) => { d.orgInfo = v }), 'org')
+  /* 상급침실료(1인실·2인실) — 7-2 수가설정과 같은 저장칸(state.feeTable.roomTypes)을 쓴다.
+   *  한쪽에서 고쳐 저장하면 다른 쪽도 그대로 바뀐다. */
+  const feeBase = useMemo(() => ensureFeeTable(state.feeTable), [state.feeTable])
+  const fee = useDocMode<FeeTable>(feeBase, (v) => update((d) => { d.feeTable = { ...v, updatedAt: nowStamp() } }), 'fee-org')
+  const canFee = access(state, 'm-9-3').canWrite
+  const feeDays = Math.max(1, Math.round(Number(fee.doc.daysPerMonth) || 30))
   const seals = useDocMode<Seals>(state.seals, (v) => update((d) => { d.seals = v }), 'seals')
   const [busy, setBusy] = useState<SealKind | null>(null)
   const [gen, setGen] = useState<{ kind: SealKind; design: SealDesign }>(() => ({ kind: 'org', design: defaultDesign('org', state.orgInfo) }))
@@ -187,6 +195,7 @@ export function OrgPage() {
             meta={<span>최근 저장 {state.settings.lastSaved || '—'}</span>}
           />
           <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_330px]">
+            <div className="space-y-4">
             <Card>
               <CardHead title="기관 기본정보" sub="공단 신고·계약서·내부 기안에 쓰는 값" icon={<Icon.home />} />
               <div className="grid gap-3 p-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -228,6 +237,80 @@ export function OrgPage() {
                 </Field>
               </div>
             </Card>
+
+            {/* ── 상급침실료 — 7-2 수가설정과 같은 칸을 본다 ───────────────── */}
+            <Card>
+              <CardHead
+                title="상급침실료 (1인실·2인실)"
+                sub="호실(7-3)의 인실 구분에 따라 어르신 본인부담에 붙는 1일 비용 — 7-2 수가설정과 같은 값입니다"
+                icon={<Icon.home />}
+                right={
+                  <span className="flex items-center gap-1.5">
+                    <Badge tone="gray">{fee.doc.year ?? 2027}년</Badge>
+                    {fee.editing ? (
+                      <>
+                        <Btn size="xs" variant="primary" onClick={() => { fee.commit(); setFlash('상급침실료를 저장했습니다. 7-2 수가설정·1-1 호실·6-1 계산기·6번 청구에 같은 값으로 반영됩니다.') }}>
+                          저장
+                        </Btn>
+                        <Btn size="xs" onClick={fee.cancel}>취소</Btn>
+                      </>
+                    ) : (
+                      <Btn size="xs" onClick={fee.begin} disabled={!canFee} title={canFee ? '상급침실료 수정' : '대표·시설장만 수정할 수 있습니다'}>수정</Btn>
+                    )}
+                  </span>
+                }
+              />
+              <div className="p-3">
+                <div className="overflow-x-auto">
+                  <table className="grid-table min-w-[420px]">
+                    <thead>
+                      <tr>
+                        <th className="w-[150px]">인실 구분</th>
+                        <th className="w-[150px] text-right">1일 비용</th>
+                        <th className="text-right">월 환산({feeDays}일)</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {['다인실', '2인실', '1인실'].map((type) => {
+                        const i = fee.doc.roomTypes.findIndex((r) => r.name === type)
+                        const rate = roomRateOf(fee.doc, type)
+                        const label = type === '다인실' ? '일반실(다인실)' : type
+                        return (
+                          <tr key={type}>
+                            <td className="font-semibold text-ink-900">{label}</td>
+                            <td className="text-right">
+                              {fee.editing && i >= 0 ? (
+                                <span className="inline-flex items-center gap-1">
+                                  <Inp
+                                    value={String(fee.draft.roomTypes[i].daily)}
+                                    onChange={(v) => fee.setDraft((d) => ({
+                                      ...d,
+                                      roomTypes: d.roomTypes.map((r, j) => (j === i ? { ...r, daily: Number(String(v).replace(/[^\d]/g, '')) || 0 } : r)),
+                                    }))}
+                                    inputMode="numeric"
+                                    ariaLabel={`${label} 1일 비용`}
+                                    className="w-[104px] text-right"
+                                  />
+                                  <span className="text-[12.5px] font-semibold text-ink-600">원</span>
+                                </span>
+                              ) : (
+                                <b className={cn('num text-[13px]', rate ? 'text-ink-900' : 'text-ink-500')}>{won(rate)}</b>
+                              )}
+                            </td>
+                            <td className={cn('num text-right text-[13px]', rate ? 'text-ink-700' : 'text-ink-500')}>{won(rate * feeDays)}</td>
+                          </tr>
+                        )
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+                <p className="mt-2 text-[11.5px] leading-relaxed text-ink-600">
+                  {tableBasis(fee.doc)} · 일반실(다인실)은 0원이 보통입니다. 이 값은 7-2 수가설정·③ 상급침실료와 같은 칸이라,
+                  어느 화면에서 고쳐 저장해도 1-1 호실 배정 · 6-1 간편계산기 · 6번 본인부담금 ⑤에 바로 함께 쓰입니다.
+                </p>
+              </div>
+            </Card>
+            </div>
 
             <div className="space-y-4">
               <Card>

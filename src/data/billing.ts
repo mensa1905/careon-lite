@@ -1,7 +1,7 @@
-import type { AppState, BillRow, CareContract, CmsAccount, FeeTable, LivingRoom, Resident } from '../lib/types'
+import type { AppState, BillRow, CareContract, CmsAccount, ExtraCostItem, FeeTable, LivingRoom, Resident } from '../lib/types'
 import { addDays, todayISO } from '../lib/date'
 import { copayLabel, extraMonthlyOf, feeBreakdown, feeOfGrade, roomTypeOf, won, type ExtraSummary } from './fees'
-import { contractDaily, DEFAULT_FEE_TABLE, feeModeOf, tableExtras, typeOfRoom } from './rateTable'
+import { contractDaily, DEFAULT_FEE_TABLE, extraCostKey, extraCostTotal, feeModeOf, tableExtras, typeOfRoom, withExtraCosts } from './rateTable'
 
 /**
  * 본인부담률·등급은 「1-1 수급자 기본정보」가 기준이다.
@@ -60,18 +60,23 @@ export interface DueOf {
   /** 상급침실 유형·생활실 이름 — 명세서 ⑤ 근거 */
   roomType: string
   roomName: string
+  /** ⑦ 기타 실비 — 항목별로 적은 그 달 잡비(약값·병원비·의류 등) */
+  items: ExtraCostItem[]
+  /** 기타 실비 합계 */
+  itemsTotal: number
 }
 
 /**
  * 그 달 청구액을 계산한다.
  *  · 7-2 요양급여 수가설정(기관 표준) + 1-1 생활실(호실) → 비급여 자동 산정.
  *  · 계약서에서 '개별 단가(custom)'로 바꾼 어르신은 계약서의 칸을 쓴다.
+ *  · 그 달 기타 실비(항목+금액)는 ⑦ 기타에 더해 ⑧ 비급여·⑩ 총액에 들어간다.
  */
 export function dueOf(
   contract: CareContract | undefined,
   grade?: string,
   residentRate?: number,
-  opts: { table?: FeeTable; rooms?: LivingRoom[]; roomName?: string } = {},
+  opts: { table?: FeeTable; rooms?: LivingRoom[]; roomName?: string; items?: ExtraCostItem[] } = {},
 ): DueOf {
   const table = opts.table ?? DEFAULT_FEE_TABLE
   const g = grade ?? contract?.grade ?? '3등급'
@@ -83,8 +88,12 @@ export function dueOf(
   const roomName = String(opts.roomName ?? '').trim()
   const roomType = typeOfRoom(opts.rooms, roomName) || roomTypeOf(roomName)
   /* 비급여는 7-2 표준 수가(식대·상급침실료·기타)로 계산한다 — 계약서가 개별 단가면 그 값을 쓴다 */
-  const extras =
-    mode === 'custom' ? extraMonthlyOf(contract ?? {}, days) : tableExtras(table, { roomName, roomType, days })
+  const items = opts.items ?? []
+  const itemsTotal = extraCostTotal(items)
+  const extras = withExtraCosts(
+    mode === 'custom' ? extraMonthlyOf(contract ?? {}, days) : tableExtras(table, { roomName, roomType, days }),
+    items,
+  )
   const extra = extras.total
   const b = feeBreakdown({ daily, days, copayRate: rate })
   const where = roomName ? ` · ${roomName}` : ''
@@ -102,14 +111,18 @@ export function dueOf(
     mode,
     roomType,
     roomName,
+    items,
+    itemsTotal,
   }
 }
 
 /** 1-1 기본정보·생활실을 읽어 그 어르신의 청구액을 계산한다(화면·장부 공통) */
-export function dueForResident(state: AppState, rid: string): DueOf {
+export function dueForResident(state: AppState, rid: string, month?: string): DueOf {
   const r = state.residents?.find((x) => x.id === rid)
   const c = state.contracts?.[rid]
-  return dueOf(c, r?.grade, r?.copayRate, { table: state.feeTable, rooms: state.rooms, roomName: r?.room })
+  const m = month || todayISO().slice(0, 7)
+  const items = state.extraCosts?.[extraCostKey(m, rid)] ?? []
+  return dueOf(c, r?.grade, r?.copayRate, { table: state.feeTable, rooms: state.rooms, roomName: r?.room, items })
 }
 
 const methodOf = (contract?: CareContract) =>

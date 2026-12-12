@@ -1,0 +1,5 @@
+Nanum Pen Script (나눔손글씨 펜)
+- 출처: https://github.com/google/fonts/tree/main/ofl/nanumpenscript
+- 라이선스: SIL Open Font License 1.1 (OFL)
+- 케어온에서는 5-6 운영위원 화면의 [자동 필기체 서명 생성] 미리보기용으로,
+  한글 음절(U+AC00–D7A3)·ASCII만 남겨 woff2로 줄인 파일(nanum-pen.woff2)을 쓴다.

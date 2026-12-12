@@ -900,6 +900,10 @@ export interface MealRates {
 
 /** 7-2 요양급여 수가설정 — 기관 표준 수가표 */
 export interface FeeTable {
+  /** 수가 기준 연도 — 2026(현행 고시) · 2027(의결값) */
+  year?: number
+  /** 기관 유형 — home 노인요양공동생활가정 · facility 노인요양시설 */
+  kind?: 'home' | 'facility'
   /** 등급 → 1일 급여수가(원) */
   grades: Record<string, number>
   /** 월 급여일수 기본값 */
@@ -911,6 +915,17 @@ export interface FeeTable {
   from: string
   /** 마지막 저장 시각 */
   updatedAt?: string
+}
+
+/** 비급여 기타 실비 — 어르신·월별로 항목명 + 금액(약값 · 병원비 · 의류 구입비 등) */
+export interface ExtraCostItem {
+  id: string
+  /** 항목명 — 예) 약값 · 병원비 · 의류 구입비 */
+  name: string
+  /** 금액(원) */
+  amount: number
+  /** 날짜·메모 */
+  note?: string
 }
 
 /** 7-3 건물 및 생활실 설정 — 생활실 한 칸 */
@@ -2075,7 +2090,10 @@ export interface AppState {
   /** 7 본인부담금 월별 청구·수납 — `${YYYY-MM}|${rid}` */
   billing: Record<string, BillRow>
   /** 7-2 요양급여 수가설정 — 기관 표준 수가표(없으면 기본값) */
+  /** 7-2 요양급여 수가설정 */
   feeTable?: FeeTable
+  /** 비급여 기타 실비 — `${YYYY-MM}|${rid}` → 항목 목록(6-1 간편계산기·6 본인부담금 공통) */
+  extraCosts?: Record<string, ExtraCostItem[]>
   /** 7-3 건물 및 생활실 설정 — 생활실 목록 */
   rooms?: LivingRoom[]
   /** 7-4 CMS 자동이체 신청 — rid → 계좌 */

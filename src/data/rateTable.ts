@@ -10,8 +10,21 @@
  *    2026년 공단 고시 수가를 그대로 넣었다. 값은 7-2에서 고칠 수 있다.
  * ──────────────────────────────────────────────────────────── */
 
-import { GRADE_FEES, SNACK_DAY_DEFAULT, extraMonthlyOf, roomTypeOf, won, type ExtraSummary } from './fees'
-import type { CareContract, ExtraFeeItem, FeeTable, LivingRoom, MealRates, RoomTypeRate } from '../lib/types'
+import {
+  DEFAULT_FEE_KIND,
+  DEFAULT_FEE_YEAR,
+  FACILITY_KIND_LABEL,
+  FEE_PRESETS,
+  GRADE_FEES,
+  SNACK_DAY_DEFAULT,
+  extraMonthlyOf,
+  feePresetOf,
+  roomTypeOf,
+  won,
+  type ExtraSummary,
+  type FacilityKind,
+} from './fees'
+import type { CareContract, ExtraCostItem, ExtraFeeItem, FeeTable, LivingRoom, MealRates, RoomTypeRate } from '../lib/types'
 
 /** 급여일수 기본값 — 1일 단가를 월액으로 환산할 때 쓴다 */
 export const DEFAULT_DAYS = 30
@@ -32,27 +45,64 @@ export const DEFAULT_EXTRAS: ExtraFeeItem[] = [
   { id: 'hygiene', name: '위생용품·기저귀', group: 'etc', amount: 0, unit: '월', on: false, note: '희망자만 부과' },
 ]
 
+/** 기본 수가 벌 — 2027년 노인요양공동생활가정(2026.10.30 의결값) */
+export const DEFAULT_PRESET = feePresetOf(DEFAULT_FEE_YEAR, DEFAULT_FEE_KIND)
+
 export const DEFAULT_FEE_TABLE: FeeTable = {
-  grades: Object.fromEntries(GRADE_FEES.map((g) => [g.grade, g.daily])),
+  year: DEFAULT_FEE_YEAR,
+  kind: DEFAULT_FEE_KIND,
+  grades: { ...DEFAULT_PRESET.grades },
   daysPerMonth: DEFAULT_DAYS,
   meal: { ...DEFAULT_MEAL },
   roomTypes: DEFAULT_ROOM_TYPES.map((r) => ({ ...r })),
   extras: DEFAULT_EXTRAS.map((e) => ({ ...e })),
-  from: '2026-01-01',
+  from: DEFAULT_PRESET.from,
 }
+
+/** 수가표의 연도·기관 유형 — 저장본에 없으면 적용일에서 읽는다 */
+export function yearOfTable(t?: Partial<FeeTable> | null): number {
+  const y = Number(t?.year)
+  if (y) return y
+  const from = String(t?.from ?? '')
+  const letter = /^(\d{4})/.exec(from)
+  return letter ? Number(letter[1]) : DEFAULT_FEE_YEAR
+}
+
+export function kindOfTable(t?: Partial<FeeTable> | null): FacilityKind {
+  return t?.kind === 'facility' ? 'facility' : 'home'
+}
+
+/** 「2027년 노인요양공동생활가정 · 적용일 2027-01-01」 — 화면에 기준으로 적는다 */
+export function tableBasis(t: FeeTable): string {
+  const p = feePresetOf(t.year ?? yearOfTable(t), t.kind ?? kindOfTable(t))
+  return `${p.year}년 ${FACILITY_KIND_LABEL[p.kind]} · 적용일 ${t.from}`
+}
+
+const sameGrades = (a: Record<string, number> | undefined, b: Record<string, number>) =>
+  Object.keys(b).every((k) => Number(a?.[k]) === Number(b[k]))
 
 /** 저장본에 담긴 수가표를 지금 형식으로 맞춘다 — 빠진 칸은 기본값으로 채운다 */
 export function ensureFeeTable(t?: Partial<FeeTable> | null): FeeTable {
-  const base = DEFAULT_FEE_TABLE
-  const grades: Record<string, number> = { ...base.grades }
+  /* 7-2를 한 번도 손대지 않은 예전 저장본(2026년 값 그대로 · 저장 기록 없음)은
+   * 2027년 수가로 올려 둔다 — 사용자 지시(2026-12-12) “27년 거 넣어 놔”.
+   *  기관이 값을 고친 저장본은 그대로 둔다(updatedAt이 있거나 값이 다르면 손대지 않는다). */
+  const legacy2026 = FEE_PRESETS.find((p) => p.key === 'home-2026')!
+  const untouched = !!t && !t.year && !t.updatedAt && sameGrades(t.grades, legacy2026.grades)
+  if (untouched) t = { ...t, year: DEFAULT_FEE_YEAR, kind: DEFAULT_FEE_KIND, grades: { ...DEFAULT_PRESET.grades }, from: DEFAULT_PRESET.from }
+
+  const year = yearOfTable(t)
+  const kind = kindOfTable(t)
+  const preset = feePresetOf(year, kind)
+  const base = preset.grades
+  const grades: Record<string, number> = { ...base }
   Object.entries(t?.grades ?? {}).forEach(([k, v]) => {
     const n = Number(v)
-    if (Number.isFinite(n) && n >= 0) grades[k] = Math.round(n)
+    if (Number.isFinite(n) && n > 0) grades[k] = Math.round(n)
   })
-  const roomTypes = (t?.roomTypes ?? base.roomTypes)
+  const roomTypes = (t?.roomTypes ?? DEFAULT_ROOM_TYPES)
     .map((r) => ({ name: String(r?.name ?? '').trim(), daily: Math.max(0, Math.round(Number(r?.daily) || 0)), note: r?.note }))
     .filter((r) => r.name)
-  const extras = (t?.extras ?? base.extras)
+  const extras = (t?.extras ?? DEFAULT_EXTRAS)
     .map((e, i) => ({
       id: String(e?.id ?? `x${i + 1}`),
       name: String(e?.name ?? '').trim() || `항목 ${i + 1}`,
@@ -62,19 +112,21 @@ export function ensureFeeTable(t?: Partial<FeeTable> | null): FeeTable {
       on: e?.on !== false,
       note: e?.note,
     }))
-  const mealIn = t?.meal ?? base.meal
+  const mealIn = t?.meal ?? DEFAULT_MEAL
   return {
+    year,
+    kind,
     grades,
-    daysPerMonth: Math.max(1, Math.round(Number(t?.daysPerMonth) || base.daysPerMonth)),
+    daysPerMonth: Math.max(1, Math.round(Number(t?.daysPerMonth) || DEFAULT_DAYS)),
     meal: {
       breakfast: Math.max(0, Math.round(Number(mealIn.breakfast) || 0)),
       lunch: Math.max(0, Math.round(Number(mealIn.lunch) || 0)),
       dinner: Math.max(0, Math.round(Number(mealIn.dinner) || 0)),
       snack: Math.max(0, Math.round(Number(mealIn.snack) || 0)),
     },
-    roomTypes: roomTypes.length ? roomTypes : base.roomTypes.map((r) => ({ ...r })),
+    roomTypes: roomTypes.length ? roomTypes : DEFAULT_ROOM_TYPES.map((r) => ({ ...r })),
     extras,
-    from: t?.from || base.from,
+    from: t?.from || `${year}-01-01`,
     updatedAt: t?.updatedAt,
   }
 }
@@ -152,6 +204,41 @@ export function tableExtras(
 /** 계약서가 어느 수가를 쓰는가 — 값이 없으면 7-2 표준 수가(table) */
 export function feeModeOf(c?: CareContract | null): 'table' | 'custom' {
   return c?.feeMode === 'custom' ? 'custom' : 'table'
+}
+
+/* ────────────── ⑦ 기타 실비 — 항목 + 금액 다중 입력 ──────────────
+ *  · 약값 · 병원비 · 의류 구입비처럼 그 달 실제로 나간 잡비를 어르신별로 적는다.
+ *  · 6-1 간편계산기와 6 본인부담금이 같은 저장칸(`${YYYY-MM}|${rid}`)을 본다.
+ *  · 7-2의 표준 기타 비용(이·미용·위생용품)과는 별도로 ⑦ 기타에 더해진다.
+ * ──────────────────────────────────────────────── */
+
+export const extraCostKey = (month: string, rid: string) => `${month}|${rid}`
+
+/** 그 어르신·그 달의 기타 실비 목록 */
+export function extraCostsOf(items: Record<string, ExtraCostItem[]> | undefined, month: string, rid?: string): ExtraCostItem[] {
+  if (!rid) return []
+  return items?.[extraCostKey(month, rid)] ?? []
+}
+
+export function extraCostTotal(items?: ExtraCostItem[]): number {
+  return (items ?? []).reduce((a, i) => a + (Number(i.amount) || 0), 0)
+}
+
+/** 비급여 ⑧에 기타 실비를 더한다 — 명세서 ⑦ 기타 줄에 항목명과 함께 합산 */
+export function withExtraCosts(sum: ExtraSummary, items?: ExtraCostItem[]): ExtraSummary {
+  const add = extraCostTotal(items)
+  if (!add) return sum
+  const names = (items ?? []).filter((i) => Number(i.amount) > 0).map((i) => `${i.name || '기타'} ${won(i.amount)}`).join(' · ')
+  return {
+    ...sum,
+    other: sum.other + add,
+    total: sum.total + add,
+    lines: sum.lines.map((l) =>
+      l.key === 'other'
+        ? { ...l, amount: l.amount + add, hint: [l.hint && l.hint !== '해당 없음' ? l.hint : '', names].filter(Boolean).join(' · ') }
+        : l,
+    ),
+  }
 }
 
 /** 계약에 적용되는 비급여 — 'table'이면 7-2 표준, 'custom'이면 계약서의 개별 단가 */

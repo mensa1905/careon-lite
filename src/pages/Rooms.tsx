@@ -4,7 +4,7 @@ import { PageHead } from '../components/PageHead'
 import { Badge, Banner, Btn, Card, CardHead, Icon, Inp, Pick, Stat } from '../components/ui'
 import { DocToolbar, useDocMode } from '../components/DocMode'
 import { access } from '../lib/permissions'
-import { won } from '../data/fees'
+import { won, roomTypeLabel } from '../data/fees'
 import { ensureFeeTable, roomRateOf } from '../data/rateTable'
 import type { LivingRoom } from '../lib/types'
 import { cn } from '../lib/cn'
@@ -142,10 +142,10 @@ export function RoomsPage() {
                               onPick={(v) => patch(i, { type: v })}
                               size="xs"
                               ariaLabel={`${r.name} 인실 구분`}
-                              options={table.roomTypes.map((t) => ({ value: t.name, label: t.name }))}
+                              options={table.roomTypes.map((t) => ({ value: t.name, label: roomTypeLabel(t.name) }))}
                             />
                           ) : (
-                            <Badge tone={daily ? 'blue' : 'gray'}>{r.type}</Badge>
+                            <Badge tone={daily ? 'blue' : 'gray'}>{roomTypeLabel(r.type)}</Badge>
                           )}
                         </td>
                         <td className="text-right">
@@ -238,7 +238,7 @@ export function RoomsPage() {
           <div className="divide-y divide-ink-100">
             {totals.roomTypes.map((t) => (
               <div key={t.name} className="flex items-center justify-between gap-2 px-4 py-2.5">
-                <span className="text-[13px] font-semibold text-ink-800">{t.name}</span>
+                <span className="text-[13px] font-semibold text-ink-800">{roomTypeLabel(t.name)}</span>
                 <span className="flex items-center gap-2">
                   <span className="text-[12.5px] text-ink-600">{t.count}실</span>
                   <b className="num text-[13px] text-ink-900">{won(roomRateOf(table, t.name))} /일</b>

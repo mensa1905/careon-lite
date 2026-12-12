@@ -1,1 +1,0 @@
-function e(e){return new Worker(`/careon-lite/assets/pdf.worker.min-BOY3FM-F.js`,{name:e?.name})}export{e as default};

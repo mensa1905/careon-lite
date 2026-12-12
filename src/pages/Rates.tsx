@@ -5,8 +5,8 @@ import { Badge, Banner, Btn, Card, CardHead, Field, Icon, Inp, Pick, Stat } from
 import { DocToolbar, Ro, useDocMode } from '../components/DocMode'
 import { access } from '../lib/permissions'
 import { nowStamp } from '../lib/date'
-import { won } from '../data/fees'
-import { DEFAULT_FEE_TABLE, ensureFeeTable, mealDayOf, roomRateOf, tableExtras } from '../data/rateTable'
+import { won, FEE_PRESETS, FACILITY_KIND_LABEL, feePresetOf, roomTypeLabel } from '../data/fees'
+import { DEFAULT_FEE_TABLE, ensureFeeTable, mealDayOf, roomRateOf, tableBasis, tableExtras } from '../data/rateTable'
 import type { ExtraFeeItem, FeeTable } from '../lib/types'
 import { cn } from '../lib/cn'
 
@@ -21,22 +21,6 @@ import { cn } from '../lib/cn'
  * ──────────────────────────────────────────────────────────── */
 
 const GRADES = ['1등급', '2등급', '3등급', '4등급', '5등급', '인지지원등급']
-
-/** 공단 고시 2026년 시설급여 1일 수가 — 기관 유형별 기본값 */
-const PRESETS: { key: string; label: string; caption: string; grades: Record<string, number> }[] = [
-  {
-    key: 'home',
-    label: '노인요양공동생활가정',
-    caption: '고시 제44조제2항',
-    grades: { '1등급': 74590, '2등급': 69210, '3등급': 63800, '4등급': 63800, '5등급': 63800, 인지지원등급: 63800 },
-  },
-  {
-    key: 'facility',
-    label: '노인요양시설',
-    caption: '요양보호사 2.1명당 1명 이상',
-    grades: { '1등급': 93070, '2등급': 86340, '3등급': 81540, '4등급': 81540, '5등급': 81540, 인지지원등급: 81540 },
-  },
-]
 
 const num = (v: string) => Number(String(v).replace(/[^\d]/g, '')) || 0
 
@@ -86,6 +70,9 @@ export function RatesPage() {
   const tableUsers = state.residents.filter((r) => r.status !== '퇴소' && state.contracts?.[r.id]?.feeMode !== 'custom')
   const customUsers = state.residents.filter((r) => r.status !== '퇴소' && state.contracts?.[r.id]?.feeMode === 'custom')
   const sample = tableExtras(t, { roomName: '1인실', roomType: '1인실', days })
+  const preset = feePresetOf(t.year, t.kind)
+  /* 연도별로 묶어 둔다 — 2027년(의결값)을 먼저 보여 준다 */
+  const presetYears = [2027, 2026]
 
   return (
     <>
@@ -120,6 +107,7 @@ export function RatesPage() {
         lockReason="수가 설정은 대표·시설장만 수정할 수 있습니다."
         meta={
           <>
+            <span>기준 <b className="text-ink-800">{preset.year}년 {FACILITY_KIND_LABEL[preset.kind]}</b>{preset.confirmed ? '' : ' (고시 개정 전 의결값)'}</span>
             <span>적용일 <b className="num text-ink-800">{base.from}</b></span>
             {base.updatedAt ? <span>최근 저장 <b className="num text-ink-700">{base.updatedAt}</b></span> : null}
             {doc.dirty ? <span className="font-semibold text-warn-700">저장하지 않은 변경</span> : null}
@@ -133,38 +121,56 @@ export function RatesPage() {
           <Card>
             <CardHead
               title="① 급여 기본 수가"
-              sub="등급별 1일 급여수가 — 6번 청구의 ① 본인부담금(1일 수가 × 급여일수 × 본인부담률)이 됩니다"
+              sub="등급별 1일 급여수가 — 6-1 간편계산기와 6번 청구의 ① 본인부담금(1일 수가 × 급여일수 × 본인부담률)이 됩니다"
               icon={<Icon.doc />}
-              right={<Badge tone="blue">{days}일 기준</Badge>}
+              right={
+                <span className="flex items-center gap-1.5">
+                  <Badge tone={preset.confirmed ? 'gray' : 'warn'}>
+                    {preset.year}년 {FACILITY_KIND_LABEL[preset.kind]}
+                  </Badge>
+                  <Badge tone="gray">{days}일 기준</Badge>
+                </span>
+              }
             />
             <div className="p-3">
               {doc.editing ? (
-                <div className="mb-2 flex flex-wrap items-center gap-1.5">
-                  <span className="text-[12.5px] font-semibold text-ink-600">공단 고시값 불러오기</span>
-                  {PRESETS.map((p) => (
-                    <Btn
-                      key={p.key}
-                      size="sm"
-                      onClick={() => {
-                        doc.patch({ grades: { ...doc.draft.grades, ...p.grades } })
-                        setFlash(`${p.label} 2026년 수가(${p.caption})를 불러왔습니다. [저장]을 누르세요.`)
-                      }}
-                      title={p.caption}
-                    >
-                      {p.label}
-                    </Btn>
-                  ))}
-                  <span className="ml-auto flex items-center gap-1.5">
-                    <span className="text-[12.5px] font-semibold text-ink-600">월 급여일수</span>
-                    <Inp
-                      value={String(doc.draft.daysPerMonth)}
-                      onChange={(v) => doc.patch({ daysPerMonth: Math.max(1, Math.min(31, num(v))) })}
-                      inputMode="numeric"
-                      ariaLabel="월 급여일수"
-                      className="w-[64px] text-center"
-                    />
-                    <span className="text-[12.5px] font-semibold text-ink-600">일</span>
-                  </span>
+                <div className="mb-2 space-y-1.5 rounded-lg bg-ink-50 px-2.5 py-2">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="mr-1 text-[12.5px] font-semibold text-ink-600">공단 수가 불러오기</span>
+                    {presetYears.map((y) => (
+                      <span key={y} className="flex flex-wrap items-center gap-1">
+                        <span className="text-[11.5px] font-bold text-ink-500">{y}년</span>
+                        {FEE_PRESETS.filter((p) => p.year === y).map((p) => (
+                          <Btn
+                            key={p.key}
+                            size="sm"
+                            onClick={() => {
+                              doc.patch({ grades: { ...doc.draft.grades, ...p.grades }, year: p.year, kind: p.kind, from: p.from })
+                              setFlash(`${p.year}년 ${p.label} 수가(${p.caption})를 불러왔습니다. [저장]을 누르면 6-1·6번에 바로 반영됩니다.`)
+                            }}
+                            title={p.caption}
+                          >
+                            {p.short}
+                            {p.confirmed ? '' : ' (의결)'}
+                          </Btn>
+                        ))}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="text-[11.5px] leading-relaxed text-ink-600">{preset.caption} · {preset.source}</span>
+                    <span className="ml-auto flex items-center gap-1.5">
+                      <span className="text-[12.5px] font-semibold text-ink-600">월 급여일수</span>
+                      <Inp
+                        value={String(doc.draft.daysPerMonth)}
+                        onChange={(v) => doc.patch({ daysPerMonth: Math.max(1, Math.min(31, num(v))) })}
+                        inputMode="numeric"
+                        ariaLabel="월 급여일수"
+                        className="w-[64px] text-center"
+                      />
+                      <span className="text-[12.5px] font-semibold text-ink-600">일</span>
+                    </span>
+                  </div>
                 </div>
               ) : null}
               <div className="overflow-x-auto">
@@ -203,8 +209,13 @@ export function RatesPage() {
                 </table>
               </div>
               <p className="mt-2 text-[12px] leading-relaxed text-ink-600">
-                2026년 공단 고시(노인요양공동생활가정)는 1등급 74,590원 · 2등급 69,210원 · 3~5등급 63,800원입니다. 기관이
-                노인요양시설이면 위 [노인요양시설] 값을 불러오세요. 본인부담률은 어르신마다 1-1 기본정보에서 정합니다(감경 0·6·8·12%).
+                지금 표는 <b className="text-ink-800">{tableBasis(t)}</b>입니다. {preset.year}년 {FACILITY_KIND_LABEL[preset.kind]} 수가는 1등급{' '}
+                <b className="num text-ink-800">{won(preset.grades['1등급'])}</b> · 2등급 <b className="num text-ink-800">{won(preset.grades['2등급'])}</b> · 3~5등급{' '}
+                <b className="num text-ink-800">{won(preset.grades['3등급'])}</b>입니다. ({preset.confirmed ? '고시 확정' : '고시 개정 전 · 2026.10.30 장기요양위원회 의결값'})
+                <br />
+                2027년 공동생활가정은 2026년(1등급 74,590 · 2등급 69,210 · 3~5등급 63,800원)보다 약 3.6% 오른 금액이고,
+                2027년 금액을 담은 개정 고시는 2026-12-12 확인 시점에 아직 나오지 않았습니다(현행 고시 제2026-189호).
+                2026년 12월까지 청구는 [2026년] 수가를, 2027년 1월부터는 [2027년] 수가를 쓰면 됩니다. 본인부담률은 어르신마다 1-1 기본정보에서 정합니다(감경 0·6·8·12%).
               </p>
             </div>
           </Card>
@@ -296,7 +307,7 @@ export function RatesPage() {
                             {doc.editing ? (
                               <Inp value={doc.draft.roomTypes[i].name} onChange={(v) => patchRoomType(i, { name: v })} ariaLabel="인실 유형 이름" className="w-[116px]" />
                             ) : (
-                              <b className="text-[13px] text-ink-900">{r.name}</b>
+                              <b className="text-[13px] text-ink-900">{roomTypeLabel(r.name)}</b>
                             )}
                           </td>
                           <td className="text-right">

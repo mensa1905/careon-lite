@@ -11,7 +11,7 @@ import {  access, rolesTextOf } from '../lib/permissions'
 import { polish } from '../lib/ai'
 import { ageOf, fmtKo } from '../lib/date'
 import { STAFF_ROLES } from '../data/catalog'
-import { extraTotalOf, feeOfGrade, copayLabel, won } from '../data/fees'
+import { extraTotalOf, feeOfGrade, copayLabel, roomTypeLabel, won } from '../data/fees'
 import { contractExtras, DEFAULT_FEE_TABLE, ensureFeeTable, roomRateOf, typeOfRoom } from '../data/rateTable'
 import type { Resident } from '../lib/types'
 import { useDraft } from '../lib/useDraft'
@@ -340,6 +340,27 @@ export function BasicPage({
                         등록된 생활실이 없습니다 — 7-3 건물 및 생활실 설정에서 먼저 방을 등록해 주세요.
                       </div>
                     )}
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="text-[11.5px] font-semibold text-ink-600">인실 구분으로 바로 지정</span>
+                      {(['다인실', '2인실', '1인실'] as const).map((type) => {
+                        const rate = roomRateOf(feeTable, type)
+                        const on = draftRoomType === type && !rooms.some((rm) => rm.name === draft.room)
+                        return (
+                          <button
+                            key={type}
+                            type="button"
+                            onClick={() => patch({ room: type })}
+                            title={`${roomTypeLabel(type)} · 1일 ${won(rate)}`}
+                            className={cn(
+                              'rounded-lg border px-2 py-[3px] text-[12px] font-semibold transition',
+                              on ? 'border-brand-700 bg-brand-100 text-brand-900' : 'border-ink-200 bg-white text-ink-700 hover:border-brand-400',
+                            )}
+                          >
+                            {roomTypeLabel(type)} · {rate ? `1일 ${won(rate)}` : '추가비용 없음'}
+                          </button>
+                        )
+                      })}
+                    </div>
                     <div className="flex flex-wrap items-center gap-1.5">
                       <Inp value={draft.room} onChange={(v) => patch({ room: v })} placeholder="호실 직접 입력 — 예) 201호" ariaLabel="생활실 직접 입력" className="min-w-0 flex-1" />
                       <Btn size="sm" onClick={() => go('m-9-2')} title="7-3 건물 및 생활실 설정">

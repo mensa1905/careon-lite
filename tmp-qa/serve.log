@@ -1,0 +1,4 @@
+127.0.0.1 - - [12/Dec/2026 16:18:43] "GET /careon/ HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 16:18:43] "GET /careon/assets/index-pa5JU00A.css HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 16:18:43] "GET /careon/assets/index-BTASkcm6.js HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 16:18:43] "GET /careon/favicon.svg HTTP/1.1" 200 -
