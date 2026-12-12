@@ -590,6 +590,8 @@ export interface MedRxRow {
   startDate: string
   /** 시작일의 잔여 개수 */
   startCount: number
+  /** 이 처방내역을 적은 달(YYYY-MM) — 그 달 <처방내역>에만 보이고, <투약기록>은 잔여가 0이 될 때까지 이어진다. 예전 저장본은 비어 있다 */
+  ym?: string
   /** 예전 저장본의 '매일 같은 개수' — 차감하지 않는다 */
   fixed?: boolean
   /** 손으로 적은 날짜(그날부터 다시 이 숫자에서 차감) */

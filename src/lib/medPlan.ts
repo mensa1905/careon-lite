@@ -15,6 +15,12 @@ import { addDays, daysInMonth, isoOf, todayISO } from './date'
  *  · 2026-12-10 사용자 지시 — 투약시간은 자동으로 채우지 않는다(프리셋 제거).
  *    칸에 직접 적은 시각만 그날의 값으로 남는다.
  *  · 제공자는 그 칸을 누르면 지금 로그인한 직원으로 채워진다.
+ *
+ *  2026-12-12 사용자 지시(3-2 개편) — 처방내역과 투약기록을 달 단위로 나눈다.
+ *   ④ <처방내역>은 그 달에 적은 줄만 보인다 — 달이 바뀌면 빈칸에서 새 처방을 적는다.
+ *   ⑤ <투약기록>은 연속 기록 — 지난달 처방도 잔여가 남아 있으면 이 달 1일로 이어져 1개씩 줄어든다.
+ *   ⑥ 잔여가 0으로 끝난 처방은 그 뒤 달의 <투약기록>에 아예 보이지 않는다(처방과 정보까지 숨김).
+ *   ⑦ 잔여가 0이 된 다음 날부터는 0이 아니라 빈칸으로 둔다.
  * ──────────────────────────────────────────────────────────── */
 
 export const MED_GROUPS: { key: MedGroupKey; label: string; timings: ('전' | '후' | '')[]; hint: string }[] = [
@@ -84,10 +90,20 @@ export function newRow(group: MedGroupKey, ym: string, timing?: '전' | '후' | 
     dept: '',
     startDate: `${ym}-01`,
     startCount: 0,
+    /* 이 처방내역을 적은 달 — 그 달 <처방내역>에만 보인다 */
+    ym,
   }
 }
 
-/** 그 수급자의 처방과 줄 — 없으면 예전 slots 를 매일 같은 개수(fixed)로 읽는다 */
+/** 그 처방과 줄을 적은 달(YYYY-MM) — 예전 저장본(ym 없음)은 시작일의 달로 본다 */
+export function rxMonthOf(row: MedRxRow): string {
+  const ym = (row.ym ?? '').trim()
+  if (ym) return ym
+  const sd = (row.startDate ?? '').trim()
+  return sd.length >= 7 ? sd.slice(0, 7) : ''
+}
+
+/** 그 수급자의 처방과 줄 전체(모든 달) — 없으면 예전 slots 를 매일 같은 개수(fixed)로 읽는다 */
 export function rowsOf(plan: MedPlanSheet, ym: string): MedRxRow[] {
   if (plan.rows?.length) return plan.rows
   const out: MedRxRow[] = []
@@ -110,6 +126,47 @@ export function rowsOf(plan: MedPlanSheet, ym: string): MedRxRow[] {
 
 export const rowsInGroup = (rows: MedRxRow[], group: MedGroupKey) => rows.filter((r) => r.group === group)
 
+/**
+ * 그 달 <처방내역>에 적은 줄 — 달마다 새로 적는다(요구 ④).
+ *  · 지난달에 적은 줄은 지난달 화면에서만 보이고, 이번 달 <처방내역>은 빈칸에서 시작한다.
+ *  · 달을 정할 수 없는 예전 줄(ym·시작일 모두 없음)은 지금 화면에서 고칠 수 있게 남긴다.
+ */
+export function rxRowsOf(plan: MedPlanSheet, ym: string): MedRxRow[] {
+  return rowsOf(plan, ym).filter((r) => {
+    const m = rxMonthOf(r)
+    return !m || m === ym
+  })
+}
+
+/**
+ * 그 달 <투약기록>에 보이는 줄(요구 ⑤⑥).
+ *  · 이번 달 <처방내역>에 적은 줄은 언제나 보인다(적는 중인 줄 포함).
+ *  · 지난달 이전에 적은 줄은 그 달 1일에 잔여가 남아 있을 때만 이어서 보인다.
+ *    그 달 1일에도 이미 0이었던(지난달에 끝난) 처방은 처방과 정보까지 보이지 않는다.
+ *  · 그 달에 0으로 끝나는 줄은 그 달 표에는 남는다 — 0이 된 다음 날부터 빈칸(요구 ⑦).
+ */
+export function tableRowsOf(plan: MedPlanSheet, ym: string): MedRxRow[] {
+  const y = Number(ym.slice(0, 4))
+  const m = Number(ym.slice(5, 7))
+  if (!y || !m) return rowsOf(plan, ym)
+  const last = daysInMonth(y, m)
+  const firstDate = `${ym}-01`
+  const lastDate = `${ym}-${String(last).padStart(2, '0')}`
+  const thisMonth = new Set(rxRowsOf(plan, ym).map((r) => r.id))
+  return rowsOf(plan, ym).filter((r) => {
+    if (thisMonth.has(r.id)) return true
+    if (!r.startDate || r.startDate > lastDate) return false
+    const c = rawCountOn(r, plan, firstDate)
+    return c !== null && c >= 0
+  })
+}
+
+/** 그 달에 지난달에서 이어지는 처방 줄 수 — 화면 안내에 쓴다 */
+export function carriedRowsOf(plan: MedPlanSheet, ym: string): MedRxRow[] {
+  const month = new Set(rxRowsOf(plan, ym).map((r) => r.id))
+  return tableRowsOf(plan, ym).filter((r) => !month.has(r.id))
+}
+
 /** 그날이 중지 기간(병원입원 등)에 들어가는가 */
 export function stopOn(plan: MedPlanSheet, date: string): MedStop | undefined {
   return (plan.stops ?? []).find((s) => s.from <= date && (!s.to || date <= s.to))
@@ -126,10 +183,22 @@ function stopDaysIn(plan: MedPlanSheet, from: string, to: string): number {
 }
 
 /**
- * 그날 그 처방과의 남은 개수.
- *  · 시작일 전: null(빈칸) · 중지일: null(사유 배지) · 0에서 멈춤
+ * 그날 그 처방과의 남은 개수 — 0 아래로 내려간 것도 그대로 센다(rawCountOn).
+ *  0 아래(잔여가 다 떨어진 뒤)는 화면에서 빈칸으로 둔다(요구 ⑦) — 그래서 null 로 돌려준다.
+ *  · 시작일 전: null(빈칸) · 중지일: null(사유 배지) · 0이 된 당일은 0
  */
 export function countOn(row: MedRxRow, plan: MedPlanSheet, date: string, manualAnchors?: Record<string, number>): number | null {
+  const n = rawCountOn(row, plan, date, manualAnchors)
+  return n === null || n < 0 ? null : n
+}
+
+/**
+ * 그날 그 처방과의 남은 개수(음수 포함).
+ *  · 시작일 전: null · 중지일: null · 예전 fixed 줄은 시작 개수 그대로
+ *  · 시작일 당일에도 1개 차감한다 — 40개를 타 와서 그날 이미 1개를 투약했으므로 시작일 잔여는 39개다.
+ *  · 손으로 적은 칸(anchor)은 적은 숫자 그대로 두고 다음 날부터 차감한다.
+ */
+export function rawCountOn(row: MedRxRow, plan: MedPlanSheet, date: string, manualAnchors?: Record<string, number>): number | null {
   if (!row.startDate || date < row.startDate) return null
   if (row.fixed) return Math.max(0, row.startCount)
   const all = { ...(row.anchors ?? {}), ...(manualAnchors ?? {}) }
@@ -142,14 +211,11 @@ export function countOn(row: MedRxRow, plan: MedPlanSheet, date: string, manualA
   const anchor = anchors.filter((a) => a.date <= date).at(-1)
   if (!anchor) return null
   let n = Math.max(0, anchor.count)
-  /* 시작일 기준으로 세는 칸이면 시작일 당일에도 1개 차감한다 —
-   * 40개를 타 와서 그날 이미 1개를 투약했으므로 시작일 잔여는 39개다.
-   * 손으로 적은 칸(anchor)은 적은 숫자 그대로 두고 다음 날부터 차감한다. */
   const fromStart = anchor.date === row.startDate && anchor.count === row.startCount && manual === undefined
-  if (fromStart && !stopOn(plan, anchor.date)) n = Math.max(0, n - 1)
+  if (fromStart && !stopOn(plan, anchor.date)) n -= 1
   let d = addDays(anchor.date, 1)
   while (d <= date) {
-    if (!stopOn(plan, d)) n = Math.max(0, n - 1)
+    if (!stopOn(plan, d)) n -= 1
     d = addDays(d, 1)
   }
   return n
@@ -173,7 +239,12 @@ export interface DayCell {
 
 export interface MonthData {
   plan: MedPlanSheet
+  /** <투약기록> 표에 보이는 처방과 줄 — 이번 달 처방 + 지난달에서 이어지는 처방 */
   rows: MedRxRow[]
+  /** 이번 달 <처방내역>에 적은 처방과 줄 — 달이 바뀌면 빈칸에서 새로 적는다 */
+  rxRows: MedRxRow[]
+  /** 지난달에서 이어져 이 달 <투약기록>에 남은 처방과 줄 */
+  carried: MedRxRow[]
   month: MedMonthSheet
   days: DayCell[]
   /** 이번 달 총 투약(개) — 적힌 개수의 합 */
@@ -192,7 +263,8 @@ export interface MonthData {
 export function monthData(state: AppState, rid: string, ym: string, today: string): MonthData {
   const plan = medPlanOf(state, rid)
   const month = medMonthOf(state, rid, ym)
-  const rows = rowsOf(plan, ym)
+  const rxRows = rxRowsOf(plan, ym)
+  const rows = tableRowsOf(plan, ym)
   const y = Number(ym.slice(0, 4))
   const m = Number(ym.slice(5, 7))
   const last = daysInMonth(y, m)
@@ -245,6 +317,8 @@ export function monthData(state: AppState, rid: string, ym: string, today: strin
   return {
     plan,
     rows,
+    rxRows,
+    carried: carriedRowsOf(plan, ym),
     month,
     days,
     total,

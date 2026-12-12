@@ -148,7 +148,7 @@ export function crossCheckResident(state: AppState, rid: string, range: CrossRan
         detail: `3-1 간호기록지에 욕창 '유'(${dstr(yoo)})로 적혀 있는데 12-8 욕창예방 관리에는 발생 부위·단계가 비어 있습니다.`,
         fix: '12-8 욕창예방 관리에서 부위와 단계를 등록하면 3-1·2-1에 최신 단계가 함께 표시됩니다.',
         screen: 'm-3-2',
-        alt: { screen: 'nurse', label: '3-1에서 보기' },
+        alt: { screen: 'nurse', label: '3-1 간호기록지에서 보기' },
       })
     }
     if (mu.length && !yoo.length && hasStage) {
@@ -164,7 +164,7 @@ export function crossCheckResident(state: AppState, rid: string, range: CrossRan
         detail: `12-8 욕창예방 관리 단계가 '${pressureStageText(stage)}'${site ? ` (${site})` : ''}인데 3-1 간호기록지 욕창 여부는 '무'(${dstr(mu)})로 적혀 있습니다.`,
         fix: '3-1 욕창 여부를 유로 고치거나, 12-8 단계를 실제 상태로 바로잡아 주세요.',
         screen: 'nurse',
-        alt: { screen: 'm-3-2', label: '3-2에서 보기' },
+        alt: { screen: 'm-3-2', label: '12-8 욕창예방 관리에서 보기' },
       })
     }
 
@@ -201,7 +201,7 @@ export function crossCheckResident(state: AppState, rid: string, range: CrossRan
           date,
           item: '체위변경',
           detail: `3-1 간호기록지는 체위변경 '변경 확인'인데 2-1 요양급여는 제공(✓) 표시가 없습니다(예전 기록의 ●).`,
-          fix: '두 서식 중 실제와 다른 쪽을 바로잡아 주세요. 3-2에 시각별 체크가 있으면 그 기록이 기준입니다.',
+          fix: '두 서식 중 실제와 다른 쪽을 바로잡아 주세요. 12-8 욕창예방 관리에 시각별 체크가 있으면 그 기록이 기준입니다.',
           screen: 'care',
           alt: { screen: 'nurse', label: '3-1에서 보기' },
         })
@@ -243,9 +243,9 @@ export function crossCheckResident(state: AppState, rid: string, range: CrossRan
           date,
           item: '체위변경',
           detail: `12-8 욕창예방 관리에 그날 체위변경 체크가 ${checks}회 있는데 2-1 요양급여는 제공(✓) 표시가 없습니다(예전 기록의 ●).`,
-          fix: '2-1 체위변경에 제공(✓)을 찍거나, 3-2 체크가 잘못 찍혔으면 지워 주세요.',
+          fix: '2-1 체위변경에 제공(✓)을 찍거나, 12-8 욕창예방 관리의 체크가 잘못 찍혔으면 지워 주세요.',
           screen: 'care',
-          alt: { screen: 'm-3-2', label: '3-2에서 보기' },
+          alt: { screen: 'm-3-2', label: '12-8 욕창예방 관리에서 보기' },
         })
       }
     }

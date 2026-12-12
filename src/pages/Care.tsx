@@ -19,6 +19,7 @@ import { crossCheckWeek, pressureOf } from '../lib/crossCheck'
 import { excretionCount, type ExcretionTally } from '../lib/excretion'
 import { CrossBanner } from '../components/CrossBanner'
 import { PeriodBar, PeriodNav } from '../components/PeriodBar'
+import { CareTopTabs } from '../components/CareTopTabs'
 
 const EMPTY: CareDay = { marks: {}, texts: {}, notes: {} }
 const AREAS = CARE_SECTIONS.map((s) => ({ key: s.key, label: s.label }))
@@ -134,7 +135,7 @@ export function CarePage() {
   const { tabHint, setTabHint } = useStore()
   useEffect(() => {
     if (!tabHint) return
-    if (tabHint === 'meal' || tabHint === 'special') setTab(tabHint)
+    if (tabHint === 'meal' || tabHint === 'special' || tabHint === 'sheet') setTab(tabHint)
     setTabHint(null)
   }, [tabHint, setTabHint])
 
@@ -597,86 +598,9 @@ export function CarePage() {
         </span>
       </PeriodBar>
 
-      {/* ── 통합 탭 — 2-1-1·2-1-3은 따로 들어가지 않고 이 화면 안에서 본다.
-          2026-12-10 사용자 지시 — 1-1 수급자 개인편철 상단 탭처럼 «누를 수 있는 버튼»으로 보이게.
-          색은 1-1(진한 초록)과 구분해 인디고로 둔다. ── */}
-      <div className="mb-3 flex flex-wrap items-center gap-2">
-        <div
-          role="tablist"
-          aria-label="2-1 요양급여 기록 탭"
-          data-care-tabs="1"
-          className="flex items-stretch gap-1.5 overflow-x-auto rounded-2xl border border-indigo-200 bg-indigo-100/70 p-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.7)]"
-        >
-          {(
-            [
-              ['sheet', '2-1', '주간 기록지', '별지 제16호서식 · 7일 전체'],
-              ['meal', '2-1-1', '식사 도움', '통합 · 어르신 × 요일'],
-              ['special', '2-1-3', '특이사항', '통합 · 주간 모아보기'],
-            ] as const
-          ).map(([k, no, label, hint]) => {
-            const on = tab === k
-            return (
-              <button
-                key={k}
-                type="button"
-                role="tab"
-                aria-selected={on}
-                aria-current={on ? 'page' : undefined}
-                data-on={on ? '1' : undefined}
-                onClick={() => setTab(k)}
-                title={hint}
-                className={cn(
-                  'flex min-h-[48px] shrink-0 grow flex-col items-start justify-center gap-[2px] rounded-xl border px-3 py-1.5 text-left transition',
-                  on
-                    ? 'border-indigo-800 bg-gradient-to-b from-indigo-600 to-indigo-800 text-white shadow-[0_6px_16px_-6px_rgba(49,46,129,0.75)] ring-2 ring-indigo-300'
-                    : 'border-indigo-200 bg-gradient-to-b from-white to-indigo-50 text-ink-800 hover:-translate-y-px hover:border-indigo-400 hover:from-white hover:to-indigo-100 hover:text-indigo-900 hover:shadow-[0_3px_10px_-6px_rgba(49,46,129,0.55)]',
-                )}
-              >
-                <span className="flex items-center gap-1.5">
-                  <span
-                    className={cn(
-                      'num rounded px-1 text-[11px] font-extrabold leading-4 tracking-tight',
-                      on ? 'bg-white/25 text-white' : 'bg-indigo-100 text-indigo-800',
-                    )}
-                  >
-                    {no}
-                  </span>
-                  <span className="whitespace-nowrap text-[13.5px] font-bold">{label}</span>
-                </span>
-                <span className={cn('whitespace-nowrap text-[11px] font-semibold leading-tight', on ? 'text-indigo-100' : 'text-ink-600')}>
-                  {hint}
-                </span>
-              </button>
-            )
-          })}
-        </div>
-        <span className="text-[12px] text-ink-600">예전 2-1-1·2-1-3 메뉴는 이 화면의 탭으로 합쳤습니다 — 같은 내용을 두 번 적지 않습니다.</span>
-      </div>
-
-      {/* 2026-12-03 — 뒷면 4개 기록지는 2-2~2-5 화면으로 나갔다(원본 양식 그대로) */}
-      <div className="mb-3 flex flex-wrap items-center gap-1.5 rounded-xl border border-ink-200 bg-white px-2.5 py-2">
-        <span className="mr-1 text-[12px] font-bold text-ink-700">뒷면 기록지</span>
-        {(
-          [
-            ['care-diet', '2-2', '식이형태 및 섭취량'],
-            ['care-oral', '2-3', '구강관리'],
-            ['care-excretion', '2-4', '배설관찰기록'],
-            ['care-bath', '2-5', '목욕기록'],
-          ] as const
-        ).map(([key, no, label]) => (
-          <button
-            key={key}
-            type="button"
-            onClick={() => go(key)}
-            className="inline-flex items-center gap-1 rounded-lg border border-ink-200 bg-white px-2 py-[5px] text-[12.5px] font-semibold text-ink-800 transition hover:border-brand-300 hover:bg-brand-50/60 hover:text-brand-700"
-          >
-            <span className="num rounded bg-ink-100 px-1 text-[11px] font-bold text-ink-700">{no}</span>
-            {label}
-            <Icon.chevron className="h-3 w-3" />
-          </button>
-        ))}
-        <span className="ml-auto hidden text-[11.5px] text-ink-600 sm:inline">목욕·배설 기록은 2-5·2-4에서 봅니다(같은 저장값)</span>
-      </div>
+      {/* 2026-12-12 사용자 지시 — 안내 문구를 없애고 2-1 세 탭 + 2-2~2-5 기록지를 한 줄로 모은다
+          (2-2~2-5 화면에서도 같은 줄이 위에 늘 보인다 — components/CareTopTabs). */}
+      <CareTopTabs current={tab} />
 
       {tab === 'sheet' ? (
         <>

@@ -1,6 +1,7 @@
 import { Fragment, useMemo, useState } from 'react'
 import { useStore } from '../lib/store'
 import { PageHead } from '../components/PageHead'
+import { CareTopTabs } from '../components/CareTopTabs'
 import { Badge, Btn, Card, CardHead, Icon } from '../components/ui'
 import { InlinePick } from '../components/InlinePick'
 import { DocToolbar } from '../components/DocMode'
@@ -229,6 +230,8 @@ export function CareBathPage() {
           </Btn>
         }
       />
+      {/* 2-1~2-5 전환 버튼 줄 — 2026-12-12 사용자 지시로 모든 화면 위에 같은 자리 */}
+      <CareTopTabs current="care-bath" />
 
       {/* 기간 이동 줄 — 2·3번 모든 화면에서 PageHead 바로 아래 같은 자리(2026-12-10) */}
       <PeriodBar label="주간">

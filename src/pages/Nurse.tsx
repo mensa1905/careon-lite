@@ -9,6 +9,7 @@ import { nurseWeekSpecial } from '../lib/ai'
 import { addDays, dowIdx, fmtKo, startOfWeek, weekDates, DOW, isWeekend, todayISO } from '../lib/date'
 import type { NurseWeek, TubeRecord } from '../lib/types'
 import { NURSE_GROUPS, NURSE_ROWS } from '../data/catalog'
+import { FOLEY_BAG, FOLEY_CLEAN, FOLEY_POSITION, FOLEY_WEEKS } from '../data/nurseForms'
 import { PrintPage } from '../components/PrintDocs'
 import { DocToolbar } from '../components/DocMode'
 import { EditFooterBar, FormGate, useEditGate, useResetEditOn } from '../components/EditGate'
@@ -20,7 +21,6 @@ import { crossCheckWeek } from '../lib/crossCheck'
 import { excretionTally, type ExcretionTally } from '../lib/excretion'
 import { TierDocsForScreen } from '../components/TierDocs'
 import { CrossBanner } from '../components/CrossBanner'
-import { VitalPage } from './Vital'
 import { PositionLinkLine } from '../components/PositionLink'
 import { positionStatus } from '../lib/positionCheck'
 import { nowTime } from '../lib/date'
@@ -51,9 +51,10 @@ const optList = (options: string[]): InlineOpt[] =>
 export function NursePage() {
   const { state, rid, update, setFlash, printDoc, today, go } = useStore()
   const resident = state.residents.find((r) => r.id === rid) ?? state.residents[0]
-  /* 3-1 통합 탭 — 간호일지(원천) / 활력·투약(2-1-2) / 비위관 / 도뇨관 / 체중·구강·응급(3-1-2·3·4) */
-  const [tab, setTab] = useState<'log' | 'vital' | 'ltube' | 'foley' | 'extra'>('log')
-  const [vitalTab, setVitalTab] = useState<'vital' | 'med' | 'visit'>('vital')
+  /* 3-1 탭 — 간호일지(원천) / 비위관 / 도뇨관.
+   *  2026-12-12 사용자 지시로 상단 「3-1-2 活력」·「3-1-4 체중·구강·응급」 탭을 없앴다
+   *  (간호일지 안에서 활력을 보고 적을 수 있어 따로 둘 필요가 없다). */
+  const [tab, setTab] = useState<'log' | 'ltube' | 'foley'>('log')
   const [weekStart, setWeekStart] = useState(() => startOfWeek(todayISO()))
   const [ai, setAi] = useState<null | 'special'>(null)
   const [tubeForm, setTubeForm] = useState<TubeRecord | null>(null)
@@ -61,11 +62,13 @@ export function NursePage() {
   const editing = gate.editing
   useResetEditOn(`${rid}|${weekStart}`, editing, gate.cancel)
 
-  /* 정리된 옛 메뉴(2-1-2·3-1-2·3-1-3·3-1-4)로 들어오면 이 화면의 해당 탭을 연다 */
+  /* 옛 메뉴(2-1-2·3-1-1·3-1-2·3-1-3·3-1-4)로 들어오면 이 화면의 간호일지를 연다
+   *  — 없앤 탭(vital·extra)이 와도 빈 화면이 되지 않게 'log'로 받는다. */
   const { tabHint, setTabHint } = useStore()
   useEffect(() => {
     if (!tabHint) return
-    if (tabHint === 'vital' || tabHint === 'extra' || tabHint === 'log') setTab(tabHint)
+    if (tabHint === 'log' || tabHint === 'ltube' || tabHint === 'foley') setTab(tabHint)
+    else setTab('log')
     setTabHint(null)
   }, [tabHint, setTabHint])
 
@@ -108,7 +111,10 @@ export function NursePage() {
   const filledDays = days.filter((d) => Object.values(week.cells[d] ?? {}).some((v) => v && v.trim())).length
   /* 서식 교차점검 — 3-1·3-2·2-1이 이번 주 같은 날 같은 어르신으로 어긋난 곳 */
   const issues = useMemo(() => crossCheckWeek(state, rid, weekStart), [state, rid, weekStart])
-  const tubes = state.tubes.filter((t) => t.rid === rid && t.kind === (tab === 'ltube' ? '비위관' : '도뇨관'))
+  /* 비위관 기록 — 2026-12-12 사용자 지시로 입력 항목을 최초 삽입일·교환일·비고 셋만 둔다.
+   *  도뇨관은 아래 FoleySummary(간호기록지 「유치도뇨관 관리 기록」 원본 표)로 보여 준다. */
+  const tubes = state.tubes.filter((t) => t.rid === rid && t.kind === '비위관')
+  const lastInserted = tubes.slice().sort((a, b) => (b.insertedAt || '').localeCompare(a.insertedAt || ''))[0]?.insertedAt || todayISO()
 
   /* 한 주치 인쇄 — 간호기록 + 투약기록 + 주간 욕창 기록을 한 세트로 */
   const logPage = (ds: string[], ws: string, key?: string) => {
@@ -316,10 +322,8 @@ export function NursePage() {
         >
           {[
             { k: 'log', no: '3-1', label: '간호일지', hint: '건강관리 기록' },
-            { k: 'vital', no: '3-1-2', label: '활력', hint: '혈압·체온' },
             { k: 'ltube', no: '3-1', label: '비위관관리', hint: 'L-tube' },
             { k: 'foley', no: '3-1', label: '도뇨관관리', hint: '유치도뇨' },
-            { k: 'extra', no: '3-1-4', label: '체중·구강·응급', hint: '통합' },
           ].map((t) => {
             const on = tab === t.k
             return (
@@ -573,27 +577,17 @@ export function NursePage() {
             인쇄는 A4 가로 1장으로 나옵니다.
           </Banner>
         </div>
-      ) : tab === 'vital' ? (
-        <VitalPage embedded weekStart={weekStart} setWeekStart={setWeekStart} initialTab={vitalTab} />
-      ) : tab === 'extra' ? (
-        <ExtraTab
-          weekStart={weekStart}
-          setWeekStart={setWeekStart}
-          onGoVital={(t) => {
-            setVitalTab(t)
-            setTab('vital')
-          }}
-        />
+      ) : tab === 'foley' ? (
+        <FoleySummary rid={rid} />
       ) : (
         <Card>
           <CardHead
-            title={tab === 'ltube' ? '비위관관리' : '도뇨관관리'}
-            sub={`${resident.name} · ${tubes.length}건`}
+            title="비위관관리"
+            sub={`${resident.name} · ${tubes.length}건 · 최초 삽입일 · 교환일 · 비고`}
             icon={<Icon.doc />}
             right={
               <>
-                {tab === 'ltube' && !resident.ltube ? <Badge tone="warn">정보 미등록</Badge> : null}
-                {tab === 'foley' && !resident.foley ? <Badge tone="warn">정보 미등록</Badge> : null}
+                {!resident.ltube ? <Badge tone="warn">정보 미등록</Badge> : null}
                 <Btn
                   size="sm"
                   variant="primary"
@@ -601,9 +595,10 @@ export function NursePage() {
                     setTubeForm({
                       id: `t${Date.now()}`,
                       rid,
-                      kind: tab === 'ltube' ? '비위관' : '도뇨관',
+                      kind: '비위관',
                       date: todayISO(),
-                      insertedAt: todayISO(),
+                      /* 기존에 적힌 최초 삽입일이 있으면 그 값을, 없으면 오늘을 기본값으로 */
+                      insertedAt: lastInserted,
                       changeDue: '',
                       amount: '',
                       fluid: '',
@@ -611,7 +606,7 @@ export function NursePage() {
                       times: '',
                       training: '',
                       observation: '',
-                      author: '직3',
+                      author: state.session?.userId ?? '직3',
                     })
                   }
                 >
@@ -621,11 +616,10 @@ export function NursePage() {
             }
           />
           <div className="p-4">
-            {!(tab === 'ltube' ? resident.ltube : resident.foley) ? (
+            {!resident.ltube ? (
               <div className="mb-3">
                 <Banner tone="warn">
-                  {resident.name}은(는) {tab === 'ltube' ? '비위관' : '도뇨관'} 대상자로 등록되어 있지 않습니다. 1-1 수급자 정보관리에서 표시하면 이 화면의
-                  기록과 3-1 요약에 반영됩니다.
+                  {resident.name}은(는) 비위관 대상자로 등록되어 있지 않습니다. 1-1 수급자 정보관리에서 표시하면 이 화면의 기록과 3-1 요약에 반영됩니다.
                 </Banner>
               </div>
             ) : null}
@@ -635,8 +629,8 @@ export function NursePage() {
                   <div key={t.id} className="rounded-xl border border-ink-200 p-3">
                     <div className="mb-2 flex items-center justify-between">
                       <div className="flex items-center gap-2">
-                        <Badge tone={t.kind === '비위관' ? 'violet' : 'blue'}>{t.kind}</Badge>
-                        <span className="num text-[13.5px] font-semibold text-ink-800">{t.date}</span>
+                        <Badge tone="violet">비위관</Badge>
+                        <span className="num text-[13.5px] font-semibold text-ink-800">{t.date || '—'}</span>
                         <span className="text-[12.5px] text-ink-600">작성 {staffName(state, t.author)}</span>
                       </div>
                       <div className="flex gap-1">
@@ -658,20 +652,17 @@ export function NursePage() {
                         </Btn>
                       </div>
                     </div>
-                    <div className="grid gap-2 text-[13px] sm:grid-cols-2 lg:grid-cols-4">
-                      <Cell label="삽입일" value={t.insertedAt} />
-                      <Cell label="교환 예정" value={t.changeDue} />
-                      <Cell label={t.kind === '비위관' ? '잔여량' : '소변량'} value={t.amount ? `${t.amount} ml` : '-'} />
-                      <Cell label={t.kind === '비위관' ? '영양액' : '소변 성상'} value={t.kind === '비위관' ? t.fluid : t.character} />
-                      <Cell label={t.kind === '비위관' ? '주입 횟수' : '배뇨 횟수'} value={t.times} />
-                      <Cell label={t.kind === '비위관' ? '관찰' : '방광 훈련'} value={t.kind === '비위관' ? t.observation : t.training} span2 />
+                    <div className="grid gap-2 text-[13px] sm:grid-cols-3">
+                      <Cell label="최초 삽입일" value={t.insertedAt} />
+                      <Cell label="교환일" value={t.changeDue} />
+                      <Cell label="비고" value={t.observation} />
                     </div>
                   </div>
                 ))}
               </div>
             ) : (
               <div className="rounded-xl border border-dashed border-ink-200 bg-ink-50/40 px-4 py-10 text-center text-[13.5px] text-ink-600">
-                등록된 {tab === 'ltube' ? '비위관' : '도뇨관'} 기록이 없습니다.
+                등록된 비위관 기록이 없습니다. [기록 추가]로 최초 삽입일·교환일·비고를 적어 주세요.
               </div>
             )}
           </div>
@@ -705,41 +696,15 @@ export function NursePage() {
         }
       >
         {tubeForm ? (
-          <div className="grid gap-3 sm:grid-cols-2">
-            <Field label="기록일">
-              <Inp type="date" value={tubeForm.date} onChange={(v) => setTubeForm({ ...tubeForm, date: v })} />
-            </Field>
-            <Field label="삽입일">
+          <div className="grid gap-3">
+            <Field label="최초 삽입일">
               <Inp type="date" value={tubeForm.insertedAt} onChange={(v) => setTubeForm({ ...tubeForm, insertedAt: v })} />
             </Field>
-            <Field label="교환 예정일">
+            <Field label="교환일">
               <Inp type="date" value={tubeForm.changeDue} onChange={(v) => setTubeForm({ ...tubeForm, changeDue: v })} />
             </Field>
-            <Field label={tubeForm.kind === '비위관' ? '잔여량(ml)' : '소변량(ml)'}>
-              <Inp value={tubeForm.amount} onChange={(v) => setTubeForm({ ...tubeForm, amount: v })} />
-            </Field>
-            <Field label={tubeForm.kind === '비위관' ? '영양액' : '소변 성상'}>
-              <Inp
-                value={tubeForm.kind === '비위관' ? tubeForm.fluid : tubeForm.character}
-                onChange={(v) => setTubeForm(tubeForm.kind === '비위관' ? { ...tubeForm, fluid: v } : { ...tubeForm, character: v })}
-              />
-            </Field>
-            <Field label={tubeForm.kind === '비위관' ? '주입 횟수' : '배뇨 횟수'}>
-              <Inp value={tubeForm.times} onChange={(v) => setTubeForm({ ...tubeForm, times: v })} />
-            </Field>
-            <Field label="관찰 / 훈련" className="sm:col-span-2">
-              <Area
-                value={tubeForm.kind === '비위관' ? tubeForm.observation : tubeForm.training}
-                onChange={(v) => setTubeForm(tubeForm.kind === '비위관' ? { ...tubeForm, observation: v } : { ...tubeForm, training: v })}
-                rows={3}
-              />
-            </Field>
-            <Field label="작성자">
-              <Sel
-                value={tubeForm.author}
-                onChange={(v) => setTubeForm({ ...tubeForm, author: v })}
-                options={state.staff.map((s) => ({ value: s.id, label: `${s.name} (${rolesTextOf(s)})` }))}
-              />
+            <Field label="비고">
+              <Area value={tubeForm.observation} onChange={(v) => setTubeForm({ ...tubeForm, observation: v })} rows={3} placeholder="예) 5일 간격 교환, 잔여량 150ml 유지" />
             </Field>
           </div>
         ) : null}
@@ -827,252 +792,110 @@ function ExcretionLinkCell({
   )
 }
 
+
 /* ────────────────────────────────────────────────────────────
- * 3-1 [체중·구강·응급] 탭 — 예전 3-1-2·3-1-3·3-1-4를 이 화면 안으로 통합
- *  · 체중: 3-1 간호일지의 체중 칸·활력 측정값을 모아 전월 대비 ±5%를 표시(자동 집계)
- *  · 구강: 월 1회 점검 기록(예전 3-1-3 기록 유지) — 여기서 바로 추가
- *  · 응급: 예전 3-1-4 기록을 모아 보여 주고, 입력은 [활력·투약 → 진료·응급]에서 한 번만
+ * 3-1 [도뇨관관리] — 아름다운요양원 간호기록지 「( 월) 유치도뇨관 관리 기록」 그대로
+ *  2026-12-12 사용자 지시 — 원본(HWP 222쪽) 표의 주차·점검일·삽입부분 청결상태·
+ *  도뇨관 관리(꼬임·막힘·교체)·도뇨관 위치·URINE BAG 위치·특이사항·점검자 항목으로 다시 맞췄다.
+ *  · 값은 3-5 유치도뇨관 관리기록과 같은 저장본(records['nurse-foley'])을 그대로 읽는다
+ *    — 두 화면에 다르게 적히는 일이 없고, 입력·서명은 3-5에서 한 번만 한다.
  * ──────────────────────────────────────────────────────────── */
-function ExtraTab({
-  weekStart,
-  setWeekStart,
-  onGoVital,
-}: {
-  weekStart: string
-  setWeekStart: (v: string) => void
-  onGoVital: (t: 'vital' | 'med' | 'visit') => void
-}) {
-  const { state, rid, update, setFlash, today } = useStore()
-  const resident = state.residents.find((r) => r.id === rid) ?? state.residents[0]
-  const days = useMemo(() => weekDates(weekStart), [weekStart])
-  const week = state.nurseWeek[`${rid}|${weekStart}`] ?? EMPTY_WEEK
-
-  /* ── 체중 ── */
-  const weekWeights = days.map((d) => ({ d, v: (week.cells[d]?.weight ?? '').trim() })).filter((x) => x.v)
-  const prevWeight = Object.entries(state.nurse)
-    .filter(([k]) => k.startsWith(`${rid}|`) && k.slice(-10) < weekStart)
-    .sort((a, b) => b[0].localeCompare(a[0]))
-    .flatMap(([, day]) => (day.vitals ?? []).map((v) => v.weight).filter((w) => !!w))
-    .find((w) => !!w)
-  const lastWeight = weekWeights.length ? weekWeights[weekWeights.length - 1].v : String(resident.weight || '')
-  const pw = Number(prevWeight)
-  const lw = Number(lastWeight)
-  const diff = pw > 0 && lw > 0 ? ((lw - pw) / pw) * 100 : null
-  const weightWarn = diff !== null && Math.abs(diff) >= 5
-
-  /* ── 구강 점검 (월 1회) ── */
-  const oral = (state.records['m-3-1-3'] ?? [])
-    .filter((r) => r.rid === rid)
-    .slice()
-    .sort((a, b) => (b.values.date ?? '').localeCompare(a.values.date ?? ''))
-  const lastOral = oral[0]?.values.date ?? ''
-  const oralMonth = today.slice(0, 7)
-  const oralDoneThisMonth = oral.some((r) => (r.values.date ?? '').startsWith(oralMonth))
-  const [form, setForm] = useState<{ date: string; denture: string; item: string; action: string } | null>(null)
-
-  const saveOral = () => {
-    if (!form) return
-    if (!form.date) {
-      setFlash('점검일을 적어 주세요.')
-      return
-    }
-    update((d) => {
-      d.records['m-3-1-3'] = [
-        ...(d.records['m-3-1-3'] ?? []),
-        {
-          id: `o${Date.now()}`,
-          rid,
-          values: { ...form, author: state.session?.userId ?? '' },
-        },
-      ]
-    })
-    setFlash(`${resident.name} 구강 점검을 기록했습니다 (${form.date}).`)
-    setForm(null)
+function FoleySummary({ rid }: { rid: string }) {
+  const { state, go } = useStore()
+  const r = state.residents.find((x) => x.id === rid) ?? state.residents[0]
+  const rows = (state.records['nurse-foley'] ?? []).filter((x) => x.id === `nurse-foley-${rid}` || x.id.startsWith(`nurse-foley-${rid}-`))
+  const row = rows.slice().sort((a, b) => (b.values.at ?? '').localeCompare(a.values.at ?? ''))[0]
+  const v = row?.values ?? {}
+  const yesNo = (key: string) => {
+    const s = (v[key] ?? '').trim()
+    if (!s) return ''
+    return s === '유' ? '유' : s === '무' ? '무' : s
   }
-
-  /* ── 응급 ── */
-  const emergencies = (state.records['m-3-1-4'] ?? [])
-    .filter((r) => r.rid === rid)
-    .slice()
-    .sort((a, b) => (b.values.date ?? '').localeCompare(a.values.date ?? ''))
-
+  const th = 'border border-ink-200 bg-ink-50 px-1 py-1 text-center text-[11px] font-bold text-ink-700'
+  const td = 'border border-ink-200 px-1 py-1 text-center text-[11.5px] text-ink-800'
   return (
-    <div className="space-y-3">
-      <p className="text-[12px] leading-relaxed text-ink-600">
-        예전 3-1-2·3-1-3·3-1-4 메뉴를 이 탭 하나로 합쳤습니다 — 체중은 자동 집계, 구강은 여기서 기록, 응급은 [활력·투약 → 진료·응급]에서 적습니다.
-      </p>
-
-      {/* 체중 */}
-      <Card>
-        <CardHead
-          title="체중 관리 (3-1-2)"
-          sub="3-1 간호일지의 체중 칸과 활력 측정값에서 자동으로 모읍니다. 월 1회 이상 측정하고 전월 대비 ±5% 이상이면 표시합니다."
-          icon={<Icon.doc />}
-          right={
-            <div className="flex items-center gap-1.5">
-              {diff !== null ? (
-                <Badge tone={weightWarn ? 'danger' : 'brand'}>
-                  전월 대비 {diff > 0 ? '+' : ''}{diff.toFixed(1)}%
-                </Badge>
-              ) : (
-                <Badge tone="gray">비교할 지난 체중 없음</Badge>
-              )}
-              <Btn size="sm" onClick={() => onGoVital('vital')}>
-                활력·투약에서 측정
-              </Btn>
-            </div>
-          }
-        />
-        <div className="grid gap-2 p-4 sm:grid-cols-4">
-          <Stat label="최근 체중" value={lastWeight || '—'} unit="kg" tone={weightWarn ? 'warn' : 'brand'} />
-          <Stat label="지난 체중" value={prevWeight ? `${prevWeight}` : '—'} unit="kg" />
-          <Stat label="이번 주 측정" value={`${weekWeights.length}`} unit="일" />
-          <Stat label="1-1 등록 체중" value={`${resident.weight || '—'}`} unit="kg" />
-        </div>
-        <div className="flex flex-wrap items-center gap-1.5 border-t border-ink-100 px-4 py-2.5">
-          <span className="text-[12.5px] font-bold text-ink-800">이번 주</span>
-          {days.map((d) => {
-            const v = (week.cells[d]?.weight ?? '').trim()
-            return (
-              <span
-                key={d}
-                className={cn(
-                  'num inline-flex items-center gap-1 rounded-lg border px-2 py-[3px] text-[12px]',
-                  v ? 'border-brand-200 bg-brand-50 text-brand-800' : 'border-ink-200 bg-white text-ink-500',
-                )}
-              >
-                <b className="font-bold">{DOW[dowIdx(d)]}</b>
-                {v ? `${v}kg` : '—'}
-              </span>
-            )
-          })}
-        </div>
-        {weightWarn ? (
-          <div className="border-t border-danger-100 bg-danger-50/50 px-4 py-2 text-[12.5px] font-semibold text-danger-700">
-            전월 대비 {diff! > 0 ? '+' : ''}{diff!.toFixed(1)}% — 5% 이상 변동입니다. 영양·부종·투약을 확인하고 2-1 급여기록에 특이사항으로 남겨 주세요.
-          </div>
-        ) : null}
-      </Card>
-
-      {/* 구강 */}
-      <Card>
-        <CardHead
-          title="구강상태 점검 (3-1-3)"
-          sub="월 1회 점검합니다. 점검 결과는 40지표 구강관리 증빙으로도 쓰입니다."
-          icon={<Icon.check />}
-          right={
-            <div className="flex items-center gap-1.5">
-              <Badge tone={oralDoneThisMonth ? 'brand' : 'warn'}>
-                {oralDoneThisMonth ? '이번 달 완료' : '이번 달 미점검'}
-              </Badge>
-              <Btn size="sm" variant="primary" onClick={() => setForm({ date: todayISO(), denture: resident.teeth?.includes('틀니') ? '유' : '무', item: '구강건조증', action: '' })}>
-                <Icon.plus className="h-3.5 w-3.5" /> 구강 점검 기록
-              </Btn>
-            </div>
-          }
-        />
-        {oral.length ? (
-          <div className="divide-y divide-ink-100">
-            {oral.slice(0, 6).map((r) => (
-              <div key={r.id} className="flex flex-wrap items-center gap-2 px-4 py-2 text-[13px]">
-                <b className="num text-ink-800">{r.values.date}</b>
-                <Badge tone={r.values.denture === '유' ? 'violet' : 'gray'}>틀니 {r.values.denture || '—'}</Badge>
-                <span className="font-semibold text-ink-700">{r.values.item || '점검'}</span>
-                <span className="text-ink-700">{r.values.action || ''}</span>
-                <span className="ml-auto text-[12px] text-ink-600">{state.staff.find((x) => x.id === r.values.author)?.name ?? ''}</span>
-              </div>
-            ))}
-          </div>
-        ) : (
-          <div className="px-4 py-6 text-center text-[13px] text-ink-600">구강 점검 기록이 없습니다. [구강 점검 기록]으로 이번 달 점검을 남겨 주세요.</div>
-        )}
-        <div className="border-t border-ink-100 bg-ink-50/60 px-4 py-2 text-[12px] text-ink-700">
-          최근 점검 {lastOral || '—'} · 대상자 구강상태(1-1) {resident.teeth || '미등록'}
-        </div>
-      </Card>
-
-      <TierDocsForScreen screen="nurse-oral" headings={false} defaultOpen={false} />
-
-      {/* 응급 */}
-      <Card>
-        <CardHead
-          title="응급상황 기록 (3-1-4)"
-          sub="발생·조치·보고 이력은 [활력·투약 → 진료·응급]에서 한 번만 적습니다. 여기서는 이 어르신의 응급 기록만 모아 봅니다."
-          icon={<Icon.alert />}
-          right={
-            <div className="flex items-center gap-1.5">
-              <Badge tone={emergencies.length ? 'danger' : 'gray'}>{emergencies.length}건</Badge>
-              <Btn size="sm" onClick={() => onGoVital('visit')}>
-                진료·응급에서 기록
-              </Btn>
-            </div>
-          }
-        />
-        {emergencies.length ? (
-          <div className="divide-y divide-ink-100">
-            {emergencies.slice(0, 5).map((r) => (
-              <div key={r.id} className="px-4 py-2 text-[13px]">
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <b className="num text-ink-800">{r.values.date}</b>
-                  <Badge tone="danger">응급</Badge>
-                  <span className="ml-auto text-[12px] text-ink-600">{state.staff.find((x) => x.id === r.values.author)?.name ?? ''}</span>
-                </div>
-                <div className="mt-0.5 leading-snug text-ink-700">{r.values.situation || ''}</div>
-                {r.values.action ? <div className="text-[12.5px] text-ink-700">조치 {r.values.action}</div> : null}
-              </div>
-            ))}
-          </div>
-        ) : (
-          <div className="px-4 py-6 text-center text-[13px] text-ink-600">응급상황 기록이 없습니다.</div>
-        )}
-      </Card>
-
-      <Modal
-        open={!!form}
-        onClose={() => setForm(null)}
-        title="구강상태 점검 기록"
-        sub={`${resident.name} · 월 1회 점검 — 점검일·틀니 여부·점검항목·조치사항을 남깁니다.`}
-        size="md"
-        footer={
-          <>
-            <Btn onClick={() => setForm(null)}>취소</Btn>
-            <Btn variant="primary" onClick={saveOral}>
-              저장
-            </Btn>
-          </>
+    <Card>
+      <CardHead
+        title="도뇨관관리"
+        sub="간호기록지 「유치도뇨관 관리 기록」 그대로 — 주 1회 점검 결과를 3-5 유치도뇨관 관리기록과 같은 저장본으로 봅니다."
+        icon={<Icon.doc />}
+        right={
+          <Btn size="sm" onClick={() => go('nurse-foley')}>
+            <Icon.pen className="h-3.5 w-3.5" /> 3-5에서 입력·수정
+          </Btn>
         }
-      >
-        {form ? (
-          <div className="grid gap-2.5 sm:grid-cols-2">
-            <Field label="점검일" required>
-              <Inp value={form.date} onChange={(v) => setForm({ ...form, date: v })} type="date" />
-            </Field>
-            <Field label="틀니 여부">
-              <Pick
-                value={form.denture}
-                onPick={(v) => setForm({ ...form, denture: v })}
-                size="sm"
-                options={[
-                  { value: '유', label: '유' },
-                  { value: '무', label: '무' },
-                ]}
-              />
-            </Field>
-            <Field label="점검항목" className="sm:col-span-2">
-              <Pick
-                value={form.item}
-                onPick={(v) => setForm({ ...form, item: v })}
-                size="sm"
-                options={['구강건조증', '치아상실', '치주질환', '의치성 구내염'].map((v) => ({ value: v, label: v }))}
-              />
-            </Field>
-            <Field label="조치사항" className="sm:col-span-2">
-              <Area value={form.action} onChange={(v) => setForm({ ...form, action: v })} rows={3} placeholder="예) 구강 세정 교육, 의치 세척 지도" />
-            </Field>
-          </div>
-        ) : null}
-      </Modal>
-    </div>
+      />
+      <div className="grid gap-2 border-b border-ink-100 px-3 py-2.5 text-[12.5px] sm:grid-cols-3 sm:px-4">
+        <div className="flex items-center gap-1.5">
+          <span className="font-bold text-ink-700">수급자명</span>
+          <span className="text-ink-900">{r?.name ?? '—'}</span>
+          <span className="text-ink-500">·</span>
+          <span className="text-ink-700">성별</span>
+          <span className="text-ink-900">{r?.gender ?? '—'}</span>
+        </div>
+        <div className="flex items-center gap-1.5">
+          <span className="font-bold text-ink-700">유치도뇨관 최초삽입일</span>
+          <span className="num text-ink-900">{(v.first ?? '').trim() || '—'}</span>
+        </div>
+        <div className="flex items-center gap-1.5">
+          <span className="font-bold text-ink-700">삽입사유</span>
+          <span className="text-ink-900">{(v.reason ?? '').trim() || '—'}</span>
+        </div>
+        <div className="flex items-center gap-1.5 sm:col-span-3">
+          <span className="font-bold text-ink-700">특이사항</span>
+          <span className="text-ink-900">{(v.memo ?? '').trim() || '—'}</span>
+        </div>
+      </div>
+      <div className="overflow-x-auto">
+        <table className="w-full min-w-[920px] border-collapse">
+          <thead>
+            <tr>
+              <th className={`${th} w-[44px]`} rowSpan={2}>주차</th>
+              <th className={`${th} w-[92px]`} rowSpan={2}>점검일</th>
+              <th className={th} rowSpan={2}>삽입부분 청결상태</th>
+              <th className={th} colSpan={3}>도뇨관 관리</th>
+              <th className={th} rowSpan={2}>도뇨관 위치</th>
+              <th className={th} rowSpan={2}>URINE BAG 위치</th>
+              <th className={th} rowSpan={2}>특이사항</th>
+              <th className={`${th} w-[88px]`} rowSpan={2}>점검자</th>
+            </tr>
+            <tr>
+              <th className={`${th} w-[64px]`}>꼬임</th>
+              <th className={`${th} w-[64px]`}>막힘</th>
+              <th className={`${th} w-[64px]`}>교체</th>
+            </tr>
+          </thead>
+          <tbody>
+            {FOLEY_WEEKS.map((w, i) => {
+              const k = (f: string) => `w${i + 1}_${f}`
+              const sigs = recordSigners(state, 'nurse-foley', `${rid}|foley|w${i + 1}`)
+              const clean = (v[k('clean')] ?? '').trim()
+              return (
+                <tr key={w}>
+                  <th className="border border-ink-200 bg-ink-50/40 px-1 py-1 text-center text-[11.5px] font-semibold text-ink-800">{w}</th>
+                  <td className={`${td} num`}>{(v[k('date')] ?? '').trim() || ''}</td>
+                  <td className={td}>{clean || ''}</td>
+                  <td className={td}>{yesNo(k('twist'))}</td>
+                  <td className={td}>{yesNo(k('block'))}</td>
+                  <td className={td}>{yesNo(k('change'))}</td>
+                  <td className={td}>{(v[k('pos')] ?? '').trim() || ''}</td>
+                  <td className={td}>{(v[k('bag')] ?? '').trim() || ''}</td>
+                  <td className={`${td} text-left`}>{(v[k('note')] ?? '').trim() || ''}</td>
+                  <td className={`${td} px-0.5`}>
+                    {sigs.length ? <SignerMarks signers={sigs} height={11} showName={false} /> : (v[k('who')] ?? '').trim() || ''}
+                  </td>
+                </tr>
+              )
+            })}
+          </tbody>
+        </table>
+      </div>
+      <div className="border-t border-ink-100 px-3 py-2 text-[12px] leading-relaxed text-ink-600">
+        · 원본 표의 항목(삽입부분 청결상태 · 꼬임/막힘/교체 · 도뇨관 위치 · URINE BAG 위치 · 특이사항 · 점검자 서명) 그대로입니다.
+        <br />· 입력과 점검자 서명은 <b className="text-ink-800">3-5 유치도뇨관 관리기록</b>에서 하고, 이 화면은 같은 기록을 원본 표로 보여 줍니다.
+        <br />· 고를 수 있는 값 — 청결상태 {FOLEY_CLEAN.join(' · ')} / 도뇨관 위치 {FOLEY_POSITION.join(' · ')} / URINE BAG {FOLEY_BAG.join(' · ')}
+      </div>
+    </Card>
   )
 }
 

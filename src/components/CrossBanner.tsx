@@ -4,6 +4,11 @@ import { Badge, Btn, Icon, Modal } from './ui'
 import { cn } from '../lib/cn'
 import { fmtKo } from '../lib/date'
 import type { CrossIssue } from '../lib/crossCheck'
+import { ALL_ITEMS, menuText } from '../data/catalog'
+
+/* 이 앱에 실제로 열리는 화면 키 — 바로잡기 버튼이 없는 화면(옛 메뉴 키)으로 가
+ * 빈 화면이 뜨는 일을 막는다(2026-12-12 사용자 제보). */
+const KNOWN_SCREENS = new Set<string>(ALL_ITEMS.map((i) => i.key as string))
 
 /* ────────────────────────────────────────────────────────────
  * 서식 교차점검 배너 — 2-1·3-1 화면 위쪽에 붙는다.
@@ -23,13 +28,20 @@ export function CrossBanner({
   limit?: number
   className?: string
 }) {
-  const { setRid, go } = useStore()
+  const { setRid, go, setFlash } = useStore()
   const [allOpen, setAllOpen] = useState(false)
   const high = items.filter((i) => i.level === 'high').length
   const low = items.length - high
 
   const jump = (issue: CrossIssue, screen = issue.screen) => {
     setRid(issue.rid)
+    /* 없는 화면으로는 절대 가지 않는다 — 대신 실제로 있는 화면(대체 화면 → 3-1)으로 보낸다 */
+    if (!KNOWN_SCREENS.has(screen)) {
+      const fallback = issue.alt && KNOWN_SCREENS.has(issue.alt.screen) ? issue.alt.screen : 'nurse'
+      setFlash(`바로잡을 화면(${screen})이 지금 메뉴에 없습니다 — ${menuText(fallback, '3-1 간호기록지')}(으)로 안내합니다.`)
+      go(fallback)
+      return
+    }
     go(screen)
   }
 

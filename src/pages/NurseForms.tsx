@@ -1134,20 +1134,32 @@ export function PressureWatchPage() {
   const { values, set, editing } = s
   const acc = docAction(state, 'nurse-pressure', s.hasData, s.row?.values.author)
   const days = Array.from({ length: 31 }, (_, i) => i + 1)
+  /** 그날 <확인자> 서명 범위 — 날짜별로 한 칸씩 */
+  const signScope = (d: number) => `${r.id}|pw|${month}|d${d}`
+  const dateOf = (d: number) => `${month}-${String(d).padStart(2, '0')}`
+  const hasAnySign = days.some((d) => recordSigners(state, 'nurse-pressure', signScope(d)).length > 0)
 
   const printWatch = () =>
     printDoc(
       <PrintPage title={`(${Number(month.slice(5, 7))}월) 욕창발생 고위험군 관찰 기록`} sub={`${r.name} · ${month}`} wide>
         <PrintTable
           head={['날짜', ...PRESSURE_SITES.map((x) => x.label), '확인자']}
-          rows={days.map((d) => [
-            `${d}일`,
-            /* 2026-12-10 — 「없음」을 빈칸과 헷갈리지 않게 인쇄에도 글자로 찍는다 */
-            ...PRESSURE_SITES.map((x) => ((values[`d${d}_${x.id}`] ?? '') === '-' ? '없음' : values[`d${d}_${x.id}`] ?? '')),
-            d === 1 ? values.checker ?? '' : '',
-          ])}
+          rows={days.map((d) => {
+            const sigs = recordSigners(state, 'nurse-pressure', signScope(d))
+            return [
+              `${d}일`,
+              /* 2026-12-10 — 「없음」을 빈칸과 헷갈리지 않게 인쇄에도 글자로 찍는다 */
+              ...PRESSURE_SITES.map((x) => ((values[`d${d}_${x.id}`] ?? '') === '-' ? '없음' : values[`d${d}_${x.id}`] ?? '')),
+              /* 2026-12-12 — 일자별 <확인자> 서명(서명이 없으면 예전에 적은 이름) */
+              sigs.length ? (
+                <SignerMarks signers={sigs} height={11} showName={false} />
+              ) : (
+                (values[`check${d}`] ?? '') || (!hasAnySign && d === 1 ? values.checker ?? '' : '')
+              ),
+            ]
+          })}
         />
-        <div className="mt-1 text-[8.5px]">욕창 있음: ○      욕창 없음: '없음'      빈칸: 아직 관찰하지 않음</div>
+        <div className="mt-1 text-[8.5px]">욕창 있음: ○      욕창 없음: '없음'      빈칸: 아직 관찰하지 않음      확인자: 그날 관찰한 직원의 서명</div>
       </PrintPage>,
     )
 
@@ -1156,7 +1168,7 @@ export function PressureWatchPage() {
       <PageHead
         no="3-4"
         title="욕창발생고위험군 관찰기록"
-        desc="고위험군의 1일 1회 부위별 관찰(T177)입니다. 욕창이 발생한 뒤의 관리·처치는 3-6 욕창발생 관리 및 처치 기록에서 남깁니다."
+        desc="고위험군의 1일 1회 부위별 관찰(T177)입니다. 그날 관찰한 직원이 일자별 <확인자> 칸에 서명합니다. 욕창이 발생한 뒤의 관리·처치는 3-6 욕창발생 관리 및 처치 기록에서 남깁니다."
         actions={
           <Btn onClick={printWatch}>
             <Icon.print className="h-4 w-4" /> 관찰 기록지
@@ -1226,27 +1238,26 @@ export function PressureWatchPage() {
                 <span className="grid h-5 min-w-[22px] place-items-center rounded border border-dashed border-ink-300 bg-white" />
                 빈칸 — 아직 관찰하지 않음
               </span>
+              <span className="inline-flex items-center gap-1 text-brand-800">
+                <Icon.pen className="h-3.5 w-3.5" /> 확인자 — 그날 관찰한 직원이 서명
+              </span>
             </div>
             <FormGate editing={editing} hint={false}>
-              <div className="flex flex-wrap items-center gap-2 border-b border-ink-100 px-3 py-2">
-                <label className="flex items-center gap-1 text-[12px] font-bold text-ink-700">
-                  확인자
-                  <Inp value={values.checker ?? ''} onChange={(v) => set('checker', v)} className="w-[120px]" />
-                </label>
-              </div>
               <div className="overflow-x-auto">
-                <table className="w-full min-w-[860px] border-collapse text-[11.5px]">
+                <table className="w-full min-w-[880px] border-collapse text-[11.5px]">
                   <thead>
                     <tr className="bg-ink-50">
                       <th className="w-[52px] border border-ink-200 px-1 py-1.5">날짜</th>
                       {PRESSURE_SITES.map((x) => (
                         <th key={x.id} className="border border-ink-200 px-1 py-1.5">{x.label}</th>
                       ))}
-                      <th className="w-[64px] border border-ink-200 px-1 py-1.5">확인자</th>
+                      <th className="w-[96px] border border-ink-200 px-1 py-1.5">확인자</th>
                     </tr>
                   </thead>
                   <tbody>
-                    {days.map((d) => (
+                    {days.map((d) => {
+                      const sigs = recordSigners(state, 'nurse-pressure', signScope(d))
+                      return (
                       <tr key={d}>
                         <th className="num border border-ink-200 bg-ink-50/40 px-1 py-0.5 text-center font-semibold">{d}일</th>
                         {PRESSURE_SITES.map((x) => {
@@ -1272,11 +1283,27 @@ export function PressureWatchPage() {
                             </td>
                           )
                         })}
-                        <td className="border border-ink-200 p-0">
-                          <input value={values[`check${d}`] ?? ''} onChange={(e) => set(`check${d}`, e.target.value)} className="h-full min-h-[24px] w-full bg-transparent px-1 text-center text-[11px]" />
+                        <td className="border border-ink-200 px-0.5 py-1 text-center align-middle">
+                          {!sigs.length && values[`check${d}`] ? (
+                            <div className="mb-[2px] text-[10.5px] text-ink-700">{values[`check${d}`]}</div>
+                          ) : null}
+                          <RecordSign
+                            screen="nurse-pressure"
+                            docKey="nurse-pressure"
+                            docNo="3-4"
+                            docTitle="욕창발생고위험군 관찰기록"
+                            scope={signScope(d)}
+                            date={dateOf(d)}
+                            snapshot={`욕창발생고위험군 관찰기록 · ${r.name} · ${dateOf(d).replace(/-/g, '.')} 확인자`}
+                            compact
+                            multiple
+                            label="서명"
+                            onSigned={(sg) => set(`check${d}`, sg.name)}
+                          />
                         </td>
                       </tr>
-                    ))}
+                      )
+                    })}
                   </tbody>
                 </table>
               </div>

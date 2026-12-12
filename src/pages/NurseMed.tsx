@@ -20,6 +20,7 @@ import {
   monthData,
   newRow,
   rowsInGroup,
+  rowsOf,
   stopOn,
   type MonthData,
   type DayCell,
@@ -34,6 +35,10 @@ import type { MedGroupKey, MedPlanSheet, MedRxRow, MedSlotVal } from '../lib/typ
  *  · 2026-12-10 사용자 지시 — 투약시간 «자동 채우기»는 없앴다. 그 시간대 칸에 직접 적은 시각만 남는다.
  *  · 제공자 서명은 시간대마다 한 칸 — 아침·점심·저녁·취침·필요 시 제공자 칸을
  *    각각 눌러 그 시간대만 서명하고, 한 시간대를 서명·취소해도 다른 시간대는 그대로 둔다.
+ *  · 2026-12-12 사용자 지시 — 위는 <처방내역>, 아래는 <투약기록>으로 제목을 나눴다.
+ *    <처방내역>은 그 달에 적은 처방만 보이고(달이 바뀌면 빈칸), <투약기록>은 잔여가 0이 될 때까지
+ *    달을 넘어 이어진다. 잔여가 0이 된 다음 날부터는 빈칸이고, 끝난 처방은 다음 달 표에서 빠진다.
+ *    <자동 차감 중지>는 <투약기록> 제목 바로 밑에 둔다.
  * ──────────────────────────────────────────────────────────── */
 
 const SEGMENTS = [
@@ -58,9 +63,12 @@ export function NurseMedPage() {
 
   const data = useMemo(() => monthData(state, rid, ymText, today), [state, rid, ymText, today])
   const plan = medPlanOf(state, rid)
+  /** <투약기록> 표에 보이는 줄 — 이번 달 처방 + 지난달에서 이어지는 처방 */
   const rows = data.rows
+  /** 이번 달 <처방내역>에 적은 줄 — 달이 바뀌면 빈칸에서 새로 적는다 */
+  const rxRows = data.rxRows
   const segDays = data.days.filter((d) => Number(d.date.slice(8)) >= (SEGMENTS.find((s) => s.key === seg)?.from ?? 1) && Number(d.date.slice(8)) <= (SEGMENTS.find((s) => s.key === seg)?.to ?? 31))
-  const hasData = rows.length > 0 || Object.keys(data.month.days ?? {}).length > 0 || !!data.month.note.trim()
+  const hasData = rxRows.length > 0 || rows.length > 0 || Object.keys(data.month.days ?? {}).length > 0 || !!data.month.note.trim()
   const acc = docAction(state, 'nurse-med', hasData, resident?.staffId)
   const staffName = (id?: string) => state.staff.find((s) => s.id === id)?.name ?? ''
   /** 그 시간대(아침·점심·저녁·취침·필요 시) 제공자 서명 — 시간대마다 따로 남긴다 */
@@ -75,6 +83,9 @@ export function NurseMedPage() {
       .filter(Boolean)
       .join(' / ')
   const activeGroups = MED_GROUPS.filter((g) => rowsInGroup(rows, g.key).length > 0)
+  /** 오늘 잔여가 남아 있는 처방 줄 수 — 「투약 중」 요약 */
+  const todayCell = data.days.find((d) => d.date === today)
+  const taking = todayCell ? rows.filter((r) => (todayCell.counts[r.id] ?? 0) > 0).length : 0
   const mDayCell = data.days.find((d) => Number(d.date.slice(8)) === mDay) ?? segDays[0]
 
   const touch = () => {
@@ -100,8 +111,8 @@ export function NurseMedPage() {
         stops: (cur.stops ?? []).map((x) => ({ ...x })),
       }
       if (!next.rows?.length && cur.slots) {
-        /* 예전 저장본을 처음 고칠 때는 화면에 보이는 줄을 그대로 옮겨 둔다 */
-        next.rows = rows.map((r) => ({ ...r, anchors: { ...(r.anchors ?? {}) } }))
+        /* 예전 저장본을 처음 고칠 때는 저장된 줄(모든 달)을 그대로 옮겨 둔다 */
+        next.rows = rowsOf(plan, ymText).map((r) => ({ ...r, anchors: { ...(r.anchors ?? {}) } }))
       }
       fn(next)
       if (!s.medPlans) s.medPlans = {}
@@ -309,7 +320,7 @@ export function NurseMedPage() {
         no="3-2"
         title="투약기록"
         sign={false}
-        desc="2026 간호기록지 「[평가지표-28] 투약 및 약품관리」 그대로입니다 — 처방과 줄마다 시작일·시작 개수를 적으면 1일 1개씩 자동 차감되고(시작일 당일도 1개 차감), 중지 기간은 차감하지 않습니다. 투약시간은 칸에 직접 적고, 제공자 서명은 시간대마다 따로 남깁니다."
+        desc="2026 간호기록지 「[평가지표-28] 투약 및 약품관리」 그대로입니다 — 위 <처방내역>은 그 달에 적은 처방만 보이고(달이 바뀌면 빈칸에서 새로 적습니다), 아래 <투약기록>은 잔여가 0이 될 때까지 달을 넘어 이어집니다. 처방과 줄마다 시작일·시작 개수를 적으면 1일 1개씩 자동 차감되고(시작일 당일도 1개 차감), 중지 기간은 차감하지 않습니다."
         actions={
           <Btn onClick={doPrint}>
             <Icon.print className="h-4 w-4" /> 투약기록 출력
@@ -413,33 +424,49 @@ export function NurseMedPage() {
 
         {/* 요약 — 실무에서 먼저 보는 네 가지 */}
         <div className="grid grid-cols-2 gap-2 border-b border-ink-100 px-3 py-2.5 sm:grid-cols-4 sm:px-4">
-          <Stat label="등록 처방과" value={rows.length} unit="줄" tone="blue" />
+          <Stat label="이번 달 처방내역" value={rxRows.length} unit="줄" tone="blue" />
+          <Stat label="투약 중(잔여>0)" value={taking} unit="건" tone={taking ? 'brand' : 'gray'} />
           <Stat label="현재 잔여 약" value={data.remain} unit="개" tone={data.near ? 'warn' : 'brand'} />
           <Stat label="0개 임박·소진" value={data.near} unit="건" tone={data.near ? 'danger' : 'gray'} />
-          <Stat label="중지(입원 등)" value={data.stopDays} unit="일" tone={data.stopDays ? 'warn' : 'gray'} />
         </div>
         <div className="flex flex-wrap items-center gap-2 border-b border-ink-100 bg-brand-50/30 px-3 py-1.5 text-[12px] text-ink-800 sm:px-4">
           <span>
             오늘 투약 체크 <b className="num text-brand-700">{data.checkedGroups}</b>/{activeGroups.length} 시간대
           </span>
           <span className="text-ink-500">·</span>
-          <span>0개에서 멈춤 · 중지 기간은 차감 없음 · 칸에 숫자를 적으면 그날은 그 숫자, 다음 날부터 다시 1개씩</span>
+          <span>잔여 0이 된 다음 날부터 빈칸 · 중지 기간은 차감 없음 · 칸에 숫자를 적으면 그날은 그 숫자, 다음 날부터 다시 1개씩</span>
+          {data.carried.length ? (
+            <>
+              <span className="text-ink-500">·</span>
+              <b className="text-warn-800">지난달에서 이어지는 처방 {data.carried.length}줄</b>
+            </>
+          ) : null}
           <span className="ml-auto text-[11.5px] text-ink-600">잔여는 오늘 기준</span>
         </div>
 
-        {/* 처방과 줄 · 중지 기간 */}
+        {/* <처방내역> — 이번 달에 적은 처방만 */}
         <FormGate editing={editing} hint={false}>
           <div className="border-b border-ink-100 px-3 py-2.5 sm:px-4">
             <div className="mb-1.5 flex flex-wrap items-center gap-1.5">
-              <span className="text-[13px] font-bold text-ink-800">처방과</span>
+              <span className="text-[14px] font-extrabold text-ink-900">&lt;처방내역&gt;</span>
               <span className="rounded bg-ink-100 px-1.5 py-[1px] text-[10.5px] font-bold text-ink-700">[평가지표-28]</span>
-              <span className="text-[11.5px] text-ink-600">
-                처방과마다 시작일과 시작 개수를 적으면 하루 1개씩 줄어듭니다 — 시작일 당일에도 1개가 빠져 40개를 적으면 시작일 잔여는 39개입니다.
-              </span>
+              <span className="rounded bg-brand-50 px-1.5 py-[1px] text-[10.5px] font-bold text-brand-800">{monthLabel}에 적은 처방</span>
             </div>
+            <p className="mb-1.5 text-[11.5px] leading-relaxed text-ink-600">
+              처방내역은 달마다 새로 적습니다 — 달이 바뀌면 이 칸은 빈칸이 되고, 그 달에 적은 처방만 보입니다. 처방과마다 시작일과
+              시작 개수를 적으면 하루 1개씩 줄어들며(시작일 당일에도 1개가 빠져 40개를 적으면 시작일 잔여는 39개), 잔여가 0이 될 때까지
+              아래 &lt;투약기록&gt;에 이어집니다.
+            </p>
+            {data.carried.length ? (
+              <p className="mb-1.5 rounded-lg border border-warn-200 bg-warn-50/70 px-2 py-1 text-[11.5px] font-semibold text-warn-800">
+                지난달에서 이어지는 처방 {data.carried.length}줄
+                {data.carried.map((r) => ` · ${r.dept || '처방과 미입력'}${r.timing ? `(${r.timing})` : ''}`).join('')}
+                — 잔여가 남아 아래 &lt;투약기록&gt;에 계속 표시됩니다(처방내역은 이번 달에 적은 것만).
+              </p>
+            ) : null}
             <div className="space-y-2">
               {MED_GROUPS.map((g) => {
-                const groupRows = rowsInGroup(rows, g.key)
+                const groupRows = rowsInGroup(rxRows, g.key)
                 return (
                   <div key={`pl-${g.key}`} className="rounded-xl border border-ink-200 bg-white">
                     <div className="flex flex-wrap items-center gap-1.5 border-b border-ink-100 bg-ink-50/70 px-2 py-1">
@@ -533,72 +560,96 @@ export function NurseMedPage() {
                         ))}
                       </div>
                     ) : (
-                      <div className="px-2 py-2 text-[11.5px] text-ink-600">처방과 줄이 없습니다. {editing ? '[+ 처방과 추가]로 등록하세요.' : '[수정]에서 추가할 수 있습니다.'}</div>
+                      <div className="px-2 py-2 text-[11.5px] text-ink-600">
+                        이번 달 처방내역이 없습니다. {editing ? '[+ 처방과 추가]로 이번 달 처방을 적으세요.' : '[수정]에서 추가할 수 있습니다.'}
+                      </div>
                     )}
                   </div>
                 )
               })}
             </div>
 
-            {/* 중지 기간 */}
-            <div className="mt-2 rounded-xl border border-ink-200 bg-white px-2 py-2">
-              <div className="flex flex-wrap items-center gap-1.5">
-                <b className="text-[12px] text-ink-700">자동 차감 중지</b>
-                <span className="text-[11px] text-ink-600">병원입원 등 — 중지 기간은 개수가 줄지 않습니다.</span>
-                <Inp
-                  type="date"
-                  value={stopFrom}
-                  onChange={setStopFrom}
-                  ariaLabel="중지 시작일"
-                  className="num w-[128px] shrink-0 px-1 py-0 text-[11.5px]"
-                />
-                <span className="text-[11px] text-ink-600">~</span>
-                <Inp
-                  type="date"
-                  value={stopTo}
-                  onChange={setStopTo}
-                  ariaLabel="중지 종료일"
-                  className="num w-[128px] shrink-0 px-1 py-0 text-[11.5px]"
-                />
-                <input
-                  value={stopReason}
-                  onChange={(e) => setStopReason(e.target.value.slice(0, 20))}
-                  placeholder="사유 (병원입원)"
-                  aria-label="중지 사유"
-                  className="h-[26px] w-[110px] rounded-md border border-ink-200 px-1 text-[11.5px]"
-                />
-                {editing ? (
-                  <Btn size="sm" onClick={addStop}>
-                    중지 추가
-                  </Btn>
-                ) : null}
-              </div>
-              <div className="mt-1.5 flex flex-wrap gap-1">
-                {(plan.stops ?? []).length ? (
-                  (plan.stops ?? []).map((s) => (
-                    <span key={s.id} className="inline-flex items-center gap-1 rounded-md border border-warn-300 bg-warn-50 px-1.5 py-[2px] text-[11.5px] font-bold text-warn-800">
-                      {s.from.replace(/-/g, '.')}
-                      {s.to ? `~${s.to.replace(/-/g, '.')}` : '부터'} · {s.reason}
-                      {editing ? (
-                        <button type="button" onClick={() => removeStop(s.id)} aria-label={`${s.reason} 중지 삭제`} className="text-warn-700 hover:text-danger-600">
-                          ✕
-                        </button>
-                      ) : null}
-                    </span>
-                  ))
-                ) : (
-                  <span className="text-[11px] text-ink-600">등록된 중지 기간이 없습니다.</span>
-                )}
-              </div>
-            </div>
-
             {/* 2026-12-10 사용자 지시 — 「투약시간 자동 설정」 상자는 없앴다(투약시간은 표 칸에 직접 적는다). */}
+          </div>
+        </FormGate>
+
+        {/* <투약기록> — 일별 잔여 개수·투약시간·제공자 (2026-12-12 사용자 지시로 제목을 세움) */}
+        <div className="border-t border-ink-200 px-3 pb-1 pt-2.5 sm:px-4">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="text-[14px] font-extrabold text-ink-900">&lt;투약기록&gt;</span>
+            <span className="rounded bg-ink-100 px-1.5 py-[1px] text-[10.5px] font-bold text-ink-700">[평가지표-28]</span>
+            <span className="rounded bg-brand-50 px-1.5 py-[1px] text-[10.5px] font-bold text-brand-800">연속 기록 · {monthLabel}</span>
+          </div>
+          <p className="mt-1 text-[11.5px] leading-relaxed text-ink-600">
+            지난달 처방도 잔여가 남아 있으면 이 달 1일로 이어져 1개씩 줄어들고, 잔여가 0이 된 다음 날부터는 빈칸입니다. 잔여가 0으로
+            끝난 처방은 다음 달 &lt;투약기록&gt;에 처방과 정보까지 보이지 않습니다.
+            {data.carried.length ? ` 지난달에서 이어지는 처방 ${data.carried.length}줄이 표에 함께 있습니다.` : ''}
+          </p>
+        </div>
+
+        {/* 자동 차감 중지 — <투약기록> 제목 바로 밑 (2026-12-12 사용자 지시) */}
+        <FormGate editing={editing} hint={false}>
+          <div className="mx-3 mb-2 rounded-xl border border-ink-200 bg-white px-2 py-2 sm:mx-4">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <b className="text-[12px] text-ink-700">자동 차감 중지</b>
+              <span className="text-[11px] text-ink-600">병원입원 등 — 중지 기간은 개수가 줄지 않습니다.</span>
+              <Inp
+                type="date"
+                value={stopFrom}
+                onChange={setStopFrom}
+                ariaLabel="중지 시작일"
+                className="num w-[128px] shrink-0 px-1 py-0 text-[11.5px]"
+              />
+              <span className="text-[11px] text-ink-600">~</span>
+              <Inp
+                type="date"
+                value={stopTo}
+                onChange={setStopTo}
+                ariaLabel="중지 종료일"
+                className="num w-[128px] shrink-0 px-1 py-0 text-[11.5px]"
+              />
+              <input
+                value={stopReason}
+                onChange={(e) => setStopReason(e.target.value.slice(0, 20))}
+                placeholder="사유 (병원입원)"
+                aria-label="중지 사유"
+                className="h-[26px] w-[110px] rounded-md border border-ink-200 px-1 text-[11.5px]"
+              />
+              {editing ? (
+                <Btn size="sm" onClick={addStop}>
+                  중지 추가
+                </Btn>
+              ) : null}
+            </div>
+            <div className="mt-1.5 flex flex-wrap gap-1">
+              {(plan.stops ?? []).length ? (
+                (plan.stops ?? []).map((s) => (
+                  <span key={s.id} className="inline-flex items-center gap-1 rounded-md border border-warn-300 bg-warn-50 px-1.5 py-[2px] text-[11.5px] font-bold text-warn-800">
+                    {s.from.replace(/-/g, '.')}
+                    {s.to ? `~${s.to.replace(/-/g, '.')}` : '부터'} · {s.reason}
+                    {editing ? (
+                      <button type="button" onClick={() => removeStop(s.id)} aria-label={`${s.reason} 중지 삭제`} className="text-warn-700 hover:text-danger-600">
+                        ✕
+                      </button>
+                    ) : null}
+                  </span>
+                ))
+              ) : (
+                <span className="text-[11px] text-ink-600">등록된 중지 기간이 없습니다.</span>
+              )}
+            </div>
           </div>
         </FormGate>
 
         {/* 투약기록 표 — PC */}
         <FormGate editing={editing} hint={false}>
-          <div className="freeze-tbl hidden overflow-x-auto md:block">
+          {!rows.length ? (
+            <div className="px-4 py-8 text-center text-[13px] leading-relaxed text-ink-600">
+              이 달 &lt;투약기록&gt;에 표시할 처방이 없습니다.
+              <br />위 &lt;처방내역&gt;에 처방과·시작 개수를 적으면 이 표에 새 줄로 생깁니다.
+            </div>
+          ) : null}
+          <div className={cn('freeze-tbl hidden overflow-x-auto md:block', !rows.length && 'md:hidden')}>
             <table className="w-full min-w-[1040px] table-fixed border-collapse text-[11px]">
               <thead>
                 <tr className="bg-ink-50 text-ink-700">
@@ -748,7 +799,7 @@ export function NurseMedPage() {
           </div>
 
           {/* 모바일 — 하루씩 골라 처방과별 잔여 개수·시간·제공자를 적는다 */}
-          <div className="md:hidden">
+          <div className={cn('md:hidden', !rows.length && 'hidden')}>
             <div className="flex gap-1 overflow-x-auto border-b border-ink-100 px-2 py-2">
               {segDays.map((d) => (
                 <button
@@ -867,7 +918,10 @@ export function NurseMedPage() {
         </div>
 
         <div className="border-t border-ink-100 px-3 py-2 text-[12px] leading-relaxed text-ink-600">
-          · 처방과 줄마다 시작일·시작 개수를 적으면 하루 1개씩 자동 차감되고 0에서 멈춥니다. 시작일 당일에도 그날 투약한 1개를 빼고 보여 줍니다(40개를 적으면 시작일 잔여 39개 → 40일째 0개). 같은 날 숫자를 고치면 그날은 적은 숫자 그대로 보이고 다음 날부터 다시 1개씩 줄어듭니다.
+          · <b className="text-ink-800">&lt;처방내역&gt;</b>은 그 달에 적은 처방만 보입니다 — 달이 바뀌면 빈칸이 되고 그 달 처방을 새로 적습니다. 지난달 처방이라도 잔여가 남아 있으면 아래 &lt;투약기록&gt;에 이어집니다.
+          <br />· <b className="text-ink-800">&lt;투약기록&gt;</b>은 연속 기록입니다 — 이번 달 말일과 다음 달 1일이 그대로 이어지고, 중지 기록이 없으면 잔여가 0이 될 때까지 1개씩 줄어듭니다.
+          <br />· 처방과 줄마다 시작일·시작 개수를 적으면 하루 1개씩 자동 차감됩니다. 시작일 당일에도 그날 투약한 1개를 빼고 보여 줍니다(40개를 적으면 시작일 잔여 39개 → 40일째 0개). 같은 날 숫자를 고치면 그날은 적은 숫자 그대로 보이고 다음 날부터 다시 1개씩 줄어듭니다.
+          <br />· 잔여가 0이 된 다음 날부터는 0이 아니라 <b className="text-ink-800">빈칸</b>이고, 0으로 끝난 처방은 그다음 달 &lt;투약기록&gt;에 처방과 정보까지 보이지 않습니다(새 처방을 적으면 새 줄로 생깁니다).
           <br />· 중지 기간(병원입원 등)은 개수가 줄지 않고 칸에 사유가 표시됩니다.
           <br />· 투약시간은 저마다 다른 때가 있어 자동으로 채우지 않습니다 — 그 시간대 칸에 실제로 투약한 시각을 직접 적으면 그날 값으로 남습니다.
           <br />· 제공자 서명은 시간대마다 따로 남깁니다 — 각 시간대 표의 제공자 칸을 눌러 서명하면 그 시간대에만 실서명이 찍히고, 다른 시간대는 빈 칸으로 남습니다(그 칸에서 다시 눌러 취소).

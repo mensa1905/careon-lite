@@ -18,7 +18,8 @@ import { askConfirm } from '../lib/askConfirm'
  *  · ▣ [평가지표-27] 욕창 예방 및 관리 — ( 월) 욕창발생 관리 및 처치 기록
  *  · 월별(YYYY-MM) 누적 저장(10년 보관), 날짜별 회차를 추가·수정·삭제
  *  · 날짜·부위·사진(여러 장)·크기·색깔·깊이·배액·냄새·처치(복수)·비고
- *  · 작성자·확인자 서명(RecordSign) · A4 인쇄
+ *  · 작성자 서명(RecordSign) — 2026-12-12 사용자 지시로 확인자 서명은 화면·인쇄 모두 없앴다
+ *  · A4 인쇄
  * ──────────────────────────────────────────────────────────── */
 
 const KEY = 'nurse-wound'
@@ -155,7 +156,7 @@ export function WoundCarePage() {
                 ['냄새', '8%'],
                 ['처치', '17%'],
                 ['비고', '15%'],
-                ['작성/확인', '8%'],
+                ['작성', '8%'],
               ].map(([h, w]) => (
                 <th key={h} style={{ width: w }} className="border border-neutral-500 bg-neutral-100 px-1 py-[2px] text-center font-bold">
                   {h}
@@ -166,7 +167,6 @@ export function WoundCarePage() {
           <tbody>
             {rows.map((r) => {
               const sig = findDocSign(state, KEY, `${r.id}|staff`, 'staff')
-              const head = findDocSign(state, KEY, `${r.id}|head`, 'staff')
               const photoCount = photosOf(r.id).length
               return (
                 <tr key={`p-${r.id}`}>
@@ -185,12 +185,6 @@ export function WoundCarePage() {
                   <td className="border border-neutral-500 px-1 py-[2px] text-[6.5px] align-top leading-tight">{r.values.memo}</td>
                   <td className="border border-neutral-500 px-1 py-[2px] text-center text-[6px] leading-tight">
                     {sig ? <img src={sig.dataUrl} alt="작성자 서명" style={{ height: 12, margin: '0 auto' }} /> : authorName(r.values.author)}
-                    {head ? (
-                      <>
-                        <div className="text-neutral-500">확인</div>
-                        <img src={head.dataUrl} alt="확인자 서명" style={{ height: 10, margin: '0 auto' }} />
-                      </>
-                    ) : null}
                   </td>
                 </tr>
               )
@@ -222,7 +216,7 @@ export function WoundCarePage() {
         no="3-6"
         title="욕창발생 관리 및 처치 기록"
         sign={false}
-        desc="2026 간호기록지 「▣ [평가지표-27] 욕창 예방 및 관리 — (월) 욕창발생 관리 및 처치 기록」 그대로입니다. 월별로 누적해 날짜·부위·사진·크기·색깔·깊이·배액·냄새·처치를 남기고 작성자·확인자가 서명합니다."
+        desc="2026 간호기록지 「▣ [평가지표-27] 욕창 예방 및 관리 — (월) 욕창발생 관리 및 처치 기록」 그대로입니다. 월별로 누적해 날짜·부위·사진·크기·색깔·깊이·배액·냄새·처치를 남기고 작성자가 서명합니다."
         actions={
           <>
             <Btn onClick={print}>
@@ -263,7 +257,7 @@ export function WoundCarePage() {
           </div>
           <Badge tone="brand">{resident.name} · {resident.grade}</Badge>
           <Badge tone={rows.length ? 'warn' : 'gray'}>{rows.length}건</Badge>
-          <span className="ml-auto text-[12px] text-ink-600">월별 누적 저장 · 작성자·확인자 서명 · A4 인쇄</span>
+          <span className="ml-auto text-[12px] text-ink-600">월별 누적 저장 · 작성자 서명 · A4 인쇄</span>
         </div>
 
         {rows.length === 0 ? (
@@ -313,8 +307,6 @@ export function WoundCarePage() {
                           <div className="flex flex-col items-center gap-0.5">
                             <span className="text-[10px] font-bold text-ink-600">작성</span>
                             <RecordSign screen={KEY} docKey={KEY} docNo="3-6" docTitle="욕창발생 관리 및 처치 기록" scope={`${r.id}|staff`} snapshot={`욕창발생 관리·처치 · ${resident.name} · ${r.values.date} ${r.values.site}`} compact />
-                            <span className="mt-0.5 text-[10px] font-bold text-ink-600">확인</span>
-                            <RecordSign screen={KEY} docKey={KEY} docNo="3-6" docTitle="욕창발생 관리 및 처치 기록(확인)" scope={`${r.id}|head`} snapshot={`욕창발생 관리·처치 확인 · ${resident.name} · ${r.values.date}`} compact />
                           </div>
                         </td>
                         <td className="whitespace-nowrap border border-ink-200 px-1 py-1 text-center">
@@ -362,10 +354,8 @@ export function WoundCarePage() {
                       {r.values.memo ? <span className="col-span-2 text-ink-800">비고 {r.values.memo}</span> : null}
                     </div>
                     <div className="mt-1.5 flex items-center justify-between gap-2 rounded-lg bg-ink-50/60 px-2 py-1">
-                      <span className="text-[11px] font-bold text-ink-700">작성자</span>
+                      <span className="text-[11px] font-bold text-ink-700">작성자 서명</span>
                       <RecordSign screen={KEY} docKey={KEY} docNo="3-6" docTitle="욕창발생 관리 및 처치 기록" scope={`${r.id}|staff`} snapshot={`욕창발생 관리·처치 · ${resident.name} · ${r.values.date}`} compact />
-                      <span className="ml-2 text-[11px] font-bold text-ink-700">확인자</span>
-                      <RecordSign screen={KEY} docKey={KEY} docNo="3-6" docTitle="욕창발생 관리 및 처치 기록(확인)" scope={`${r.id}|head`} snapshot={`욕창발생 관리·처치 확인 · ${resident.name} · ${r.values.date}`} compact />
                     </div>
                   </div>
                 )
@@ -499,7 +489,7 @@ export function WoundCarePage() {
               </select>
             </Field>
             <div className="rounded-lg border border-brand-200 bg-brand-50/50 px-2.5 py-2 text-[12px] leading-relaxed text-brand-800">
-              저장한 뒤 표에서 <b>작성자 서명</b>과 <b>확인자(시설장) 서명</b>을 각각 날인합니다. 서명은 10-12 전자서명 관리에 기록됩니다.
+              저장한 뒤 표에서 <b>작성자 서명</b>을 날인합니다. 서명은 10-12 전자서명 관리에 기록됩니다.
             </div>
           </div>
         ) : null}

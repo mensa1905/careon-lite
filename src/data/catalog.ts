@@ -103,11 +103,11 @@ export const NAV: NavGroup[] = [
      * 3-5 유치도뇨관 · 3-6 욕창발생 관리·처치(T181) · 3-7 감염병 · 3-8 의료서류 · 3-9 통합사정 */
     items: [
       { key: 'nurse', no: '3-1', label: '간호급여제공기록', desc: '간호일지·활력·체중·구강·응급 · 건강관리 기록지 · 담당자·확인자 서명 (투약은 3-2, 욕창은 3-6)', resident: true, section: 'run' },
-      { key: 'nurse-med', no: '3-2', label: '투약기록', desc: '[평가지표-28] 투약 및 약품관리 — 상세 투약정보(기본 개수) · 1일~말일 자동 카운팅 · 예외(미복용·변경) · 처방전 첨부', resident: true, section: 'run' },
+      { key: 'nurse-med', no: '3-2', label: '투약기록', desc: '[평가지표-28] 투약 및 약품관리 — 처방내역(달마다 새로)·투약기록(잔여 0까지 달을 넘어 이어짐) · 처방전 첨부', resident: true, section: 'run' },
       { key: 'nurse-clinic', no: '3-3', label: '의료서비스제공기록', desc: '[평가지표-34] 간호 및 의료서비스 — 날짜·진료구분(촉탁·가정간호·외래·입원·퇴원)·병원명·진료사유', resident: true, section: 'run' },
-      { key: 'nurse-pressure', no: '3-4', label: '욕창발생고위험군 관찰기록', desc: '[평가지표-27] 고위험군 부위별 1일 관찰(T177)', resident: true, section: 'run' },
+      { key: 'nurse-pressure', no: '3-4', label: '욕창발생고위험군 관찰기록', desc: '[평가지표-27] 고위험군 부위별 1일 관찰(T177) · 일자별 확인자 서명', resident: true, section: 'run' },
       { key: 'nurse-foley', no: '3-5', label: '유치도뇨관 관리기록', desc: '최초삽입일·삽입사유·주 1회 점검(청결·꼬임·막힘·교체·위치)', resident: true, section: 'run' },
-      { key: 'nurse-wound', no: '3-6', label: '욕창발생 관리 및 처치 기록', desc: '[평가지표-27] 월별 누적 — 날짜·부위·사진(다중)·크기·색깔·깊이·배액·냄새·처치(복수)·비고·작성/확인 서명', resident: true, section: 'run' },
+      { key: 'nurse-wound', no: '3-6', label: '욕창발생 관리 및 처치 기록', desc: '[평가지표-27] 월별 누적 — 날짜·부위·사진(다중)·크기·색깔·깊이·배액·냄새·처치(복수)·비고·작성자 서명', resident: true, section: 'run' },
       { key: 'nurse-contagion', no: '3-7', label: '감염병 건강진단', desc: '결핵·잠복결핵·예방접종·건강진단서 스캔/PDF 첨부 + 직접 입력', resident: true, section: 'run' },
       { key: 'nurse-vaccine', no: '3-7-1', label: '예방접종 관리', desc: '어르신별 독감·코로나19·기타 접종 여부·접종일·증빙 — 36번 백신 접종률로 자동 집계', resident: false, section: 'run' },
       { key: 'nurse-meddocs', no: '3-8', label: '진단서, 혈액검사 결과서 등 각종 의료서류', desc: '서류별 스캔/PDF 첨부·미리보기 + 발급일·발급기관 입력', resident: true, section: 'run' },
