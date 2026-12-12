@@ -252,10 +252,10 @@ export function ContractPanel({ resident }: { resident: Resident }) {
                         ariaLabel="등급"
                         size="sm"
                         onPick={(v) => {
-                          const gf = feeOfGrade(v)
-                          patchCost({ grade: v, dailyFee: String(gf.daily), daysPerMonth: String(gf.days) })
+                          const daily = Number(feeTable.grades[v]) || feeOfGrade(v).daily
+                          patchCost({ grade: v, dailyFee: String(daily), daysPerMonth: String(feeTable.daysPerMonth) })
                         }}
-                        options={GRADE_FEES.map((g) => ({ value: g.grade, label: g.grade, hint: `일당 ${won(g.daily)}` }))}
+                        options={GRADE_FEES.map((g) => ({ value: g.grade, label: g.grade, hint: `일당 ${won(Number(feeTable.grades[g.grade]) || g.daily)}` }))}
                       />
                     </div>
                   ) : (
