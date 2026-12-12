@@ -319,28 +319,46 @@ export function CareDietPage() {
           <span className="text-ink-700">· 물(ml)은 숫자로 적습니다.</span>
         </div>
 
+        {/* 2026-12-12 사용자 지시 — 「식사종류」와 「섭취량·물」의 날짜 구분이 서로 어긋나 보이던 것을
+            한 표로 합쳤다. 요일 하나가 다섯 칸(1 · ½이상 · ½미만 · X · 물)을 묶고, 식사종류도 그 다섯 칸을
+            그대로 차지하므로 월~일 날짜선이 위아래로 한 줄도 어긋나지 않는다.
+            · 「1. 식사종류(식이형태)」 · 「2. 섭취량 · 물(ml)」 두 소제목으로 무엇을 적는 칸인지도 나눈다. */}
         <FormGate editing={editing} hint={false} className="freeze-tbl overflow-x-auto">
-          <table className="w-full min-w-[980px] border-collapse">
+          <table className="w-full min-w-[1360px] border-collapse">
             <thead>
               <tr>
                 <th className="w-[120px] border-b border-r border-ink-200 bg-white px-2 py-2 text-left text-[12.5px] font-bold text-ink-800">
-                  식사종류
+                  구분
                 </th>
                 {days.map((d) => (
                   <th
-                    key={`kh-${d}`}
+                    key={`dh-${d}`}
+                    colSpan={5}
                     className={cn(
-                      'border-b border-l border-ink-100 px-1 py-1.5 text-center',
+                      'border-b border-l-2 border-l-ink-200 px-1 py-1.5 text-center',
                       d === todayISO() ? 'bg-brand-100' : isWeekend(d) ? 'bg-ink-50' : 'bg-white',
                     )}
                   >
-                    <div className={cn('text-[12.5px] font-bold', d === todayISO() ? 'text-brand-900' : 'text-ink-700')}>{DOW[dowIdx(d)]}</div>
-                    <div className={cn('num text-[11px]', d === todayISO() ? 'text-brand-800' : 'text-ink-600')}>{d.slice(5).replace('-', '.')}</div>
+                    <div className={cn('text-[12.5px] font-bold', d === todayISO() ? 'text-brand-900' : 'text-ink-700')}>
+                      {DOW[dowIdx(d)]}
+                    </div>
+                    <div className={cn('num text-[11px]', d === todayISO() ? 'text-brand-800' : 'text-ink-600')}>
+                      {d.slice(5).replace('-', '.')}
+                    </div>
                   </th>
                 ))}
               </tr>
             </thead>
             <tbody>
+              {/* ── 1. 요일별 식사종류(식이형태) ── */}
+              <tr>
+                <td
+                  colSpan={1 + days.length * 5}
+                  className="border-y border-ink-200 bg-ink-100 px-2 py-1 text-left text-[12px] font-extrabold text-ink-900"
+                >
+                  1. 요일별 식사종류(식이형태) — 그날 먹은 식사에 ✓
+                </td>
+              </tr>
               {KINDS.map((k) => (
                 <tr key={k.key} className="border-b border-ink-100">
                   <th className="border-r border-ink-100 bg-ink-50/60 px-2 py-1 text-left text-[12px] font-semibold text-ink-800">
@@ -349,7 +367,11 @@ export function CareDietPage() {
                     {k.tube ? <span className="ml-1 text-[11px] text-ink-600">(ml)</span> : null}
                   </th>
                   {days.map((d) => (
-                    <td key={`${k.key}-${d}`} className={cn('border-l border-ink-100 px-1 py-[3px]', d === todayISO() && 'bg-brand-50/60')}>
+                    <td
+                      key={`${k.key}-${d}`}
+                      colSpan={5}
+                      className={cn('border-l-2 border-l-ink-200 px-2 py-[3px]', d === todayISO() && 'bg-brand-50/60')}
+                    >
                       <div className="flex items-center justify-center gap-1">
                         <button
                           type="button"
@@ -360,7 +382,7 @@ export function CareDietPage() {
                           data-pickv={cell(d, k.key) ? '' : '✓'}
                           onClick={() => toggleKind(d, k.key)}
                           className={cn(
-                            'grid h-[27px] w-full min-w-[28px] select-none place-items-center rounded-[5px] border-2 text-[14px] font-extrabold leading-none transition active:scale-[.96]',
+                            'grid h-[28px] min-w-[28px] max-w-[150px] flex-1 select-none place-items-center rounded-[5px] border-2 text-[14px] font-extrabold leading-none transition active:scale-[.96]',
                             cell(d, k.key)
                               ? 'border-brand-700 bg-brand-100 text-brand-900'
                               : 'border-slate-500 bg-white text-ink-700 hover:border-brand-600 hover:bg-brand-50 hover:text-brand-800',
@@ -375,7 +397,7 @@ export function CareDietPage() {
                             onChange={(e) => set(d, 'tube', e.target.value.replace(/[^0-9]/g, '').slice(0, 4))}
                             placeholder="ml"
                             aria-label={`${d} 경관식 용량(ml)`}
-                            className="num h-[27px] w-[38px] shrink-0 rounded-[5px] border border-ink-200 bg-white text-center text-[11.5px] text-ink-800 placeholder:text-ink-400 read-only:border-transparent read-only:bg-transparent focus:border-brand-400 focus:outline-none"
+                            className="num h-[28px] w-[44px] shrink-0 rounded-[5px] border border-ink-200 bg-white text-center text-[11.5px] text-ink-800 placeholder:text-ink-400 read-only:border-transparent read-only:bg-transparent focus:border-brand-400 focus:outline-none"
                           />
                         ) : null}
                       </div>
@@ -383,46 +405,34 @@ export function CareDietPage() {
                   ))}
                 </tr>
               ))}
-            </tbody>
-          </table>
 
-          {/* 섭취량 · 물 — 요일마다 1/½이상/½미만/X + 물(ml) */}
-          <table className="w-full min-w-[980px] border-collapse">
-            <thead>
+              {/* ── 2. 요일별 섭취량 · 물(ml) ── */}
               <tr>
-                <th rowSpan={2} className="w-[120px] border-b border-r border-ink-200 bg-white px-2 py-2 text-left text-[12.5px] font-bold text-ink-800">
-                  섭취량 · 물
-                </th>
+                <td
+                  colSpan={1 + days.length * 5}
+                  className="border-y border-ink-200 bg-ink-100 px-2 py-1 text-left text-[12px] font-extrabold text-ink-900"
+                >
+                  2. 요일별 섭취량 · 물(ml) — 아침·점심·저녁은 섭취량을 고르고 물은 숫자로 적습니다
+                </td>
+              </tr>
+              <tr className="bg-ink-50/70">
+                <td className="border-r border-ink-100 px-2 py-1 text-left text-[11px] font-bold text-ink-600">섭취량 · 물</td>
                 {days.map((d) => (
-                  <th
-                    key={`ih-${d}`}
-                    colSpan={5}
-                    className={cn(
-                      'border-b border-l border-ink-100 px-1 py-1 text-center',
-                      d === todayISO() ? 'bg-brand-100' : isWeekend(d) ? 'bg-ink-50' : 'bg-white',
-                    )}
-                  >
-                    <div className={cn('text-[12.5px] font-bold', d === todayISO() ? 'text-brand-900' : 'text-ink-700')}>{DOW[dowIdx(d)]}</div>
-                  </th>
+                  <Fragment key={`sh-${d}`}>
+                    {['1', '½이상', '½미만', 'X', '물(ml)'].map((h, idx) => (
+                      <td
+                        key={`sh-${d}-${h}`}
+                        className={cn(
+                          'border-l border-ink-100 px-[1px] py-1 text-center text-[10.5px] font-bold text-ink-600',
+                          idx === 0 && 'border-l-2 border-l-ink-200',
+                        )}
+                      >
+                        {h}
+                      </td>
+                    ))}
+                  </Fragment>
                 ))}
               </tr>
-              <tr>
-                {days.map((d) =>
-                  ['1', '½이상', '½미만', 'X', '물(ml)'].map((h) => (
-                    <th
-                      key={`ih2-${d}-${h}`}
-                      className={cn(
-                        'border-b border-l border-ink-100 px-1 py-1 text-center text-[11px] font-bold text-ink-600',
-                        h === '물(ml)' ? 'w-[46px]' : 'w-[30px]',
-                      )}
-                    >
-                      {h}
-                    </th>
-                  )),
-                )}
-              </tr>
-            </thead>
-            <tbody>
               {MEALS.map((m) => (
                 <tr key={`mr-${m.key}`} className="border-b border-ink-100">
                   <th className="border-r border-ink-100 bg-ink-50/60 px-2 py-1.5 text-left text-[12.5px] font-semibold text-ink-800">
@@ -431,7 +441,11 @@ export function CareDietPage() {
                   {days.map((d) =>
                     m.key === 'sn' ? (
                       /* 간식 — 2026-12-10 사용자 지시: 1·½이상·½미만·X 버튼을 없애고 간식 종류를 직접 적는다 */
-                      <td key={`mk-${m.key}-${d}`} colSpan={5} className={cn('border-l border-ink-100 px-1 py-1', d === todayISO() && 'bg-brand-50/60')}>
+                      <td
+                        key={`mk-${m.key}-${d}`}
+                        colSpan={5}
+                        className={cn('border-l-2 border-l-ink-200 px-1 py-1', d === todayISO() && 'bg-brand-50/60')}
+                      >
                         <input
                           value={cell(d, 'sn.note')}
                           readOnly={!editing}
@@ -442,34 +456,45 @@ export function CareDietPage() {
                         />
                       </td>
                     ) : (
-                    <td key={`mk-${m.key}-${d}`} colSpan={5} className={cn('border-l border-ink-100 px-1 py-1', d === todayISO() && 'bg-brand-50/60')}>
-                      <div className="flex items-center justify-center gap-[3px]">
-                        {INTAKE.map((i) => {
+                      <Fragment key={`mk-${m.key}-${d}`}>
+                        {INTAKE.map((i, idx) => {
                           const on = cell(d, `${m.key}.i`) === i.value
                           return (
-                            <button
-                              key={i.value}
-                              type="button"
-                              role="radio"
-                              aria-checked={on}
-                              aria-label={`${d} ${m.label} 섭취량 ${i.label}`}
-                              data-pickgrp={`diet-${m.key}-${d}`}
-                              data-pickv={on ? '' : i.value}
-                              onClick={() => set(d, `${m.key}.i`, on ? '' : i.value)}
+                            <td
+                              key={`mi-${m.key}-${d}-${i.value}`}
                               className={cn(
-                                'grid h-[27px] min-w-[34px] select-none place-items-center rounded-[6px] border-2 px-1 text-[11.5px] font-bold leading-none transition active:scale-[.96]',
-                                on
-                                  ? 'border-brand-700 bg-brand-100 text-brand-900'
-                                  : 'border-slate-500 bg-white text-ink-800 hover:border-brand-600 hover:bg-brand-50 hover:text-brand-800',
+                                'border-l border-ink-100 px-[1px] py-1 text-center',
+                                idx === 0 && 'border-l-2 border-l-ink-200',
+                                d === todayISO() && 'bg-brand-50/60',
                               )}
                             >
-                              {i.label}
-                            </button>
+                              <button
+                                type="button"
+                                role="radio"
+                                aria-checked={on}
+                                aria-label={`${d} ${m.label} 섭취량 ${i.label}`}
+                                data-pickgrp={`diet-${m.key}-${d}`}
+                                data-pickv={on ? '' : i.value}
+                                onClick={() => set(d, `${m.key}.i`, on ? '' : i.value)}
+                                className={cn(
+                                  'grid h-[27px] w-full min-w-[30px] select-none place-items-center rounded-[6px] border-2 px-[1px] text-[11.5px] font-bold leading-none transition active:scale-[.96]',
+                                  on
+                                    ? 'border-brand-700 bg-brand-100 text-brand-900'
+                                    : 'border-slate-500 bg-white text-ink-800 hover:border-brand-600 hover:bg-brand-50 hover:text-brand-800',
+                                )}
+                              >
+                                {i.label}
+                              </button>
+                            </td>
                           )
                         })}
-                        {m.water ? (
-                          <span className="ml-1 inline-flex items-center gap-[2px] text-[11px] text-ink-600">
-                            물
+                        <td
+                          className={cn(
+                            'border-l border-ink-100 px-[1px] py-1 text-center',
+                            d === todayISO() && 'bg-brand-50/60',
+                          )}
+                        >
+                          {m.water ? (
                             <input
                               value={cell(d, `${m.key}.w`) ?? ''}
                               readOnly={!editing}
@@ -477,12 +502,11 @@ export function CareDietPage() {
                               inputMode="numeric"
                               placeholder="ml"
                               aria-label={`${d} ${m.label} 물(ml)`}
-                              className="num h-[27px] w-[42px] rounded-[5px] border border-ink-200 bg-white text-center text-[11.5px] text-ink-800 placeholder:text-ink-400 read-only:border-transparent read-only:bg-transparent focus:border-brand-400 focus:outline-none"
+                              className="num h-[27px] w-full min-w-[42px] rounded-[5px] border border-ink-200 bg-white text-center text-[11.5px] text-ink-800 placeholder:text-ink-400 read-only:border-transparent read-only:bg-transparent focus:border-brand-400 focus:outline-none"
                             />
-                          </span>
-                        ) : null}
-                      </div>
-                    </td>
+                          ) : null}
+                        </td>
+                      </Fragment>
                     ),
                   )}
                 </tr>
@@ -490,7 +514,11 @@ export function CareDietPage() {
               <tr>
                 <th className="border-r border-ink-100 bg-ink-50/60 px-2 py-1.5 text-left text-[12.5px] font-semibold text-ink-800">비고</th>
                 {days.map((d) => (
-                  <td key={`nt-${d}`} colSpan={5} className={cn('border-l border-ink-100 px-1 py-1', d === todayISO() && 'bg-brand-50/60')}>
+                  <td
+                    key={`nt-${d}`}
+                    colSpan={5}
+                    className={cn('border-l-2 border-l-ink-200 px-1 py-1', d === todayISO() && 'bg-brand-50/60')}
+                  >
                     <input
                       value={cell(d, 'note')}
                       readOnly={!editing}
@@ -507,7 +535,11 @@ export function CareDietPage() {
                   서명
                 </th>
                 {days.map((d) => (
-                  <td key={`dsg-${d}`} colSpan={5} className={cn('border-l border-ink-100 px-1 py-1.5 text-center align-middle', d === todayISO() && 'bg-brand-50/60')}>
+                  <td
+                    key={`dsg-${d}`}
+                    colSpan={5}
+                    className={cn('border-l-2 border-l-ink-200 px-1 py-1.5 text-center align-middle', d === todayISO() && 'bg-brand-50/60')}
+                  >
                     <RecordSign
                       screen="care-diet"
                       docKey="care-diet"

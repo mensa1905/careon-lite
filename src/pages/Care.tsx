@@ -120,6 +120,11 @@ export function CarePage() {
   const [copyOpen, setCopyOpen] = useState(false)
   /* 작성자 칸에서 [전체]를 눌러 휴무·미배치까지 펼친 칸 — 키: '영역|날짜' */
   const [allStaffOpen, setAllStaffOpen] = useState<Record<string, boolean>>({})
+  /* 2026-12-12 사용자 지시 — 2-1 「목욕」의 [✓제공]을 해제하려 할 때 그 날 2-5 목욕기록에
+   *  실제 기록(상태관찰·특이사항·서명)이 남아 있으면 해제를 막고 팝업으로 알린다.
+   *  그대로 해제하면 2-1은 미제공인데 2-5에는 기록이 있는 모순이 생긴다.
+   *  이 값은 그 팝업에 띄울 날짜다(빈 값이면 팝업이 닫힌 상태). */
+  const [bathBlockDate, setBathBlockDate] = useState('')
   const gate = useEditGate()
   const editing = gate.editing
   useResetEditOn(rid, editing, gate.cancel)
@@ -222,10 +227,20 @@ export function CarePage() {
     if (!editing) stamp(() => {})
   }
   /* 표 칸 안 버튼이 부르는 찍기 — 모두 stamp를 거쳐 권한·수정 모드를 함께 처리한다 */
+  /** 그 날 2-5 목욕기록에 실제로 적힌 것이 있는가 — 상태관찰·특이사항·제공자 서명 */
+  const bathRecordOn = (date: string) =>
+    bathHasDetail(getDay(date)) ||
+    !!state.docSigns?.[bathSignKey(rid, date)] ||
+    recordSigners(state, 'care-bath', `${rid}|${date}`).length > 0
   const pickMark = (date: string, key: string, v: string) =>
     /* 마감된 날의 기록을 고치거나 지우면 사유를 받아 변경 이력에 남긴다 */
     (() => {
       const before = getDay(date).marks[key] ?? ''
+      /* 목욕 제공 해제 — 2-5 목욕기록이 남아 있으면 해제하지 않고 팝업으로 알린다 */
+      if (key === 'bath' && before === '✓' && v === '' && bathRecordOn(date)) {
+        setBathBlockDate(date)
+        return
+      }
       const closed = !!state.closings?.[`${rid}|${date}`]
       if (closed && before !== v) {
         const label = CARE_ROWS.find((r) => r.key === key)?.label ?? key
@@ -1082,7 +1097,7 @@ export function CarePage() {
       {/* ── 3. 간호관리 → 2-1 자동 연계 ── */}
       <Card className="mb-3">
         <CardHead
-          title="간호·투약 자동 연계"
+          title="간호·투약 연계"
           sub="3-1 간호기록지(활력·투약 포함)에 기록된 이번 주 값을 같은 날짜·어르신 기준으로 그대로 가져옵니다. 두 번 적지 않아도 됩니다."
           icon={<Icon.clock />}
           right={
@@ -1127,16 +1142,9 @@ export function CarePage() {
         <div className="grid gap-1.5 p-3 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
           {linkedDays.length ? (
             linkedDays.map((l) => (
-              <div key={l.date} className="rounded-xl border border-brand-200 bg-brand-50/40 px-2.5 py-2">
+              <div key={l.date} className="rounded-xl border border-ink-200 bg-white px-2.5 py-2">
                 <div className="flex items-center gap-1.5">
-                  <b className="num text-[12.5px] text-brand-800">{fmtKo(l.date)}</b>
-                  <span className="ml-auto flex gap-1">
-                    {l.from.map((f) => (
-                      <span key={f} className="rounded bg-white px-1 py-[1px] text-[10px] font-bold text-brand-700 ring-1 ring-brand-200">
-                        {f} 자동
-                      </span>
-                    ))}
-                  </span>
+                  <b className="num text-[12.5px] text-ink-800">{fmtKo(l.date)}</b>
                 </div>
                 <div className="mt-1 space-y-[2px] text-[11.5px] leading-snug text-ink-800">
                   {vitalText(l) ? (
@@ -1190,6 +1198,38 @@ export function CarePage() {
         onCancel={() => gate.cancel()}
         summary={<>{resident.name} · 제공 {counts.on} · 미입력 {counts.missing}</>}
       />
+
+      {/* 2026-12-12 사용자 지시 — 2-5 목욕기록이 남아 있으면 2-1 「목욕」 [✓제공]을 해제하지 않는다.
+       *  해제를 시도하면 이 팝업이 뜨고, 제공 표시는 그대로 남는다. */}
+      <Modal
+        open={!!bathBlockDate}
+        onClose={() => setBathBlockDate('')}
+        size="sm"
+        title="목욕기록이 있습니다"
+        sub={bathBlockDate ? `${resident.name} · ${fmtKo(bathBlockDate)}` : undefined}
+        footer={
+          <>
+            <Btn onClick={() => setBathBlockDate('')}>확인</Btn>
+            <Btn
+              variant="primary"
+              onClick={() => {
+                setBathBlockDate('')
+                go('care-bath')
+              }}
+            >
+              <Icon.pen className="h-4 w-4" /> 2-5 목욕기록 열기
+            </Btn>
+          </>
+        }
+      >
+        <p className="text-[14px] font-semibold leading-relaxed text-ink-900">
+          목욕기록이 있습니다. 2-5 목욕기록을 먼저 삭제해주세요.
+        </p>
+        <p className="mt-2 text-[12.5px] leading-relaxed text-ink-600">
+          이 날 2-5 목욕기록에 상태관찰·특이사항이나 제공자 서명이 남아 있어 「✓제공」을 해제할 수 없습니다.
+          2-5 목욕기록에서 그 날 기록을 지우면 여기서도 해제할 수 있습니다.
+        </p>
+      </Modal>
 
 
       <div className="mt-3">
@@ -1567,7 +1607,7 @@ function DayCell({
         {/* 상태관찰을 적었으면 작은 표시만 — 방법·시간은 원본 서식에 없는 항목이라 두지 않는다 */}
         {bathHasDetail(day) ? (
           <span
-            className="max-w-[52px] truncate text-[8px] font-bold leading-none text-brand-700"
+            className="max-w-[52px] truncate text-[8px] font-semibold leading-none text-ink-600"
             title={`목욕 제공 기록에 상태관찰·특이사항이 적혀 있습니다 — ${day.texts.bathPreBp ?? ''}${day.texts.bathPostBp ? ` → ${day.texts.bathPostBp}` : ''}`}
           >
             상태관찰
@@ -1607,7 +1647,7 @@ function DayCell({
             <span className="num block w-full text-center text-[8.5px] font-semibold leading-none text-ink-700">
               소변{t.urine}·대변{t.stool}·교환{t.change}
             </span>
-            <span className="block text-[7.5px] font-bold leading-none text-brand-700">2-4 자동</span>
+            <span className="block text-[7.5px] font-medium leading-none text-ink-500">2-4</span>
           </>
         ) : (
           <span className="text-[8.5px] leading-none text-ink-500">{c.n ? '이전 기록' : '2-4에 기록'}</span>
@@ -1693,10 +1733,9 @@ function DayCell({
     <div className="grid gap-[2px]">
       {linked ? (
         <span
-          title={`${(link?.from ?? []).join('·')} 간호기록에서 자동으로 가져온 값입니다`}
-          className="block truncate rounded bg-brand-50 px-1 py-[1px] text-center text-[8.5px] font-semibold leading-tight text-brand-800 ring-1 ring-brand-200"
+          title={`${(link?.from ?? []).join('·')} 간호기록에서 가져온 값입니다`}
+          className="block truncate px-1 text-center text-[9px] font-semibold leading-tight text-ink-700"
         >
-          <span className="mr-[2px] rounded bg-brand-600 px-1 text-[7.5px] font-bold text-white">자동</span>
           {linked}
         </span>
       ) : null}
@@ -1766,8 +1805,7 @@ function TextRow({
               className="w-full resize-none rounded-md border border-transparent bg-transparent px-1.5 py-1 text-[12px] leading-snug text-ink-700 placeholder:text-ink-400 hover:border-ink-200 focus:border-brand-400 focus:bg-white focus:outline-none"
             />
             {h ? (
-              <div className="mx-1 mb-1 rounded bg-brand-50 px-1 py-[2px] text-[10.5px] leading-tight text-brand-800" title={h}>
-                <span className="mr-0.5 rounded bg-brand-600 px-1 text-[8px] font-bold text-white">자동</span>
+              <div className="mx-1 mb-1 px-1 py-[2px] text-[10.5px] leading-tight text-ink-600" title={h}>
                 {h}
               </div>
             ) : null}

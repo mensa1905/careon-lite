@@ -2,7 +2,7 @@ import { Fragment, useMemo, useState } from 'react'
 import { useStore } from '../lib/store'
 import { PageHead } from '../components/PageHead'
 import { CareTopTabs } from '../components/CareTopTabs'
-import { Badge, Btn, Card, CardHead, Icon } from '../components/ui'
+import { Badge, Btn, Card, CardHead, Icon, Modal } from '../components/ui'
 import { InlinePick } from '../components/InlinePick'
 import { DocToolbar } from '../components/DocMode'
 import { EditFooterBar, FormGate, useEditGate, useResetEditOn } from '../components/EditGate'
@@ -50,6 +50,8 @@ export function CareBathPage() {
   const days = useMemo(() => weekDates(weekStart), [weekStart])
   const gate = useEditGate()
   const editing = gate.editing
+  /* 2026-12-12 사용자 지시 — 기록이 남아 있는 날은 목욕 「제공」 표시를 해제하지 않는다(팝업으로 알림) */
+  const [blockDate, setBlockDate] = useState('')
   useResetEditOn(rid, editing, gate.cancel)
 
   const getDay = (date: string): CareDay => state.care[`${rid}|${date}`] ?? EMPTY
@@ -79,6 +81,11 @@ export function CareBathPage() {
     }
   }
   const pickBath = (date: string, v: string) => {
+    /* 그 날 2-5에 실제로 적힌 것(상태관찰·특이사항·서명)이 있으면 제공 표시를 해제하지 않는다. */
+    if (v === '' && (bathHasDetail(getDay(date)) || recordSigners(state, 'care-bath', `${rid}|${date}`).length > 0)) {
+      setBlockDate(date)
+      return
+    }
     touch()
     patch(date, (x) => {
       x.marks.bath = v
@@ -508,6 +515,23 @@ export function CareBathPage() {
         onCancel={() => gate.cancel()}
         summary={`${resident.name} · ${days[0].replace(/-/g, '.')}~${days[6].replace(/-/g, '.')}`}
       />
+
+      {/* 기록이 남아 있는 날의 제공 표시를 해제하려 할 때 — 2-1과 같은 규칙 */}
+      <Modal
+        open={!!blockDate}
+        onClose={() => setBlockDate('')}
+        size="sm"
+        title="목욕기록이 있습니다"
+        sub={blockDate ? `${resident.name} · ${fmtKo(blockDate)}` : undefined}
+        footer={<Btn variant="primary" onClick={() => setBlockDate('')}>확인</Btn>}
+      >
+        <p className="text-[14px] font-semibold leading-relaxed text-ink-900">
+          이 날 목욕기록이 남아 있습니다. 기록을 먼저 삭제해주세요.
+        </p>
+        <p className="mt-2 text-[12.5px] leading-relaxed text-ink-600">
+          목욕 전·후 상태관찰과 특이사항을 지우고 제공자 서명을 취소하면 「✓ 제공」을 해제할 수 있습니다.
+        </p>
+      </Modal>
     </>
   )
 }
