@@ -737,7 +737,7 @@ export function NursePage() {
 /* ────────────────────────────────────────────────────────────
  * 3-1 「소변」「대변」 칸 — 2026-12-09 사용자 지시로 손으로 적던 칸을 없애고
  *  2-4 배설관찰기록에서 센 횟수를 그대로 가져와 보여 준다(2-1 화장실이용하기와 같은 흐름).
- *   · 2-4 기록이 있으면(slots>0) 소변·대변 횟수와 「2-4 자동」 배지를 보인다 — 0회도 그대로 보인다.
+ *   · 2-4 기록이 있으면(slots>0) 소변·대변 횟수와 「2-4」 표시를 보인다 — 0회도 그대로 보인다.
  *   · 2-4 기록이 없으면 예전에 손으로 적어 둔 값을 「이전 기록」으로, 그것도 없으면 「2-4에 기록」으로 안내한다.
  *   · 칸을 누르면 2-4 배설관찰기록으로 바로 간다.
  * ──────────────────────────────────────────────────────────── */
@@ -783,7 +783,7 @@ function ExcretionLinkCell({
           <span className="num block w-full text-center text-[9.5px] font-semibold leading-none text-ink-700">
             소변{tally.urine}·대변{tally.stool}·교환{tally.change}
           </span>
-          <span className="block text-[9px] font-bold leading-none text-brand-700">2-4 자동</span>
+          <span className="block text-[9px] font-medium leading-none text-ink-500">2-4</span>
         </>
       ) : (
         <span className="text-[10px] leading-none text-ink-500">{n ? '이전 기록' : '2-4에 기록'}</span>
