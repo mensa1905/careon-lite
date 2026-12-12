@@ -137,13 +137,25 @@ export function RoomsPage() {
                         </td>
                         <td>
                           {doc.editing ? (
-                            <Pick
-                              value={doc.draft[i].type}
-                              onPick={(v) => patch(i, { type: v })}
-                              size="xs"
-                              ariaLabel={`${r.name} 인실 구분`}
-                              options={table.roomTypes.map((t) => ({ value: t.name, label: roomTypeLabel(t.name) }))}
-                            />
+                            <div className="flex flex-wrap gap-1">
+                              {table.roomTypes.map((t) => {
+                                const on = doc.draft[i].type === t.name
+                                return (
+                                  <button
+                                    key={t.name}
+                                    type="button"
+                                    onClick={() => patch(i, { type: t.name })}
+                                    aria-label={`${r.name} ${roomTypeLabel(t.name)}`}
+                                    className={cn(
+                                      'rounded-lg border px-2 py-[3px] text-[12px] font-semibold transition',
+                                      on ? 'border-brand-600 bg-brand-50 text-brand-700' : 'border-ink-200 bg-white text-ink-700 hover:border-brand-300',
+                                    )}
+                                  >
+                                    {roomTypeLabel(t.name)}
+                                  </button>
+                                )
+                              })}
+                            </div>
                           ) : (
                             <Badge tone={daily ? 'blue' : 'gray'}>{roomTypeLabel(r.type)}</Badge>
                           )}
