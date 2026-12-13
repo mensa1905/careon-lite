@@ -14,6 +14,9 @@ import type { BundleDoc, ResidentBundle, Signer } from './auditorBundle'
 
 export const A4 = { w: 595.28, h: 841.89 }
 
+/** 피클 미니앱 안인가 — 미니앱에는 인쇄 창(window.print)이 없다 */
+export const IS_MINIAPP = typeof window !== 'undefined' && !!(window as unknown as { __CAREON_MINIAPP__?: boolean }).__CAREON_MINIAPP__
+
 /** 캔버스 A4 — 150dpi (인쇄에서 글자가 또렷한 크기) */
 export const A4PX = { w: 1240, h: 1754 }
 

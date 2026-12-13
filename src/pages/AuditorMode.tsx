@@ -17,7 +17,7 @@ import {
 } from '../lib/auditor'
 import { bundleOf, bundlesOf, personOf, prettyAt } from '../lib/auditorBundle'
 import type { OverlaySigner, BoundPart } from '../lib/pdfBind'
-import { renderBundlePages } from '../lib/pdfBind'
+import { renderBundlePages, IS_MINIAPP } from '../lib/pdfBind'
 import { hashPw } from '../lib/accounts'
 import { activeEvalSet } from '../lib/evalStatus'
 import { FIXED_EVAL_TERM, termText } from '../lib/evalView'
@@ -175,6 +175,10 @@ export function AuditorMode({ onEnd }: { onEnd: () => void }) {
   }
 
   const printBundle = () => {
+    if (IS_MINIAPP) {
+      setFlash('미니앱에서는 인쇄 창을 열 수 없습니다 — [편철 PDF 한 권]으로 내려받아 인쇄해 주세요.')
+      return
+    }
     setPrintNode(
       <>
         <PaperCover org={orgName} term={termStr} title="개인 편철 기록 — 표본 수급자" date={fmtKoFull(todayISO())} bundles={bundles} />

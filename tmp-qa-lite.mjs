@@ -1,0 +1,22 @@
+import { chromium } from '/workspace/tools/qa/node_modules/playwright-core/index.mjs'
+process.env.LD_LIBRARY_PATH = ['/workspace/tools/chromelibs/usr/lib/x86_64-linux-gnu','/workspace/tools/chromedeps/usr/lib/x86_64-linux-gnu',process.env.LD_LIBRARY_PATH].filter(Boolean).join(':')
+const BASE='http://127.0.0.1:4191/careon-lite/'
+const b=await chromium.launch({ executablePath:'/workspace/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome', args:['--no-sandbox'] })
+const p=await b.newPage({ viewport:{width:1400,height:1000} })
+const errs=[]
+p.on('pageerror',e=>errs.push(String(e).slice(0,200)))
+p.on('console',m=>{ if(m.type()==='error') errs.push(m.text().slice(0,200)) })
+await p.goto(BASE+'?cb='+Date.now(),{waitUntil:'networkidle'}); await p.waitForTimeout(1200)
+await p.getByText('직원 목록에서 선택 (시제품용)').first().click().catch(()=>{})
+await p.waitForTimeout(400)
+await p.locator('button',{hasText:/김병조/}).first().click().catch(()=>{})
+await p.waitForTimeout(1600)
+const body=await p.locator('body').innerText()
+console.log('사이드바 [평가자 전용 모드] 노출:', body.includes('평가자 전용 모드'))
+console.log('평가 서류 메뉴 노출:', body.includes('평가 서류'))
+await p.evaluate(()=>{localStorage.setItem('careon-auditor-v1', JSON.stringify({id:'x',orgId:'',orgName:'아름다운요양원',startedBy:'t',startedAt:'2026-12-13 10:00',until:'2026-12-14 18:00',sample:[],basis:'',locked:true}))})
+await p.goto(BASE+'#auditor/x',{waitUntil:'networkidle'}); await p.waitForTimeout(1500)
+const t2=await p.locator('body').innerText()
+console.log('#auditor 직접 진입 → 평가자 화면:', t2.includes('평가자 열람'), '| 관리자 화면:', t2.includes('일일 현황')||t2.includes('수급자관리')||t2.includes('로그인'))
+console.log('errors', errs.slice(0,3))
+await b.close()

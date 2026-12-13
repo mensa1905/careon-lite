@@ -5,6 +5,7 @@ import { cn } from '../lib/cn'
 import {
   bindPdf,
   downloadBytes,
+  IS_MINIAPP,
   type BoundPart,
   type OverlaySigner,
   type Place,
@@ -169,6 +170,10 @@ export function PdfBookModal({
 
   const print = () => {
     if (!pages.length) return
+    if (IS_MINIAPP) {
+      setFlash('미니앱에서는 인쇄 창을 열 수 없습니다 — [PDF 내려받기]로 받아 인쇄해 주세요.')
+      return
+    }
     if (printPages) {
       printPages(pages)
       return
