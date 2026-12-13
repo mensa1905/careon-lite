@@ -65,6 +65,7 @@ export function PdfBookModal({
   const [picked, setPicked] = useState<Record<string, boolean>>({})
   const [extra, setExtra] = useState<BoundPart[]>([])
   const baseParts = useRef<BoundPart[] | null>(null)
+  const viewerRef = useRef<HTMLDivElement | null>(null)
   const fileRef = useRef<HTMLInputElement | null>(null)
   const seq = useRef(0)
 
@@ -302,6 +303,13 @@ export function PdfBookModal({
             <Btn variant="soft" onClick={rebuild} disabled={busy}>
               <Icon.reset className="h-3.5 w-3.5" /> 다시 합치기
             </Btn>
+            <Btn
+              onClick={() => viewerRef.current?.scrollTo({ top: viewerRef.current.scrollHeight, behavior: 'smooth' })}
+              disabled={!pages.length}
+              title="맨 마지막 장 서명란을 봅니다"
+            >
+              <Icon.chevronDown className="h-3.5 w-3.5" /> 맨 뒷장 서명
+            </Btn>
             {allowUpload ? (
               <>
                 <input
@@ -347,7 +355,7 @@ export function PdfBookModal({
         {err ? <div className="rounded-xl border border-danger-200 bg-danger-50 px-3 py-2 text-[12.5px] font-semibold text-danger-700">{err}</div> : null}
 
         {/* PDF 뷰어 — 쪽마다 이어서, 제목 바 없이 */}
-        <div className="max-h-[62vh] overflow-y-auto rounded-xl border border-ink-200 bg-[#e9ecf1] p-3">
+        <div ref={viewerRef} className="max-h-[62vh] overflow-y-auto rounded-xl border border-ink-200 bg-[#e9ecf1] p-3">
           {busy && !pages.length ? (
             <div className="grid h-[280px] place-items-center text-[13px] font-semibold text-ink-700">
               {stage || 'PDF를 만드는 중'}…
