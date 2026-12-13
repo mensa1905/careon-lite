@@ -1052,7 +1052,7 @@ export function EvalPrepPage() {
           </label>
 
           <ul className="space-y-1 rounded-lg bg-white px-3 py-2 text-[12px] leading-relaxed text-ink-700 ring-1 ring-ink-100">
-            <li>· 킥(감정 경고)·부족/주의 배지·예상 점수·[작성]/[수정] 단추가 모두 사라집니다.</li>
+            <li>· 킥(감점 경고)·부족/주의 배지·예상 점수·[작성]/[수정] 단추가 모두 사라집니다.</li>
             <li>· 표본 3명의 개인 편철과 작성자 실명·직책·전자서명·결재선만 보입니다.</li>
             <li>· 서류는 단일 PDF 한 권으로 합쳐 보거나 종이로 인쇄할 수 있습니다.</li>
           </ul>
