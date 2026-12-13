@@ -13,6 +13,7 @@ import { featureOn, groupOn } from '../lib/service'
 import { UserManualButton } from './UserManual'
 import { menuOn, groupMenuOn, featureMenuOn } from '../config/appMode'
 import { requestEvalViewStart } from '../lib/evalView'
+import { requestAuditorStart } from '../lib/auditor'
 import { SupportPanel } from './Accounts'
 
 /* ───────── 좌측 대분류·하위 메뉴 사이드바 (케어포 메뉴 번호 그대로) ───────── */
@@ -134,6 +135,13 @@ export function Sidebar({
   const prep = useMemo(() => summarize(computeEvalStatus(state), activeEvalItems(state)), [state])
   /* 공단 평가자 열람 모드 — 대표(원장)만 시작할 수 있다. 사이드바 하단 고객지원 바로 위에 고정(2026-12-07 지시). */
   const canStartView = evalMenuOn && hasRole(meOf(state), '대표')
+  /* 평가자 전용 모드 — 대표(원장)·시설장이 연다(2026-12-13) */
+  const canAuditor = evalMenuOn && (hasRole(meOf(state), '대표') || hasRole(meOf(state), '시설장'))
+  const startAuditorNow = () => {
+    requestAuditorStart()
+    go('evalPrep')
+    onNavigate?.()
+  }
   const startEvalView = () => {
     requestEvalViewStart()
     go('evalPrep')
@@ -422,6 +430,19 @@ export function Sidebar({
       </nav>
 
       <div className={cn('shrink-0 border-t border-white/10', short ? 'px-2 py-1' : 'px-3 py-2.5')}>
+        {canAuditor ? (
+          <button
+            onClick={startAuditorNow}
+            data-sidebar-auditor
+            title="평가자 전용 모드 — 관리 흔적을 모두 지우고 완성된 기록만 보여 줍니다"
+            className={cn(
+              'flex w-full items-center justify-center gap-1.5 rounded-lg border border-brand-300/60 bg-brand-600 px-2 font-bold text-white transition hover:bg-brand-500',
+              short ? 'mb-1 py-1 text-[11.5px]' : 'mb-2 py-1.5 text-[12.5px]',
+            )}
+          >
+            <Icon.user className="h-3.5 w-3.5" /> 평가자 전용 모드
+          </button>
+        ) : null}
         {canStartView ? (
           <button
             onClick={startEvalView}

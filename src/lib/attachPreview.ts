@@ -152,7 +152,28 @@ export function dataUrlBytes(dataUrl: string): Uint8Array {
 
 const PDF_MAX_PAGES = 40
 
-async function renderPdf(bytes: Uint8Array): Promise<{ pages: string[]; total: number }> {
+/** PDF 모든 쪽을 이미지로 — 단일 PDF 편철 뷰어도 이 함수를 쓴다(쪽 수 상한을 넘길 수 있다) */
+export async function renderPdfPages(bytes: Uint8Array, target = 900, maxPages = PDF_MAX_PAGES): Promise<{ pages: string[]; total: number }> {
+  return renderPdf(bytes, target, maxPages)
+}
+
+/** 쪽마다 그리자마자 알려 준다 — 편철 PDF 창이 첫 쪽부터 바로 보이게 */
+export async function renderPdfStream(
+  bytes: Uint8Array,
+  onPage: (src: string, index: number, total: number) => void,
+  target = 900,
+  maxPages = 200,
+): Promise<number> {
+  const res = await renderPdf(bytes, target, maxPages, onPage)
+  return res.total
+}
+
+async function renderPdf(
+  bytes: Uint8Array,
+  target = 900,
+  maxPages = PDF_MAX_PAGES,
+  onPage?: (src: string, index: number, total: number) => void,
+): Promise<{ pages: string[]; total: number }> {
   /* legacy 빌드 — 최신 pdfjs 가 쓰는 Uint8Array.toHex 같은 새 메서드가 없는 브라우저에서도
    *  (워커 안까지) 폴리필이 함께 실린다. GitHub Pages 하위 경로에서도 워커는 ?worker 로 묶어
    *  base('/careon/') 를 따르게 한다. */
@@ -163,15 +184,22 @@ async function renderPdf(bytes: Uint8Array): Promise<{ pages: string[]; total: n
 
   let doc
   try {
-    doc = await pdfjs.getDocument({ data: bytes.slice() }).promise
+    /* 글꼴을 넣지 않은 한글 PDF(도움·바탕 등)도 그릴 수 있게 cMap·기본 글꼴 자료를 함께 준다.
+     *  · 웹(GitHub Pages·Vercel)은 public/pdfjs/ 아래 파일을 그대로 내려받는다.
+     *  · 미니앱은 폴더를 담지 않으므로(외부 요청도 막혀 있다) 이 옵션을 넣지 않는다. */
+    const mini = typeof window !== 'undefined' && !!(window as unknown as { __CAREON_MINIAPP__?: boolean }).__CAREON_MINIAPP__
+    const base = (import.meta as unknown as { env?: { BASE_URL?: string } }).env?.BASE_URL ?? '/'
+    doc = await pdfjs.getDocument({
+      data: bytes.slice(),
+      ...(mini ? {} : { cMapUrl: `${base}pdfjs/cmaps/`, cMapPacked: true, standardFontDataUrl: `${base}pdfjs/standard_fonts/` }),
+    }).promise
   } catch (e) {
     console.warn('[pdf-preview]', (e as Error)?.message ?? e)
     throw e
   }
   const total = doc.numPages
-  const upto = Math.min(total, PDF_MAX_PAGES)
+  const upto = Math.min(total, maxPages)
   const pages: string[] = []
-  const target = 900 // 화면·인쇄에서 선명하게 보이는 가로 픽셀
   for (let i = 1; i <= upto; i++) {
     const page = await doc.getPage(i)
     const base = page.getViewport({ scale: 1 })
@@ -191,6 +219,7 @@ async function renderPdf(bytes: Uint8Array): Promise<{ pages: string[]; total: n
       throw e
     }
     pages.push(canvas.toDataURL('image/jpeg', 0.9))
+    onPage?.(pages[pages.length - 1], i, total)
     page.cleanup()
   }
   await doc.destroy()

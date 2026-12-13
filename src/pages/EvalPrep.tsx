@@ -10,6 +10,7 @@ import { PrintPage, PrintSection, PrintTable } from '../components/PrintDocs'
 import { cn } from '../lib/cn'
 import { PageHead } from '../components/PageHead'
 import { EVAL_VIEW_EVENT, evalTermOf, evalViewHash, evalViewUntilLabel, startEvalView, takeEvalViewStart, termText } from '../lib/evalView'
+import { defaultSample, sampleBasisText, startAuditor, takeAuditorStart } from '../lib/auditor'
 import { hasRole, meOf } from '../lib/permissions'
 import { manualFallback, manualOf, type ManualItem } from '../data/evalManual'
 import { formOf, selfFormOf, type EvalFormDef } from '../data/evalForms'
@@ -123,6 +124,11 @@ export function EvalPrepPage() {
   const term = evalTermOf(state)
   const me = meOf(state)
   const isRep = hasRole(me, '대표')
+  /* 평가자 전용 모드 — 대표(원장)·시설장이 연다 */
+  const canAuditor = isRep || hasRole(me, '시설장')
+  const [auditorOpen, setAuditorOpen] = useState(false)
+  const [auditorSample, setAuditorSample] = useState<string[]>([])
+  const [auditorLocked, setAuditorLocked] = useState(true)
   const [startOpen, setStartOpen] = useState(false)
   const [autoLogout, setAutoLogout] = useState(true)
 
@@ -212,6 +218,27 @@ export function EvalPrepPage() {
     setPrintMenu(false)
     setFlash(kind === '증빙 묶음' ? '확인표와 증빙 목록을 출력하고 출력 기록에 남겼습니다.' : '확인표를 출력하고 출력 기록에 남겼습니다.')
   }
+
+  const openAuditor = () => {
+    setAuditorSample(defaultSample(state))
+    setAuditorLocked(true)
+    setAuditorOpen(true)
+  }
+
+  const beginAuditor = () => {
+    startAuditor(state, me?.name ?? '대표', auditorSample.length ? auditorSample : defaultSample(state), auditorLocked)
+    setAuditorOpen(false)
+  }
+
+  /* 왼쪽 사이드바 [평가자 전용 모드]로 들어오면 시작 창을 바로 연다 */
+  useEffect(() => {
+    if (takeAuditorStart()) {
+      setAuditorSample(defaultSample(state))
+      setAuditorLocked(true)
+      setAuditorOpen(true)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   const beginView = () => {
     const s = startEvalView(state, me?.name ?? '대표', autoLogout)
@@ -637,14 +664,24 @@ export function EvalPrepPage() {
           <span className="num rounded bg-white px-1.5 py-[2px] text-[11.5px] font-bold text-ink-700 ring-1 ring-ink-200">{termText(term)}</span>
           <span className="text-[11.5px] text-ink-600">고정 기간 · 2026-01-01 ~ 2027-12-31 · 확정된 지표만 열람 화면에 나옵니다</span>
           {/* 공단 평가자 열람 모드는 좌측 사이드바 하단(고객지원 바로 위)으로 옮겼다 — 2026-12-07 지시.
-           *  여기서는 대표가 아닌 계정에만 짧은 안내를 남긴다. */}
-          {isRep ? (
-            <span className="ml-auto rounded bg-manual-50 px-2 py-[3px] text-[11.5px] font-semibold text-manual-700 ring-1 ring-manual-200">
-              열람 모드 — 왼쪽 아래「공단 평가자 열람 모드」
-            </span>
-          ) : (
-            <span className="ml-auto text-[11px] text-ink-600">열람 모드는 대표(원장) 계정에서 시작합니다</span>
-          )}
+           *  여기서는 대표가 아닌 계정에만 짧은 안내를 남긴다.
+           *  2026-12-13 — 평가위원 앞에 놓는 '평가자 전용 모드'를 이 줄에서 바로 연다. */}
+          <div className="ml-auto flex flex-wrap items-center gap-1.5">
+            {isRep ? (
+              <span className="rounded bg-manual-50 px-2 py-[3px] text-[11.5px] font-semibold text-manual-700 ring-1 ring-manual-200">
+                열람 모드 — 왼쪽 아래「공단 평가자 열람 모드」
+              </span>
+            ) : null}
+            {canAuditor ? (
+              <span data-auditor-start>
+                <Btn variant="primary" onClick={openAuditor}>
+                  <Icon.user className="h-4 w-4" /> 평가자 전용 모드
+                </Btn>
+              </span>
+            ) : (
+              <span className="text-[11px] text-ink-600">평가자 모드는 대표(원장)·시설장이 엽니다</span>
+            )}
+          </div>
         </div>
 
         {/* 출력 기록 */}
@@ -924,6 +961,100 @@ export function EvalPrepPage() {
             <li>· 업무 메뉴·계정 전환·수정/삭제·자가 점검·내부 메모는 보이지 않습니다.</li>
             <li>· 이 기간에 확정·완료된 지표와 최종 서류 미리보기·출력만 제공합니다.</li>
             <li>· 종료는 대표(원장) 비밀번호로만 할 수 있습니다.</li>
+          </ul>
+        </div>
+      </Modal>
+
+      {/* 평가자 전용 모드 — 시작 창 */}
+      <Modal
+        open={auditorOpen}
+        onClose={() => setAuditorOpen(false)}
+        title="평가자 전용 모드"
+        sub="평가위원 앞에 놓는 읽기 전용 화면입니다. 관리·보강 흔적이 모두 사라집니다."
+        size="md"
+        footer={
+          <>
+            <Btn onClick={() => setAuditorOpen(false)}>취소</Btn>
+            <span data-auditor-begin>
+              <Btn variant="primary" onClick={beginAuditor}>
+                <Icon.user className="h-4 w-4" /> 모드 시작
+              </Btn>
+            </span>
+          </>
+        }
+      >
+        <div className="space-y-3">
+          <div className="rounded-lg border border-ink-200 bg-ink-50 px-3 py-2 text-[12.5px] leading-relaxed text-ink-700">
+            <div className="flex items-center justify-between">
+              <span className="font-semibold">기관</span>
+              <b>{state.orgs?.find((o) => o.id === state.activeOrg)?.name ?? '아름다운요양원'}</b>
+            </div>
+            <div className="mt-1 flex items-center justify-between">
+              <span className="font-semibold">평가 대상 기간</span>
+              <b className="num">{termText(term)}</b>
+            </div>
+            <div className="mt-1 flex items-center justify-between">
+              <span className="font-semibold">표본</span>
+              <b>{sampleBasisText(state)}</b>
+            </div>
+            <div className="mt-1 flex items-center justify-between">
+              <span className="font-semibold">열람 가능</span>
+              <b>지금 ~ 18:00</b>
+            </div>
+          </div>
+
+          <div>
+            <div className="mb-1.5 flex items-center gap-2">
+              <span className="text-[12.5px] font-bold text-ink-800">표본 수급자</span>
+              <span className="text-[11.5px] text-ink-600">평가위원이 볼 {auditorSample.length}명</span>
+              <button
+                type="button"
+                onClick={() => setAuditorSample(defaultSample(state))}
+                className="ml-auto rounded border border-ink-200 bg-white px-2 py-[2px]
+                 text-[11.5px] font-bold text-ink-700"
+              >
+                자동 3명
+              </button>
+            </div>
+            <div className="grid max-h-[240px] gap-1 overflow-y-auto sm:grid-cols-2">
+              {state.residents
+                .filter((r) => r.status !== '퇴소')
+                .map((r) => {
+                  const on = auditorSample.includes(r.id)
+                  return (
+                    <button
+                      key={r.id}
+                      type="button"
+                      onClick={() => setAuditorSample((p) => (on ? p.filter((x) => x !== r.id) : [...p, r.id]))}
+                      className={cn(
+                        'flex items-center gap-2 rounded-lg border px-2.5 py-1.5 text-left transition',
+                        on ? 'border-brand-500 bg-brand-50' : 'border-ink-200 bg-white hover:border-ink-300',
+                      )}
+                    >
+                      <span className={cn('grid h-4 w-4 place-items-center rounded border', on ? 'border-brand-600 bg-brand-600 text-white' : 'border-ink-300')}>
+                        {on ? <Icon.check className="h-3 w-3" /> : null}
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-[12.5px] font-bold text-ink-900">{r.name}</span>
+                        <span className="block text-[11px] text-ink-600">{r.grade} · {r.room || '—'}</span>
+                      </span>
+                    </button>
+                  )
+                })}
+            </div>
+          </div>
+
+          <label className="flex cursor-pointer items-start gap-2 rounded-lg border border-ink-200 px-3 py-2">
+            <input type="checkbox" checked={auditorLocked} onChange={(e) => setAuditorLocked(e.target.checked)} className="mt-0.5 h-4 w-4 accent-brand-600" />
+            <span className="text-[12.5px] leading-relaxed text-ink-800">
+              <b>잠금</b> — 평가위원이 화면에서 관리자 메뉴·다른 화면으로 나가지 못합니다. 종료는 대표(원장)·시설장 비밀번호로만 합니다.
+            </span>
+          </label>
+
+          <ul className="space-y-1 rounded-lg bg-white px-3 py-2 text-[12px] leading-relaxed text-ink-700 ring-1 ring-ink-100">
+            <li>· 킥(감정 경고)·부족/주의 배지·예상 점수·[작성]/[수정] 단추가 모두 사라집니다.</li>
+            <li>· 표본 3명의 개인 편철과 작성자 실명·직책·전자서명·결재선만 보입니다.</li>
+            <li>· 서류는 단일 PDF 한 권으로 합쳐 보거나 종이로 인쇄할 수 있습니다.</li>
           </ul>
         </div>
       </Modal>

@@ -28,9 +28,11 @@ import { useBackClose } from './lib/historyNav'
 import { getSignTarget, parseSignTarget, setSignTarget } from './lib/signSlot'
 import type { ScreenKey } from './lib/types'
 import { EvalViewer } from './pages/EvalViewer'
+import { AuditorMode } from './pages/AuditorMode'
 import { UserManualButton } from './components/UserManual'
 import { PeriodPrintButton } from './components/PeriodPrint'
 import { EVAL_VIEW_EVENT, evalViewHashOn, readEvalView } from './lib/evalView'
+import { AUDITOR_EVENT, auditorHashOn, readAuditor } from './lib/auditor'
 import { TabletBand, TabletButton, TabletLock } from './components/Tablet'
 import { MissingRequestBand } from './components/OfficeBand'
 import { ReasonDialog } from './components/ReasonDialog'
@@ -589,6 +591,8 @@ export default function App() {
   const [hqEntry, setHqEntry] = useState(() => readHqEntry())
   /* 평가자 열람 모드 — 인증 세션과 별개로 열려 있다(로그아웃해도 유지) */
   const [evalOpen, setEvalOpen] = useState(() => !!readEvalView() || evalViewHashOn())
+  /* 평가자 전용 모드 — 인증 세션과 별개로 열려 있고, 종료는 대표·시설장 비밀번호로만 */
+  const [auditorOn, setAuditorOn] = useState(() => !!readAuditor() || auditorHashOn())
   useEffect(() => {
     const onHash = () => {
       setSignCode(readSignCode())
@@ -597,14 +601,18 @@ export default function App() {
       setHqEntry(readHqEntry())
       setSignTarget(parseSignTarget(window.location.hash))
       setEvalOpen(!!readEvalView() || evalViewHashOn())
+      setAuditorOn(!!readAuditor() || auditorHashOn())
     }
     const onView = () => setEvalOpen(!!readEvalView() || evalViewHashOn())
+    const onAuditor = () => setAuditorOn(!!readAuditor() || auditorHashOn())
     onHash()
     window.addEventListener('hashchange', onHash)
     window.addEventListener(EVAL_VIEW_EVENT, onView)
+    window.addEventListener(AUDITOR_EVENT, onAuditor)
     return () => {
       window.removeEventListener('hashchange', onHash)
       window.removeEventListener(EVAL_VIEW_EVENT, onView)
+      window.removeEventListener(AUDITOR_EVENT, onAuditor)
     }
   }, [])
 
@@ -617,7 +625,7 @@ export default function App() {
       ) : applyOpen ? (
         <ApplyPage />
       ) : (
-        <Root hqEntry={hqEntry} evalOpen={evalOpen} onEvalEnd={() => setEvalOpen(false)} />
+        <Root hqEntry={hqEntry} evalOpen={evalOpen} onEvalEnd={() => setEvalOpen(false)} auditorOn={auditorOn} onAuditorEnd={() => setAuditorOn(false)} />
       )}
     </StoreProvider>
   )
@@ -643,8 +651,22 @@ function readHqEntry() {
 
 /* 로그인 전에는 로그인 화면만, 잠긴 계정은 즉시 차단한다.
  * 본사 운영자 로그인(hq.session)은 요양원 로그인과 별개로 먼저 판단한다. */
-function Root({ hqEntry, evalOpen, onEvalEnd }: { hqEntry?: boolean; evalOpen?: boolean; onEvalEnd?: () => void }) {
+function Root({
+  hqEntry,
+  evalOpen,
+  onEvalEnd,
+  auditorOn,
+  onAuditorEnd,
+}: {
+  hqEntry?: boolean
+  evalOpen?: boolean
+  onEvalEnd?: () => void
+  auditorOn?: boolean
+  onAuditorEnd?: () => void
+}) {
   const { state } = useStore()
+  /* 평가자 전용 모드 — 로그인·본사 화면보다 먼저. 간략판(careon-lite)에는 두지 않는다. */
+  if (auditorOn && !IS_LITE_MODE) return <AuditorMode onEnd={onAuditorEnd ?? (() => undefined)} />
   /* 열람 모드는 로그인·본사 화면보다 먼저 — 로그아웃 상태에서도 이 화면만 남는다.
    * 간략판(careon-lite)에는 공단 평가자 열람 모드를 두지 않는다. */
   if (evalOpen && !IS_LITE_MODE) return <EvalViewer onEnd={onEvalEnd ?? (() => undefined)} />
