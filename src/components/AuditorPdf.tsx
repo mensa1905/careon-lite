@@ -134,6 +134,19 @@ export function PdfBookModal({
   /* 서명 대상·위치·날짜가 바뀌면 다시 합친다(원본은 이미 받아 둔 것 재사용) */
   const rebuild = () => void run(false)
 
+  /* 위치·날짜·서명 대상을 고르면 그 자리에서 다시 합친다 — [다시 합치기]를 누르게 하지 않는다.
+   *  · 고른 값을 바로 쓰도록 '지금 것'을 가리키는 ref 로 부른다(늦게 도는 예약이 옛 값을 쓰지 않게) */
+  const runRef = useRef(run)
+  runRef.current = run
+  const timer = useRef<number | undefined>(undefined)
+  const schedule = () => {
+    if (timer.current) window.clearTimeout(timer.current)
+    timer.current = window.setTimeout(() => {
+      if (baseParts.current) void runRef.current(false)
+    }, 240)
+  }
+  useEffect(() => () => { if (timer.current) window.clearTimeout(timer.current) }, [])
+
   const addFiles = async (files: FileList | null) => {
     if (!files?.length) return
     const add: BoundPart[] = []
@@ -248,7 +261,10 @@ export function PdfBookModal({
                   type="checkbox"
                   className="h-3.5 w-3.5"
                   checked={picked[s.label] !== false}
-                  onChange={(e) => setPicked((p) => ({ ...p, [s.label]: e.target.checked }))}
+                  onChange={(e) => {
+                    setPicked((p) => ({ ...p, [s.label]: e.target.checked }))
+                    schedule()
+                  }}
                   disabled={!s.sig}
                 />
                 {s.label} {s.name ?? ''}
@@ -261,7 +277,10 @@ export function PdfBookModal({
                 <button
                   key={p.key}
                   type="button"
-                  onClick={() => setPlace(p.key)}
+                  onClick={() => {
+                    setPlace(p.key)
+                    schedule()
+                  }}
                   className={cn(
                     'rounded-lg border px-2 py-1 text-[12px] font-bold transition',
                     place === p.key ? 'border-[#1F3A5F] bg-[#1F3A5F] text-white' : 'border-ink-200 bg-white text-ink-700 hover:border-ink-300',
@@ -272,7 +291,10 @@ export function PdfBookModal({
               ))}
               <input
                 value={date}
-                onChange={(e) => setDate(e.target.value)}
+                onChange={(e) => {
+                  setDate(e.target.value)
+                  schedule()
+                }}
                 className="num w-[104px] rounded-lg border border-ink-200 bg-white px-2 py-1 text-[12px]"
                 aria-label="서명 날짜"
               />
