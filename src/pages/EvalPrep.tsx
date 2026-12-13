@@ -20,6 +20,7 @@ import { EvalFormIssueModal } from '../components/EvalFormIssue'
 import { EvalResultViewModal } from '../components/EvalResultView'
 import { subChecksOf } from '../lib/evalForms'
 import { kickBoard, takeEvalOpen } from '../lib/evalKicks'
+import { scoreBoard } from '../lib/evalScore'
 import type { EvalKick } from '../data/evalKicks'
 import { staffName } from '../lib/office'
 
@@ -133,6 +134,8 @@ export function EvalPrepPage() {
   const status = useMemo(() => computeEvalStatus(state, today, items), [state, today, items])
   const sum = useMemo(() => summarize(status, items), [status, items])
   const kicks = useMemo(() => kickBoard(state, today, items), [state, today, items])
+  /* 지금 예상 점수 / 100점 — 만점 컷라인 기준으로 기준별 배점을 더한다 (2026-12-13 A안) */
+  const board = useMemo(() => scoreBoard(state, today, items, status), [state, today, items, status])
 
   const dday = Math.round((new Date(state.evalTarget).getTime() - new Date(today).getTime()) / 86400000)
 
@@ -188,7 +191,7 @@ export function EvalPrepPage() {
       >
         <PrintSection title="준비 현황">
           전체 {sum.total}지표 중 충족 {sum.done} · 부족 {sum.short} · 주의 {sum.warn} · 진행 중 {sum.going} · 현장 확인 {sum.field} · 준비율{' '}
-          {sum.pct}% ({sum.pointDone}/{sum.pointTotal}점)
+          {sum.pct}% ({sum.pointDone}/{sum.pointTotal}점) · 지금 예상 {board.earned}/{board.total}점
         </PrintSection>
         <PrintSection title="지표별 확인 결과">
           <PrintTable
@@ -335,10 +338,11 @@ export function EvalPrepPage() {
         <CardHead
           icon={<Icon.grid className="h-4 w-4" />}
           title={<>{set.label} 정기평가 <b className="num">{items.length}</b>지표</>}
-          sub={`${sum.pointTotal}점 만점 · 앱 기록은 자동, 나머지는 현장·면담·외부 서류로 확인`}
+          sub={`${sum.pointTotal}점 만점 · 지금 예상 ${board.earned}점 · 앱 기록은 자동, 나머지는 현장·면담·외부 서류로 확인`}
         />
-        <div className="grid grid-cols-2 gap-2 px-3 py-3 sm:grid-cols-3 lg:grid-cols-5">
-          <StatTile tone="brand" label="준비율" value={`${sum.pct}%`} unit={`${sum.pointDone}/${sum.pointTotal}점`} bar={sum.pct} />
+        <div className="grid grid-cols-2 gap-2 px-3 py-3 sm:grid-cols-3 lg:grid-cols-6">
+          <StatTile tone="brand" label="예상 점수" value={board.earned} unit={`/${board.total}점`} bar={board.total ? (board.earned / board.total) * 100 : 0} />
+          <StatTile tone="ok" label="준비율" value={`${sum.pct}%`} unit={`${sum.done}/${sum.total}지표`} bar={sum.pct} />
           <StatTile tone="ok" label="충족" value={sum.done} unit={`/${sum.total}지표`} />
           <StatTile tone="danger" label="부족" value={sum.short} unit="지표" hint="눌러서 모아 보기" onClick={() => setFilter('short')} />
           <StatTile tone="warn" label="주의" value={sum.warn} unit="지표" hint="기한이 가까운 지표" />

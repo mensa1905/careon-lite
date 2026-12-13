@@ -11,6 +11,9 @@ import { formOf, primaryFormOf, selfFormOf } from '../data/evalForms'
 import type { EvalStatus } from '../lib/evalStatus'
 import { isResultForm, nextSubState, subChecksOf, subKey, orgFormTitle, type SubState } from '../lib/evalForms'
 import { resolveKickList, type KickState } from '../lib/evalKicks'
+import { itemScoreOf } from '../lib/evalScore'
+import { EvalCutline, EvalFirstYear } from './EvalCutline'
+import { EvalInfographic } from './EvalInfographic'
 import { type EvalKick } from '../data/evalKicks'
 import { menuText } from '../data/catalog'
 import { CommitteeSignPanel } from './CommitteeSign'
@@ -151,6 +154,15 @@ export function EvalItemPanel({
   const allDraft = sub.total > 0 && doneDraft + naDraft === sub.total
 
   const kicks = resolveKickList(state, todayISO(), item.no)
+  /* 만점 컷라인 — 이 지표가 몇 점이고 지금 몇 점인가 (A안) */
+  const score = itemScoreOf(state, todayISO(), manual, st)
+  /* 하위 점검은 매뉴얼 기호 순으로 보여 준다 — 저장 키(idx)는 배열 위치 그대로 */
+  const SYM = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮'
+  const ordered = [...sub.list].sort((a, b) => {
+    const x = SYM.indexOf(a.m)
+    const y = SYM.indexOf(b.m)
+    return (x < 0 ? 99 : x) - (y < 0 ? 99 : y)
+  })
   const kickBlocked = kicks.filter((x) => x.state === '위험' || x.state === '불인정').length
   const kickOpen = kicks.filter((x) => x.state === '미확인').length
   /* 5번은 직원이 5-5 자가 문진에서 올린 건강진단 결과통보서(5-self:직N)도 함께 센다 */
@@ -232,6 +244,10 @@ export function EvalItemPanel({
 
   return (
     <div className="border-t border-ink-200 bg-ink-50/60 px-2 py-3 sm:px-4" data-panel-item={item.no}>
+      {/* ⓪ 만점 컷라인 — 기준별 배점·부분점수 규칙·적용기간·특례 + 지금 몇 점인가 (2026-12-13 A안) */}
+      <EvalCutline manual={manual} score={score} />
+      <EvalFirstYear manual={manual} state={state} />
+
       {/* ① 서류 — [작성]·[수정] (인쇄가 필요한 공단서식만 [출력]) */}
       {!hideDocsCard ? (
         <div className="overflow-hidden rounded-xl border border-ink-200 bg-white" data-docs-card={item.no}>
@@ -460,7 +476,8 @@ export function EvalItemPanel({
           </div>
         </div>
         <div className="divide-y divide-ink-100">
-          {sub.list.map((s, i) => {
+          {ordered.map((s) => {
+            const i = s.idx
             const now = stateOf(i)
             /* 8번 ④·⑤ — 그 줄 오른쪽에 바로 [작성]/[수정] (MYBOX 실서식: 인권지킴이·친환경 ESG) */
             const qiNo = item.no === 8 ? QI_FORM[s.m] : undefined
@@ -613,8 +630,8 @@ export function EvalItemPanel({
           <div className="text-[12px] font-bold text-ink-700">평가자가 확인하는 것</div>
           <p className="mt-1 text-[12.5px] leading-relaxed text-ink-700">
             {manual.lead ? <b className="text-ink-900">{manual.lead} </b> : null}
-            {manual.subs.map((s) => (
-              <span key={s.m}>
+            {ordered.map((s) => (
+              <span key={s.idx}>
                 <b className="text-brand-700">{s.m}</b> {s.t}{' '}
               </span>
             ))}
@@ -623,6 +640,9 @@ export function EvalItemPanel({
           {manual.tip ? <p className="mt-1 text-[11.5px] leading-relaxed text-ink-700">{manual.tip}</p> : null}
         </div>
       ) : null}
+
+      {/* ⑥ 인포그래픽 — 2025년 매뉴얼 그림 1장(확대·인쇄) */}
+      <EvalInfographic manual={manual} />
     </div>
   )
 }

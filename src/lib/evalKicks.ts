@@ -2,7 +2,7 @@ import type { AppState, EvalFormDoc, Resident } from './types'
 import { ABUSE_NOTICE_DOC, EVAL_KICKS, GUIDE13_ITEMS, OPRULE_ITEMS, kicksOf, type EvalKick } from '../data/evalKicks'
 import { addDays, parseISO, todayISO } from './date'
 import { consentOf } from './guardian'
-import { residentVac, weightLoss, weightSeries, woundCases } from './careStats'
+import { residentVac, vaccineTally, weightLoss, weightSeries, woundCases, healSummary } from './careStats'
 
 /* ────────────────────────────────────────────────────────────
  * '킥(감점 방지)' 판정 — 앱 기록·서식 칸에서 직접 계산한다.
@@ -40,6 +40,8 @@ const fill = (tpl: string, vars: Record<string, string | number>) =>
   tpl.replace(/\{(\w+)\}/g, (_, key: string) => (vars[key] !== undefined ? String(vars[key]) : `{${key}}`))
 
 const val = (d: EvalFormDoc, key: string) => (d.values[key] ?? '').trim()
+/** 기록(MenuRecord)의 칸 — 서식 저장본(val)과 타입이 달라 따로 읽는다 */
+const rv = (r: { values: Record<string, string> }, key: string) => String(r.values[key] ?? '').trim()
 const docsOf = (s: AppState, formNo: number) =>
   (s.evalFormDocs ?? []).filter((d) => d.formNo === formNo).sort((a, b) => b.at.localeCompare(a.at))
 const currentYear = (today: string) => today.slice(0, 4)
@@ -554,6 +556,225 @@ function judge(state: AppState, today: string, kick: EvalKick): { state: KickSta
     case 'tenure.year': {
       const old = staff.filter((x) => x.hireDate && x.hireDate <= addDays(today, -730)).length
       return old > 0 ? result('통과') : result('주의', fill(kick.reason, { n: old }))
+    }
+
+    /* ── 13 상담 — 반기·의견 반영·보호자 소통 ── */
+    case 'counsel.half': {
+      const from = addDays(today, -183)
+      const bad = admitted.filter((r) => !s.counsel.some((c) => c.rid === r.id && !c.unavailable && c.date >= from))
+      return bad.length ? result('위험', fill(kick.reason, { names: namesOf(bad) })) : result('통과')
+    }
+    case 'counsel.reflect': {
+      const ok = s.counsel.some((c) => inY(c.date, y) && c.reflected)
+      return ok ? result('통과') : result('위험', kick.reason)
+    }
+    case 'family.contact': {
+      const h = halfOf(today)
+      const doc = docsOf(s, 918).some((d) => inY(val(d, 'date'), y) && halfOf(val(d, 'date')) === h)
+      const msg = s.counsel.some((c) => inY(c.date, y) && halfOf(c.date) === h && /문자|전화|소식지|안내/.test(`${c.method} ${c.kind}`))
+      return doc || msg ? result('통과') : result('위험', fill(kick.reason, { period: `${h === 1 ? '상' : '하'}반기` }))
+    }
+
+    /* ── 18 ④ 신체제한 통지 — 통지일시가 제재일시보다 이르면 일괄 동의서로 본다 ── */
+    case 'abuse.notifyTime': {
+      const list = rows(s, 'm-2-4').filter((r) => rv(r, 'at'))
+      if (!list.length) return result('통과')
+      const bad = list.filter((r) => {
+        const at = rv(r, 'at')
+        const n = rv(r, 'notifyAt')
+        return !n || n < at
+      })
+      return bad.length ? result('불인정', fill(kick.reason, { names: namesOf(bad.map((r) => ({ id: r.id, name: rv(r, 'name') }))) })) : result('통과')
+    }
+
+    /* ── 19 ② 연명의료결정 제도 안내 ── */
+    case 'end.lifecare': {
+      const act = rows(s, 'eval-activity').some(
+        (r) => inY(String(r.values.date ?? ''), y) && /생애말기|임종/.test(String(r.values.kind ?? '')) && /연명의료/.test(`${r.values.title ?? ''} ${r.values.content ?? ''}`),
+      )
+      const doc = docsOf(s, 903).some((d) => /연명의료/.test(`${val(d, 'body')} ${val(d, 'kind')}`))
+      return act || doc ? result('통과') : result('위험', kick.reason)
+    }
+
+    /* ── 22 ① 전 수급자 연 1회 건강진단 ── */
+    case 'health.annual': {
+      const bad = admitted.filter((r) => {
+        const a = s.annuals?.[`${y}|${r.id}`]
+        const annualOk = !!a && !!a.checkupDate && a.checkupResult !== '미실시'
+        const exam = rows(s, 'nurse-checkup').some((x) => x.rid === r.id && !!rv(x, 'date') && !!rv(x, 'tb'))
+        return !(annualOk || exam)
+      })
+      return bad.length ? result('위험', fill(kick.reason, { names: namesOf(bad) })) : result('통과')
+    }
+
+    /* ── 23 ① 욧구사정 11영역 ── */
+    case 'assess.areas': {
+      const bad = admitted.filter((r) => {
+        const a = s.assessments[r.id]?.[0]
+        const n = a ? Object.keys(a.needs?.checks ?? {}).length : 0
+        return n < 8
+      })
+      return bad.length ? result('위험', fill(kick.reason, { names: namesOf(bad) })) : result('통과')
+    }
+
+    /* ── 26 ② 월 5회 이상 목욕 ── */
+    case 'bath.count5': {
+      let worst: { r: Resident; n: number } | undefined
+      for (const r of admitted) {
+        const n = Object.entries(s.care ?? {}).filter(([key, day]) => {
+          const [rid, d] = key.split('|')
+          return rid === r.id && (d ?? '').startsWith(month) && day.marks?.bath === '✓'
+        }).length
+        if (n < 5 && (!worst || n < worst.n)) worst = { r, n }
+      }
+      return worst ? result('위험', fill(kick.reason, { name: worst.r.name, n: worst.n, period: `${Number(month.slice(5))}월` })) : result('통과')
+    }
+
+    /* ── 27 ① 위험도 분기 평가 ── */
+    case 'wound.riskQuarter': {
+      const q = quarterOf(today)
+      const bad = admitted.filter((r) => {
+        const list = s.assessments[r.id] ?? []
+        return !list.some((a) => inY(a.date, y) && quarterOf(a.date) === q && Object.keys(a.pressure ?? {}).length > 0)
+      })
+      return bad.length ? result('위험', fill(kick.reason, { names: namesOf(bad) })) : result('통과')
+    }
+
+    /* ── 27 ⑥ 욕창 기록의 부위·크기·조치 ── */
+    case 'wound.detail': {
+      const list = rows(s, 'nurse-wound').filter((r) => inY(String(r.values.date ?? ''), y))
+      if (!list.length) return result('미확인')
+      const bad = list.filter((r) => !rv(r, 'site') || !rv(r, 'size') || (!rv(r, 'care') && !rv(r, 'note')))
+      return bad.length ? result('위험', fill(kick.reason, { n: bad.length })) : result('통과')
+    }
+
+    /* ── 32 표본 — 재고사정 2회 보유 비율 ── */
+    case 'rom.sample': {
+      if (!admitted.length) return result('통과')
+      const ok = admitted.filter((r) => (s.assessments[r.id] ?? []).length >= 2)
+      const pct = Math.round((ok.length / admitted.length) * 100)
+      return pct >= 75 ? result('통과') : result('위험', fill(kick.reason, { names: namesOf(admitted.filter((r) => (s.assessments[r.id] ?? []).length < 2)), n: pct }))
+    }
+
+    /* ── 29~31 ① 계획 · ② 참석자·진행자 ── */
+    case 'prog.plan.physical':
+    case 'prog.plan.cognitive':
+    case 'prog.plan.leisure': {
+      const types: Record<string, string[]> = {
+        'prog.plan.physical': ['신체', '기능회복'],
+        'prog.plan.cognitive': ['인지'],
+        'prog.plan.leisure': ['정서', '사회', '여가'],
+      }
+      const list = s.programs.filter((p) => types[kick.probe].includes(p.type))
+      return list.length ? result('통과') : result('위험', kick.reason)
+    }
+    case 'prog.detail.physical':
+    case 'prog.detail.cognitive':
+    case 'prog.detail.leisure': {
+      const types: Record<string, string[]> = {
+        'prog.detail.physical': ['신체', '기능회복'],
+        'prog.detail.cognitive': ['인지'],
+        'prog.detail.leisure': ['정서', '사회', '여가'],
+      }
+      const from = addDays(today, -7)
+      const logs = Object.entries(s.programLogs ?? {}).filter(([key, log]) => {
+        if (!log?.done) return false
+        const date = key.split('|')[1] ?? ''
+        if (date < from || date > today) return false
+        const sched = s.programScheds.find((x) => key.startsWith(`${x.id}|`))
+        const prog = s.programs.find((p) => p.id === sched?.programId)
+        return !!prog && types[kick.probe].includes(prog.type)
+      })
+      if (!logs.length) return result('미확인')
+      const bad = logs.filter(([, log]) => !(log.participants ?? []).length)
+      return bad.length ? result('위험', kick.reason) : result('통과')
+    }
+
+    /* ── 33 ② 결과평가 후 30일 이내 계획 재작성 ── */
+    case 'result.rewrite': {
+      const bad: Resident[] = []
+      for (const r of admitted) {
+        const res = s.results[r.id]
+        if (!res?.date) continue
+        const plan = s.plans[r.id]
+        if (!plan?.date) {
+          bad.push(r)
+          continue
+        }
+        const gap = Math.round((parseISO(plan.date).getTime() - parseISO(res.date).getTime()) / 86400000)
+        if (gap < 0 || gap > 30) bad.push(r)
+      }
+      return bad.length ? result('위험', fill(kick.reason, { names: namesOf(bad) })) : result('통과')
+    }
+
+    /* ── 35 ② 급감 수급자 조치 — 체중관리 화면의 확인 칸과 같은 저장소 ── */
+    case 'weight.action': {
+      let worst: { r: Resident; n: number } | undefined
+      for (const r of admitted) {
+        const w = weightLoss(s, r.id)
+        if (!(w.warn30 || w.warn180)) continue
+        if (s.evalKicks?.[`weight.action.${r.id}`]?.state === '확인') continue
+        const n = Math.abs((w.warn30 ? w.pct30 : w.pct180) ?? 0)
+        worst = { r, n: Number(n.toFixed(1)) }
+        break
+      }
+      return worst ? result('위험', fill(kick.reason, { name: worst.r.name, n: worst.n })) : result('통과')
+    }
+
+    /* ── 36 ①·② 접종률 / 미접종 사유 ── */
+    case 'vaccine.flu':
+    case 'vaccine.covid': {
+      const t = vaccineTally(s, y)
+      const key = kick.probe === 'vaccine.flu' ? 'flu' : 'covid'
+      const pct = t.residents[key].pct
+      return pct >= 100 ? result('통과') : result('위험', fill(kick.reason, { n: pct }))
+    }
+    case 'vaccine.reason': {
+      const bad = admitted.filter((r) => {
+        const v = residentVac(s, r.id, y, 'flu')
+        return v.state === '미접종'
+      })
+      /* 미접종으로 남긴 사람은 사유를 상담·동의서로 남긴다 — 상담일지에 사유 언급이 있는지만 본다 */
+      const noReason = bad.filter((r) => !s.counsel.some((c) => c.rid === r.id && inY(c.date, y) && /접종|백신|예방/.test(`${c.content} ${c.kind}`)))
+      return noReason.length ? result('주의', fill(kick.reason, { names: namesOf(noReason) })) : result('통과')
+    }
+
+    /* ── 37 ① 치유율 20% ── */
+    case 'heal.rate': {
+      const hs = healSummary(woundCases(s))
+      if (!hs.total) return result('통과')
+      return hs.pct >= 20 ? result('통과') : result('위험', fill(kick.reason, { n: hs.pct }))
+    }
+
+    /* ── 38 ① 장기근속 장려금 청구 ── */
+    case 'tenure.claim': {
+      const list = docsOf(s, 913).filter((d) => !val(d, 'year') || inY(val(d, 'year'), y) || inY(val(d, 'date'), y))
+      if (!list.length) return result('위험', kick.reason)
+      const claimed = list.some((d) => /청구/.test(JSON.stringify(d.values)))
+      return claimed ? result('통과') : result('위험', kick.reason)
+    }
+
+    /* ── 39 ① 기호도 조사 · ② 욕구 반영 식사 ── */
+    case 'meal.preference': {
+      const ok = docsOf(s, 934).some((d) => !val(d, 'date') || inY(val(d, 'date'), y))
+      return ok ? result('통과') : result('위험', kick.reason)
+    }
+    case 'meal.monthly': {
+      const menuOk = Object.values(s.menus ?? {})
+        .flat()
+        .some((c) => (c.date ?? '').startsWith(month) && !!c.cell?.lunch)
+      const careOk = Object.entries(s.care ?? {}).some(([key, day]) => (key.split('|')[1] ?? '').startsWith(month) && !!day.texts?.meal)
+      return menuOk && careOk ? result('통과') : result('위험', fill(kick.reason, { period: `${Number(month.slice(5))}월` }))
+    }
+
+    /* ── 40 유선 — 결과·개선 / 비용 안내 ── */
+    case 'satisfy.result': {
+      const ok = docsOf(s, 924).some((d) => inY(val(d, 'year'), y) && (!!val(d, 'action') || !!val(d, 'result')))
+      return ok ? result('통과') : result('위험', kick.reason)
+    }
+    case 'satisfy.notice': {
+      const ok = rows(s, 'm-10-4').some((r) => inY(String(r.values.date ?? ''), y) && /비급여|본인부담|비용/.test(`${r.values.title ?? ''} ${r.values.content ?? ''}`))
+      return ok ? result('통과') : result('위험', kick.reason)
     }
 
     default:

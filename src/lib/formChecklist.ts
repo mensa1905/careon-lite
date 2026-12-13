@@ -41,12 +41,21 @@ export function checklistRowsOf(form: EvalFormDef | null | undefined, itemNo: nu
     }))
   }
   const m = manualItemOf(itemNo)
-  return (m?.subs ?? []).map((s, i) => ({
-    key: `m${i}`,
-    no: s.m,
-    label: s.t,
-    source: 'manual',
-  }))
+  /* 매뉴얼 기호 순으로 보여 준다 — 지표 모델에 나중에 되살린 기준(예: 26①)이 배열 뒤에 있어도 ①이 먼저 보인다 */
+  const SYM = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮'
+  return (m?.subs ?? [])
+    .map((s, i) => ({ s, i }))
+    .sort((a, b) => {
+      const x = SYM.indexOf(a.s.m)
+      const y = SYM.indexOf(b.s.m)
+      return (x < 0 ? 99 : x) - (y < 0 ? 99 : y)
+    })
+    .map(({ s, i }) => ({
+      key: `m${i}`,
+      no: s.m,
+      label: s.t,
+      source: 'manual' as const,
+    }))
 }
 
 export const manualItemOf = (itemNo: number): ManualItem | undefined => MANUAL_40.find((x) => x.no === itemNo)

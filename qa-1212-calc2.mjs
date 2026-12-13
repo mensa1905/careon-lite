@@ -86,7 +86,7 @@ ok(t.includes('180,000'), '6-1 ⑤ 1인실 6,000×30 = 180,000')
 await page.screenshot({ path: `${OUT}/61-sync.png`, fullPage: true })
 
 /* ───── E. 6번 상세 — 기타 실비 편집 ───── */
-await go('6')
+await go('6-2')
 await page.waitForTimeout(600)
 const detailBtn = page.locator('main button[title*="산출 근거"]').first()
 ok(await detailBtn.count() > 0, '6번 산출 근거 버튼')

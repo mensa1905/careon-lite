@@ -3,7 +3,10 @@
  *  · 번호·지표명·확인 주기·평가자가 확인하는 것(①②③)·서류(공단서식 번호)·연결 대장을
  *    같은 내용으로 옮겼다. 화면의 펼침 패널·서류 버튼·하위 점검은 모두 이 표에서 만들어진다.
  *  · 근거: downloads/caretoday-eval-forms/eval_items_group_home_40.json (앱 번들 추출)
+ *  · 2026-12-13 — 2025년 매뉴얼 원문 대조로 빠져 있던 기준 5.5점을 되살리고(G1),
+ *    지표마다 배점·채점기준·적용기간·인포그래픽을 붙였다(data/evalRubric.ts).
  */
+import { EVAL_INFOGRAPHIC, EVAL_RUBRIC, type RubricLine } from './evalRubric'
 
 export type EvalMode = 'auto' | 'record' | 'field'
 
@@ -12,6 +15,8 @@ export interface ManualSub {
   m: string
   /** 점검 항목 문구 */
   t: string
+  /** 이 기준의 배점 — evalRubric.ts 의 같은 기호 줄에서 그대로 온다 */
+  point?: number
 }
 
 export interface ManualItem {
@@ -35,9 +40,20 @@ export interface ManualItem {
   tip?: string
   /** 하위 점검 항목 — 각각 따로 판정한다 */
   subs: ManualSub[]
+  /* ── 2026-12-13 A안 — evalRubric.ts 에서 붙는다 ── */
+  /** 지표 배점 */
+  score?: number
+  /** 지표적용기간 — '2022.1~평가일' · '평가일 기준' · '공고월 다음 달~평가일' 등 */
+  applyFrom?: string
+  /** 특례 배지 — 전산연계 · 표본 · 산식 · 해당없음 환산 · 유선조사 */
+  special?: string
+  /** 채점 기준(만점 컷라인) — 기준별 배점·부분점수·표본 규칙 */
+  rubric?: RubricLine[]
+  /** 인포그래픽 파일 이름(public/eval) */
+  infographic?: string
 }
 
-export const MANUAL_40: ManualItem[] = [
+const MANUAL_BASE: ManualItem[] = [
   {
     no: 1, title: '운영규정', period: '상시 · 개정 시',
     lead: '운영규정:',
@@ -72,7 +88,8 @@ export const MANUAL_40: ManualItem[] = [
     no: 5, title: '직원건강관리', period: '매년 · 연 1회',
     lead: '직원건강관리:',
     docs: '데이터·외부 · 자체 · 공단서식 49', forms: [49], ledger: '직원 데이터·보관함',
-    subs: [{ m: '①', t: '건강검진(결핵 포함) — EDI 확인, 신규는 "건강검진 결과통보서"(근무 시작일까지)' }, { m: '②', t: '직무스트레스 해소 프로그램 운영 자료' }, { m: '③', t: '근골격계 질환 검사(일자, 검사자료, 대상자명)' }, { m: '④', t: '증상자 조치 기록' }, { m: '⑥', t: '전동침대·리프트(현장)' }],
+    /* 2026-12-13 G1 복원 — ⑤ 전동침대와 ⑥ 리프트를 갈라 둔다(묶여 있어 ⑤ 0.5점이 화면에 없었다) */
+    subs: [{ m: '①', t: '건강검진(결핵 포함) — EDI 확인, 신규는 "건강검진 결과통보서"(근무 시작일까지)' }, { m: '②', t: '직무스트레스 해소 프로그램 운영 자료' }, { m: '③', t: '근골격계 질환 검사(일자, 검사자료, 대상자명)' }, { m: '④', t: '증상자 조치 기록' }, { m: '⑥', t: '목욕(또는 이동) 리프트 구비(현장)' }, { m: '⑤', t: '직원 근골격계 예방을 위한 전동침대 구비(현장)' }],
   },
   {
     no: 6, title: '직원권익향상', period: '평가일 기준',
@@ -85,7 +102,8 @@ export const MANUAL_40: ManualItem[] = [
     no: 7, title: '직원인권보호', period: '급여개시일까지',
     lead: '직원인권보호:',
     docs: '자체', forms: [], ledger: '제공·안내 대장',
-    subs: [{ m: '②', t: '포스터 게시(현장)' }, { m: '③', t: '수급자(보호자) 안내 기록(일자, 수급자명, 보호자명(관계), 안내방법)' }, { m: '④', t: '「직원」 인권침해대응지침(면담)' }],
+    /* 2026-12-13 G1 복원 — ① 예방 포스터(0.5점)를 되살린다 */
+    subs: [{ m: '②', t: '직원·수급자 상호존중 포스터 게시(현장)' }, { m: '③', t: '수급자(보호자) 안내 기록(일자, 수급자명, 보호자명(관계), 안내방법)' }, { m: '④', t: '「직원」 인권침해대응지침(면담)' }, { m: '①', t: '폭언·폭행·성희롱 예방 포스터(스티커) 게시 — 다층 건물은 각 층(현장)' }],
     tip: '③은 1-1-3 「직원 인권보호 안내 및 서약서」에서 수급자·보호자별로 작성·서명하면 이 지표의 안내 기록으로 바로 올라갑니다(미완료 수급자가 아래에 이름으로 뜹니다).',
   },
   {
@@ -183,7 +201,8 @@ export const MANUAL_40: ManualItem[] = [
     no: 19, title: '생애말기돌봄', period: '연 1회',
     lead: '',
     docs: '공단서식 50', forms: [50], ledger: '직원교육 일지 모음',
-    subs: [{ m: '①', t: '임종돌봄 교육(교육일시, 교육장소, 교육자명, 교육내용, 참석자명)' }],
+    /* 2026-12-13 G1 복원 — ② 연명의료결정 제도 안내(0.5) · ③ 별도공간·위생용품(0.5) */
+    subs: [{ m: '①', t: '임종돌봄 교육(교육일시, 교육장소, 교육자명, 교육내용, 참석자명)' }, { m: '②', t: '보호자(수급자) 연명의료결정 제도 안내(설명)' }, { m: '③', t: '임종·감염병 상황을 위한 별도 공간 마련(특별침실 활용 인정)' }],
   },
   {
     no: 20, title: '응급상황 대응체계', period: '평가일(현장)',
@@ -235,7 +254,8 @@ export const MANUAL_40: ManualItem[] = [
     lead: '',
     docs: '공단서식 79 · 자체 보완', forms: [79], ledger: '제공기록지 79(어르신별·기간 출력)',
     ambiguous: '목욕 전·후 관찰은 공단서식에 칸이 없어 자체 보완',
-    subs: [{ m: '②', t: '목욕 + 전·후 상태 관찰 기록' }],
+    /* 2026-12-13 G1 복원 — ① 월 4회(3점)가 빠져 화면에 1점짜리로 보이던 것을 되살린다 */
+    subs: [{ m: '②', t: '모든 수급자 월 5회 이상 목욕 + 목욕 전·후 상태 관찰 기록' }, { m: '①', t: '모든 수급자 월 4회 목욕 + 목욕 전·후 상태 관찰·기록(주 1회 이상 전제)' }],
   },
   {
     no: 27, title: '욕창예방 및 관리', period: '분기 · 1일 1회 · 2시간 · 주 1회',
@@ -301,7 +321,8 @@ export const MANUAL_40: ManualItem[] = [
     lead: '백신 접종률:',
     docs: '데이터(어르신 1-7 · 직원 5-5 접종 기록)', forms: [], ledger: '3-7-1 예방접종 관리 / 5-5 내 건강 문진',
     mode: 'auto',
-    subs: [{ m: '②', t: '인플루엔자·COVID19 접종 — "간호일지, 급여제공기록지, 진료비 영수증 등"' }],
+    /* 2026-12-13 G1 복원 — 독감·코로나를 각각 0.5점으로 갈라 산정한다 */
+    subs: [{ m: '②', t: 'COVID19 접종 — "간호일지, 급여제공기록지, 진료비 영수증 등"' }, { m: '①', t: '인플루엔자(독감) 접종 — "간호일지, 급여제공기록지, 진료비 영수증 등"' }],
     tip: '어르신은 3-7-1 예방접종 관리에서, 직원은 5-5 내 건강·근골격계 자가 문진에서 독감·코로나19·기타 접종을 남기면 이 지표가 두 접종률을 자동으로 계산합니다.',
   },
   {
@@ -335,6 +356,37 @@ export const MANUAL_40: ManualItem[] = [
     tip: '이 지표는 공단이 보호자에게 직접 전화해 묻는 조사라 기관 서류를 만들지 않습니다. 평소 상담·안내(1-4 상담일지)와 정보 게시(7-4)만 챙기면 됩니다.',
   },
 ]
+
+/** ①~⑬ 순서 — 매뉴얼 기호 순으로 보여 준다(저장 키는 배열 순서 그대로라 예전 체크가 어긋나지 않는다) */
+const SYM_ORDER = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮'
+
+/** 지표의 하위 기준을 매뉴얼 기호 순으로 — idx는 배열 안 실제 위치(저장 키) */
+export const subsSorted = (m: ManualItem) =>
+  m.subs
+    .map((s, idx) => ({ ...s, idx }))
+    .sort((a, b) => {
+      const x = SYM_ORDER.indexOf(a.m)
+      const y = SYM_ORDER.indexOf(b.m)
+      return (x < 0 ? 99 : x) - (y < 0 ? 99 : y)
+    })
+
+/** 채점 기준을 붙인 40지표 — 배점·적용기간·특례·인포그래픽 */
+export const MANUAL_40: ManualItem[] = MANUAL_BASE.map((m) => {
+  const r = EVAL_RUBRIC.find((x) => x.no === m.no)
+  const subs = m.subs.map((s) => {
+    const line = r?.lines.find((l) => l.m === s.m)
+    return line ? { ...s, point: line.point } : s
+  })
+  return {
+    ...m,
+    subs,
+    score: r?.score,
+    applyFrom: r?.applyFrom,
+    special: r?.special,
+    rubric: r?.lines,
+    infographic: EVAL_INFOGRAPHIC[m.no],
+  }
+})
 
 export const manualOf = (no: number): ManualItem | undefined => MANUAL_40.find((m) => m.no === no)
 

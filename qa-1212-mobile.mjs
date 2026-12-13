@@ -1,0 +1,45 @@
+import { chromium } from '/workspace/tools/qa/node_modules/playwright-core/index.mjs'
+process.env.LD_LIBRARY_PATH = [
+  '/workspace/tools/chromelibs/usr/lib/x86_64-linux-gnu',
+  '/workspace/tools/chromedeps/usr/lib/x86_64-linux-gnu',
+  process.env.LD_LIBRARY_PATH,
+].filter(Boolean).join(':')
+const browser = await chromium.launch({ executablePath: '/workspace/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome', args: ['--no-sandbox'] })
+const ctx = await browser.newContext({ viewport: { width: 390, height: 900 }, isMobile: true, hasTouch: true, locale: 'ko-KR', deviceScaleFactor: 2 })
+const page = await ctx.newPage()
+const errors = []
+page.on('pageerror', (e) => errors.push(String(e).slice(0, 160)))
+page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text().slice(0, 160)) })
+const ok = (c, n, x = '') => console.log(`${c ? 'PASS' : 'FAIL'} ${n}${x ? ' — ' + x : ''}`)
+await page.goto('http://127.0.0.1:8141/careon/', { waitUntil: 'networkidle' })
+await page.waitForTimeout(800)
+const list = page.getByText('직원 목록에서 선택 (시제품용)')
+if (await list.count()) {
+  await list.first().click().catch(() => {})
+  await page.waitForTimeout(300)
+  await page.locator('button', { hasText: /김병조/ }).first().click().catch(() => {})
+  await page.waitForTimeout(900)
+}
+const menu = page.getByTitle('메뉴 열기')
+if (await menu.isVisible().catch(() => false)) await menu.click()
+const sbox = page.locator('input[placeholder*="메뉴 검색"]:visible').first()
+await sbox.fill('6-1')
+await page.waitForTimeout(400)
+await page.locator('nav button[title^="6-1 "]').first().click({ force: true })
+await page.waitForTimeout(900)
+const m = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, iw: window.innerWidth }))
+ok(m.sw <= m.iw + 1, '폰 폭(390) 6-1 가로 넘침 없음', `${m.sw}/${m.iw}`)
+await page.screenshot({ path: '/workspace/downloads/calcqa/61-mobile.png', fullPage: false })
+const menu2 = page.getByTitle('메뉴 열기')
+if (await menu2.isVisible().catch(() => false)) await menu2.click()
+await page.waitForTimeout(300)
+const sbox2 = page.locator('input[placeholder*="메뉴 검색"]:visible').first()
+await sbox2.fill('7-2')
+await page.waitForTimeout(400)
+await page.locator('nav button[title^="7-2 "]').first().click({ force: true })
+await page.waitForTimeout(900)
+const m2 = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, iw: window.innerWidth }))
+ok(m2.sw <= m2.iw + 1, '폰 폭(390) 7-2 가로 넘침 없음', `${m2.sw}/${m2.iw}`)
+await page.screenshot({ path: '/workspace/downloads/calcqa/72-mobile.png', fullPage: false })
+console.log('ERRORS', errors.length, JSON.stringify(errors.slice(0, 3)))
+await browser.close()
