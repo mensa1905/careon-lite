@@ -37,7 +37,7 @@ const STATE_DOT: Record<string, string> = {
   '미확인': 'bg-ink-200',
 }
 
-export function EvalCutline({ manual, score }: { manual: ManualItem; score?: ItemScore }) {
+export function EvalCutline({ manual, score, dirty }: { manual: ManualItem; score?: ItemScore; dirty?: boolean }) {
   const { setFlash } = useStore()
   const r = rubricOf(manual.no)
   if (!r) return null
@@ -70,6 +70,11 @@ export function EvalCutline({ manual, score }: { manual: ManualItem; score?: Ite
             {score ? score.earned : 0}
           </span>
           <span className="num text-[12px] font-bold text-indigo-900/70">/ {r.score}점</span>
+          {dirty ? (
+            <span className="rounded bg-warn-100 px-1.5 py-[1px] text-[10.5px] font-extrabold text-warn-800 ring-1 ring-warn-200" title="필수 확인사항에서 누른 것은 [저장]을 눌러야 판정·점수에 반영됩니다">
+              저장 후 반영
+            </span>
+          ) : null}
         </div>
       </div>
 

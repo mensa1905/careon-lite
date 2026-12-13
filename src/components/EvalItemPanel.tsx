@@ -245,7 +245,7 @@ export function EvalItemPanel({
   return (
     <div className="border-t border-ink-200 bg-ink-50/60 px-2 py-3 sm:px-4" data-panel-item={item.no}>
       {/* ⓪ 만점 컷라인 — 기준별 배점·부분점수 규칙·적용기간·특례 + 지금 몇 점인가 (2026-12-13 A안) */}
-      <EvalCutline manual={manual} score={score} />
+      <EvalCutline manual={manual} score={score} dirty={dirty} />
       <EvalFirstYear manual={manual} state={state} />
 
       {/* ① 서류 — [작성]·[수정] (인쇄가 필요한 공단서식만 [출력]) */}
@@ -494,6 +494,11 @@ export function EvalItemPanel({
                   {now === '확인' ? '✓' : now === '해당 없음' ? '–' : ''}
                 </span>
                 <span className="num mt-[1px] w-4 shrink-0 text-[12.5px] font-bold text-ink-600">{s.m}</span>
+                {typeof s.point === 'number' ? (
+                  <span className="num mt-[2px] shrink-0 rounded bg-indigo-50 px-1 text-[10.5px] font-extrabold text-indigo-700 ring-1 ring-indigo-100" title="이 기준의 배점(만점 컷라인)">
+                    {s.point}점
+                  </span>
+                ) : null}
                 <span className="min-w-0 flex-1">
                   <span className={cn('block break-keep text-[13px] leading-relaxed', now === '확인' ? 'text-ink-800' : 'text-ink-800')}>{s.t}</span>
                   {qiForm ? (
