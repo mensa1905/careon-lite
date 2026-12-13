@@ -304,7 +304,15 @@ export function PdfBookModal({
               <Icon.reset className="h-3.5 w-3.5" /> 다시 합치기
             </Btn>
             <Btn
-              onClick={() => viewerRef.current?.scrollTo({ top: viewerRef.current.scrollHeight, behavior: 'smooth' })}
+              onClick={() => {
+                /* 마지막 장의 서명란까지 한 번에 — 이미지의 실제 위치로 계산한다 */
+                const box = viewerRef.current
+                if (!box) return
+                const imgs = box.querySelectorAll('img[data-pdf-page]')
+                const last = imgs[imgs.length - 1] as HTMLElement | undefined
+                if (!last) return
+                box.scrollTo({ top: Math.max(0, last.offsetTop + last.offsetHeight - box.clientHeight + 18), behavior: 'smooth' })
+              }}
               disabled={!pages.length}
               title="맨 마지막 장 서명란을 봅니다"
             >
@@ -355,7 +363,7 @@ export function PdfBookModal({
         {err ? <div className="rounded-xl border border-danger-200 bg-danger-50 px-3 py-2 text-[12.5px] font-semibold text-danger-700">{err}</div> : null}
 
         {/* PDF 뷰어 — 쪽마다 이어서, 제목 바 없이 */}
-        <div ref={viewerRef} className="max-h-[62vh] overflow-y-auto rounded-xl border border-ink-200 bg-[#e9ecf1] p-3">
+        <div ref={viewerRef} className="max-h-[54vh] overflow-y-auto rounded-xl border border-ink-200 bg-[#e9ecf1] p-3">
           {busy && !pages.length ? (
             <div className="grid h-[280px] place-items-center text-[13px] font-semibold text-ink-700">
               {stage || 'PDF를 만드는 중'}…
