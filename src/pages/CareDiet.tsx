@@ -143,12 +143,17 @@ export function CareDietPage() {
                 <th className="border border-neutral-500 px-1 py-[1px] text-left font-medium">
                   {k.no}
                   {k.label}
-                  {k.tube ? ' ( ml)' : ''}
+                  {k.tube ? ' (ml)' : ''}
                 </th>
                 {weekDays.map((d) => (
                   <td key={`${k.key}-${d}`} className="num border border-neutral-500 py-[1px] text-center">
                     {val(d, k.key) ? '✓' : ''}
-                    {k.tube && cell(d, 'tube') ? <span className="ml-[2px] text-[7.5px]">{cell(d, 'tube')}</span> : null}
+                    {k.tube && cell(d, 'tube') ? (
+                      <span className="ml-[2px] text-[7.5px]">
+                        {cell(d, 'tube')}
+                        <span className="text-[6.5px]">ml</span>
+                      </span>
+                    ) : null}
                   </td>
                 ))}
               </tr>
@@ -372,7 +377,9 @@ export function CareDietPage() {
                       colSpan={5}
                       className={cn('border-l-2 border-l-ink-200 px-2 py-[3px]', d === todayISO() && 'bg-brand-50/60')}
                     >
-                      <div className="flex items-center justify-center gap-1">
+                      {/* 2026-12-14 사용자 지시 — ③경관식의 ml 입력칸을 체크박스 바로 옆에 붙이고(칸 밖으로
+                          밀려나 보이지 않게), 숫자를 적으면 뒤에 단위 ml 가 함께 보이게 한다. */}
+                      <div className="flex items-center justify-center gap-1.5">
                         <button
                           type="button"
                           role="checkbox"
@@ -382,7 +389,8 @@ export function CareDietPage() {
                           data-pickv={cell(d, k.key) ? '' : '✓'}
                           onClick={() => toggleKind(d, k.key)}
                           className={cn(
-                            'grid h-[28px] min-w-[28px] max-w-[150px] flex-1 select-none place-items-center rounded-[5px] border-2 text-[14px] font-extrabold leading-none transition active:scale-[.96]',
+                            'grid h-[28px] select-none place-items-center rounded-[5px] border-2 text-[14px] font-extrabold leading-none transition active:scale-[.96]',
+                            k.tube ? 'w-[32px] shrink-0' : 'min-w-[28px] max-w-[150px] flex-1',
                             cell(d, k.key)
                               ? 'border-brand-700 bg-brand-100 text-brand-900'
                               : 'border-slate-500 bg-white text-ink-700 hover:border-brand-600 hover:bg-brand-50 hover:text-brand-800',
@@ -391,14 +399,31 @@ export function CareDietPage() {
                           {cell(d, k.key) ? '✓' : '□'}
                         </button>
                         {k.tube ? (
-                          <input
-                            value={cell(d, 'tube')}
-                            readOnly={!editing}
-                            onChange={(e) => set(d, 'tube', e.target.value.replace(/[^0-9]/g, '').slice(0, 4))}
-                            placeholder="ml"
-                            aria-label={`${d} 경관식 용량(ml)`}
-                            className="num h-[28px] w-[44px] shrink-0 rounded-[5px] border border-ink-200 bg-white text-center text-[11.5px] text-ink-800 placeholder:text-ink-400 read-only:border-transparent read-only:bg-transparent focus:border-brand-400 focus:outline-none"
-                          />
+                          <span
+                            className={cn(
+                              'flex h-[28px] w-[72px] shrink-0 items-center rounded-[5px] border',
+                              editing
+                                ? 'border-ink-300 bg-white focus-within:border-brand-400'
+                                : 'border-transparent bg-transparent',
+                            )}
+                          >
+                            <input
+                              value={cell(d, 'tube')}
+                              readOnly={!editing}
+                              onChange={(e) => set(d, 'tube', e.target.value.replace(/[^0-9]/g, '').slice(0, 4))}
+                              inputMode="numeric"
+                              aria-label={`${d} 경관식 용량(ml)`}
+                              className="num h-full w-full min-w-0 bg-transparent pl-1.5 text-right text-[11.5px] font-semibold text-ink-800 focus:outline-none"
+                            />
+                            <span
+                              className={cn(
+                                'pointer-events-none shrink-0 pr-1 text-[10px] font-bold',
+                                cell(d, 'tube') ? 'text-ink-600' : 'text-ink-300',
+                              )}
+                            >
+                              ml
+                            </span>
+                          </span>
                         ) : null}
                       </div>
                     </td>
