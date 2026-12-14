@@ -600,6 +600,7 @@ export function CarePage() {
           prevLabel="이전 주"
           nextLabel="다음 주"
           currentTitle="이번 주로 이동"
+          jump={{ mode: 'week', value: weekStart, onPick: (v) => setWeekStart(startOfWeek(v)) }}
         />
         <span className="flex items-center gap-2 text-[12.5px]">
           <span className="font-semibold text-ink-700">제공 <b className="num text-brand-700">{counts.on}</b></span>

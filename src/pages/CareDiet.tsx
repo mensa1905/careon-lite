@@ -282,6 +282,7 @@ export function CareDietPage() {
           prevLabel="이전 주"
           nextLabel="다음 주"
           currentTitle="이번 주로 이동"
+          jump={{ mode: 'week', value: weekStart, onPick: (v) => setWeekStart(startOfWeek(v)) }}
         />
           <Badge tone="brand">{resident.name} · {resident.grade}</Badge>
           <Badge tone="gray">{resident.mealForm}</Badge>

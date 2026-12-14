@@ -7,6 +7,7 @@ import { RecordSign } from '../components/RecordSign'
 import { AttachThumb, MultiAttach, attachListOf } from '../components/MultiAttach'
 import { docAction } from '../lib/permissions'
 import { cn } from '../lib/cn'
+import { PeriodJump } from '../components/PeriodBar'
 import { DOW_ALL, parseISO, todayISO } from '../lib/date'
 import { WOUND_CARE, WOUND_DEPTH, WOUND_EXUDATE, WOUND_ODOR } from '../data/nurseForms'
 import type { MenuRecord } from '../lib/types'
@@ -453,6 +454,7 @@ export function WoundCarePage() {
             <Btn size="sm" className="ml-1" onClick={() => setYm(MATRIX_MONTH())}>
               이번 달
             </Btn>
+            <PeriodJump mode="month" value={ym} onPick={setYm} />
           </div>
           <Badge tone="brand">{resident.name} · {resident.grade}</Badge>
           <Badge tone={rows.length ? 'warn' : 'gray'}>{rows.length}건</Badge>

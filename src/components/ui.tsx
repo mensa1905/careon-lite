@@ -79,6 +79,12 @@ export const Icon = {
       <rect x="14" y="14" width="7" height="7" rx="1.5" />
     </S>
   ),
+  calendar: (p: IconProps) => (
+    <S {...p}>
+      <rect x="3" y="4.5" width="18" height="16" rx="2" />
+      <path d="M3 9.5h18M8 2.5v4M16 2.5v4" />
+    </S>
+  ),
   search: (p: IconProps) => (
     <S {...p}>
       <circle cx="11" cy="11" r="7" />

@@ -19,7 +19,7 @@ import {
   type ClosingItem,
 } from '../lib/office'
 import { rolesTextOf } from '../lib/permissions'
-import { PeriodBar, PeriodNav } from '../components/PeriodBar'
+import { PeriodBar, PeriodJump, PeriodNav } from '../components/PeriodBar'
 import { bucketLabel, staffClosingRows, type StaffCloseItem } from '../lib/staffClosing'
 import type { MissingRequest, ScreenKey } from '../lib/types'
 
@@ -292,6 +292,7 @@ export function ClosingPage() {
             prevLabel="이전 날"
             nextLabel="다음 날"
             currentTitle="오늘로 이동"
+            jump={{ mode: 'day', value: date, onPick: (v) => { setDate(v > today ? today : v); setTab('day') } }}
           />
         </PeriodBar>
       ) : null}
@@ -599,6 +600,11 @@ export function ClosingPage() {
             <button onClick={() => moveMonth(1)} className="grid h-7 w-7 place-items-center rounded-lg border border-ink-200 text-ink-700 hover:bg-ink-50">
               ›
             </button>
+            <PeriodJump
+              mode="month"
+              value={`${cursor.y}-${String(cursor.m).padStart(2, '0')}`}
+              onPick={(v) => setCursor({ y: Number(v.slice(0, 4)), m: Number(v.slice(5, 7)) })}
+            />
             <span className="text-[12.5px] text-ink-700">
               마감 {monthStat.closedN}칸 · 지난 날 빈칸 {monthStat.missN}개
             </span>

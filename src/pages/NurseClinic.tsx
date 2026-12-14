@@ -8,7 +8,7 @@ import { TierDocsForScreen } from '../components/TierDocs'
 import { fmtKo, todayISO } from '../lib/date'
 import type { MenuRecord } from '../lib/types'
 import { askConfirm } from '../lib/askConfirm'
-import { PeriodBar, PeriodNav } from '../components/PeriodBar'
+import { PeriodBar, PeriodJump, PeriodNav } from '../components/PeriodBar'
 import { cn } from '../lib/cn'
 
 /* ────────────────────────────────────────────────────────────
@@ -151,8 +151,19 @@ export function NurseClinicPage() {
             prevLabel="이전 달"
             nextLabel="다음 달"
             currentTitle="이번 달로 이동"
+            jump={{ mode: 'month', value: ym, onPick: setYm }}
           />
         )}
+        {allMonths ? (
+          <PeriodJump
+            mode="month"
+            value={ym}
+            onPick={(v) => {
+              setYm(v)
+              setAllMonths(false)
+            }}
+          />
+        ) : null}
         <button
           type="button"
           onClick={() => setAllMonths((v) => !v)}

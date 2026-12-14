@@ -41,7 +41,7 @@ import {
   huhnScore,
   mmseVerdict,
 } from '../data/nurseForms'
-import { PeriodBar, PeriodNav } from '../components/PeriodBar'
+import { PeriodBar, PeriodJump, PeriodNav } from '../components/PeriodBar'
 
 /* ────────────────────────────────────────────────────────────
  * 3-3 ~ 3-9 간호 원본 서식 화면
@@ -1200,6 +1200,7 @@ export function PressureWatchPage() {
           prevLabel="이전 달"
           nextLabel="다음 달"
           currentTitle="이번 달로 이동"
+          jump={{ mode: 'month', value: month, onPick: setMonth }}
         />
       </PeriodBar>
 
@@ -1404,6 +1405,14 @@ export function FoleyPage() {
             currentTitle="이번 달로 이동"
           />
         )}
+        <PeriodJump
+          mode="month"
+          value={ym}
+          onPick={(v) => {
+            setYm(v)
+            setAllMonths(false)
+          }}
+        />
         <button
           type="button"
           onClick={() => setAllMonths((v) => !v)}

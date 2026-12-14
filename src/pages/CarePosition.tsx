@@ -238,6 +238,7 @@ export function CarePositionPage() {
           prevLabel="이전 달"
           nextLabel="다음 달"
           currentTitle="이번 달로 이동"
+          jump={{ mode: 'month', value: month, onPick: (v) => setYm({ y: Number(v.slice(0, 4)), m: Number(v.slice(5, 7)) }) }}
         />
       </PeriodBar>
 

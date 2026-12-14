@@ -382,6 +382,7 @@ export function CareNightPage() {
           prevLabel="이전 날"
           nextLabel="다음 날"
           currentTitle="오늘로 이동"
+          jump={{ mode: 'day', value: date, onPick: setDate }}
         />
         <Badge tone={counts.one && counts.two ? 'brand' : 'warn'}>1회차 {counts.one}/10 · 2회차 {counts.two}/10</Badge>
         <Badge tone={counts.prep === PREP_ITEMS.length ? 'brand' : 'gray'}>준비 {counts.prep}/{PREP_ITEMS.length}</Badge>
