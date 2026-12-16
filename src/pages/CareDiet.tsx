@@ -534,15 +534,32 @@ export function CareDietPage() {
                           })}
                         </div>
                         {m.water ? (
-                          <input
-                            value={cell(d, `${m.key}.w`) ?? ''}
-                            readOnly={!editing}
-                            onChange={(e) => set(d, `${m.key}.w`, e.target.value.replace(/[^0-9]/g, '').slice(0, 4))}
-                            inputMode="numeric"
-                            placeholder="물 ml"
-                            aria-label={`${d} ${m.label} 물(ml)`}
-                            className="num mt-[3px] h-[22px] w-full min-w-0 rounded-[5px] border border-ink-200 bg-white px-0.5 text-center text-[10px] text-ink-800 placeholder:text-ink-400 read-only:border-transparent read-only:bg-transparent focus:border-brand-400 focus:outline-none sm:h-[25px] sm:px-1 sm:text-[11.5px]"
-                          />
+                          /* 물(ml) — 예전에는 하위칸 머리글의 「물(ml)」이 단위를 알려 주었지만, 하루를 한 칸으로 합친
+                             뒤에는 그 머리글이 없으므로 경관식 칸처럼 숫자 뒤에 ml 를 붙박이로 둔다. */
+                          <span
+                            className={cn(
+                              'mt-[3px] flex h-[22px] w-full items-center rounded-[5px] border sm:h-[25px]',
+                              editing ? 'border-ink-200 bg-white focus-within:border-brand-400' : 'border-transparent bg-transparent',
+                            )}
+                          >
+                            <input
+                              value={cell(d, `${m.key}.w`) ?? ''}
+                              readOnly={!editing}
+                              onChange={(e) => set(d, `${m.key}.w`, e.target.value.replace(/[^0-9]/g, '').slice(0, 4))}
+                              inputMode="numeric"
+                              placeholder="물"
+                              aria-label={`${d} ${m.label} 물(ml)`}
+                              className="num h-full w-full min-w-0 bg-transparent px-0.5 text-center text-[10px] text-ink-800 placeholder:text-ink-400 focus:outline-none sm:px-1 sm:text-[11.5px]"
+                            />
+                            <span
+                              className={cn(
+                                'pointer-events-none shrink-0 pr-1 text-[9px] font-bold sm:text-[10px]',
+                                cell(d, `${m.key}.w`) ? 'text-ink-600' : 'text-ink-300',
+                              )}
+                            >
+                              ml
+                            </span>
+                          </span>
                         ) : null}
                       </td>
                     ),
