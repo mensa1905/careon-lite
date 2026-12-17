@@ -110,7 +110,7 @@ const STATE_BADGE: Record<RowState, { text: string; tone: 'gray' | 'brand' | 'wa
   unsigned: { text: '실시·서명 전', tone: 'warn' },
   done: { text: '실시', tone: 'brand' },
   exception: { text: '예외 수정', tone: 'violet' },
-  none: { text: '지침 없음', tone: 'gray' },
+  none: { text: '미기록', tone: 'gray' },
 }
 
 export function CarePositionPage() {
@@ -545,7 +545,7 @@ export function CarePositionPage() {
             <span className="text-warn-800">지침 미등록 — [수급자별 지침 설정]에서 [표준 지침 불러오기] 한 번이면 됩니다.</span>
           )}
         </span>
-        <div className="order-2 ml-auto flex items-center gap-1 rounded-lg bg-white p-0.5 shadow-[inset_0_0_0_1px_rgba(16,17,20,0.08)] md:order-none md:ml-0">
+        <div className="order-2 ml-auto flex shrink-0 items-center gap-1 rounded-lg bg-white p-0.5 shadow-[inset_0_0_0_1px_rgba(16,17,20,0.08)] md:order-none md:ml-0">
           {(['day', 'month'] as const).map((v) => (
             <button
               key={`view-${v}`}
