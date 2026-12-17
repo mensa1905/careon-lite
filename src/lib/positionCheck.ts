@@ -16,13 +16,15 @@ import { addDays, startOfWeek, weekDates } from './date'
 /** 2시간 간격 체위변경 회차 — 12-8 욕창예방 관리·평가 서류과 같은 시각 */
 export const POS_HOURS = ['08', '10', '12', '14', '16', '18', '20', '22']
 
-/* 자세 범례 — 2026-12-10 사용자 지시로 이름을 ① 앙와위 · ② 복위 · ③ 우측위 · ④ 좌측위 · ⑤ 좌위 · ⑥ 기타로 맞췄다 */
+/* 자세 범례 — 2026-12-17 실물 지침서(『체위변경 매뉴얼』 ③④측위)에 맞춰
+ *  ③ = 왼쪽 측위 · ④ = 오른쪽 측위 · ⑤ = (반)좌위로 바로잡았다.
+ *  (12-10에는 ③우측위·④좌측위로 적혀 있었으나 첨부 지침표가 ③(왼쪽)·④(오른쪽)이다.) */
 export const POS_CODES: { code: string; label: string; short: string }[] = [
   { code: '1', label: '앙와위', short: '①' },
   { code: '2', label: '복위', short: '②' },
-  { code: '3', label: '우측위', short: '③' },
-  { code: '4', label: '좌측위', short: '④' },
-  { code: '5', label: '좌위', short: '⑤' },
+  { code: '3', label: '좌측위', short: '③' },
+  { code: '4', label: '우측위', short: '④' },
+  { code: '5', label: '(반)좌위', short: '⑤' },
   { code: '6', label: '기타', short: '⑥' },
 ]
 
@@ -47,7 +49,16 @@ export function positionSince(state: AppState, rid: string): { since: string; so
     if (!key.startsWith(`${rid}|`)) return
     if ((day.marks?.position ?? '').trim() === '✓') days.push({ date: key.split('|')[1], source: '2-1 요양급여' })
   })
-  if (!days.length) return null
+  if (!days.length) {
+    /* 간호기록지에 아직 「변경 확인」이 없어도, 2-6에 **체위변경 지침**을 등록해 둔 어르신은
+     * 그 지침을 받은 날부터 체위변경 대상자다(지침이 곧 '이 시간엔 이 자세로 바꾼다'는 처방). */
+    const guide = state.positionGuides?.[rid]
+    if (guide && Object.keys(guide.slots ?? {}).length) {
+      const from = (guide.updatedAt ?? '').slice(0, 10)
+      return { since: from, source: '체위변경 지침' }
+    }
+    return null
+  }
   days.sort((a, b) => a.date.localeCompare(b.date))
   return { since: days[0].date, source: days[0].source }
 }
@@ -102,7 +113,8 @@ export function positionAlerts(state: AppState, today: string, nowHM: string): P
 /** 화면에 그대로 쓰는 한 줄 안내 */
 export function positionAlertText(t: PositionTarget): string {
   const label = t.level === 1 ? '미작성' : `미달 ${t.missing.length}회`
-  return `간호기록지 「체위변경 관리: 변경 확인」 대상 — ${t.since}부터 체위변경기록 작성 필요 (현재 오늘 ${label} · ${t.done.length}/${t.due.length}회)`
+  const what = t.source === '체위변경 지침' ? '체위변경 지침' : '간호기록지 「체위변경 관리: 변경 확인」'
+  return `${what} 대상 — ${t.since || '지침 등록일'}부터 체위변경기록 작성 필요 (현재 오늘 ${label} · ${t.done.length}/${t.due.length}회)`
 }
 
 /* ── 서식 교차점검에 넘길 누락 ──

@@ -37,8 +37,9 @@ const seqOf = (key: string) => {
 /** 좁은 표 칸에 저장할 서명을 줄인다 — 같은 서명을 수백 칸에 반복해도
  *  브라우저 저장 공간(약 5MB)이 버티도록 가로 maxW px WebP(품질 0.8)로 다시 그린다.
  *  화면·인쇄에서는 어차피 10~30px로만 찍히므로 보이는 차이는 거의 없다.
- *  (WebP를 못 쓰는 브라우저는 PNG로 떨어진다) */
-function shrinkDataUrl(url: string, maxW: number): Promise<string> {
+ *  (WebP를 못 쓰는 브라우저는 PNG로 떨어진다)
+ *  · 2-6 체위변경처럼 한 번에 여러 시간대에 날인하는 화면도 같은 축소본을 쓴다(export). */
+export function shrinkDataUrl(url: string, maxW: number): Promise<string> {
   return new Promise((resolve) => {
     if (!url.startsWith('data:image')) return resolve(url)
     try {

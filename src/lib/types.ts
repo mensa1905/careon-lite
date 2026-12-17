@@ -521,6 +521,24 @@ export interface CareDay {
 export type CareSheet = Record<string, string>
 
 /**
+ * 2-6 체위변경 **지침** — 수급자마다 24시간 시간대별로 "원래 이 시간엔 이 자세"를 등록해 둔다.
+ *  · 기록(carePosition)과 분리해 둔다: 지침은 사람별 기준값이고, 기록은 그날 실제 실시한 것.
+ *  · `slots` 키는 시간대 시작 시각('06'·'07'·'09'…'24'·'01'…'05'), 값은 체위 코드('1'~'5').
+ *  · 지침을 고쳐도 이미 서명된 과거 기록은 바뀌지 않는다(기록에는 그날 지침값을 `gHH`로 함께 남긴다).
+ */
+export interface PositionGuide {
+  slots: Record<string, string>
+  /** 지침 비고 — 예: '2021년 전반기 급여계획 및 수급자 상태 반영' */
+  note?: string
+  /** 등록·수정 시각(nowStamp) */
+  updatedAt?: string
+  /** 등록·수정한 직원 id */
+  updatedBy?: string
+  /** 표준 지침(첨부 실물 지침표)을 그대로 불러와 등록했는지 */
+  standard?: boolean
+}
+
+/**
  * 2-7 야간 순찰 기록 — 기관 공통 하루 기록(수급자별 아님).
  *  원본 『일일 업무인계 및 야간 안전점검일지』의 칸을 그대로 담는다.
  *   · 주간/야간 인계, 야간근무 준비(시간·현원/정원·취약요인 5항목)
@@ -1794,6 +1812,7 @@ export type OrgSnapshot = Pick<
   | 'careOral'
   | 'careExcretion'
   | 'carePosition'
+  | 'positionGuides'
   | 'careNight'
   | 'kitchenDaily'
   | 'medPlans'
@@ -1837,7 +1856,7 @@ export type OrgSnapshot = Pick<
 /** 기관기호별 기록 묶음의 필드 이름 — 저장·복원할 때 그대로 쓴다 */
 export const ORG_KEYS = [
   'residents', 'assessments', 'counsel', 'plans', 'results', 'care', 'careStatus', 'careWriters',
-  'careDiet', 'careOral', 'careExcretion', 'carePosition', 'careNight', 'kitchenDaily', 'medPlans', 'medMonths',
+  'careDiet', 'careOral', 'careExcretion', 'carePosition', 'positionGuides', 'careNight', 'kitchenDaily', 'medPlans', 'medMonths',
   'nurse', 'nurseWeek', 'tubes', 'therapyEvals', 'therapyScheds', 'therapyRecords',
   'programs', 'programScheds', 'programLogs', 'menus', 'dietNotes', 'facility', 'letters', 'annuals',
   'contracts', 'changeReqs', 'minutes', 'admissions', 'rightsCases', 'disasters', 'emergencyContacts',
@@ -1993,8 +2012,11 @@ export interface AppState {
   careOral?: Record<string, CareSheet>
   /** 2-4 배설관찰기록 — `${rid}|${date}` → CareSheet (시간대별 '분|소변|대변|교환') */
   careExcretion?: Record<string, CareSheet>
-  /** 2-6 월별 체위변경기록 — `${rid}|${date}` → CareSheet (`h08`→①~⑥, `w08`→작성자 직원 id) */
+  /** 2-6 월별 체위변경기록 — `${rid}|${date}` → CareSheet
+   *  (`h08`→①~⑥ 실시 자세, `w08`→작성자 직원 id, `g08`→그날 지침값, `x08`→예외 사유) */
   carePosition?: Record<string, CareSheet>
+  /** 2-6 수급자별 체위변경 지침 — rid → 24시간 시간대별 기본 자세 */
+  positionGuides?: Record<string, PositionGuide>
   /** 2-7 야간 순찰 기록 — `YYYY-MM-DD` → CareNightDay (기관 공통) */
   careNight?: Record<string, CareNightDay>
   /** 4-1 조리실 일일 위생점검 — 주 시작일(월) → CareSheet (`항목키|요일`→○△×, action) */

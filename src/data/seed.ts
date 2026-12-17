@@ -24,6 +24,7 @@ import type {
   MedRxRow,
   MedSlotVal,
   NurseWeek,
+  PositionGuide,
   Resident,
   RightsCase,
   ShiftSymbol,
@@ -31,6 +32,7 @@ import type {
   Staff,
 } from '../lib/types'
 import { EVAL_SCHEDULE } from './evalSchedule'
+import { STANDARD_GUIDE, STANDARD_GUIDE_NOTE, guideCodeAt } from '../lib/positionGuide'
 import { isHoliday } from './holidays'
 import { patternCell } from '../lib/shiftPattern'
 
@@ -39,7 +41,7 @@ import { CHECK_SETS } from './checks'
 import { feeOfGrade, roomTypeOf } from './fees'
 import { sampleSeal } from './seals'
 import { DEMO_GUARDIAN_SIGNATURES, DEMO_SIGNATURES, DEMO_SIGN_TEXT } from './signatures'
-import { addDays, dowIdx, isoOf, nowStamp, nowTime, startOfWeek, todayISO, weekDates } from '../lib/date'
+import { addDays, dowIdx, isoOf, nowStamp, startOfWeek, todayISO, weekDates } from '../lib/date'
 import { therapyKindOf } from '../lib/therapy'
 import { BRADEN_ITEMS, COG_ITEMS, FALL_ITEMS, PROGRAMS } from '../data/catalog'
 import { suggestItems, buildOpinion } from '../lib/planSuggest'
@@ -840,7 +842,7 @@ function seedCareSheets(
 /* ── 2-6 체위변경기록 · 2-7 야간 순찰 · 4-1 조리실 위생점검 · 3-2 투약기록 기본값 ──
  * 새 화면이 처음 열릴 때 빈 화면이 아니라 원본 양식에 맞는 시연 기록으로 채운다.
  * (사용자가 직접 적은 값은 건드리지 않는다 — 비어 있는 저장본에만 보탠다.) */
-const POS_SEED_HOURS = ['08', '10', '12', '14', '16', '18', '20', '22']
+const POS_SEED_HOURS = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24']
 
 export function seedCarePosition(residents: Resident[], today: string): Record<string, Record<string, string>> {
   const out: Record<string, Record<string, string>> = {}
@@ -852,20 +854,52 @@ export function seedCarePosition(residents: Resident[], today: string): Record<s
     const d = addDays(`${y}-${String(m).padStart(2, '0')}-01`, -i)
     if (!days.includes(d)) days.unshift(d)
   }
-  residents.forEach((r, ri) => {
+  const yesterday = addDays(today, -1)
+  residents.forEach((r) => {
     if (r.posture === '활동') return
-    days.forEach((d, di) => {
-      /* 오늘 한 명은 일부러 비워 둔다 — 간호기록지 '변경 확인' 대상 알람을 화면에서 보여 주기 위해 */
-      if (d === today && r.id === '어3') return
+    days.forEach((d) => {
+      /* 오늘은 비워 둔다 — 지침표가 「서명 대기」로 깔린 아침 화면을 보여 주고,
+       * 종사자가 [✓ 지침대로 실시 · 내 서명]을 눌러 채우는 흐름을 그대로 보이게 한다. */
+      if (d >= today) return
       const cells: Record<string, string> = {}
-      POS_SEED_HOURS.forEach((h, hi) => {
-        /* 오늘은 지금 시각까지 돌아온 회차만 채운다(앞으로의 시각을 미리 적지 않는다) */
-        if (d === today && `${h}:00` > nowTime()) return
-        cells[`h${h}`] = String(((di * 2 + hi + ri) % 6) + 1)
+      POS_SEED_HOURS.forEach((h) => {
+        /* 지침(표준 24시간표)과 같은 자세로 적는다 — 같은 시간대는 매일 같은 자세 */
+        const g = guideCodeAt({ slots: STANDARD_GUIDE }, h)
+        /* 어제 10시 한 칸은 예외(외진) 사례 — 화면·인쇄에서 「예외 수정」 표시를 보여 준다 */
+        if (d === yesterday && h === '10' && r.id === '어1') {
+          cells[`h${h}`] = '1'
+          cells[`g${h}`] = g
+          cells[`x${h}`] = '외진 다녀온 뒤 앙와위 유지'
+          cells[`w${h}`] = '직4'
+          return
+        }
+        cells[`h${h}`] = g
+        cells[`g${h}`] = g
         cells[`w${h}`] = '직4'
       })
       out[`${r.id}|${d}`] = cells
     })
+  })
+  return out
+}
+
+/* ── 2-6 체위변경 지침 — 시연용 어르신(와상·준와상)에게 표준 지침을 등록해 둔다 ──
+ *  · 실물 지침표(06~07 (반)좌위 → 07~09 앙와위 → 09~10 좌측위 …)를 그대로 쓴다.
+ *  · 활동(자립) 어르신은 체위변경 대상이 아니므로 넣지 않는다.
+ *  · 실제 기관(전용 사이트)은 이 기본값을 쓰지 않는다 — cleanState에서 빈 값으로 시작하고,
+ *    [📋 수급자별 지침 설정]에서 그 어르신의 지침을 등록해야 한다. */
+export function seedPositionGuides(residents: Resident[], today: string): Record<string, PositionGuide> {
+  const out: Record<string, PositionGuide> = {}
+  const at = `${addDays(today, -41)} 09:20`
+  residents.forEach((r) => {
+    if (r.posture === '활동') return
+    out[r.id] = {
+      slots: { ...STANDARD_GUIDE },
+      note: STANDARD_GUIDE_NOTE,
+      updatedAt: at,
+      updatedBy: '직2',
+      standard: true,
+    }
   })
   return out
 }
@@ -994,6 +1028,9 @@ export function withCareSheets(state: AppState): AppState {
     next = { ...next, careDiet: diet, careOral: oral, careExcretion: ex }
   }
   if (!next.carePosition) next = { ...next, carePosition: seedCarePosition(next.residents ?? [], today) }
+  /* 2-6 체위변경 지침 — 저장본에 아예 없을 때만(예전 시연 저장본) 표준 지침을 보탠다.
+   * 전용 사이트는 cleanState가 positionGuides:{} 로 시작하므로 이 줄이 값을 넣지 않는다. */
+  if (!next.positionGuides) next = { ...next, positionGuides: seedPositionGuides(next.residents ?? [], today) }
   if (!next.careNight) next = { ...next, careNight: seedCareNight(today) }
   if (!next.kitchenDaily) next = { ...next, kitchenDaily: seedKitchenDaily(today) }
   if (!next.medPlans) next = { ...next, medPlans: seedMedPlan(next.residents ?? [], today) }
@@ -2814,6 +2851,7 @@ export function buildSeed(): AppState {
     careOral,
     careExcretion,
     carePosition: seedCarePosition(residents, today),
+    positionGuides: seedPositionGuides(residents, today),
     careNight: seedCareNight(today),
     kitchenDaily: seedKitchenDaily(today),
     medPlans: seedMedPlan(residents, today),

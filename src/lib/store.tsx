@@ -987,6 +987,7 @@ export function migrateV32(parsed: AppState): AppState {
     careOral: mergeMap(parsed.careOral, seed.careOral),
     careExcretion: mergeMap(parsed.careExcretion, seed.careExcretion),
     carePosition: mergeMap(parsed.carePosition, seed.carePosition),
+    positionGuides: mergeMap(parsed.positionGuides, seed.positionGuides),
     medPlans: mergeMap(parsed.medPlans, seed.medPlans),
     medMonths: mergeMap(parsed.medMonths, seed.medMonths),
     nurse: mergeMap(parsed.nurse, seed.nurse),

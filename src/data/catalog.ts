@@ -85,7 +85,7 @@ export const NAV: NavGroup[] = [
       { key: 'care-excretion', no: '2-4', label: '배설관찰기록', desc: '01~24시 × 요일별 시간(분)·소변(○/△)·대변(○/△/□)·교환(✓)', resident: true, section: 'run' },
       { key: 'care-bath', no: '2-5', label: '목욕기록', desc: '목욕 전/후 상태관찰 7항목 · 목욕 불가 사유 · 제공자 서명', resident: true, section: 'run' },
       /* 2026-12-03 사용자 지시 — 요양기록지 앞면「(월) 체위변경기록」과 야간 안전점검일지 */
-      { key: 'care-position', no: '2-6', label: '체위변경기록', desc: '월별 체위변경기록(1~15·16~31일) · 01~24시 × 일자별 체위①~⑥ · 작성자 서명 · 간호기록지 변경 확인 연동', resident: true, section: 'run' },
+      { key: 'care-position', no: '2-6', label: '체위변경기록', desc: '수급자별 체위변경 지침(24시간 시간대별 자세) 자동 채움 · [지침대로 실시 · 내 서명] · 예외 수정(사유) · 월별 기록지(1~15·16~31일) 2장 인쇄 · 간호기록지 변경 확인 연동', resident: true, section: 'run' },
       { key: 'care-night', no: '2-7', label: '야간 순찰 기록', desc: '일일 업무인계 · 야간근무 준비(취약요인 5항목) · 야간 점검 1차(24시)·2차(04시) · 조치사항 · 근무자·시설장 확인', resident: false, section: 'run' },
       /* 하루 마감 — 그날 기록을 어르신별로 확인하고 닫는다(빠진 기록 요청 → 담당자 알림 띠) */
       { key: 'closing', no: '2-8', label: '하루 마감', desc: '어르신별 오늘 필수 기록 확인 · 빈칸은 담당자에게 요청·대리 입력·사유 마감 · 한 달 마감표(✓·빈칸·미마감)', resident: false, section: 'report' },
