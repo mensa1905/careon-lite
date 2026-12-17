@@ -254,7 +254,7 @@ export function EvalViewer({ onEnd }: { onEnd: () => void }) {
                   <div className="flex flex-wrap items-start gap-x-3 gap-y-1.5 border-b border-ink-100 px-4 py-3 sm:px-5">
                     <span className="num grid h-8 min-w-[34px] place-items-center rounded-lg bg-[#1F3A5F] px-1.5 text-[13px] font-extrabold text-white">{active.no}</span>
                     <div className="min-w-0 flex-1">
-                      <div className="text-[15px] font-extrabold text-ink-900">{active.title}</div>
+                      <div className="t-h2">{active.title}</div>
                       <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12.5px] text-ink-700">
                         <span>{active.area}</span>
                         <span className="text-ink-500">·</span>
@@ -426,10 +426,10 @@ function NoSession({ onEnd }: { onEnd: () => void }) {
     <div className="flex min-h-[100dvh] items-center justify-center bg-[#F5F6F8] px-4">
       <div className="w-full max-w-[460px] rounded-2xl border border-ink-200 bg-white p-6 text-center">
         <Icon.alert className="mx-auto h-8 w-8 text-warn-500" />
-        <h2 className="mt-2 text-[16px] font-bold text-ink-900">
+        <h2 className="mt-2 t-h2">
           {expired ? '열람 시간이 끝났습니다' : '이 기기에는 열람 세션이 없습니다'}
         </h2>
-        <p className="mt-1 text-[13.5px] leading-relaxed text-ink-700">
+        <p className="mt-1 t-desc">
           {expired
             ? '평가자 열람은 시작한 날 18:00까지입니다. 대표(원장)가 다시 [평가 열람 모드 시작]을 눌러 주세요.'
             : '열람 모드는 대표(원장)가 시작한 브라우저에서만 이어집니다. 이 기기(브라우저)에는 저장된 평가 자료도 함께 있어야 합니다.'}
@@ -446,7 +446,7 @@ function SummaryCard({ label, value, sub, className }: { label: string; value: s
   return (
     <div className={cn('rounded-xl border border-ink-200 bg-white px-3.5 py-2.5', className)}>
       <div className="text-[11.5px] font-bold text-ink-600">{label}</div>
-      <div className="num mt-0.5 text-[16px] font-extrabold text-ink-900">{value}</div>
+      <div className="num mt-0.5 t-h2">{value}</div>
       {sub ? <div className="text-[11.5px] text-ink-600">{sub}</div> : null}
     </div>
   )

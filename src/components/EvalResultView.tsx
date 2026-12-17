@@ -323,7 +323,7 @@ function ResultSection({
         <span className={cn('w-1.5 shrink-0', bar)} aria-hidden="true" />
         <div className={cn('flex flex-1 flex-wrap items-center gap-2 px-3 py-2', head)}>
           <span className={cn('grid h-6 w-6 place-items-center rounded-full text-[12px] font-extrabold text-white shadow-sm', chip)}>{no}</span>
-          <span className="text-[13px] font-extrabold tracking-tight text-ink-900">{label}</span>
+          <span className="t-h2">{label}</span>
           <span className="rounded bg-white px-1.5 py-[1px] text-[10.5px] font-bold text-ink-700 ring-1 ring-ink-200">{sub}</span>
           <span className="num ml-auto text-[11.5px] font-extrabold text-ink-700">{files.length}건</span>
         </div>
@@ -371,7 +371,7 @@ function ResultChecks({
     <section className="overflow-hidden rounded-xl border border-ink-200 bg-white" data-result-section="check">
       <div className="flex flex-wrap items-center gap-2 border-b border-ink-100 bg-ink-50/80 px-3 py-2">
         <span className="grid h-6 w-6 place-items-center rounded-full bg-ink-700 text-[12px] font-extrabold text-white shadow-sm">④</span>
-        <span className="text-[13px] font-extrabold tracking-tight text-ink-900">확인 사항</span>
+        <span className="t-h2">확인 사항</span>
         <span className="rounded bg-white px-1.5 py-[1px] text-[10.5px] font-bold text-ink-700 ring-1 ring-ink-200">
           {itemNo}번 지표 매뉴얼 · 체크리스트
         </span>
@@ -455,7 +455,7 @@ function ResultKicks({ rows }: { rows: ReturnType<typeof kickRowsOf> }) {
     <section className="overflow-hidden rounded-xl border-2 border-amber-200 bg-white" data-result-section="kick">
       <div className="flex flex-wrap items-center gap-2 border-b border-amber-200 bg-amber-50 px-3 py-2">
         <span className="grid h-6 w-6 place-items-center rounded-full bg-amber-500 text-[12px] font-extrabold text-white shadow-sm">⑤</span>
-        <span className="text-[13px] font-extrabold tracking-tight text-ink-900">감점 방지</span>
+        <span className="t-h2">감점 방지</span>
         <span className="rounded bg-white px-1.5 py-[1px] text-[10.5px] font-bold text-ink-700 ring-1 ring-ink-200">평가위원 지적 포인트</span>
         <span className="num ml-auto text-[11.5px] font-extrabold text-amber-800">{rows.length}항</span>
       </div>

@@ -9,6 +9,7 @@ import { DEFAULT_PASSWORD, digitsOf, nameKey, signIn, signInPhone } from '../lib
 import { JoinForm } from './Join'
 import { HqLoginModal, HqLoginPage } from '../components/HqLogin'
 import { IS_LITE_MODE } from '../config/appMode'
+import { BRAND_EN, BRAND_LITE_EN, brandKo } from '../lib/brand'
 
 /* ────────────────────────────────────────────────────────────
  * 로그인 — 운영 흐름 그대로
@@ -73,8 +74,8 @@ export function LoginPage({ hqMode }: { hqMode?: boolean }) {
           <CareOnTile size={44} />
           <div className="leading-tight">
             <div className="flex items-center gap-1.5">
-              <span className="text-[17px] font-extrabold tracking-tight text-ink-900">케어온</span>
-              <span className="rounded-md bg-brand-50 px-1.5 py-[1px] text-[11.5px] font-extrabold tracking-wide text-brand-700">CareOn</span>
+              <span className="text-[17px] font-extrabold tracking-tight text-ink-900">{brandKo(IS_LITE_MODE)}</span>
+              <span className="rounded-md bg-brand-50 px-1.5 py-[1px] text-[11.5px] font-extrabold tracking-wide text-brand-700">{IS_LITE_MODE ? BRAND_LITE_EN : BRAND_EN}</span>
             </div>
             <div className="text-[12px] font-semibold text-brand-700">아름다운요양원 · 장기요양 통합 기록·평가 플랫폼</div>
           </div>
@@ -85,7 +86,7 @@ export function LoginPage({ hqMode }: { hqMode?: boolean }) {
             <span className="rounded bg-hq-800 px-1.5 py-[1px] font-bold text-white">본사 운영자 전용 입구</span>
           ) : (
             <>
-              <span className="rounded bg-brand-50 px-1.5 py-[1px] font-bold text-brand-700">케어온 제1호 회원사</span>
+              <span className="rounded bg-brand-50 px-1.5 py-[1px] font-bold text-brand-700">케어온 프로 제1호 회원사</span>
               <span>아름다운요양원 · 노인요양공동생활가정</span>
             </>
           )}
@@ -173,7 +174,7 @@ export function LoginPage({ hqMode }: { hqMode?: boolean }) {
             </div>
           ) : (
             <div>
-              <h1 className="text-[14.5px] font-bold text-ink-900">휴대폰 번호로 로그인</h1>
+              <h1 className="t-h2">휴대폰 번호로 로그인</h1>
               <p className="mt-1 text-[13px] leading-relaxed text-ink-700">5-1 직원 정보에 등록된 번호를 넣으면 이름·직책을 확인해 그 직책의 권한으로 접속합니다.</p>
               <label className="mt-3 block">
                 <span className="mb-1 block text-[12.5px] font-bold text-ink-800">휴대폰 번호</span>

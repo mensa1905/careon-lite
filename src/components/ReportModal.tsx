@@ -70,11 +70,11 @@ export function ReportModal({ open, onClose }: { open: boolean; onClose: () => v
       <div className="rounded-xl border border-ink-200 bg-white p-4">
         <div className="mb-2 border-b border-ink-100 pb-2 text-center">
           <div className="text-[11px] tracking-[0.3em] text-ink-600">아름다운요양원</div>
-          <div className="mt-1 text-[15px] font-bold text-ink-900">{doc.title}</div>
+          <div className="mt-1 t-h2">{doc.title}</div>
         </div>
         <div className="space-y-2">
           {doc.body.map((line, i) => (
-            <p key={i} className="whitespace-pre-wrap text-[13.5px] leading-relaxed text-ink-700">
+            <p key={i} className="whitespace-pre-wrap t-desc">
               {line}
             </p>
           ))}

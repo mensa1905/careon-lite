@@ -303,7 +303,7 @@ export function NewsletterPage() {
               <div className="grid place-items-center gap-2 px-6 py-16 text-center">
                 <Icon.doc className="h-8 w-8 text-ink-500" />
                 <div className="text-[13px] font-bold text-ink-800">작성 중인 통신문이 없습니다</div>
-                <p className="max-w-[420px] text-[13px] leading-relaxed text-ink-600">
+                <p className="max-w-[420px] t-desc">
                   오른쪽 위 「작성」을 누르면 이번 달({thisMonth.replace('-', '.')}) 통신문이 열리고, 월별 템플릿으로 문안을 바로 채울 수 있습니다.
                 </p>
               </div>

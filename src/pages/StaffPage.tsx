@@ -745,7 +745,7 @@ export function StaffPage() {
                         <div className="flex items-center gap-2">
                           <span className="grid h-9 w-9 place-items-center rounded-lg border-2 border-brand-300 bg-brand-50 text-[16px] font-bold text-brand-700">{w.symbol}</span>
                           <div>
-                            <div className="text-[15px] font-extrabold text-ink-900">{w.type}</div>
+                            <div className="t-h2">{w.type}</div>
                             <div className="text-[11.5px] text-ink-600">근무표 {w.symbol} {WORK_SYMBOL_LABEL[w.symbol]}</div>
                           </div>
                         </div>
@@ -778,7 +778,7 @@ export function StaffPage() {
                         </div>
                       ) : (
                         <div>
-                          <div className="num text-[16px] font-extrabold text-ink-900">{fmtWorkTime(w)}</div>
+                          <div className="num t-h2">{fmtWorkTime(w)}</div>
                           <div className="text-[11.5px] text-ink-600">
                             체류 {h.span}h · 휴게 {w.breakHours ? `${w.breakHours}h` : '없음'}
                             {w.overnight ? ' · 다음 날 종료' : ''}

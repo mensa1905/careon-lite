@@ -744,3 +744,178 @@ input[type='radio'] {
   font-weight: 500;
   color: #7a838c;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+ * 케어온 프로(CareOn Pro) 디자인 토큰 — 2026-12-17 사용자 지시
+ *
+ * ① 대메뉴별 눈 편한 포인트 색 (지시 #40616)
+ *    · 1번은 지금 쓰던 케어온 그린 그대로, 2번은 하늘, 3번은 보라로 시작해
+ *      8번까지 대분류마다 다른 색을 준다.
+ *    · 눈이 피로하지 않도록 채도(chroma)를 낮추고 명암비를 높였다 —
+ *      흰 바탕 위 글씨는 모두 4.5:1 이상(--m-700), 어두운 사이드바 위 표시는
+ *      밝은 톤(--m-nav)을 따로 둔다.
+ *    · 이 색은 「지금 어느 대분류에 있는가」를 알려 주는 안내색이다.
+ *      제공/미제공, 저장/삭제 같은 뜻이 있는 색(초록·빨강)은 바꾸지 않는다.
+ *    · 화면이 바뀔 때 <html data-menu="2"> 처럼 대분류 번호를 달아 준다(App.tsx).
+ *
+ * ② 전 화면 글씨 위계 (지시 #40625) — 2-1 요양급여제공 기록을 기준 샘플로
+ *    · 대타이틀 21px / 800   — 화면 이름(PageHead h1)
+ *    · 서브타이틀 15px / 700 — 카드·구역 제목(CardHead, 구역 제목)
+ *    · 세부 내용 13.5px / 500 — 본문·표
+ *    · 보조 설명 13px / 500  — 제목 밑 설명·안내문
+ *    Tailwind의 임의 크기(text-[15px] …)보다 위에 서야 해서 @layer 밖에 둔다.
+ * ══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --fs-h1: 21px;
+  --fs-h2: 15px;
+  --fs-body: 13.5px;
+  --fs-desc: 13px;
+  --lh-h1: 1.34;
+  --lh-h2: 1.4;
+  --lh-body: 1.55;
+  --lh-desc: 1.62;
+
+  /* 기본값 = 1번 수급자관리(케어온 그린) */
+  --m-50: #e9f8ef;
+  --m-100: #d1f1de;
+  --m-200: #a5e4c0;
+  --m-300: #56cf92;
+  --m-400: #16b46a;
+  --m-500: #049b52;
+  --m-600: #028c3e;
+  --m-700: #016f32;
+  --m-800: #01552a;
+  --m-900: #013d1e;
+  --m-tint: #f2f9f5;
+  --m-nav: #38d68a;
+}
+
+/* 2 요양급여 — 하늘 */
+[data-menu='2'] {
+  --m-50: #eaf4fb; --m-100: #d5e9f6; --m-200: #a9d3ec; --m-300: #6fb3d8; --m-400: #3d93c2;
+  --m-500: #237aab; --m-600: #1c6a96; --m-700: #175679; --m-800: #12455f; --m-900: #0e3749;
+  --m-tint: #f1f7fb; --m-nav: #5cb2e0;
+}
+/* 3 간호급여 — 보라 */
+[data-menu='3'] {
+  --m-50: #f3f0fc; --m-100: #e7e1f8; --m-200: #cdc2f0; --m-300: #a894e0; --m-400: #8265cc;
+  --m-500: #6b4fb8; --m-600: #5d43a2; --m-700: #4b3584; --m-800: #3c2a6a; --m-900: #2f2154;
+  --m-tint: #f6f3fd; --m-nav: #a58ee8;
+}
+/* 4 조리실 — 황토(저채도 앰버) */
+[data-menu='4'] {
+  --m-50: #fdf6e8; --m-100: #f9eccf; --m-200: #f0d79c; --m-300: #ddb861; --m-400: #c39a35;
+  --m-500: #a9821f; --m-600: #957017; --m-700: #7a5a14; --m-800: #614711; --m-900: #4d380e;
+  --m-tint: #fdf9ef; --m-nav: #d9ae54;
+}
+/* 5 직원관리 — 청록 */
+[data-menu='5'] {
+  --m-50: #e9f6f4; --m-100: #d2ece8; --m-200: #a4d8d2; --m-300: #66bdb3; --m-400: #319c92;
+  --m-500: #17827b; --m-600: #12716a; --m-700: #0f5c56; --m-800: #0c4a45; --m-900: #093a36;
+  --m-tint: #f0f8f7; --m-nav: #46bdb2;
+}
+/* 6 본인부담금 — 자주(로즈) */
+[data-menu='6'] {
+  --m-50: #fbeef2; --m-100: #f6dde5; --m-200: #eabac9; --m-300: #d68ea4; --m-400: #bc6480;
+  --m-500: #a34a66; --m-600: #923d57; --m-700: #77304a; --m-800: #5f2639; --m-900: #4b1e2d;
+  --m-tint: #fcf2f5; --m-nav: #d2879d;
+}
+/* 7 기초설정·운영 — 슬레이트 */
+[data-menu='7'] {
+  --m-50: #eff2f6; --m-100: #dfe6ee; --m-200: #c0cddc; --m-300: #96a8bf; --m-400: #6d829d;
+  --m-500: #576a83; --m-600: #4a5a70; --m-700: #3d4a5c; --m-800: #323c4a; --m-900: #272f3a;
+  --m-tint: #f4f6f9; --m-nav: #93a7bf;
+}
+/* 8 직원 급여 — 인디고 */
+[data-menu='8'] {
+  --m-50: #eef1fb; --m-100: #dde4f7; --m-200: #bcc9ef; --m-300: #92a6e2; --m-400: #6880d1;
+  --m-500: #4f66bd; --m-600: #4255a6; --m-700: #364488; --m-800: #2c386e; --m-900: #232c58;
+  --m-tint: #f2f4fc; --m-nav: #7f95dc;
+}
+
+/* ── 메뉴 포인트 색을 쓰는 작은 도구들 ───────────────────────────────── */
+.mp-t { color: var(--m-700); }
+.mp-soft { background-color: var(--m-50); color: var(--m-700); }
+.mp-soft-bd { border-color: var(--m-200); }
+.mp-bg { background-color: var(--m-600); color: #fff; }
+.mp-line { background-color: var(--m-500); }
+.mp-tint { background-color: var(--m-tint); }
+.mp-rail { background-color: var(--m-nav); }
+.mp-navnum { background-color: var(--m-nav); color: #06232c; }
+.mp-navtxt { color: var(--m-nav); }
+
+/* ── 글씨 위계 ─────────────────────────────────────────────────────── */
+.t-h1 {
+  font-size: var(--fs-h1);
+  line-height: var(--lh-h1);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #101114;
+}
+.t-h2 {
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #101114;
+}
+.t-body {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: 500;
+  color: #212428;
+}
+.t-desc {
+  font-size: var(--fs-desc);
+  line-height: var(--lh-desc);
+  font-weight: 500;
+  color: #5f6770;
+}
+
+/* 화면 머리(PageHead) 왼쪽에 대분류 색 띠 — 어느 메뉴에 있는지 한눈에 */
+.pg-mark {
+  background-image: linear-gradient(180deg, var(--m-400), var(--m-600));
+}
+
+/* 카드 머리 — 메뉴 색을 아주 옅게 깔아 화면마다 결을 이어 준다 */
+.card-head {
+  background-color: var(--m-tint);
+}
+
+/* 카드 머리 아이콘 타일 */
+.card-head-icon {
+  background-color: var(--m-50);
+  color: var(--m-700);
+}
+
+/* ── 2-5 목욕 상태 체크 — 칸마다 같은 두 열 그리드로 일렬 정렬 (지시 #40637) ──
+ *  · 버튼 폭을 칸 너비에 맞춰 똑같이 나누고(1fr), 높이를 27px로 고정한다.
+ *  · 세 개짜리(양호·창백·홍조)는 셋째가 두 칸을 다 써서 아래 줄이 어중간하게 남지 않게 한다.
+ *  · 글자는 한 줄로만 — 「청색증」처럼 긴 이름이 줄바꿈으로 삐뚤어지지 않게. */
+.bath-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 27px;
+  gap: 3px;
+  align-items: stretch;
+  align-content: center;
+  height: 100%;
+}
+.bath-grid > button {
+  width: 100%;
+  min-width: 0;
+  height: 27px;
+  min-height: 0;
+  padding: 0 2px;
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.bath-grid > button[data-span='2'] {
+  grid-column: 1 / -1;
+}
+@media (max-width: 640px) {
+  .bath-grid { grid-auto-rows: 30px; gap: 4px; }
+  .bath-grid > button { height: 30px; font-size: 12px; }
+}

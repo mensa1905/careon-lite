@@ -307,21 +307,23 @@ export function CareBathPage() {
           <FormGate editing={editing} hint={false}>
             {/* PC·태블릿 — 원본과 같은 표 */}
             <div className="freeze-tbl hidden overflow-x-auto md:block">
-              <table className="w-full min-w-[880px] border-collapse text-[12.5px]">
+              {/* 2026-12-17 사용자 지시 — 표를 고정 폭으로 바꿔 8개 상태관찰 칸이 똑같은 너비를 갖게 하고,
+               *  칸 안 체크 버튼(양호·창백·홍조 …)은 .bath-grid 두 열 그리드로 반듯하게 내려오게 했다. */}
+              <table className="w-full min-w-[1010px] table-fixed border-collapse text-[12.5px]">
                 <thead>
                   <tr className="bg-ink-50 text-ink-700">
-                    <th rowSpan={2} className="w-[98px] border border-ink-200 px-2 py-1 text-center font-bold">
+                    <th rowSpan={2} className="w-[94px] border border-ink-200 px-1 py-1 text-center font-bold">
                       날짜(요일)
                     </th>
                     <th colSpan={8} className="border border-ink-200 px-2 py-1 text-center font-bold">
                       상태관찰
                     </th>
-                    <th rowSpan={2} className="w-[116px] border border-ink-200 px-2 py-1 text-center font-bold">
+                    <th rowSpan={2} className="w-[104px] border border-ink-200 px-1 py-1 text-center font-bold">
                       제공자 서명
                     </th>
                   </tr>
                   <tr className="bg-ink-50 text-ink-700">
-                    <th className="w-[56px] border border-ink-200 px-1 py-1 text-center font-bold">구분</th>
+                    <th className="w-[48px] border border-ink-200 px-1 py-1 text-center font-bold">구분</th>
                     {BATH_OBS.map((o) => (
                       <th key={`bath-h-${o.key}`} className="border border-ink-200 px-1 py-1 text-center font-bold">
                         {o.label}
@@ -562,6 +564,7 @@ function BathObsCell({
         options={(obs.opts ?? []).map((o) => ({ value: o, label: o }))}
         value={v}
         onPick={onPick}
+        grid
         className="justify-center"
       />
     )

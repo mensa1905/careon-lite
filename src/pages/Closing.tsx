@@ -401,7 +401,7 @@ export function ClosingPage() {
               {resident ? (
                 <>
                   <div className="flex flex-wrap items-center gap-2 border-b border-ink-100 px-4 py-2.5">
-                    <b className="text-[15px] font-extrabold text-ink-900">
+                    <b className="t-h2">
                       {resident.name}
                     </b>
                     <Badge tone="blue">{resident.grade}</Badge>

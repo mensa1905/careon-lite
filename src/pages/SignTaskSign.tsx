@@ -80,8 +80,8 @@ export function SignTaskSignPage({ id }: { id: string }) {
       <Wrap>
         <div className="rounded-2xl border border-ink-200 bg-white p-6 text-center">
           <Icon.alert className="mx-auto h-8 w-8 text-warn-500" />
-          <h1 className="mt-2 text-[17px] font-bold text-ink-900">서명 요청을 찾을 수 없습니다</h1>
-          <p className="mt-1 text-[13.5px] leading-relaxed text-ink-700">링크가 만료되었거나 잘못된 주소입니다. 기관에 다시 요청해 주세요.</p>
+          <h1 className="mt-2 t-h2">서명 요청을 찾을 수 없습니다</h1>
+          <p className="mt-1 t-desc">링크가 만료되었거나 잘못된 주소입니다. 기관에 다시 요청해 주세요.</p>
           <p className="num mt-3 rounded-lg bg-ink-50 px-3 py-2 text-[13px] text-ink-700">요청 {id}</p>
         </div>
       </Wrap>
@@ -107,7 +107,7 @@ export function SignTaskSignPage({ id }: { id: string }) {
 
       <div className="overflow-hidden rounded-2xl border border-ink-200 bg-white shadow-card">
         <div className="border-b border-ink-100 bg-brand-50/50 px-4 py-3">
-          <div className="text-[15px] font-bold text-ink-900">{task.title}</div>
+          <div className="t-h2">{task.title}</div>
           <div className="mt-0.5 text-[13px] text-ink-700">
             {task.no} · {task.createdBy} 요청 · {fmtKo(task.createdAt.slice(0, 10))} · 요청 코드 {task.code}
           </div>
@@ -116,7 +116,7 @@ export function SignTaskSignPage({ id }: { id: string }) {
         <div className="space-y-3 p-4">
           <div className="rounded-xl border border-ink-200 bg-ink-50/50 p-3">
             <div className="mb-1 text-[12px] font-bold text-ink-700">문서 내용</div>
-            <p className="whitespace-pre-wrap text-[13.5px] leading-relaxed text-ink-700">{task.body || '—'}</p>
+            <p className="whitespace-pre-wrap t-desc">{task.body || '—'}</p>
           </div>
 
           {task.status === 'canceled' ? (

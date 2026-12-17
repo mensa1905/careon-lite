@@ -243,7 +243,7 @@ export function RatesPage() {
                         className="mt-1"
                       />
                     ) : (
-                      <b className="num mt-1 block text-[16px] font-extrabold text-ink-900">{won(t.meal[k])}</b>
+                      <b className="num mt-1 block t-h2">{won(t.meal[k])}</b>
                     )}
                   </div>
                 ))}

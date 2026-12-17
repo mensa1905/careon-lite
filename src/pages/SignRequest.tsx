@@ -217,7 +217,7 @@ function MyInbox({ mobile }: { mobile: boolean }) {
                   <div className="mb-1 flex items-center gap-1.5 text-[12px] font-bold text-ink-700">
                     <Icon.doc className="h-3.5 w-3.5" /> 문서 내용
                   </div>
-                  <div className="whitespace-pre-wrap text-[13.5px] leading-relaxed text-ink-700">{task.body || '—'}</div>
+                  <div className="whitespace-pre-wrap t-desc">{task.body || '—'}</div>
                 </div>
 
                 {done ? (

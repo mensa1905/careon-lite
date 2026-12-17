@@ -134,7 +134,7 @@ export function PageHead({
         <div className="min-w-0 flex-1 basis-full sm:basis-0">
           <div className="mb-1 flex items-center gap-1.5 text-[12.5px] text-ink-600">
             {(liveGroup ?? group).items[0] ? (
-              <button onClick={() => go((liveGroup ?? group).items[0].key)} className="hover:text-ink-700">
+              <button onClick={() => go((liveGroup ?? group).items[0].key)} className="transition hover:text-[color:var(--m-700)]">
                 {group.label}
               </button>
             ) : (
@@ -145,20 +145,21 @@ export function PageHead({
               {retired ? title : `${no} ${title}`}
             </span>
           </div>
-          <h1 className="text-[21px] font-extrabold tracking-tight text-ink-900">{title}</h1>
-          {desc ? (
-            <div
-              className={
-                recordScreen
-                  ? 'mt-1 line-clamp-3 min-h-[66px] max-w-3xl text-[13.5px] leading-relaxed text-ink-700'
-                  : 'mt-1 max-w-3xl text-[13.5px] leading-relaxed text-ink-700'
-              }
-            >
-              {desc}
+          {/* 대타이틀 — 왼쪽 띠는 지금 대분류의 포인트 색(2026-12-17).
+           *  대타이틀 21px · 보조 설명 13px 로 전 화면이 같은 위계를 쓴다(index.css ②). */}
+          <div className="flex items-start gap-2.5">
+            <span aria-hidden="true" className="pg-mark mt-[4px] h-[26px] w-[4px] shrink-0 rounded-full" />
+            <div className="min-w-0">
+              <h1 className="t-h1">{title}</h1>
+              {desc ? (
+                <div className={recordScreen ? 't-desc mt-1 line-clamp-3 min-h-[64px] max-w-3xl' : 't-desc mt-1 max-w-3xl'}>
+                  {desc}
+                </div>
+              ) : recordScreen ? (
+                <div className="min-h-[64px]" />
+              ) : null}
             </div>
-          ) : recordScreen ? (
-            <div className="min-h-[66px]" />
-          ) : null}
+          </div>
         </div>
         <div className="flex w-full shrink-0 flex-col items-end gap-2 sm:w-auto">
           {showSign ? (

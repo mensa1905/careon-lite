@@ -15,6 +15,8 @@ import { menuOn, groupMenuOn, featureMenuOn } from '../config/appMode'
 import { requestEvalViewStart } from '../lib/evalView'
 import { requestAuditorStart } from '../lib/auditor'
 import { SupportPanel } from './Accounts'
+import { BRAND_EN, BRAND_LITE_EN, BRAND_KO, brandKo } from '../lib/brand'
+import { IS_LITE_MODE } from '../config/appMode'
 
 /* ───────── 좌측 대분류·하위 메뉴 사이드바 (케어포 메뉴 번호 그대로) ───────── */
 export function Sidebar({
@@ -153,7 +155,7 @@ export function Sidebar({
       {short ? (
         /* ── 세로가 짧은 화면(가로 모드) : 머리줄 한 줄 ── 메뉴가 펼쳐질 자리를 남긴다 */
         <div className="flex items-center gap-1 px-2 pb-1 pt-1.5">
-          <span className="shrink-0 text-[12px] font-extrabold tracking-tight text-white">케어온</span>
+          <span className="shrink-0 text-[12px] font-extrabold tracking-tight text-white">{brandKo(IS_LITE_MODE)}</span>
           <button
             onClick={() => {
               go('home')
@@ -199,9 +201,13 @@ export function Sidebar({
       ) : (
       <div className="px-2 pb-1 pt-2">
         <div className="mb-1 flex items-center gap-1.5 px-1">
-          <span className="text-[13px] font-extrabold tracking-tight text-white">케어온</span>
-          <span className="rounded bg-brand-400 px-1 py-[1px] text-[10px] font-extrabold tracking-wide text-hq-900">CareOn</span>
-          <span className="ml-auto max-w-[104px] truncate text-[10.5px] font-medium text-hq-300" title={org ? `${org.name} · ${orgTypeShort(org.type)} · ${orgCodeText(org.code)}` : undefined}>
+          <span className="text-[13px] font-extrabold tracking-tight text-white">{brandKo(IS_LITE_MODE)}</span>
+          <span className="rounded bg-brand-400 px-1 py-[1px] text-[10px] font-extrabold tracking-wide text-hq-900">
+            {IS_LITE_MODE ? BRAND_LITE_EN : BRAND_EN}
+          </span>
+        </div>
+        <div className="mb-1.5 flex items-center gap-1.5 px-1">
+          <span className="min-w-0 truncate text-[10.5px] font-medium text-hq-300" title={org ? `${org.name} · ${orgTypeShort(org.type)} · ${orgCodeText(org.code)}` : undefined}>
             {org?.name ?? '아름다운요양원'}
           </span>
         </div>
@@ -330,7 +336,7 @@ export function Sidebar({
                     className={cn(
                       'absolute top-[6px] bottom-[6px] w-[3px] rounded-full',
                       sub ? '-left-[5px]' : '-left-[10px]',
-                      it.key === 'evalPrep' ? 'bg-manual-300' : 'bg-brand-400',
+                      it.key === 'evalPrep' ? 'bg-manual-300' : 'mp-rail',
                     )}
                   />
                 ) : null}
@@ -339,7 +345,7 @@ export function Sidebar({
                   className={cn(
                     'num shrink-0 font-bold',
                     sub ? 'w-[33px] pt-[1px] text-[10px]' : 'w-[29px] text-[11px]',
-                    on ? (it.key === 'evalPrep' ? 'text-manual-100' : 'text-brand-300') : it.key === 'evalPrep' ? 'text-manual-300' : 'text-hq-300',
+                    on ? (it.key === 'evalPrep' ? 'text-manual-100' : 'mp-navtxt') : it.key === 'evalPrep' ? 'text-manual-300' : 'text-hq-300',
                   )}
                 >
                   {it.no}
@@ -353,7 +359,7 @@ export function Sidebar({
                 >
                   {it.label}
                 </span>
-                {on ? <Icon.check className={cn('h-3 w-3 shrink-0', it.key === 'evalPrep' ? 'text-manual-100' : 'text-brand-300')} /> : null}
+                {on ? <Icon.check className={cn('h-3 w-3 shrink-0', it.key === 'evalPrep' ? 'text-manual-100' : 'mp-navtxt')} /> : null}
               </button>
             )
             return sub ? <div key={it.key} className="ml-3 border-l border-white/10 pl-[3px]">{btn}</div> : btn
@@ -372,7 +378,7 @@ export function Sidebar({
                 <span
                   className={cn(
                     'num grid h-[20px] w-[20px] shrink-0 place-items-center rounded-[6px] text-[11.5px] font-extrabold',
-                    isCurrent ? 'bg-brand-400 text-hq-900' : 'bg-white/10 text-hq-300',
+                    isCurrent ? 'mp-navnum' : 'bg-white/10 text-hq-300',
                   )}
                 >
                   {groupNo(g)}
@@ -385,14 +391,14 @@ export function Sidebar({
                 >
                   {g.full}
                 </span>
-                <span className={cn('num text-[11px] font-bold', isCurrent ? 'text-brand-300' : 'text-hq-300')}>
+                <span className={cn('num text-[11px] font-bold', isCurrent ? 'mp-navtxt' : 'text-hq-300')}>
                   {g.items.length}
                 </span>
                 {searching ? null : (
                   <Icon.chevronDown
                     className={cn(
                       'h-3.5 w-3.5 shrink-0 transition-transform',
-                      isCurrent ? 'text-brand-300' : 'text-hq-400',
+                      isCurrent ? 'mp-navtxt' : 'text-hq-400',
                       expanded ? 'rotate-0' : '-rotate-90',
                     )}
                   />
@@ -463,7 +469,7 @@ export function Sidebar({
         {helpBtn}
         {short ? null : (
           <div className="text-center text-[11.5px] leading-relaxed text-hq-300">
-            <span className="font-semibold text-hq-100">{org?.name ?? '아름다운요양원'} · 케어온 ERP</span>
+            <span className="font-semibold text-hq-100">{org?.name ?? '아름다운요양원'} · {BRAND_KO}</span>
             <br />
             {access(state, screen).roleText} 로그인{org ? ` · ${orgTypeShort(org.type)}` : ''}
           </div>
@@ -474,7 +480,7 @@ export function Sidebar({
         open={helpOpen}
         onClose={() => setHelpOpen(false)}
         title="고객지원 · 본사 문의"
-        sub="운영사 케어온에 원격 지원을 요청하거나 문의를 남깁니다. 원격 지원은 이 기관이 허용한 경우에만 열립니다."
+        sub={`운영사 ${BRAND_KO}에 원격 지원을 요청하거나 문의를 남깁니다. 원격 지원은 이 기관이 허용한 경우에만 열립니다.`}
         size="lg"
         footer={<Btn onClick={() => setHelpOpen(false)}>닫기</Btn>}
       >

@@ -65,7 +65,7 @@ export function FormCheckCard({
         <span className={cn('grid h-6 w-6 shrink-0 place-items-center rounded-lg text-white shadow-sm', all ? 'bg-emerald-600' : 'bg-ink-700')}>
           <Icon.check className="h-3.5 w-3.5" />
         </span>
-        <span className="text-[13px] font-extrabold tracking-tight text-ink-900">확인 사항</span>
+        <span className="t-h2">확인 사항</span>
         <span className="rounded bg-white px-1.5 py-[1px] text-[11px] font-bold text-ink-700 ring-1 ring-ink-200">
           {itemNo}번 지표 매뉴얼 기준
         </span>

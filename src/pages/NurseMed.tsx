@@ -645,7 +645,7 @@ export function NurseMedPage() {
         {/* 투약기록 표 — PC */}
         <FormGate editing={editing} hint={false}>
           {!rows.length ? (
-            <div className="px-4 py-8 text-center text-[13px] leading-relaxed text-ink-600">
+            <div className="px-4 py-8 text-center t-desc">
               이 달 &lt;투약기록&gt;에 표시할 처방이 없습니다.
               <br />위 &lt;처방내역&gt;에 처방과·시작 개수를 적으면 이 표에 새 줄로 생깁니다.
             </div>

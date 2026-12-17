@@ -186,7 +186,7 @@ export function CounselPage() {
           <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-ink-300 bg-ink-50 px-4 py-3">
             <div className="min-w-0">
               <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                <span className="whitespace-nowrap text-[14.5px] font-bold text-ink-900">{isNew ? '상담일지 신규 작성' : '상담일지'}</span>
+                <span className="whitespace-nowrap t-h2">{isNew ? '상담일지 신규 작성' : '상담일지'}</span>
                 <span className="num whitespace-nowrap rounded border border-ink-200 bg-white px-1.5 py-[1px] text-[12px] font-bold text-ink-700">{draft.date}</span>
                 <span className="num whitespace-nowrap text-[12.5px] text-ink-600">{draft.start} ~ {draft.end}</span>
               </div>

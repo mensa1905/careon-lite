@@ -544,7 +544,7 @@ export function RecordSign({
               >
                 <div className="flex items-start justify-between gap-4 border-b border-ink-100 px-5 py-4">
                   <div>
-                    <h3 className="text-[16px] font-bold text-ink-900">
+                    <h3 className="t-h2">
                       {docNo} {docTitle} — {signers.length ? '제공자 서명 추가' : '서명할 사람 선택'}
                     </h3>
                     <p className="mt-0.5 text-[13.5px] text-ink-700">

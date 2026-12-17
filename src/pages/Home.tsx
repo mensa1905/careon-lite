@@ -538,7 +538,7 @@ export function HomePage() {
       {/* ── 내 업무 — 서류 결재·빠진 기록 요청·하루 마감을 홈 위에서 바로 ── */}
       <section data-my-work className="rounded-2xl border border-ink-200 bg-white p-3 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
         <div className="flex flex-wrap items-center gap-2">
-          <h2 className="flex items-center gap-1.5 text-[14.5px] font-bold tracking-tight text-ink-900">
+          <h2 className="flex items-center gap-1.5 t-h2">
             <Icon.check className="h-4 w-4 text-brand-600" /> 내 업무
           </h2>
           <span className="text-[12.5px] text-ink-700">내가 검토·승인할 서류와 받은 요청, 마감할 기록입니다.</span>
@@ -599,7 +599,7 @@ export function HomePage() {
       {IS_LITE_MODE ? null : (
       <section className="rounded-2xl border border-ink-200 bg-white p-3 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
         <div className="flex flex-wrap items-center gap-2">
-          <h2 className="flex items-center gap-1.5 text-[14.5px] font-bold tracking-tight text-ink-900">
+          <h2 className="flex items-center gap-1.5 t-h2">
             <Icon.alert className="h-4 w-4 text-warn-600" /> 평가 감점 방지 (킥)
           </h2>
           <span className="rounded bg-ink-100 px-1.5 py-[1px] text-[11.5px] font-bold text-ink-800">{evalSet.label} {evalItems.length}지표</span>
@@ -664,7 +664,7 @@ export function HomePage() {
         className="rounded-2xl border border-ink-200 bg-white p-3 shadow-[0_1px_2px_rgba(15,23,42,0.04)]"
       >
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-          <h2 className="flex items-center gap-1.5 text-[14.5px] font-bold tracking-tight text-ink-900">
+          <h2 className="flex items-center gap-1.5 t-h2">
             <Icon.alert className="h-4 w-4 text-warn-600" /> 오늘의 누락·미작성
           </h2>
           <span className="text-[12.5px] text-ink-800">
@@ -753,7 +753,7 @@ export function HomePage() {
           {/* 수급자 현황 */}
           <div className="flex flex-col rounded-xl border border-ink-200/80 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
             <div className="mb-1 flex items-center justify-between gap-2">
-              <h2 className="text-[16.5px] font-bold tracking-tight text-ink-900">수급자 현황</h2>
+              <h2 className="t-h2">수급자 현황</h2>
               <MoveBtn onClick={() => go('basic')} />
             </div>
             <div className="flex flex-1 flex-col justify-center">
@@ -775,7 +775,7 @@ export function HomePage() {
           {/* 직원 근무 현황 */}
           <div className="flex flex-col rounded-xl border border-ink-200/80 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
             <div className="mb-1 flex items-center justify-between gap-2">
-              <h2 className="text-[16.5px] font-bold tracking-tight text-ink-900">직원 근무 현황</h2>
+              <h2 className="t-h2">직원 근무 현황</h2>
               <MoveBtn onClick={() => go('shift')} />
             </div>
             <div className="flex flex-1 flex-col justify-center">
@@ -869,7 +869,7 @@ export function HomePage() {
             {menuOn('progRec') ? (
             <div className="flex flex-col rounded-xl border border-ink-200/80 bg-white p-3 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
               <div className="mb-1.5 flex items-center justify-between gap-2">
-                <h2 className="text-[13.5px] font-bold tracking-tight text-ink-900">프로그램급여 제공일정</h2>
+                <h2 className="t-h2">프로그램급여 제공일정</h2>
                 <MoveBtn onClick={() => go('progRec')} />
               </div>
               <div className="flex flex-1 flex-col justify-between gap-[5px]">
@@ -934,7 +934,7 @@ export function HomePage() {
         {/* 일정 계획(달력) */}
         <div className="flex flex-col rounded-xl border border-ink-200/80 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
           <div className="flex items-start justify-between gap-2">
-            <h2 className="text-[16.5px] font-bold tracking-tight text-ink-900">일정 계획</h2>
+            <h2 className="t-h2">일정 계획</h2>
             {menuOn('progPlan') ? <MoveBtn onClick={() => go('progPlan')} /> : null}
           </div>
           <div className="mt-2 flex items-center justify-center gap-3">
@@ -1060,7 +1060,7 @@ export function HomePage() {
           className="flex min-w-0 flex-col rounded-xl border border-ink-200/80 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)]"
         >
             <div className="flex items-center justify-between">
-              <h2 className="text-[14.5px] font-bold text-ink-900">인수인계 요약</h2>
+              <h2 className="t-h2">인수인계 요약</h2>
               <button onClick={() => printDoc(handoverPrint())} className="text-[12.5px] font-semibold text-ink-600 hover:text-brand-700">
                 출력
               </button>
@@ -1227,7 +1227,7 @@ export function HomePage() {
       </section>
 
       <p className="pt-1 text-[12px] text-ink-700">
-        케어온 일일현황판과 같은 구성입니다. 메뉴이동을 누르면 해당 업무 화면으로 바로 이동합니다. · 가상 데이터(어르신·직원 모두 가상 이름)로 동작합니다.
+        케어온 프로 일일현황판과 같은 구성입니다. 메뉴이동을 누르면 해당 업무 화면으로 바로 이동합니다. · 가상 데이터(어르신·직원 모두 가상 이름)로 동작합니다.
       </p>
 
       {/* ── 서식 교차점검 상세 — 어긋난 기록 전체 ── */}

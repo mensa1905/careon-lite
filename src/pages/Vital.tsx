@@ -340,7 +340,7 @@ export function VitalPage({
               {editing ? (
                 <Area value={week.special} onChange={setWeekSpecial} rows={3} placeholder="이상 수치·통증·투약 부작용·진료 연계 내용을 기록합니다." />
               ) : (
-                <p className="whitespace-pre-line rounded-xl bg-ink-50 px-3 py-2.5 text-[13.5px] leading-relaxed text-ink-700">{week.special || '기록된 특이사항이 없습니다.'}</p>
+                <p className="whitespace-pre-line rounded-xl bg-ink-50 px-3 py-2.5 t-desc">{week.special || '기록된 특이사항이 없습니다.'}</p>
               )}
               <div className="mt-2 flex items-center justify-between text-[12.5px] text-ink-600">
                 <span>측정자 {staffName(state, week.author)} · 3-1 건강관리 기록지와 같은 값을 씁니다.</span>

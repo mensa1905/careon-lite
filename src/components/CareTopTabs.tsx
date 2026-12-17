@@ -37,7 +37,7 @@ export function CareTopTabs({ current }: { current: Key }) {
   return (
     <div
       data-care-topbar="1"
-      className="mb-3 min-w-0 overflow-x-auto rounded-xl border border-indigo-200 bg-indigo-100/70 px-2 py-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.7)]"
+      className="mb-3 min-w-0 overflow-x-auto rounded-xl border border-[color:var(--m-200)] bg-[color:var(--m-50)] px-2 py-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.7)]"
     >
       <div role="tablist" aria-label="2-1~2-5 요양급여 기록 전환" className="flex w-max min-w-full flex-nowrap items-stretch gap-1">
         {ITEMS.map((it) => {
@@ -55,14 +55,14 @@ export function CareTopTabs({ current }: { current: Key }) {
               className={cn(
                 'flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border px-2 py-[5px] text-[12.5px] font-bold transition',
                 on
-                  ? 'border-indigo-800 bg-gradient-to-b from-indigo-600 to-indigo-800 text-white shadow-[0_4px_12px_-6px_rgba(49,46,129,0.75)]'
-                  : 'border-indigo-200 bg-white text-ink-800 hover:border-indigo-400 hover:bg-indigo-50 hover:text-indigo-900',
+                  ? 'mp-bg border-[color:var(--m-800)] shadow-[0_4px_12px_-6px_rgba(16,40,60,0.55)]'
+                  : 'border-[color:var(--m-200)] bg-white text-ink-800 hover:border-[color:var(--m-400)] hover:bg-[color:var(--m-50)] hover:text-[color:var(--m-900)]',
               )}
             >
               <span
                 className={cn(
                   'num rounded px-1 text-[10.5px] font-extrabold leading-4 tracking-tight',
-                  on ? 'bg-white/25 text-white' : 'bg-indigo-100 text-indigo-800',
+                  on ? 'bg-white/25 text-white' : 'bg-[color:var(--m-100)] text-[color:var(--m-800)]',
                 )}
               >
                 {it.no}

@@ -297,7 +297,7 @@ export function HqBilling({
 
   const printRows = () =>
     printDoc(
-      <PrintPage title={`${month} 회원사 구독료 정산 내역`} sub={`케어온 운영사 · ${fmtKo(today)} 기준 · ${filtered.length.toLocaleString('ko-KR')}건`} wide sign={false}>
+      <PrintPage title={`${month} 회원사 구독료 정산 내역`} sub={`케어온 프로 운영사 · ${fmtKo(today)} 기준 · ${filtered.length.toLocaleString('ko-KR')}건`} wide sign={false}>
         <PrintTable
           head={['회원번호', '기관명', '요금제', '월 구독료', '결제수단', '청구 상태', '납부일', '세금계산서']}
           widths={['9%', '30%', '9%', '12%', '11%', '10%', '9%', '10%']}
@@ -326,7 +326,7 @@ export function HqBilling({
     <div className="space-y-3">
       <div className="flex flex-wrap items-end justify-between gap-2">
         <div>
-          <h1 className="text-[20px] font-extrabold tracking-tight text-ink-900">정산 · 세금계산서</h1>
+          <h1 className="t-h1">정산 · 세금계산서</h1>
           <p className="mt-0.5 text-[13px] text-ink-700">
             회원사 전체의 월 구독료를 청구하고 카드 자동결제·계좌이체 수납과 세금계산서 발행을 처리합니다. 1,000곳 규모에서도 필터·일괄 처리로 한 번에 정리합니다.
           </p>

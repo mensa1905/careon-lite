@@ -341,7 +341,7 @@ export function TherapyEvalPage() {
         <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-ink-900/35 p-4 backdrop-blur-[2px] sm:p-8">
           <div className="animate-pop my-auto w-full max-w-lg rounded-2xl bg-white shadow-lift">
             <div className="flex items-center justify-between border-b border-ink-100 px-5 py-4">
-              <h3 className="text-[16px] font-bold text-ink-900">치료 일정</h3>
+              <h3 className="t-h2">치료 일정</h3>
               <button onClick={() => setNewSched(null)} className="rounded-lg p-1.5 text-ink-600 hover:bg-ink-50">
                 <Icon.close />
               </button>

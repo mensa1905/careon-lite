@@ -29,6 +29,7 @@ import { cn } from '../lib/cn'
 import { CareOnTile } from '../components/CareOnLogo'
 import type { CsTicket, FacilityType, HqAudit, HqBilling as HqBillingType, HqRelease, MemberOrg } from '../lib/types'
 import { askConfirm } from '../lib/askConfirm'
+import { BRAND_EN, brandKo } from '../lib/brand'
 
 /* ────────────────────────────────────────────────────────────
  * HQ 본사 슈퍼어드민 — 플랫폼 운영사가 회원사(요양원) 전체를 관리한다
@@ -519,8 +520,8 @@ export function HqShell() {
         <CareOnTile size={36} />
         <div className="min-w-0 leading-tight">
           <div className="flex items-center gap-1.5">
-            <span className="truncate text-[14px] font-extrabold tracking-tight">케어온</span>
-            <span className="hidden rounded bg-brand-400 px-1.5 py-[1px] text-[10.5px] font-extrabold text-hq-900 sm:inline">CareOn</span>
+            <span className="truncate text-[14px] font-extrabold tracking-tight">{brandKo()}</span>
+            <span className="hidden rounded bg-brand-400 px-1.5 py-[1px] text-[10.5px] font-extrabold text-hq-900 sm:inline">{BRAND_EN}</span>
             <span className="rounded bg-white/15 px-1.5 py-[1px] text-[10.5px] font-extrabold text-hq-100">HQ</span>
           </div>
           <div className="truncate text-[11.5px] font-medium text-hq-300">운영사 본사 슈퍼어드민 · 장기요양 통합 기록·평가 플랫폼</div>
@@ -569,7 +570,7 @@ export function HqShell() {
               <div className="space-y-3">
                 <div className="flex flex-wrap items-end justify-between gap-2">
                   <div>
-                    <h1 className="text-[20px] font-extrabold tracking-tight text-ink-900">회원사 관리</h1>
+                    <h1 className="t-h1">회원사 관리</h1>
                     <p className="mt-0.5 text-[13px] text-ink-700">
                       가입한 요양원의 승인·정지·요금제·원격 지원을 관리합니다. <b className="text-ink-700">{members.length.toLocaleString('ko-KR')}곳</b> 규모에서도 검색·필터·일괄 조치로 처리합니다.
                     </p>
@@ -613,7 +614,7 @@ export function HqShell() {
               <div className="space-y-3">
                 <div className="flex flex-wrap items-end justify-between gap-2">
                   <div>
-                    <h1 className="text-[20px] font-extrabold tracking-tight text-ink-900">공통 배포</h1>
+                    <h1 className="t-h1">공통 배포</h1>
                     <p className="mt-0.5 text-[13px] text-ink-700">운영사 공지·평가 서류 개정판·공단 서식을 한 번 올려 가입한 모든 요양원의 첫 화면 알림센터에 배포합니다.</p>
                   </div>
                   <Btn
@@ -700,7 +701,7 @@ export function HqShell() {
             {section === 'tickets' ? (
               <div className="space-y-3">
                 <div>
-                  <h1 className="text-[20px] font-extrabold tracking-tight text-ink-900">문의 · CS</h1>
+                  <h1 className="t-h1">문의 · CS</h1>
                   <p className="mt-0.5 text-[13px] text-ink-700">회원사가 7-1 시설정보 → 본사 지원·문의에 남긴 문의입니다. 답변하고, 필요하면 그 회원사 화면으로 바로 들어가 확인합니다.</p>
                 </div>
                 <div className="grid grid-cols-3 gap-2">
@@ -746,7 +747,7 @@ export function HqShell() {
               <div className="space-y-3">
                 <div className="flex flex-wrap items-end justify-between gap-2">
                   <div>
-                    <h1 className="text-[20px] font-extrabold tracking-tight text-ink-900">원격 지원 감사로그</h1>
+                    <h1 className="t-h1">원격 지원 감사로그</h1>
                     <p className="mt-0.5 text-[13px] text-ink-700">회원사 동의 아래 이뤄진 원격 접속·수정·종료와 배포·회원사 변경 기록입니다. 이 기록은 지워지지 않고 쌓입니다.</p>
                   </div>
                   <Btn size="sm" onClick={printAudit}>
@@ -1183,7 +1184,7 @@ export function HqShell() {
       >
         {ticketModal ? (
           <div className="space-y-3">
-            <div className="rounded-xl border border-ink-200 bg-ink-50/70 px-3 py-2.5 text-[13.5px] leading-relaxed text-ink-700">{ticketModal.body}</div>
+            <div className="rounded-xl border border-ink-200 bg-ink-50/70 px-3 py-2.5 t-desc">{ticketModal.body}</div>
             <div className="space-y-2">
               <div className="text-[12.5px] font-bold text-ink-700">답변 {ticketModal.replies.length}건</div>
               {ticketModal.replies.map((r, i) => (
@@ -1254,7 +1255,7 @@ function HqControl() {
   return (
     <div className="space-y-3">
       <div>
-        <h1 className="text-[20px] font-extrabold tracking-tight text-ink-900">서비스 제어</h1>
+        <h1 className="t-h1">서비스 제어</h1>
         <p className="mt-0.5 text-[13px] text-ink-700">
           가입한 모든 요양원(회원사)의 메뉴·기능을 본사에서 일괄로 켜고 끕니다. 요금제별로 다르게 적용할 수 있고, 회원사 화면에는 다음 화면부터
           바로 반영됩니다.
@@ -1543,7 +1544,7 @@ function Dash({
     <div className="space-y-3">
       <div className="flex flex-wrap items-end justify-between gap-2">
         <div>
-          <h1 className="text-[20px] font-extrabold tracking-tight text-ink-900">본사 대시보드</h1>
+          <h1 className="t-h1">본사 대시보드</h1>
           <p className="mt-0.5 text-[13px] text-ink-700">플랫폼에 가입한 요양원 전체의 현황을 봅니다. 각 요양원 내부 화면이 아니라 회원사 운영을 관리하는 자리입니다.</p>
         </div>
         <div className="flex gap-1.5">

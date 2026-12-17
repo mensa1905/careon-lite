@@ -513,8 +513,8 @@ function NoSession({ onEnd }: { onEnd: () => void }) {
     <div className="flex min-h-[100dvh] items-center justify-center bg-[#eceff3] px-4">
       <div className="w-full max-w-[460px] rounded-2xl bg-white p-6 text-center ring-1 ring-ink-200">
         <Icon.alert className="mx-auto h-8 w-8 text-warn-500" />
-        <h2 className="mt-2 text-[16px] font-bold text-ink-900">{raw ? '열람 시간이 끝났습니다' : '이 기기에는 열람 세션이 없습니다'}</h2>
-        <p className="mt-1 text-[13.5px] leading-relaxed text-ink-700">
+        <h2 className="mt-2 t-h2">{raw ? '열람 시간이 끝났습니다' : '이 기기에는 열람 세션이 없습니다'}</h2>
+        <p className="mt-1 t-desc">
           {raw
             ? '평가자 열람은 시작한 날 18:00까지입니다. 대표(원장)가 다시 [평가자 모드 시작]을 눌러 주세요.'
             : '평가자 모드는 대표(원장)·시설장이 시작한 브라우저에서만 이어집니다.'}

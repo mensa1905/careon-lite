@@ -516,7 +516,7 @@ export function EvalFormWriteModal({
               <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-ink-800 text-white">
                 <Icon.doc className="h-4 w-4" />
               </span>
-              <span className="text-[13px] font-extrabold tracking-tight text-ink-900">관련 문서 첨부</span>
+              <span className="t-h2">관련 문서 첨부</span>
               <span className="hidden text-[11.5px] font-semibold text-ink-700 md:inline">
                 계획 → 결과 → 보고서 순서대로 올리면 평가 자료가 한눈에 정리됩니다
               </span>
@@ -585,7 +585,7 @@ export function EvalFormWriteModal({
                       >
                         {si + 1}
                       </span>
-                      <span className="truncate text-[13px] font-extrabold tracking-tight text-ink-900">{s.label}</span>
+                      <span className="truncate t-h2">{s.label}</span>
                       <span className={cn('shrink-0 rounded px-1 py-[1px] text-[10px] font-bold', tone.chip)}>{s.hint}</span>
                       <span
                         className={cn(
@@ -1069,7 +1069,7 @@ function ChecklistCard({
         >
           <Icon.check className="h-3.5 w-3.5" />
         </span>
-        <span className="text-[13px] font-extrabold tracking-tight text-ink-900">확인 사항</span>
+        <span className="t-h2">확인 사항</span>
         <span className="hidden text-[11.5px] font-semibold text-ink-700 sm:inline">누르면 확인 · 빠진 항목이 한눈에 보입니다</span>
         <div className="ml-auto flex shrink-0 items-center gap-1.5">
           <span className="hidden h-1.5 w-16 overflow-hidden rounded-full bg-ink-200 sm:block">

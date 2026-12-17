@@ -76,7 +76,7 @@ export function PrintPage({
             : 'mt-4 flex justify-between border-t border-neutral-300 pt-1.5 text-[8.5px] text-neutral-500'
         }
       >
-        <span>{footer ?? '본 자료는 시제품 화면에서 출력한 예시이며 실제 평가 제출용이 아닙니다.'}</span>
+        <span>{footer ?? `케어온 프로 출력 · ${'본 자료는 시제품 화면에서 출력한 예시이며 실제 평가 제출용이 아닙니다.'}`}</span>
         <span>아름다운요양원 · {todayISO().replace(/-/g, '.')}</span>
       </div>
     </div>

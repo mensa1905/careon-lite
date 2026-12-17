@@ -319,7 +319,7 @@ export function NursePage() {
           role="tablist"
           aria-label="3-1 간호기록지 탭"
           data-nurse-tabs="1"
-          className="flex flex-wrap items-stretch gap-1.5 rounded-2xl border border-indigo-200 bg-indigo-100/70 p-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.7)]"
+          className="flex flex-wrap items-stretch gap-1.5 rounded-2xl border border-[color:var(--m-200)] bg-[color:var(--m-50)] p-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.7)]"
         >
           {[
             { k: 'log', no: '3-1', label: '간호일지', hint: '건강관리 기록' },
@@ -340,24 +340,24 @@ export function NursePage() {
                 className={cn(
                   'flex min-h-[46px] shrink-0 flex-col items-start justify-center gap-[2px] rounded-xl border px-2.5 py-1.5 text-left transition',
                   on
-                    ? 'border-indigo-800 bg-gradient-to-b from-indigo-600 to-indigo-800 text-white shadow-[0_6px_16px_-6px_rgba(49,46,129,0.75)] ring-2 ring-indigo-300'
-                    : 'border-indigo-200 bg-gradient-to-b from-white to-indigo-50 text-ink-800 hover:-translate-y-px hover:border-indigo-400 hover:from-white hover:to-indigo-100 hover:text-indigo-900 hover:shadow-[0_3px_10px_-6px_rgba(49,46,129,0.55)]',
+                    ? 'mp-bg border-[color:var(--m-800)] shadow-[0_6px_16px_-6px_rgba(16,40,60,0.55)]'
+                    : 'border-[color:var(--m-200)] bg-white text-ink-800 hover:-translate-y-px hover:border-[color:var(--m-400)] hover:bg-[color:var(--m-50)] hover:text-[color:var(--m-900)] hover:shadow-[0_3px_10px_-6px_rgba(16,40,60,0.35)]',
                 )}
               >
                 <span className="flex items-center gap-1.5">
                   <span
                     className={cn(
                       'num rounded px-1 text-[11px] font-extrabold leading-4 tracking-tight',
-                      on ? 'bg-white/25 text-white' : 'bg-indigo-100 text-indigo-800',
+                      on ? 'bg-white/25 text-white' : 'bg-[color:var(--m-100)] text-[color:var(--m-800)]',
                     )}
                   >
                     {t.no}
                   </span>
                   <span className="whitespace-nowrap text-[13px] font-bold">{t.label}</span>
-                  {t.k === 'ltube' && resident.ltube ? <span className={cn('text-[10.5px] font-bold', on ? 'text-indigo-100' : 'text-violet-600')}>대상</span> : null}
-                  {t.k === 'foley' && resident.foley ? <span className={cn('text-[10.5px] font-bold', on ? 'text-indigo-100' : 'text-accent-600')}>대상</span> : null}
+                  {t.k === 'ltube' && resident.ltube ? <span className={cn('text-[10.5px] font-bold', on ? 'text-white/85' : 'text-violet-600')}>대상</span> : null}
+                  {t.k === 'foley' && resident.foley ? <span className={cn('text-[10.5px] font-bold', on ? 'text-white/85' : 'text-accent-600')}>대상</span> : null}
                 </span>
-                <span className={cn('whitespace-nowrap text-[10.5px] font-semibold leading-tight', on ? 'text-indigo-100' : 'text-ink-600')}>
+                <span className={cn('whitespace-nowrap text-[10.5px] font-semibold leading-tight', on ? 'text-white/85' : 'text-ink-600')}>
                   {t.hint}
                 </span>
               </button>
@@ -776,7 +776,7 @@ function ExcretionLinkCell({
       className="grid w-full justify-items-center gap-[1px] rounded-[6px] px-[1px] py-[2px] transition hover:bg-brand-50/70 active:scale-[.98]"
     >
       <span className="flex items-baseline justify-center gap-[2px] leading-none">
-        <b className="num text-[15px] font-extrabold text-ink-900">{n || '–'}</b>
+        <b className="num t-h2">{n || '–'}</b>
         {n ? <span className="text-[10.5px] font-semibold text-ink-600">{unit ?? '회'}</span> : null}
       </span>
       {auto ? (

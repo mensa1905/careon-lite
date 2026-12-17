@@ -469,7 +469,7 @@ export function ApprovalPage() {
               </Badge>
             </div>
 
-            <div className="rounded-xl border border-ink-200 bg-ink-50 px-3 py-2.5 text-[13.5px] leading-relaxed text-ink-700">{open.summary}</div>
+            <div className="rounded-xl border border-ink-200 bg-ink-50 px-3 py-2.5 t-desc">{open.summary}</div>
             {open.state === '반려' && open.rejectReason ? (
               <div className="rounded-xl border border-danger-200 bg-danger-50 px-3 py-2.5 text-[13.5px] text-danger-800">
                 <b>반려 사유</b> — {open.rejectReason}

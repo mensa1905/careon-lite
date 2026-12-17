@@ -39,7 +39,7 @@ export function StorageDialog({ open, onClose }: { open: boolean; onClose: () =>
       }}
       size="lg"
       title="저장본 관리 — 이 브라우저에 저장된 기록"
-      sub="케어온은 서버 없이 브라우저에 기록을 저장합니다. PC·브라우저가 바뀌면 기록이 자동으로 넘어오지 않습니다."
+      sub="케어온 프로는 서버 없이 브라우저에 기록을 저장합니다. PC·브라우저가 바뀌면 기록이 자동으로 넘어오지 않습니다."
       footer={
         <>
           <span className="mr-auto text-[12px] text-ink-600">기록은 이 브라우저에만 있습니다 — 중요한 자료는 [JSON 내려받기]로 보관하세요.</span>

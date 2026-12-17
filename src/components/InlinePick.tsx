@@ -33,6 +33,7 @@ export function InlinePick({
   cols = 1,
   dense = false,
   multiple = false,
+  grid = false,
 }: {
   options: InlineOpt[]
   value: string
@@ -48,6 +49,9 @@ export function InlinePick({
   /** 2026-12-09 식사 종류처럼 여러 개를 함께 고를 수 있는 칸.
    *  저장 값은 예전 단일 선택과 똑같이 문자열 하나 — 여러 개면 `일반식, 보충식`처럼 쉼표로 잇는다. */
   multiple?: boolean
+  /** 2026-12-17 2-5 목욕 전·후 상태 — 두 열 균등 그리드로 일렬 정렬.
+   *  버튼 폭·높이가 칸마다 똑같고, 홀수 개면 마지막 하나가 두 칸을 다 쓴다(index.css .bath-grid). */
+  grid?: boolean
 }) {
   const gid = useId()
   /* multiple — 「1 일반식」처럼 한 값만 있던 예전 저장본도 그대로 읽힌다 */
@@ -62,11 +66,15 @@ export function InlinePick({
       data-cols={cols}
       className={cn(
         'items-stretch gap-[3px]',
-        cols === 2 ? 'grid grid-cols-2 justify-items-stretch' : 'flex flex-wrap justify-center',
+        grid
+          ? 'bath-grid'
+          : cols === 2
+            ? 'grid grid-cols-2 justify-items-stretch'
+            : 'flex flex-wrap justify-center',
         className,
       )}
     >
-      {options.map((o) => {
+      {options.map((o, oi) => {
         const on = multiple ? picked.includes(o.value) : o.value === value
         const bad = o.tone === 'off'
         const clear = o.tone === 'clear'
@@ -78,6 +86,7 @@ export function InlinePick({
             aria-checked={multiple ? undefined : on}
             aria-pressed={multiple ? on : undefined}
             data-pickv={o.value}
+            data-span={grid && options.length % 2 === 1 && oi === options.length - 1 ? '2' : undefined}
             title={o.hint}
             aria-label={ariaLabel ? `${ariaLabel} ${o.label}` : o.label}
             onClick={() => {

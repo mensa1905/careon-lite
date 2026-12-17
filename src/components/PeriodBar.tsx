@@ -35,7 +35,7 @@ export function PeriodBar({
         className,
       )}
     >
-      <span className="shrink-0 rounded-md bg-ink-100 px-1.5 py-[1px] text-[11.5px] font-extrabold leading-4 text-ink-700">{label}</span>
+      <span className="mp-soft shrink-0 rounded-md border border-[color:var(--m-200)] px-1.5 py-[1px] text-[11.5px] font-extrabold leading-4">{label}</span>
       {children}
       {right ? <div className="ml-auto flex flex-wrap items-center gap-1.5">{right}</div> : null}
     </div>

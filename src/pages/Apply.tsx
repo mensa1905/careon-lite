@@ -8,6 +8,7 @@ import { PW_HINT, hashPw, pwProblem } from '../lib/accounts'
 import { orgCodeText } from '../lib/orgs'
 import { CareOnTile } from '../components/CareOnLogo'
 import type { FacilityType, MemberOrg, OrgUnit } from '../lib/types'
+import { BRAND_EN, brandKo } from '../lib/brand'
 
 /* ────────────────────────────────────────────────────────────
  * 회원사(요양원) 가입 신청 — 케어온 홈페이지의 회원가입
@@ -175,7 +176,7 @@ export function ApplyPage() {
               <Icon.check className="h-6 w-6" />
             </span>
             <h1 className="mt-3 text-[18px] font-extrabold text-ink-900">가입 신청을 접수했습니다</h1>
-            <p className="mt-1 text-[13.5px] leading-relaxed text-ink-700">
+            <p className="mt-1 t-desc">
               <b className="text-ink-800">{done.name}</b>의 신청이 운영사 본사에 전달되었습니다. 담당자가 사업자등록증과 장기요양기관 지정서를 확인한 뒤
               승인하면, 신청할 때 적은 대표자 휴대폰으로 안내드립니다.
             </p>
@@ -225,8 +226,8 @@ export function ApplyPage() {
           <CareOnTile size={44} />
           <div className="leading-tight">
             <div className="flex items-center gap-1.5">
-              <span className="text-[17px] font-extrabold tracking-tight text-ink-900">케어온</span>
-              <span className="rounded-md bg-brand-50 px-1.5 py-[1px] text-[11.5px] font-extrabold tracking-wide text-brand-700">CareOn</span>
+              <span className="text-[17px] font-extrabold tracking-tight text-ink-900">{brandKo()}</span>
+              <span className="rounded-md bg-brand-50 px-1.5 py-[1px] text-[11.5px] font-extrabold tracking-wide text-brand-700">{BRAND_EN}</span>
             </div>
             <div className="text-[12px] font-semibold text-hq-700">장기요양 통합 기록·평가 플랫폼 · 회원사 가입</div>
           </div>
@@ -234,8 +235,8 @@ export function ApplyPage() {
 
         <div className="rounded-2xl border border-ink-200 bg-white p-5 shadow-card">
           <h1 className="text-[18px] font-extrabold tracking-tight text-ink-900">우리 요양원도 함께 쓰기</h1>
-          <p className="mt-1 text-[13.5px] leading-relaxed text-ink-700">
-            케어온의 기록·평가 ERP를 우리 기관에 맞춰 쓰는 신청입니다. 사업체(기관기호)를 여러 개 운영하면 사업체마다 따로 적어 주세요. 본사 확인 후
+          <p className="mt-1 t-desc">
+            케어온 프로의 기록·평가 ERP를 우리 기관에 맞춰 쓰는 신청입니다. 사업체(기관기호)를 여러 개 운영하면 사업체마다 따로 적어 주세요. 본사 확인 후
             승인하며, 승인 전에는 비용이 나가지 않습니다.
           </p>
 

@@ -38,6 +38,7 @@ import { MissingRequestBand } from './components/OfficeBand'
 import { ReasonDialog } from './components/ReasonDialog'
 import { StorageDialog } from './components/StorageTools'
 import { StaffPickerButton } from './components/StaffPicker'
+import { BRAND_EN, BRAND_LITE_EN, brandKo } from './lib/brand'
 
 const VISIBLE_COUNT = ALL_ITEMS.filter((i) => !i.hidden && menuOn(i.key)).length
 
@@ -50,7 +51,10 @@ function Header({ onOpenMenu, onOpenRail }: { onOpenMenu: () => void; onOpenRail
   const org = activeOrgOf(state)
   const evalMenuOn = featureOn(state, 'evalPrep') && featureMenuOn('evalPrep')
   return (
-    <header className="z-30 flex h-[46px] shrink-0 items-center gap-1 border-b border-hq-900 bg-hq-900 px-2 text-white sm:gap-2 sm:px-4">
+    /* 상단 헤더 띠 — 아래 가장자리에 지금 대분류의 포인트 색을 3px로 깐다(2026-12-17).
+     * 사이드바·탭·화면 머리와 같은 색이라 메뉴를 옮기면 띠도 함께 따라간다. */
+    <header className="relative z-30 flex h-[46px] shrink-0 items-center gap-1 border-b border-hq-900 bg-hq-900 px-2 text-white sm:gap-2 sm:px-4">
+      <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] mp-line" />
       <button
         onClick={onOpenMenu}
         title="메뉴 열기"
@@ -62,8 +66,8 @@ function Header({ onOpenMenu, onOpenRail }: { onOpenMenu: () => void; onOpenRail
       {/* 기관명(로고) 영역 — 누르면 언제든 첫 화면(일일 현황)으로 */}
       <button
         onClick={() => go('home')}
-        title={`${org?.name ?? '케어온'} · 첫 화면(일일 현황)으로`}
-        aria-label={`${org?.name ?? '케어온'} 홈으로`}
+        title={`${org?.name ?? brandKo(IS_LITE_MODE)} · 첫 화면(일일 현황)으로`}
+        aria-label={`${org?.name ?? brandKo(IS_LITE_MODE)} 홈으로`}
         className="group flex shrink-0 cursor-pointer items-center gap-2.5 rounded-lg py-1 pl-0.5 pr-2 text-left transition hover:bg-white/10 active:translate-y-[0.5px]"
       >
         <CareOnTile size={32} className="transition group-hover:shadow-md group-hover:brightness-105" />
@@ -71,11 +75,11 @@ function Header({ onOpenMenu, onOpenRail }: { onOpenMenu: () => void; onOpenRail
           <span className="flex items-center gap-1.5 whitespace-nowrap text-[13.5px] font-bold tracking-tight text-white transition group-hover:text-brand-200">
             <span className="hidden max-w-[86px] truncate sm:inline sm:max-w-none">{org?.name ?? '아름다운요양원'}</span>
             <span className="hidden rounded-md bg-brand-400 px-1.5 py-[1px] text-[11.5px] font-extrabold tracking-wide text-hq-900 transition group-hover:bg-brand-300 sm:inline-block">
-              CareOn
+              {IS_LITE_MODE ? BRAND_LITE_EN : BRAND_EN}
             </span>
           </span>
           <span className="hidden whitespace-nowrap text-[11.5px] font-medium text-hq-300 transition group-hover:text-hq-200 2xl:block">
-            {IS_LITE_MODE ? '실무 간략판 · careon-lite' : '기록·평가 통합 플랫폼 · 시제품'}
+            {IS_LITE_MODE ? `${brandKo(true)} · 실무 간략판` : `기록·평가 통합 플랫폼 · ${brandKo()}`}
           </span>
         </span>
       </button>
@@ -223,9 +227,9 @@ function ServiceOff({ label, feature }: { label: string; feature?: boolean }) {
   return (
     <div className="mx-auto mt-10 max-w-[520px] rounded-xl border border-ink-200 bg-white p-6 text-center shadow-card">
       <Icon.alert className="mx-auto h-8 w-8 text-ink-500" />
-      <h2 className="mt-2 text-[16px] font-bold text-ink-900">{feature ? '지금 사용하지 않는 기능입니다' : '지금 사용하지 않는 메뉴입니다'}</h2>
-      <p className="mt-1 text-[13.5px] leading-relaxed text-ink-700">
-        운영사 케어온이 이 회원사 요금제에서 <b className="text-ink-800">{label}</b> 메뉴를 잠시 닫았습니다. 필요하시면 아래
+      <h2 className="mt-2 t-h2">{feature ? '지금 사용하지 않는 기능입니다' : '지금 사용하지 않는 메뉴입니다'}</h2>
+      <p className="mt-1 t-desc">
+        운영사 케어온 프로가 이 회원사 요금제에서 <b className="text-ink-800">{label}</b> 메뉴를 잠시 닫았습니다. 필요하시면 아래
         <b className="text-ink-800"> 7-1 시설정보 → 본사 지원·문의</b>로 요청해 주세요. 본사에서 켜면 이 화면이 바로 열립니다.
       </p>
       <button onClick={() => go('home')} className="mt-3 rounded-lg border border-ink-200 px-3 py-1.5 text-[13px] font-semibold text-ink-800 hover:bg-ink-50">
@@ -241,12 +245,12 @@ function LiteOff({ label, no }: { label?: string; no?: string }) {
   return (
     <div className="mx-auto mt-10 max-w-[520px] rounded-xl border border-ink-200 bg-white p-6 text-center shadow-card">
       <Icon.alert className="mx-auto h-8 w-8 text-ink-500" />
-      <h2 className="mt-2 text-[16px] font-bold text-ink-900">간략판에서는 열지 않는 화면입니다</h2>
-      <p className="mt-1 text-[13.5px] leading-relaxed text-ink-700">
+      <h2 className="mt-2 t-h2">간략판에서는 열지 않는 화면입니다</h2>
+      <p className="mt-1 t-desc">
         지금 보고 계신 곳은 실무 간략판(careon-lite)입니다.{' '}
         {label ? (
           <>
-            <b className="text-ink-800">{no ? `${no} ` : ''}{label}</b> 화면은 본진 케어온(careon)에 있습니다.
+            <b className="text-ink-800">{no ? `${no} ` : ''}{label}</b> 화면은 본진 케어온 프로(careon)에 있습니다.
           </>
         ) : null}
         {' '}여기에는 수급자·요양급여·간호급여·직원/근무일정 기록만 올려 두었습니다.
@@ -332,8 +336,8 @@ function NoAccess() {
   return (
     <div className="mx-auto mt-10 max-w-[520px] rounded-xl border border-ink-200 bg-white p-6 text-center shadow-card">
       <Icon.alert className="mx-auto h-8 w-8 text-warn-500" />
-      <h2 className="mt-2 text-[16px] font-bold text-ink-900">접근 권한이 없습니다</h2>
-      <p className="mt-1 text-[13.5px] leading-relaxed text-ink-700">
+      <h2 className="mt-2 t-h2">접근 권한이 없습니다</h2>
+      <p className="mt-1 t-desc">
         현재 직책 <b className="text-ink-800">{roleText}</b>에는 {doc ? `[${doc.no} ${doc.label}]` : '이 화면'} 조회 권한이 없습니다.
         권한은 대표(원장)와 시설장이 5-4 권한 설정에서 부여합니다. 지금 로그인: {state.staff.find((s) => s.id === state.session?.userId)?.name}
       </p>
@@ -364,11 +368,11 @@ function TabBar() {
             data-active={on ? '1' : undefined}
             className={cn(
               'group flex shrink-0 items-center gap-1.5 rounded-t-lg border border-b-0 px-2.5 py-1.5 text-[13px] transition',
-              on ? 'border-ink-300 bg-white font-bold text-brand-700 shadow-[inset_0_2px_0_0_#03C75A]' : 'border-transparent text-ink-700 hover:bg-white/70 hover:text-ink-800',
+              on ? 'border-ink-300 bg-white font-bold text-[color:var(--m-700)] shadow-[inset_0_2px_0_0_var(--m-600)]' : 'border-transparent text-ink-700 hover:bg-white/70 hover:text-ink-800',
             )}
           >
             <button onClick={() => go(t)} className="flex items-center gap-1.5" title={`${item.no} ${item.label}`}>
-              <span className={cn('num text-[11.5px] font-bold', on ? 'rounded bg-brand-50 px-1 text-brand-700' : 'text-ink-600')}>{item.no}</span>
+              <span className={cn('num text-[11.5px] font-bold', on ? 'rounded px-1 mp-soft' : 'text-ink-600')}>{item.no}</span>
               <span className="max-w-[220px] truncate">{item.label}</span>
             </button>
             {tabs.length > 1 ? (
@@ -464,6 +468,12 @@ function useFreezeTables(key: string) {
 function Shell() {
   const { railOpen, setRailOpen, printNode, flash, screen, state, go, setRid, setTabHint } = useStore()
   useFreezeTables(screen)
+  /* 메뉴별 포인트 색 — 지금 화면이 속한 대분류 번호를 <html data-menu>에 달아 둔다
+   * (2-1·2-2·2-5 … 모두 2번 하늘색, 3번 화면은 보라색 — index.css 의 ① 항목) */
+  useEffect(() => {
+    const id = screen === 'home' ? '1' : navOf(screen).group.id
+    document.documentElement.dataset.menu = (id.match(/^\d+/) ?? ['1'])[0]
+  }, [screen])
   const allowed = screen === 'home' || access(state, screen).canView
   /* 본사 서비스 제어 — 이 화면이 속한 대분류(또는 기능)가 꺼져 있으면 열지 않는다 */
   const nav = screen === 'home' ? null : navOf(screen)
@@ -695,8 +705,8 @@ function LockedAccount({ name }: { name: string }) {
     <div className="flex min-h-[100dvh] items-center justify-center bg-ink-50 px-4">
       <div className="w-full max-w-[420px] rounded-2xl border border-danger-200 bg-white p-6 text-center shadow-card">
         <Icon.alert className="mx-auto h-9 w-9 text-danger-500" />
-        <h2 className="mt-2 text-[16px] font-bold text-ink-900">퇴사 또는 잠금 처리된 계정입니다</h2>
-        <p className="mt-1 text-[13.5px] leading-relaxed text-ink-700">
+        <h2 className="mt-2 t-h2">퇴사 또는 잠금 처리된 계정입니다</h2>
+        <p className="mt-1 t-desc">
           <b className="text-ink-800">{name}</b> 계정은 대표(원장)가 잠금 처리했습니다. 기록 열람·작성이 모두 막힙니다.
           재직 확인이 필요하면 대표에게 잠금 해제를 요청하세요.
         </p>

@@ -503,7 +503,7 @@ export function AssessPage({ embedded = false }: { embedded?: boolean } = {}) {
                               placeholder="관찰·면담 내용을 근거로 이 영역의 판단 이유를 구체적으로 작성하세요."
                             />
                           ) : (
-                            <p className="whitespace-pre-wrap text-[13.5px] leading-relaxed text-ink-700">
+                            <p className="whitespace-pre-wrap t-desc">
                               {basisText(sec.id).trim() || <span className="text-ink-500">미작성 — [수정]을 눌러 작성하세요.</span>}
                             </p>
                           )}
@@ -827,7 +827,7 @@ function ScaleBlock({
       </div>
       <div className="flex items-center justify-between border-t border-ink-100 bg-ink-50/60 px-3 py-1.5">
         <span className="text-[12px] font-semibold text-ink-700">합계</span>
-        <span className="num text-[15px] font-extrabold text-ink-900">{total}</span>
+        <span className="num t-h2">{total}</span>
       </div>
     </div>
   )

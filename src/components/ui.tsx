@@ -221,11 +221,11 @@ export function CardHead({
   return (
     <div className="card-head">
       <div className="flex min-w-0 items-center gap-2.5">
-        {icon ? <div className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-brand-50 text-brand-700">{icon}</div> : null}
+        {icon ? <div className="card-head-icon grid h-7 w-7 shrink-0 place-items-center rounded-lg">{icon}</div> : null}
         <div className="min-w-0">
-          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-[14.5px] font-bold text-ink-900">
-            <span className="whitespace-nowrap">{title}</span>
-            {sub ? <span className="text-[13px] font-medium leading-relaxed text-ink-600">{sub}</span> : null}
+          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+            <span className="t-h2 whitespace-nowrap">{title}</span>
+            {sub ? <span className="t-desc">{sub}</span> : null}
           </div>
         </div>
       </div>
@@ -763,7 +763,7 @@ export type Tone = 'gray' | 'brand' | 'blue' | 'violet' | 'warn' | 'danger'
 export function Badge({ children, tone = 'gray', className }: { children: ReactNode; tone?: Tone; className?: string }) {
   const map: Record<Tone, string> = {
     gray: 'border-ink-200 bg-ink-100 text-ink-800',
-    brand: 'border-brand-200 bg-brand-50 text-brand-700',
+    brand: 'border-[color:var(--m-200)] bg-[color:var(--m-50)] text-[color:var(--m-700)]',
     blue: 'border-ink-200 bg-white text-ink-700',
     violet: 'border-brand-200 bg-brand-50 text-brand-700',
     warn: 'border-warn-200 bg-warn-50 text-warn-800',
@@ -1002,7 +1002,7 @@ export function Modal({
       <div className={cn('animate-pop my-auto w-full rounded-2xl bg-white shadow-lift', w)}>
         <div className="flex items-start justify-between gap-4 border-b border-ink-100 px-5 py-4">
           <div>
-            <h3 className="text-[16px] font-bold text-ink-900">{title}</h3>
+            <h3 className="t-h2">{title}</h3>
             {sub ? <p className="mt-0.5 text-[13.5px] text-ink-700">{sub}</p> : null}
           </div>
           <button onClick={onClose} className="rounded-lg p-1.5 text-ink-600 transition hover:bg-ink-50 hover:text-ink-700">

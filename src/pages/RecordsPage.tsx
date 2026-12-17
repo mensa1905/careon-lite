@@ -387,7 +387,7 @@ function FieldInput({
   onChange: (v: string) => void
   readOnly?: boolean
 }) {
-  if (readOnly) return <p className="whitespace-pre-line rounded-lg bg-ink-50 px-3 py-2 text-[13.5px] leading-relaxed text-ink-700">{value || '—'}</p>
+  if (readOnly) return <p className="whitespace-pre-line rounded-lg bg-ink-50 px-3 py-2 t-desc">{value || '—'}</p>
   if (field.type === 'area') return <Area value={value} onChange={onChange} rows={3} />
   /* 선택 항목은 드롭다운 대신 옆으로 나열된 버튼 — 한 번에 보고 한 번에 찍는다 */
   if (field.type === 'select')

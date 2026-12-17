@@ -579,7 +579,7 @@ function DetailModal({
         {info}
         <div className="mt-3 flex items-center gap-2">
           <span className="text-[13px] font-bold text-ink-700">합계</span>
-          <span className="num text-[15px] font-extrabold text-ink-900">{total}점</span>
+          <span className="num t-h2">{total}점</span>
           <Badge tone={level.tone}>{level.label}</Badge>
           <span className="ml-auto text-[12px] text-ink-600">
             {kind === 'fall' ? '허헌식 7항목 · 5점 이상 주의' : kind === 'pressure' ? 'Braden 6항목 · 18점 이하 체위변경' : 'CIST 8항목 · 30점 만점'}
@@ -618,7 +618,7 @@ function DetailModal({
         {info}
         <div className="mt-3 flex items-center gap-2">
           <span className="text-[13px] font-bold text-ink-700">작성 영역</span>
-          <span className="num text-[15px] font-extrabold text-ink-900">{v.needsDone}/11</span>
+          <span className="num t-h2">{v.needsDone}/11</span>
           <Badge tone={v.needsDone === 11 ? 'brand' : v.needsDone >= 4 ? 'warn' : 'danger'}>
             {v.needsDone === 11 ? '작성완료' : v.needsDone >= 4 ? '작성중(지표 충족)' : '미작성'}
           </Badge>
@@ -812,7 +812,7 @@ function DetailModal({
 
 function EmptyDoc({ text }: { text: string }) {
   return (
-    <div className="rounded-xl border border-dashed border-ink-300 px-4 py-8 text-center text-[13px] leading-relaxed text-ink-600">
+    <div className="rounded-xl border border-dashed border-ink-300 px-4 py-8 text-center t-desc">
       <Icon.alert className="mx-auto mb-1 h-5 w-5 text-warn-500" />
       {text}
     </div>

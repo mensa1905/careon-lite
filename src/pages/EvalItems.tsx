@@ -259,17 +259,17 @@ export function EvalItemsPage() {
           <div className="grid gap-3 p-4 sm:grid-cols-3">
             <div className="rounded-xl border border-ink-100 p-3">
               <div className="text-[12px] font-semibold text-ink-600">확인내용</div>
-              <div className="mt-1 text-[13.5px] leading-relaxed text-ink-700">{sel.check}</div>
+              <div className="mt-1 t-desc">{sel.check}</div>
             </div>
             <div className="rounded-xl border border-ink-100 p-3">
               <div className="text-[12px] font-semibold text-ink-600">확인기간 / 작성메뉴</div>
-              <div className="mt-1 text-[13.5px] leading-relaxed text-ink-700">
+              <div className="mt-1 t-desc">
                 {sel.period} · {menuText(sel.menuKey, sel.menu)}
               </div>
             </div>
             <div className="rounded-xl border border-ink-100 p-3">
               <div className="text-[12px] font-semibold text-ink-600">출력 자료</div>
-              <div className="mt-1 text-[13.5px] leading-relaxed text-ink-700">{sel.output}</div>
+              <div className="mt-1 t-desc">{sel.output}</div>
             </div>
           </div>
         </Card>

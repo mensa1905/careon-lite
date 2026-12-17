@@ -501,12 +501,12 @@ export function ContractPanel({ resident }: { resident: Resident }) {
                 <div className="grid gap-2 sm:grid-cols-3">
                   <div className="rounded-xl border border-ink-200 bg-white px-3 py-2">
                     <div className="text-[12px] font-semibold text-ink-700">③ 급여 계</div>
-                    <div className="num text-[16px] font-extrabold text-ink-900">{won(fee.total)}</div>
+                    <div className="num t-h2">{won(fee.total)}</div>
                     <div className="text-[11px] text-ink-600">{won(Number(doc.doc.dailyFee) || 0)} × {doc.doc.daysPerMonth}일</div>
                   </div>
                   <div className="rounded-xl border border-ink-200 bg-white px-3 py-2">
                     <div className="text-[12px] font-semibold text-ink-700">⑧ 비급여 계</div>
-                    <div className="num text-[16px] font-extrabold text-ink-900">{won(extras.total)}</div>
+                    <div className="num t-h2">{won(extras.total)}</div>
                     <div className="text-[11px] text-ink-600">④+⑤+⑥+⑦ 합계</div>
                   </div>
                   <div className="rounded-xl bg-brand-50 px-3 py-2">

@@ -4,6 +4,7 @@ import { Btn, Field, Icon, Modal } from './ui'
 import { HQ_ID, HQ_NAME, HQ_PW } from '../data/hq'
 import { cn } from '../lib/cn'
 import { CareOnTile } from './CareOnLogo'
+import { BRAND_KO } from '../lib/brand'
 
 /* ────────────────────────────────────────────────────────────
  * 본사 운영자 로그인 — 요양원 직원 계정(staff01~07)과 완전히 별개인 시제품 고정 계정
@@ -143,7 +144,7 @@ export function HqLoginPage() {
           <CareOnTile size={44} />
           <div className="leading-tight">
             <div className="flex items-center gap-1.5">
-              <span className="text-[17px] font-extrabold tracking-tight text-white">케어온</span>
+              <span className="text-[17px] font-extrabold tracking-tight text-white">{BRAND_KO}</span>
               <span className="rounded-md bg-brand-400 px-1.5 py-[1px] text-[11.5px] font-extrabold tracking-wide text-hq-900">HQ</span>
             </div>
             <div className="text-[12px] font-semibold text-hq-300">운영사 본사 슈퍼어드민 · 전용 입구 (#hq)</div>

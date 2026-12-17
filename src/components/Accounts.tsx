@@ -756,7 +756,7 @@ export function SupportPanel() {
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-brand-200 bg-brand-50/50 px-3 py-2 text-[12.5px] text-ink-800">
-        <span className="rounded bg-brand-500 px-1.5 py-[1px] text-[11px] font-extrabold text-white">케어온 제1호 회원사</span>
+        <span className="rounded bg-brand-500 px-1.5 py-[1px] text-[11px] font-extrabold text-white">케어온 프로 제1호 회원사</span>
         <b className="text-ink-800">{member.name}</b>
         <span className="text-ink-600">· {member.facilityTypes.includes('노인요양공동생활가정') ? '노인요양공동생활가정' : member.facilityTypes.join('·')} · 가입 {member.appliedAt}</span>
       </div>

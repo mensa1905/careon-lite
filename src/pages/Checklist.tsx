@@ -380,7 +380,7 @@ export function ChecklistPage({ screen }: { screen: string }) {
           {doc.editing ? (
             <Area value={doc.draft.memo} onChange={(v) => doc.patch({ memo: v })} rows={3} placeholder="예) 11/12 소방점검 — 소화기 2대 압력 저하로 교체 완료. 11/18 욕실 미끄럼 방지 매트 교체." />
           ) : (
-            <p className="whitespace-pre-line rounded-xl bg-ink-50 px-3 py-2.5 text-[13.5px] leading-relaxed text-ink-700">{doc.doc.memo || '기록된 특이사항이 없습니다.'}</p>
+            <p className="whitespace-pre-line rounded-xl bg-ink-50 px-3 py-2.5 t-desc">{doc.doc.memo || '기록된 특이사항이 없습니다.'}</p>
           )}
           <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-[12.5px] text-ink-600">
             <span>점검자 {doc.doc.author} · 이번 달 {stat.filled}칸 기록</span>

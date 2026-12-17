@@ -56,7 +56,7 @@ export function UserManualButton({ full = false }: { full?: boolean } = {}) {
         size="xl"
         title={
           <span className="flex items-center gap-2">
-            케어온 사용 매뉴얼
+            케어온 프로 사용 매뉴얼
             <Badge tone="gray">시제품 · 가상 데이터</Badge>
           </span>
         }
@@ -85,7 +85,7 @@ export function UserManualButton({ full = false }: { full?: boolean } = {}) {
             ))}
           </div>
 
-          <div className="min-h-[320px] max-h-[62vh] overflow-y-auto pr-1 text-[13.5px] leading-relaxed text-ink-700">
+          <div className="min-h-[320px] max-h-[62vh] overflow-y-auto pr-1 t-desc">
             {tab === 'start' ? <StartTab jump={jump} /> : null}
             {tab === 'record' ? <RecordTab jump={jump} /> : null}
             {tab === 'closing' ? <ClosingTab jump={jump} /> : null}
@@ -177,7 +177,7 @@ function StartTab({ jump }: { jump: (s: ScreenKey) => void }) {
         (회의록·교육일지·연간관리현황 등은 평가 서류의 지표에서 바로 엽니다).
       </Step>
       <Step n={5} title="PC를 바꿨을 때 — 저장본 관리">
-        케어온은 서버 없이 <b>그 브라우저에만</b> 기록을 저장합니다. PC나 브라우저가 바뀌면 기록이 자동으로 넘어오지 않습니다.
+        케어온 프로는 서버 없이 <b>그 브라우저에만</b> 기록을 저장합니다. PC나 브라우저가 바뀌면 기록이 자동으로 넘어오지 않습니다.
         우상단 <b>저장본 관리</b> 아이콘(초기화 모양)을 누르면 지금 저장본 정보·다른 판 저장본 목록·<b>[JSON 내려받기]</b>·초기화를 한 곳에서
         할 수 있습니다. 다른 PC로 옮길 때는 그 PC에서 [JSON 내려받기]로 파일을 받아 두세요. 예전에 쓰던 기록은 열 때 새 버전으로
         자동으로 옮겨지며, 어르신·직원·기록은 그대로 이어집니다.

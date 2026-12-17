@@ -101,7 +101,7 @@ export function JoinForm({ code: initialCode, onDone }: { code?: string; onDone?
         <span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-brand-50 text-brand-700">
           <Icon.check className="h-6 w-6" />
         </span>
-        <h2 className="mt-2 text-[16px] font-extrabold text-ink-900">가입 신청을 접수했습니다</h2>
+        <h2 className="mt-2 t-h2">가입 신청을 접수했습니다</h2>
         <p className="mt-1 text-[13px] leading-relaxed text-ink-800">
           {done.name} 님 · {done.roles.map(roleLabel).join('·')} · 아이디 <b className="text-[14px] text-ink-900">{done.loginId}</b>
           <br />
@@ -206,7 +206,7 @@ export function JoinPage({ code }: { code: string }) {
         </div>
 
         <div className="rounded-2xl border border-ink-200 bg-white p-5 shadow-card">
-          <h1 className="text-[15px] font-bold text-ink-900">초대 코드로 가입 신청</h1>
+          <h1 className="t-h2">초대 코드로 가입 신청</h1>
           <p className="mb-3 mt-1 text-[13px] leading-relaxed text-ink-700">
             {inv && inviteState(inv) === '사용 가능'
               ? `대표(원장)가 보낸 초대입니다 — ${inv.roles.map(roleLabel).join('·')} · ${inv.workType}.`
